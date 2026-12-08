@@ -46,6 +46,10 @@ Section 14 (Table O); limitations are in the main text Discussion. Numbers are f
 - Screening is an aggregate approximation: tests spread over each group in proportion to its HCV
   states, repeat screening allowed, unused quota not moved between F and X. D is never screened or
   treated.
+- **Liver stages and regimen.** Every liver stage is treated with a 12-week sofosbuvir–velpatasvir course.
+  Cure in DC uses the rate without ribavirin (0.549) and in HCC the rate with ribavirin (0.882); only the
+  drug without ribavirin is costed. Sensitivity: treat NC/CC only; or one consistent regimen in DC and HCC
+  (both without RBV, or both with RBV plus a ribavirin course of S$2,209 at an online retail price).
 - Capacities (600–8,000 tests a year) and F/X shares (25/50/75%) are illustrative; 600 was set with
   reference to a public programme.
 

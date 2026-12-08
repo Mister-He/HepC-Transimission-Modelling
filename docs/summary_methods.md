@@ -39,8 +39,9 @@ Short version of the Methods and S1 Text. Commands and run times are in `docs/tr
   incremental costs and outcomes).
 - Prison coverage grid: 0%, 50%, 90%, 99.995% (68 combinations).
 - Sensitivity analyses: prison treatment from 2019; observed 2016–2025 inflow; genotype 3 share 10% /
-  50%; one-way variation of 27 fixed inputs at the posterior mode (tornado); linkage 80% / 60%.
-  The first four run to 2030; coverage and linkage run to 2050.
+  50%; one-way variation of 27 fixed inputs at the posterior mode (tornado); linkage 80% / 60%;
+  treatment of early liver stages only (NC + CC; `--stages early`); DC/HCC regimen without or with
+  ribavirin (`--regimen norbv|rbv`). The first four run to 2030; the others run to 2050.
 - Every scenario run for each of 2,000 posterior draws (`scripts/scenarios_2026.R`), summarised as
   median and 95% UI (2.5th–97.5th percentiles).
 

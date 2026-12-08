@@ -44,6 +44,7 @@ class Facts:
             "tornado_flips": "output/tornado/pass_flips.csv", "tornado_code": "scripts/tornado.R",
             "cum": S + "scenario_cumulative_summary.csv", "cum_draws": S + "scenario_cumulative_draws.csv",
             "long": S + "scenario_trajectories_long.csv", "linkage": "output/scenarios_2026_linkage/",
+            "stages": "output/scenarios_2026_stages/", "regimen": "output/scenarios_2026_regimen/",
             "da": "output/decision_analysis/decision_criteria_summary.csv",
             "da_frontier": "output/decision_analysis/efficiency_frontier.csv",
             "da_budget": "output/decision_analysis/budget_rule.csv",
@@ -77,6 +78,10 @@ class Facts:
         L = self.files["linkage"]
         self.link = {l: {x["scenario_id"]: x for x in r(L + d + "/scenario_2030_summary.csv")} for l, d in ((0.6, "l060"), (0.8, "l080"))}
         self.link_cum = {l: {x["scenario_id"]: x for x in r(L + d + "/scenario_cumulative_summary.csv")} for l, d in ((0.6, "l060"), (0.8, "l080"))}
+        # Liver stages treated (early = NC/CC only) and DC/HCC regimen (RBV-free or with RBV).
+        run = lambda d, n: {x["scenario_id"]: x for x in r(d + n)}
+        self.sens = {k: run(self.files[g] + k + "/", "scenario_2030_summary.csv") for g, k in (("stages", "early"), ("regimen", "norbv"), ("regimen", "rbv"))}
+        self.sens_cum = {k: run(self.files[g] + k + "/", "scenario_cumulative_summary.csv") for g, k in (("stages", "early"), ("regimen", "norbv"), ("regimen", "rbv"))}
         self.da = r(self.files["da"]); self.da_frontier = r(self.files["da_frontier"])
         self.da_budget = r(self.files["da_budget"]); self.da_weights = r(self.files["da_weights"])
         self.end_year = int(self.cfg["end_year"]); self.hz = f"2026-{self.end_year}"

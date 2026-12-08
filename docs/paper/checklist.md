@@ -21,7 +21,7 @@ Items follow the CHEERS 2022 statement [@cheers2022]; the item wording and the l
 | 17 | Analytics and assumptions | Methods; Discussion, Strengths and limitations; S1 Text Sections 1, 4, 6 and 10 |
 | 18 | Characterising heterogeneity | Results by group (D, J, F, X) and age; S1 Text Section 5 |
 | 19 | Characterising distributional effects | Not addressed |
-| 20 | Characterising uncertainty | Methods, Uncertainty, Policy scenarios and Strategy selection (prison coverage, start in 2019, linkage, decision weights); S1 Text Sections 8, 9, 16 and 17 |
+| 20 | Characterising uncertainty | Methods, Uncertainty, Policy scenarios and Strategy selection (prison coverage, start in 2019, linkage, liver stages treated, regimen, decision weights); S1 Text Sections 8, 9, 16, 17 and 18 |
 | 21 | Approach to engagement with patients and others affected by the study | Not addressed: no engagement (to be confirmed by the authors) |
 | 22 | Study parameters | S1 Text Tables A, B, D and H |
 | 23 | Summary of main results | Results; Tables 1 and 3 |

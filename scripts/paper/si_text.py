@@ -203,7 +203,8 @@ def build(reg, f):
     d.raw("|---|---|---|---|")
     basis = {"SOF/VEL 400/100 mg": "Published price of US$2,577 per week for 12 weeks [@wong2019], converted at S$1.3066 per US$ [@sgd_rate]; not a procurement price",
              "Anti-HCV antibody": "Published clinic charge [@nhg_dsc]", "HCV RNA PCR": "Published laboratory charge [@parkway_rna]",
-             "Doctor consultation": "Published clinic charge [@nhg_dsc]"}
+             "Doctor consultation": "Published clinic charge [@nhg_dsc]",
+             "Ribavirin 200 mg (RBV-containing regimen sensitivity only)": "Online retail price of S$5.26 per 200 mg tablet [@sgmeds_ribavirin], 1,000 mg a day for 12 weeks with SOF/VEL in DC [@pawlotsky2020]; used only in the regimen sensitivity analysis (Section 18); no public-sector price was found"}
     for x in f.costev:
         d.p(f"| {x['item']} | S${F(x['base_cost_sgd']):,.2f} | S${F(x['low_sgd']):,.2f}–S${F(x['high_sgd']):,.2f} | {basis[x['item']]} |", ("costev",), kind="method")
     d.p("The source abstract for the drug price gives US$32,325 per 12 weeks, which differs from US$2,577 times 12 (US$30,924); we used the weekly figure. Prices were not inflated to 2026. Follow-up visits, tests of cure, care navigation and genotyping were not costed.", ("costev",), kind="method")
@@ -339,6 +340,7 @@ def build(reg, f):
         (f"| Prison treatment | People with chronic infection in J start treatment with annual probability {f.cfg['j_annual_start_probability']} in the main analysis | Policy assumption; varied from 0 in the coverage analysis | Close to the most that prison treatment can achieve in the model |", ("config", "jcov")),
         ("| Screening | Tests are spread over each group in proportion to its HCV states, with perfect linkage within capacity, no loss to follow-up and repeat screening allowed; D is never screened or treated | Aggregate model (Section 6) | Real programmes will find and treat fewer people for the same number of tests; Section 17 lowers linkage to 80% and 60% |", ("scen_code", "linkage")),
         ("| Treatment completion | Everyone who starts treatment completes it, and cure follows at trial efficacy | Not varied | Overstates cures, more so in the community than in prison |", ("scen_code", "setup")),
+        ("| Stages and regimen | Every liver stage is treated with a 12-week sofosbuvir–velpatasvir course; cure in decompensated cirrhosis uses the rate without ribavirin and in liver cancer the rate with ribavirin, and only the drug without ribavirin is costed | Policy assumption; EASL recommendations [@pawlotsky2020] | Section 18: treating only early stages lowers every fall in liver deaths; one consistent regimen in both advanced stages changes little |", ("scen_code", "setup", "stages", "regimen")),
         (f"| Time horizon | Entry of new injectors, prison rates, prices and treatment efficacy stay at their current values to {f.end_year} | Needed for a long horizon; liver deaths lag infection by decades [@thein2008] | Long-horizon results are scenarios, not forecasts; a fall in new injectors would lower the infections averted by every strategy |", ("config", "long")),
         ("| Comparators | J only (prison treatment at the main coverage from 2026, no community screening) is the status quo; no treatment is the counterfactual for outcomes averted | Policy design | Incremental results depend on the status quo; past prison treatment is not modelled (Section 9) |", ("config", "cum")),
         ("| Programme budget | Costs include testing, consultations and drugs only; care for advanced liver disease and savings from disease averted are excluded | Section 7 | Understates the value of strategies that avert liver disease |", ("scen_code", "config")),
@@ -430,8 +432,28 @@ def build(reg, f):
             cells += [red(L[k], "incidence_reduction").replace(" (95% UI ", " ("), red(L[k], "mortality_reduction").replace(" (95% UI ", " ("), interval(r[n], r[n + "_lo"], r[n + "_hi"])]
         d.p(f"| {scen_label(s[k])} | " + " | ".join(cells) + " |", ("linkage",), unc="moderate")
 
-    # ---------------- 18 software ----------------
-    d.h(1, "18. Software and reproducibility")
+    # ---------------- 18 sensitivity: liver stages treated and regimen ----------------
+    ea, nr, rb = f.sens["early"], f.sens["norbv"], f.sens["rbv"]
+    EC, NC_, RC = f.sens_cum["early"], f.sens_cum["norbv"], f.sens_cum["rbv"]
+    SR = ("stages", "regimen")
+    d.h(1, "18. Sensitivity analyses: liver stages treated and treatment regimen")
+    d.p("**Stages treated.** The main analysis treats every liver stage. Here only people without cirrhosis or with compensated cirrhosis (stages 1–2) started treatment, in J, F and X (`--stages early`). Screening and prison testing were unchanged, so people with decompensated cirrhosis or liver cancer were still found, but the year's treatment capacity in F or X was the number of stage 1–2 chronic infections found.", ("stages", "scen_code"), kind="method")
+    d.p(f"**Regimen.** The main analysis gives decompensated cirrhosis the cure rate of sofosbuvir–velpatasvir without ribavirin ({st('alpha_DC_neg')}) and liver cancer the rate with ribavirin ({st('alpha_HCC')}), and costs the drug without ribavirin. Here both advanced stages had the rate without ribavirin ({st('alpha_DC_neg')}; `--regimen norbv`) or with ribavirin ({st('alpha_DC_pos')}; `--regimen rbv`), 12 weeks in both [@pawlotsky2020]. The ribavirin arm added S${F(f.cfg['ribavirin_course_sgd']):,.0f} per treatment start in these stages (Table H). Stages 1–2 were unchanged ({st('alpha_NC')}).", ("regimen", "setup", "config"), kind="method")
+    d.p(f"Treating only early stages lowered the 2030 fall in liver deaths under every strategy, and uncapped screening no longer met the mortality target ({red(ea['SInf'], 'mortality_reduction')}). New infections changed little and the same {WORDS[len(f.inc_pass)]} finite policies met the incidence target, because people with advanced disease are a small share of those who transmit. "
+        f"The regimen changed the 2030 fall in liver deaths by at most a few percentage points, and the policies meeting each target were the same in both arms. With uncapped screening the fall was slightly smaller with ribavirin ({red(rb['SInf'], 'mortality_reduction')}) than without ({red(nr['SInf'], 'mortality_reduction')}): ribavirin averted more deaths in 2026 and 2027, and some of the people it kept alive died later, so the 2030 count was higher, although more liver deaths were averted over {H} ({col(RC['SInf'], f'liver_deaths_averted_vs_no_treatment_2026_{E}', d=0)} against {col(NC_['SInf'], f'liver_deaths_averted_vs_no_treatment_2026_{E}', d=0)}, against no treatment). "
+        f"The ribavirin arm had a smaller programme budget, because fewer people needed a second course.", SR + ("summary",), unc="moderate")
+    d.p(f"**Table V. Liver stages treated and regimen: fall in liver deaths in 2030 compared with 2015, liver deaths averted against no treatment over {H}, and programme budget over {H} (median, 95% UI).**", SR, kind="result")
+    d.p("| Policy | Main: deaths 2030 | Early stages only: deaths 2030 | Early stages only: averted | No ribavirin: deaths 2030 | Ribavirin: deaths 2030 | Ribavirin: averted | Ribavirin: budget (S$M) |", SR, kind="result")
+    d.raw("|---|---|---|---|---|---|---|---|")
+    av = f"liver_deaths_averted_vs_no_treatment_2026_{E}"; bu = f"programme_cost_sgd_2026_{E}"
+    for k in order:
+        cells = [red(s[k], "mortality_reduction"), red(ea[k], "mortality_reduction"), interval(EC[k][av], EC[k][av + "_lo"], EC[k][av + "_hi"]),
+                 red(nr[k], "mortality_reduction"), red(rb[k], "mortality_reduction"), interval(RC[k][av], RC[k][av + "_lo"], RC[k][av + "_hi"]),
+                 interval(F(RC[k][bu]) / 1e6, F(RC[k][bu + "_lo"]) / 1e6, F(RC[k][bu + "_hi"]) / 1e6, d=1)]
+        d.p(f"| {scen_label(s[k])} | " + " | ".join(c.replace(" (95% UI ", " (") for c in cells) + " |", SR, unc="moderate")
+
+    # ---------------- 19 software ----------------
+    d.h(1, "19. Software and reproducibility")
     d.p("The model is in C++ (scripts/model/sim.cpp), called from R through Rcpp [@rcpp2011]. Rate models used Stan and convergence diagnostics the R package posterior. Figures were drawn with matplotlib from the saved outputs.", ("sim", "figures"), kind="method")
     d.p("Analysis commands, run times and expected outputs are listed in docs/training.md in the repository. This appendix and the main text were generated from the saved outputs by scripts/build_paper.py; drafting followed the procedures of Scientific Agent Skills [@kassis2026].", ("figures",), kind="declaration")
 

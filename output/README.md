@@ -19,6 +19,10 @@ parallel results are requested.
   analysis has 99.995%), with the coverage heatmap.
 - `scenarios_2026_linkage/`: sensitivity analysis in which only 60% (`l060/`) or 80% (`l080/`) of the
   chronic infections found by F/X screening start treatment (`--linkage`; main analysis 100%).
+- `scenarios_2026_stages/`: sensitivity analysis in which only early liver stages (NC, CC) are treated in J, F and X
+  (`early/`, `--stages early`; main analysis treats every stage). See its README.
+- `scenarios_2026_regimen/`: sensitivity analysis of the treatment regimen in DC and HCC: SOF/VEL without ribavirin
+  (`norbv/`, SVR 0.549 in both) or with ribavirin (`rbv/`, SVR 0.882 in both, plus a ribavirin course cost). See its README.
 - `decision_analysis/`: Pareto set, efficiency frontier, budget rule, cost per outcome averted and
   TOPSIS ranking over the 17 scenarios and the 68 J-coverage combinations (`scripts/decision_analysis.R`).
   See `decision_analysis/README.md`.

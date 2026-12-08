@@ -84,6 +84,20 @@ def checks(f):
         assert [k for k in L if L[k]["who_mortality_pass"] == "TRUE"] == ["SInf"] and L["SInf"]["who_joint_pass"] == "TRUE"
         assert all(F(L[k]["mortality_reduction"]) < F(s[k]["mortality_reduction"]) for k in f.finite)
     assert all(F(f.link[0.6][k]["mortality_reduction"]) < F(f.link[0.8][k]["mortality_reduction"]) for k in f.finite)
+    # liver stages: treating NC/CC only lowers every fall in liver deaths; uncapped screening then misses the target
+    ea, nr, rb = f.sens["early"], f.sens["norbv"], f.sens["rbv"]
+    assert all(F(ea[k]["mortality_reduction"]) < F(s[k]["mortality_reduction"]) for k in s)
+    assert not [k for k in ea if ea[k]["who_mortality_pass"] == "TRUE"]
+    assert [k for k in f.finite if ea[k]["who_incidence_pass"] == "TRUE"] == f.inc_pass
+    # regimen: same pass sets; RBV raises every finite 2030 fall in liver deaths but lowers it with uncapped screening
+    # (deaths averted early, survivors die later), while uncapped screening still averts more deaths to the end year
+    for R in (nr, rb):
+        for t in ("who_incidence_pass", "who_mortality_pass", "who_joint_pass"):
+            assert [k for k in R if R[k][t] == "TRUE"] == [k for k in s if s[k][t] == "TRUE"]
+    assert all(F(rb[k]["mortality_reduction"]) > F(nr[k]["mortality_reduction"]) for k in ["J_only"] + f.finite)
+    assert F(rb["SInf"]["mortality_reduction"]) < F(nr["SInf"]["mortality_reduction"])
+    n = f"liver_deaths_averted_vs_no_treatment_2026_{f.end_year}"
+    assert F(f.sens_cum["rbv"]["SInf"][n]) > F(f.sens_cum["norbv"]["SInf"][n])
 
 
 def first_years(f):
@@ -268,8 +282,10 @@ def build(reg, f):
     d.p("In a sensitivity analysis, prison treatment started in 2019 instead, at the main coverage, and community screening still started in 2026.", ("j2019", "scen_code"), kind="method")
     d.p(f"The smallest capacity, {caps[0]} tests per year, was set with reference to a public community testing programme [@moh2024ett]; the other capacities and shares are illustrative and are not announced policies.", ("config",), kind="method")
     d.p("At the start of each year, the tests given to F or X were applied to people not on treatment, in proportion to their HCV states. Each antibody-positive person had an RNA test, and the number of chronic infections found set that year's treatment capacity in the group. "
-        f"Within that capacity, people with chronic infection started treatment at a rate that gives a {pct(f.cfg['fx_annual_start_probability'], 0)} annual probability. Sofosbuvir–velpatasvir without ribavirin was assumed, and people in D were never treated.", ("config", "scen_code", "setup"), kind="method")
+        f"Within that capacity, people with chronic infection started treatment at a rate that gives a {pct(f.cfg['fx_annual_start_probability'], 0)} annual probability. Sofosbuvir–velpatasvir without ribavirin was costed; cure in decompensated cirrhosis used the rate without ribavirin and in liver cancer the rate with ribavirin [@pawlotsky2020]. People in D were never treated.", ("config", "scen_code", "setup"), kind="method")
     d.p("The care cascade was ideal in the main analysis: every chronic infection found by community screening was linked to treatment within the year's capacity, every person who started treatment completed it, and cure followed at the efficacy reported in trials. In a sensitivity analysis, only 80% or 60% of the chronic infections found in F and X were linked to treatment; treatment completion was not varied separately.", ("scen_code", "linkage", "setup"), kind="method")
+    d.p("Two further sensitivity analyses varied whom treatment reached and how well it worked. In the first, only people in the early liver stages (no cirrhosis or compensated cirrhosis) were treated, in prison and in the community; people with decompensated cirrhosis or liver cancer were found by screening but not treated, and community treatment capacity counted only the early-stage chronic infections found. In the second, people with decompensated cirrhosis or liver cancer were treated with sofosbuvir–velpatasvir either without ribavirin or with ribavirin, with the corresponding cure rate in both stages; the ribavirin arm added a ribavirin course (S$2,209) to each of their treatment starts [@pawlotsky2020; @sgmeds_ribavirin].",
+        ("scen_code", "stages", "regimen", "setup", "costev"), kind="method")
     d.h(2, "Time horizon")
     d.p(f"The WHO targets were assessed in 2030. Because HCV-related cirrhosis and liver cancer develop over decades [@thein2008], we also projected every strategy to {E} and report cumulative outcomes over 2026–2030 and {H}; {H} was the main horizon for strategy selection. Entry of new injectors was held at its 2015 level to {E}, as before 2026, and the prison rates and model parameters were held constant.",
         ("config", "scen_code", "long", "setup"), kind="method")
@@ -397,6 +413,11 @@ def build(reg, f):
     d.p(f"If only 80% or 60% of the chronic infections found in F and X were linked to treatment, every finite policy had smaller effects. With 60% linkage, {caps[-1]:,} tests and 25% to F reduced liver deaths in 2030 by {red(L6['S8000_F25'], 'mortality_reduction')} (main analysis {pct(P8['mortality_reduction'])}) and averted {col(LC6['S8000_F25'], f'liver_deaths_averted_vs_j_only_2026_{E}', d=0)} liver deaths over {H} against prison treatment only. "
         f"Uncapped screening still met both targets at 80% and 60% linkage (fall in liver deaths {red(L8['SInf'], 'mortality_reduction')} and {red(L6['SInf'], 'mortality_reduction')}), because people missed in one year were screened again the next (S1 Text, Section 17).",
         LK + OUT, unc="moderate")
+    ea, nr, rb = f.sens["early"], f.sens["norbv"], f.sens["rbv"]; SC = ("stages", "regimen")
+    d.h(2, "Liver stage treated and treatment regimen")
+    d.p(f"If only people in the early liver stages were treated, every policy averted fewer liver deaths: prison treatment only reduced liver deaths in 2030 by {red(ea['J_only'], 'mortality_reduction')} (main analysis {pct(J['mortality_reduction'])}), {caps[-1]:,} tests with 25% to F by {red(ea['S8000_F25'], 'mortality_reduction')} ({pct(P8['mortality_reduction'])}), and uncapped screening by {red(ea['SInf'], 'mortality_reduction')}, so no strategy met the mortality target. The incidence target was met by the same {WORDS[len(f.inc_pass)]} finite policies. "
+        f"The regimen given in decompensated cirrhosis and liver cancer changed little: with ribavirin, {caps[-1]:,} tests and 25% to F reduced liver deaths by {red(rb['S8000_F25'], 'mortality_reduction')}, against {red(nr['S8000_F25'], 'mortality_reduction')} without, and the policies meeting each target were unchanged (S1 Text, Section 18).",
+        SC + OUT, unc="moderate")
 
     # ---------------- discussion ----------------
     d.h(1, "Discussion")
@@ -432,7 +453,7 @@ def build(reg, f):
         ("mcmc_par", "mcmc_cfg", "setup"), kind="interpretive", unc="high")
     d.p("Fifth, we assumed that released people who are eventually re-arrested return to injecting and that the others stop permanently and are never re-arrested, and that there is no transmission in prison. Relapse after a long gap would put more infections back into F.", ("setup", "sim"), kind="interpretive", unc="high")
     d.p("Sixth, screening was an aggregate approximation: tests were spread across each group in proportion to its HCV states, with perfect linkage within capacity and no loss to follow-up, and people who had never been imprisoned were never screened or treated. Real programmes will find and treat fewer people for the same number of tests. "
-        "The linkage sensitivity analysis shows that lower linkage reduces the effect of every finite policy; treatment completion and reinfection after cure in the community were not varied separately.", ("scen_code", "linkage"), kind="interpretive", unc="high")
+        "The linkage sensitivity analysis shows that lower linkage reduces the effect of every finite policy; treatment completion and reinfection after cure in the community were not varied separately. Treating people with decompensated cirrhosis and liver cancer mattered for the mortality target, but the choice of regimen for them did not; a 24-week course, recommended when ribavirin cannot be given [@pawlotsky2020], was not modelled.", ("scen_code", "linkage", "stages", "regimen"), kind="interpretive", unc="high")
     d.p("Seventh, the model assumed that the epidemic was in a steady state in 2015, with constant prison rates, mixing that depends only on age, and the same mortality ratios for people who have stopped injecting as for those who still inject. Costs were published charges and a published drug price carried forward without inflation, not payer costs, and follow-up visits were excluded. Our uncertainty intervals cover the calibrated parameters only, not the fixed inputs, structural assumptions, prices or uptake, so they are too narrow. "
         f"The one-way analysis shows that the fall in deaths depends most on the liver disease inputs, such as the risk of liver death after cure in decompensated cirrhosis (with uncapped screening, {pct(sinf_psi[0])} to {pct(sinf_psi[1])} across its range), which come from cohorts outside Singapore. S1 Text, Section 14 (Table O) lists every assumption with its basis and its likely effect on the results.",
         ("sim", "equilibrium", "setup", "costev", "config", "tornado"), kind="interpretive", unc="high")

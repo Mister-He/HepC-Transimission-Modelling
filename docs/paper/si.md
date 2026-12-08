@@ -238,6 +238,7 @@ In the linkage sensitivity analysis (Section 17), the year's treatment capacity 
 | Anti-HCV antibody | S$25.31 | S$12.65–S$37.97 | Published clinic charge [@nhg_dsc] |
 | HCV RNA PCR | S$307.00 | S$153.50–S$460.50 | Published laboratory charge [@parkway_rna] |
 | Doctor consultation | S$25.00 | S$12.50–S$37.50 | Published clinic charge [@nhg_dsc] |
+| Ribavirin 200 mg (RBV-containing regimen sensitivity only) | S$2,209.20 | S$1,104.60–S$3,313.80 | Online retail price of S$5.26 per 200 mg tablet [@sgmeds_ribavirin], 1,000 mg a day for 12 weeks with SOF/VEL in DC [@pawlotsky2020]; used only in the regimen sensitivity analysis (Section 18); no public-sector price was found |
 
 The source abstract for the drug price gives US$32,325 per 12 weeks, which differs from US$2,577 times 12 (US$30,924); we used the weekly figure. Prices were not inflated to 2026. Follow-up visits, tests of cure, care navigation and genotyping were not costed.
 
@@ -451,6 +452,7 @@ Table O lists the main assumptions of the model and analysis, the basis for each
 | Prison treatment | People with chronic infection in J start treatment with annual probability 0.99995 in the main analysis | Policy assumption; varied from 0 in the coverage analysis | Close to the most that prison treatment can achieve in the model |
 | Screening | Tests are spread over each group in proportion to its HCV states, with perfect linkage within capacity, no loss to follow-up and repeat screening allowed; D is never screened or treated | Aggregate model (Section 6) | Real programmes will find and treat fewer people for the same number of tests; Section 17 lowers linkage to 80% and 60% |
 | Treatment completion | Everyone who starts treatment completes it, and cure follows at trial efficacy | Not varied | Overstates cures, more so in the community than in prison |
+| Stages and regimen | Every liver stage is treated with a 12-week sofosbuvir–velpatasvir course; cure in decompensated cirrhosis uses the rate without ribavirin and in liver cancer the rate with ribavirin, and only the drug without ribavirin is costed | Policy assumption; EASL recommendations [@pawlotsky2020] | Section 18: treating only early stages lowers every fall in liver deaths; one consistent regimen in both advanced stages changes little |
 | Time horizon | Entry of new injectors, prison rates, prices and treatment efficacy stay at their current values to 2050 | Needed for a long horizon; liver deaths lag infection by decades [@thein2008] | Long-horizon results are scenarios, not forecasts; a fall in new injectors would lower the infections averted by every strategy |
 | Comparators | J only (prison treatment at the main coverage from 2026, no community screening) is the status quo; no treatment is the counterfactual for outcomes averted | Policy design | Incremental results depend on the status quo; past prison treatment is not modelled (Section 9) |
 | Programme budget | Costs include testing, consultations and drugs only; care for advanced liver disease and savings from disease averted are excluded | Section 7 | Understates the value of strategies that avert liver disease |
@@ -621,7 +623,37 @@ Five finite policies met the incidence target with 80% linkage and three with 60
 | J + 8,000/year, 75% to F | 98.9% (97.1%–99.5%) | 31.7% (30.3%–33.0%) | 470 (390–557) | 96.2% (92.9%–97.6%) | 30.0% (28.6%–31.2%) | 383 (317–453) |
 | J + uncapped screening | 99.2% (97.7%–99.5%) | 71.0% (70.8%–71.1%) | 1,411 (1,158–1,761) | 97.0% (94.3%–97.8%) | 68.9% (68.7%–69.1%) | 1,368 (1,122–1,708) |
 
-# 18. Software and reproducibility
+# 18. Sensitivity analyses: liver stages treated and treatment regimen
+
+**Stages treated.** The main analysis treats every liver stage. Here only people without cirrhosis or with compensated cirrhosis (stages 1–2) started treatment, in J, F and X (`--stages early`). Screening and prison testing were unchanged, so people with decompensated cirrhosis or liver cancer were still found, but the year's treatment capacity in F or X was the number of stage 1–2 chronic infections found.
+
+**Regimen.** The main analysis gives decompensated cirrhosis the cure rate of sofosbuvir–velpatasvir without ribavirin (0.549) and liver cancer the rate with ribavirin (0.8818), and costs the drug without ribavirin. Here both advanced stages had the rate without ribavirin (0.549; `--regimen norbv`) or with ribavirin (0.8818; `--regimen rbv`), 12 weeks in both [@pawlotsky2020]. The ribavirin arm added S$2,209 per treatment start in these stages (Table H). Stages 1–2 were unchanged (0.9787).
+
+Treating only early stages lowered the 2030 fall in liver deaths under every strategy, and uncapped screening no longer met the mortality target (59.4% (95% UI 59.0%–59.7%)). New infections changed little and the same five finite policies met the incidence target, because people with advanced disease are a small share of those who transmit. The regimen changed the 2030 fall in liver deaths by at most a few percentage points, and the policies meeting each target were the same in both arms. With uncapped screening the fall was slightly smaller with ribavirin (71.0% (95% UI 70.9%–71.2%)) than without (72.0% (95% UI 71.8%–72.1%)): ribavirin averted more deaths in 2026 and 2027, and some of the people it kept alive died later, so the 2030 count was higher, although more liver deaths were averted over 2026–2050 (3,091 (95% UI 2,579–3,773) against 3,084 (95% UI 2,573–3,764), against no treatment). The ribavirin arm had a smaller programme budget, because fewer people needed a second course.
+
+**Table V. Liver stages treated and regimen: fall in liver deaths in 2030 compared with 2015, liver deaths averted against no treatment over 2026–2050, and programme budget over 2026–2050 (median, 95% UI).**
+
+| Policy | Main: deaths 2030 | Early stages only: deaths 2030 | Early stages only: averted | No ribavirin: deaths 2030 | Ribavirin: deaths 2030 | Ribavirin: averted | Ribavirin: budget (S$M) |
+|---|---|---|---|---|---|---|---|
+| J only | 22.1% (21.2%–23.0%) | 18.3% (17.5%–19.2%) | 1,616 (1,368–1,943) | 22.1% (21.2%–23.1%) | 22.2% (21.3%–23.2%) | 1,652 (1,399–1,986) | 265.1 (222.9–322.7) |
+| J + 600/year, 25% to F | 24.2% (23.2%–25.1%) | 19.8% (18.9%–20.6%) | 1,740 (1,473–2,082) | 24.1% (23.1%–25.1%) | 24.5% (23.6%–25.5%) | 1,792 (1,517–2,141) | 287.1 (241.6–346.0) |
+| J + 600/year, 50% to F | 23.8% (22.9%–24.8%) | 19.6% (18.8%–20.5%) | 1,711 (1,450–2,051) | 23.8% (22.8%–24.8%) | 24.1% (23.2%–25.1%) | 1,758 (1,489–2,104) | 274.8 (231.2–331.3) |
+| J + 600/year, 75% to F | 23.5% (22.5%–24.5%) | 19.5% (18.6%–20.4%) | 1,680 (1,423–2,015) | 23.4% (22.5%–24.5%) | 23.7% (22.7%–24.7%) | 1,720 (1,457–2,064) | 262.5 (220.9–316.8) |
+| J + 1,000/year, 25% to F | 25.5% (24.4%–26.5%) | 20.7% (19.8%–21.6%) | 1,814 (1,534–2,164) | 25.4% (24.3%–26.4%) | 26.0% (24.9%–27.0%) | 1,875 (1,585–2,237) | 299.7 (252.6–360.6) |
+| J + 1,000/year, 50% to F | 24.9% (23.9%–25.9%) | 20.5% (19.6%–21.4%) | 1,768 (1,497–2,111) | 24.9% (23.8%–25.9%) | 25.3% (24.3%–26.4%) | 1,820 (1,541–2,173) | 281.0 (236.6–338.1) |
+| J + 1,000/year, 75% to F | 24.3% (23.3%–25.4%) | 20.2% (19.3%–21.1%) | 1,717 (1,455–2,057) | 24.3% (23.3%–25.3%) | 24.6% (23.6%–25.7%) | 1,760 (1,492–2,107) | 262.2 (221.1–316.0) |
+| J + 2,000/year, 25% to F | 28.7% (27.4%–29.8%) | 23.0% (22.0%–24.0%) | 1,975 (1,667–2,352) | 28.5% (27.2%–29.6%) | 29.5% (28.2%–30.6%) | 2,053 (1,733–2,444) | 326.3 (275.9–389.4) |
+| J + 2,000/year, 50% to F | 27.5% (26.3%–28.6%) | 22.5% (21.4%–23.5%) | 1,896 (1,603–2,259) | 27.4% (26.1%–28.5%) | 28.1% (26.9%–29.3%) | 1,962 (1,659–2,338) | 296.1 (250.6–353.5) |
+| J + 2,000/year, 75% to F | 26.1% (25.0%–27.3%) | 21.8% (20.8%–22.8%) | 1,799 (1,525–2,146) | 26.1% (24.9%–27.2%) | 26.5% (25.4%–27.7%) | 1,849 (1,567–2,205) | 264.8 (224.4–317.3) |
+| J + 5,000/year, 25% to F | 37.1% (35.0%–38.7%) | 29.2% (27.6%–30.5%) | 2,309 (1,946–2,748) | 36.7% (34.7%–38.2%) | 38.7% (36.5%–40.3%) | 2,413 (2,033–2,875) | 376.8 (318.6–447.8) |
+| J + 5,000/year, 50% to F | 34.1% (32.3%–35.5%) | 27.6% (26.2%–28.9%) | 2,181 (1,839–2,592) | 33.9% (32.1%–35.2%) | 35.3% (33.4%–36.7%) | 2,272 (1,916–2,699) | 333.9 (283.7–394.8) |
+| J + 5,000/year, 75% to F | 30.2% (28.8%–31.5%) | 25.4% (24.1%–26.5%) | 1,989 (1,682–2,368) | 30.2% (28.8%–31.4%) | 30.8% (29.4%–32.1%) | 2,059 (1,740–2,449) | 284.7 (242.9–335.6) |
+| J + 8,000/year, 25% to F | 44.0% (41.4%–45.9%) | 34.5% (32.4%–36.0%) | 2,505 (2,106–2,992) | 43.5% (40.9%–45.4%) | 46.1% (43.4%–48.1%) | 2,618 (2,200–3,129) | 404.9 (343.3–481.0) |
+| J + 8,000/year, 50% to F | 39.4% (37.3%–41.0%) | 31.8% (30.0%–33.2%) | 2,370 (1,996–2,822) | 39.1% (37.0%–40.7%) | 40.9% (38.7%–42.6%) | 2,474 (2,083–2,948) | 361.9 (308.6–428.0) |
+| J + 8,000/year, 75% to F | 33.2% (31.7%–34.5%) | 27.8% (26.5%–29.0%) | 2,131 (1,798–2,536) | 33.1% (31.6%–34.4%) | 34.1% (32.5%–35.4%) | 2,213 (1,867–2,633) | 307.7 (263.3–361.9) |
+| J + uncapped screening | 71.4% (71.3%–71.6%) | 59.4% (59.0%–59.7%) | 2,975 (2,483–3,631) | 72.0% (71.8%–72.1%) | 71.0% (70.9%–71.2%) | 3,091 (2,579–3,773) | 530.2 (449.3–637.0) |
+
+# 19. Software and reproducibility
 
 The model is in C++ (scripts/model/sim.cpp), called from R through Rcpp [@rcpp2011]. Rate models used Stan and convergence diagnostics the R package posterior. Figures were drawn with matplotlib from the saved outputs.
 

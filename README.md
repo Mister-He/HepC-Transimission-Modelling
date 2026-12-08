@@ -1,5 +1,7 @@
 # Repository guide
 
+New here? Start with `MANUAL.md` (what the model does, folder map, how to run each step, where results are).
+
 This repository contains the Singapore PWID HCV transmission model. Source
 model code is in `scripts/model/`, calibration code in `scripts/calibration/`,
 tests in `tests/`, inputs in `data/`, documentation in `docs/`, and generated

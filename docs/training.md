@@ -173,6 +173,9 @@ Rscript scripts/scenarios_2026.R $SC --j-probability 0.5 --out-dir output/scenar
 Rscript scripts/scenarios_2026.R $SC --j-probability 0.9 --out-dir output/scenarios_2026_jcov/j090
 Rscript scripts/scenarios_2026.R $SC --linkage 0.6 --out-dir output/scenarios_2026_linkage/l060   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --linkage 0.8 --out-dir output/scenarios_2026_linkage/l080   # sensitivity
+Rscript scripts/scenarios_2026.R $SC --stages early --out-dir output/scenarios_2026_stages/early   # sensitivity: treat NC/CC only
+Rscript scripts/scenarios_2026.R $SC --regimen norbv --out-dir output/scenarios_2026_regimen/norbv # sensitivity: DC/HCC RBV-free SVR
+Rscript scripts/scenarios_2026.R $SC --regimen rbv --out-dir output/scenarios_2026_regimen/rbv     # sensitivity: DC/HCC with RBV (+ ribavirin cost)
 Rscript scripts/decision_analysis.R --root .                            # after the main and J-coverage runs
 Rscript scripts/scenarios_2026.R $SC --j-start-year 2019 --out-dir output/scenarios_2026_j2019   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --inflow observed --out-dir output/scenarios_2026_inflow       # sensitivity
@@ -191,6 +194,13 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
   per run on 14 cores. Entry stays at the 2015 level to the end year (observed-inflow run: 2025 held).
 - **Linkage sensitivity (`--linkage`):** only that share of the chronic infections found by F/X screening start
   treatment (main analysis 1 = ideal linkage).
+- **Liver-stage sensitivity (`--stages early`, user decision 2026-11-25):** J, F and X treat only NC and CC;
+  F/X treatment capacity counts only the NC/CC chronic infections found (tests are still spent on everyone).
+- **Regimen sensitivity (`--regimen norbv|rbv`, user decision 2026-11-25):** DC and HCC share one SVR, RBV-free
+  (`alpha_DC_neg`, 0.549) or with RBV (`alpha_DC_pos`, 0.882); NC/CC unchanged. The main analysis (`main`) keeps
+  DC RBV-free and HCC with RBV. `rbv` adds `ribavirin_course_sgd` (S$2,209.2: 1,000 mg/day for 12 weeks at
+  S$5.26 per 200 mg, Singapore online retail; `cost_evidence.csv`) per DC/HCC start, counted by the new
+  `sim.cpp` event columns 494–497 (`advanced_stage_starts` in the process output).
 - **Decision analysis:** `scripts/decision_analysis.R` reads `scenario_cumulative_draws.csv` from the main run
   and the three J-coverage runs and writes `output/decision_analysis/` (see its README). About 20 s.
 - **Inflow sensitivity (`--inflow observed`, added by the 2026-11-03 review):** entry into D in 2016–2025

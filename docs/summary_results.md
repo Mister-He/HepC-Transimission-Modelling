@@ -71,6 +71,15 @@ care for advanced liver disease and savings from disease averted.
   only to 2050 (main 947).
 - Uncapped screening still meets both targets (−71.0% / −68.9%), because people missed are rescreened.
 
+## Liver stages treated and regimen (sensitivity)
+- **Early stages only (NC + CC):** every 2030 fall in liver deaths is smaller (J only −18.3%, 8,000/yr 25% F
+  −34.5%); uncapped screening −59.4% (59.0–59.7) **no longer meets the mortality target**, so no strategy does.
+  The same 5 finite policies meet incidence.
+- **Regimen in DC/HCC:** small effect; same pass sets. 8,000/yr 25% F −43.5% without RBV, −46.1% with RBV.
+  Uncapped screening −72.0% without, −71.0% with RBV: RBV averts ~22 more deaths in 2026–2027 and some of
+  those kept alive die later, but RBV still averts more liver deaths over 2026–2050 (3,091 vs 3,084 vs no
+  treatment) at a lower budget (fewer second courses).
+
 ## Whom / where / how intensively
 - **Whom:** released people — those still injecting (infections) and those who stopped (liver deaths);
   people never imprisoned (D) are not reached by any strategy.

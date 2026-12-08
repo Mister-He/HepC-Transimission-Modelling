@@ -1419,6 +1419,50 @@
     },
     {
       "source_type": "dataset",
+      "title": "Project repository file output/scenarios_2026_stages/",
+      "authors": [],
+      "year": 2026,
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "output/scenarios_2026_stages/",
+      "confidentiality": "public",
+      "evidence_id": "E059",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "source_type": "dataset",
+      "title": "Project repository file output/scenarios_2026_regimen/",
+      "authors": [],
+      "year": 2026,
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": ""
+      },
+      "locator": "output/scenarios_2026_regimen/",
+      "confidentiality": "public",
+      "evidence_id": "E060",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "source_type": "dataset",
       "title": "Project repository file output/scenarios_2026/cost_evidence.csv",
       "authors": [],
       "year": 2026,
@@ -1431,7 +1475,31 @@
       },
       "locator": "output/scenarios_2026/cost_evidence.csv",
       "confidentiality": "public",
-      "evidence_id": "E059",
+      "evidence_id": "E061",
+      "verification": {
+        "source_opened": false,
+        "status": "unverified",
+        "verified_by": "",
+        "verified_on": ""
+      }
+    },
+    {
+      "source_type": "webpage",
+      "title": "Ribavirin",
+      "authors": [
+        "SGMeds"
+      ],
+      "year": null,
+      "identifiers": {
+        "doi": "",
+        "isbn": "",
+        "pmcid": "",
+        "pmid": "",
+        "url": "https://sgmeds.com/ingredients/ribavirin/"
+      },
+      "locator": "[to be recorded by the verifying author]",
+      "confidentiality": "public",
+      "evidence_id": "E062",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1460,7 +1528,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E060",
+      "evidence_id": "E063",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1484,7 +1552,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E061",
+      "evidence_id": "E064",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1508,7 +1576,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E062",
+      "evidence_id": "E065",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1532,7 +1600,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E063",
+      "evidence_id": "E066",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1556,7 +1624,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E064",
+      "evidence_id": "E067",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1578,7 +1646,7 @@
       },
       "locator": "output/scenarios_2026/draw_validity.txt",
       "confidentiality": "public",
-      "evidence_id": "E065",
+      "evidence_id": "E068",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1600,7 +1668,7 @@
       },
       "locator": "scripts/tornado.R",
       "confidentiality": "public",
-      "evidence_id": "E066",
+      "evidence_id": "E069",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1622,7 +1690,7 @@
       },
       "locator": "output/tornado/ranges.csv",
       "confidentiality": "public",
-      "evidence_id": "E067",
+      "evidence_id": "E070",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1644,7 +1712,7 @@
       },
       "locator": "output/scenarios_2026_inflow/scenario_2030_summary.csv",
       "confidentiality": "public",
-      "evidence_id": "E068",
+      "evidence_id": "E071",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1666,7 +1734,7 @@
       },
       "locator": "output/scenarios_2026_gt3/",
       "confidentiality": "public",
-      "evidence_id": "E069",
+      "evidence_id": "E072",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1691,7 +1759,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E070",
+      "evidence_id": "E073",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1713,7 +1781,7 @@
       },
       "locator": "output/calibration/mcmc_reference/mcmc_diagnostics.csv",
       "confidentiality": "public",
-      "evidence_id": "E071",
+      "evidence_id": "E074",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1735,7 +1803,7 @@
       },
       "locator": "output/calibration/r_20261103_agepop/predictions.csv",
       "confidentiality": "public",
-      "evidence_id": "E072",
+      "evidence_id": "E075",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1757,7 +1825,7 @@
       },
       "locator": "output/scenarios_2026/scenario_trajectories.csv",
       "confidentiality": "public",
-      "evidence_id": "E073",
+      "evidence_id": "E076",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1779,7 +1847,7 @@
       },
       "locator": "output/scenarios_2026/no_treatment_trajectory.csv",
       "confidentiality": "public",
-      "evidence_id": "E074",
+      "evidence_id": "E077",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1801,7 +1869,7 @@
       },
       "locator": "output/scenarios_2026/scenario_annual_services_costs.csv",
       "confidentiality": "public",
-      "evidence_id": "E075",
+      "evidence_id": "E078",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1823,7 +1891,7 @@
       },
       "locator": "output/tornado/pass_flips.csv",
       "confidentiality": "public",
-      "evidence_id": "E076",
+      "evidence_id": "E079",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1845,7 +1913,7 @@
       },
       "locator": "output/decision_analysis/budget_rule.csv",
       "confidentiality": "public",
-      "evidence_id": "E077",
+      "evidence_id": "E080",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1874,7 +1942,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E078",
+      "evidence_id": "E081",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1903,7 +1971,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E079",
+      "evidence_id": "E082",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1931,7 +1999,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E080",
+      "evidence_id": "E083",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1960,7 +2028,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E081",
+      "evidence_id": "E084",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -1986,7 +2054,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E082",
+      "evidence_id": "E085",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2014,7 +2082,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E083",
+      "evidence_id": "E086",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2043,7 +2111,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E084",
+      "evidence_id": "E087",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2072,7 +2140,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E085",
+      "evidence_id": "E088",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2101,7 +2169,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E086",
+      "evidence_id": "E089",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2129,7 +2197,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E087",
+      "evidence_id": "E090",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2158,7 +2226,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E088",
+      "evidence_id": "E091",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2187,7 +2255,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E089",
+      "evidence_id": "E092",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2216,7 +2284,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E090",
+      "evidence_id": "E093",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2245,7 +2313,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E091",
+      "evidence_id": "E094",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2269,7 +2337,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E092",
+      "evidence_id": "E095",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2291,7 +2359,7 @@
       },
       "locator": "scripts/model/preprocess.R",
       "confidentiality": "public",
-      "evidence_id": "E093",
+      "evidence_id": "E096",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2313,7 +2381,7 @@
       },
       "locator": "scripts/model/release_rate.stan",
       "confidentiality": "public",
-      "evidence_id": "E094",
+      "evidence_id": "E097",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2335,7 +2403,7 @@
       },
       "locator": "scripts/model/rearrest_rate.stan",
       "confidentiality": "public",
-      "evidence_id": "E095",
+      "evidence_id": "E098",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2357,7 +2425,7 @@
       },
       "locator": "output/calibration/r_20261103_agepop/solutions.csv",
       "confidentiality": "public",
-      "evidence_id": "E096",
+      "evidence_id": "E099",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2379,7 +2447,7 @@
       },
       "locator": "output/calibration/mcmc_reference/mcmc_chain_summary.csv",
       "confidentiality": "public",
-      "evidence_id": "E097",
+      "evidence_id": "E100",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2401,7 +2469,7 @@
       },
       "locator": "output/calibration/mcmc_sbc/mcmc_sbc_summary.csv",
       "confidentiality": "public",
-      "evidence_id": "E098",
+      "evidence_id": "E101",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2423,7 +2491,7 @@
       },
       "locator": "output/scenarios_2026_j2019/scenario_trajectories.csv",
       "confidentiality": "public",
-      "evidence_id": "E099",
+      "evidence_id": "E102",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2452,7 +2520,7 @@
       },
       "locator": "[to be recorded by the verifying author]",
       "confidentiality": "public",
-      "evidence_id": "E100",
+      "evidence_id": "E103",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2474,7 +2542,7 @@
       },
       "locator": "scripts/figures.py",
       "confidentiality": "public",
-      "evidence_id": "E101",
+      "evidence_id": "E104",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2496,7 +2564,7 @@
       },
       "locator": "output/scenarios_2026/scenario_stratum_totals.csv",
       "confidentiality": "public",
-      "evidence_id": "E102",
+      "evidence_id": "E105",
       "verification": {
         "source_opened": false,
         "status": "unverified",
@@ -2518,7 +2586,7 @@
       },
       "locator": "output/scenarios_2026_inflow/scenario_trajectories.csv",
       "confidentiality": "public",
-      "evidence_id": "E103",
+      "evidence_id": "E106",
       "verification": {
         "source_opened": false,
         "status": "unverified",
