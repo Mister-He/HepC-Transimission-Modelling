@@ -273,7 +273,10 @@ std::vector<double> rk4_step(double time, double dt,
 }
 
 // Integrate treatment events with the same RK4 stages as the disease states.
-// Event order per stratum: starts, completions, cures. Counts are courses.
+// Event order per stratum: starts, completions, cures, then starts in DC/HCC (stages 3-4).
+// Counts are courses. N_EVENTS is the number of event columns run_sim appends when capped.
+const int N_EVENTS = 16;
+
 struct PolicyStep {
   std::vector<double> y;
   std::vector<double> events;
@@ -281,12 +284,16 @@ struct PolicyStep {
 
 std::vector<double> treatment_events(const std::vector<double> &y,
                                      const Params &p) {
-  std::vector<double> e(12, 0.0);
+  std::vector<double> e(N_EVENTS, 0.0);
   for (int s = 0; s < N_STRATA; ++s)
     for (int k = 1; k <= N_STAGES; ++k)
       for (int age = 0; age < N_AGES; ++age) {
-        if (age + 1 >= p.tau_min_age && age + 1 <= p.tau_max_age)
-          e[s] += p.tau_by_stratum[s * N_STAGES + k - 1] * y[idx(s, k, 2, age)];
+        if (age + 1 >= p.tau_min_age && age + 1 <= p.tau_max_age) {
+          const double starts = p.tau_by_stratum[s * N_STAGES + k - 1] * y[idx(s, k, 2, age)];
+          e[s] += starts;
+          if (k >= 3)
+            e[12 + s] += starts;
+        }
         const double finishing = y[idx(s, k, 3, age)] / p.iota2;
         e[4 + s] += finishing;
         e[8 + s] += finishing *
@@ -308,10 +315,10 @@ PolicyStep rk4_policy_step(double time, double dt, const std::vector<double> &y,
   for (int i = 0; i < N_COMP; ++i)
     y4[i] = y[i] + dt * k3[i];
   auto k4 = rhs(time + dt, y4, p), e4 = treatment_events(y4, p);
-  PolicyStep out{std::vector<double>(N_COMP), std::vector<double>(12)};
+  PolicyStep out{std::vector<double>(N_COMP), std::vector<double>(N_EVENTS)};
   for (int i = 0; i < N_COMP; ++i)
     out.y[i] = y[i] + (dt / 6.0) * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]);
-  for (int i = 0; i < 12; ++i)
+  for (int i = 0; i < N_EVENTS; ++i)
     out.events[i] = (dt / 6.0) * (e1[i] + 2 * e2[i] + 2 * e3[i] + e4[i]);
   return out;
 }
@@ -421,7 +428,7 @@ NumericMatrix run_sim(List params_r, List data_r) {
   if (y0.size() != N_COMP)
     stop("y0 must have length 480 (five HCV states)");
   bool capped = data_r.containsElementNamed("treatment_capacity");
-  std::vector<double> capacity(N_STRATA, R_PosInf), cumulative(12, 0.0);
+  std::vector<double> capacity(N_STRATA, R_PosInf), cumulative(N_EVENTS, 0.0);
   if (capped) {
     NumericVector v = as<NumericVector>(data_r["treatment_capacity"]);
     if (v.size() != N_STRATA)
@@ -433,7 +440,7 @@ NumericMatrix run_sim(List params_r, List data_r) {
     }
   }
   std::vector<double> y(y0.begin(), y0.end());
-  NumericMatrix out(n_out, N_COMP + 1 + (capped ? 12 : 0));
+  NumericMatrix out(n_out, N_COMP + 1 + (capped ? N_EVENTS : 0));
   int row = 0;
   out(0, 0) = t_start;
   for (int c = 0; c < N_COMP; ++c)
@@ -472,7 +479,7 @@ NumericMatrix run_sim(List params_r, List data_r) {
         }
         if (event && duration < left)
           full = rk4_policy_step(time, duration, y, active);
-        for (int i = 0; i < 12; ++i)
+        for (int i = 0; i < N_EVENTS; ++i)
           cumulative[i] += full.events[i];
         y.swap(full.y);
         time += duration;
@@ -504,7 +511,7 @@ NumericMatrix run_sim(List params_r, List data_r) {
     for (int c = 0; c < N_COMP; ++c)
       out(row, c + 1) = y[c];
     if (capped)
-      for (int c = 0; c < 12; ++c)
+      for (int c = 0; c < N_EVENTS; ++c)
         out(row, N_COMP + 1 + c) = cumulative[c];
   }
   return out;

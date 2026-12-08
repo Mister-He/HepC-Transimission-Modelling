@@ -166,6 +166,21 @@ f_t <- sum(balance_out[nrow(balance_out),sapply(0:5,function(a) idx(2,1,3,a))])
 check_true(abs(f_t-(balance_events[3]-balance_events[7]))<1e-5,
            "c-to-t start flow matches t inflow before treatment completions")
 
+# Columns 494-497 count starts in DC/HCC (stages 3-4) by stratum D, J, F, X (all starts: 482-485).
+check_true(ncol(cap_out) == 497, "capped runs append 16 event columns")
+adv_data <- cap_data; adv_data$t_start <- 160; adv_data$t_end <- 160.5
+adv_data$treatment_capacity <- c(Inf,Inf,Inf,Inf); adv_data$y0 <- rep(0,480)
+for (s in 1:3) { adv_data$y0[idx(s,1,2,2)-1L] <- 100; adv_data$y0[idx(s,3,2,2)-1L] <- 50
+  adv_data$y0[idx(s,4,2,2)-1L] <- 20 }
+adv_pm <- cap_pm; adv_pm$tau_by_stratum <- c(rep(0,4),rep(c(0,0,10,10),3))
+adv_end <- run_sim(adv_pm,adv_data); adv_end <- adv_end[nrow(adv_end),]
+check_true(all(adv_end[483:485]>0) && max(abs(adv_end[495:497]-adv_end[483:485]))<1e-8,
+           "DC/HCC starts equal all starts when only DC/HCC are treated")
+adv_pm$tau_by_stratum <- c(rep(0,4),rep(c(10,10,0,0),3))
+early_end <- run_sim(adv_pm,adv_data); early_end <- early_end[nrow(early_end),]
+check_true(all(early_end[483:485]>0) && all(abs(early_end[495:497])<1e-12),
+           "no DC/HCC starts when only NC/CC are treated")
+
 # The equilibrium gate compares the final state with T-10
 # (scripts/calibration/equilibrium.R), so a horizon shorter than 10 years
 # compares against the t = 0 seed, where the DC/HCC compartments are still zero

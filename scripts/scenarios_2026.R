@@ -6,7 +6,9 @@
 # 95% UIs. WHO pass/fail and all 2026-2030 outputs use WHO_YEAR (2030); cumulative outcomes averted
 # and cost per outcome averted are reported to 2030 and to the end year. --inflow observed is a
 # sensitivity analysis with the observed 2016-2025 entry series; --linkage < 1 a sensitivity
-# analysis in which only that share of chronic infections found by F/X screening start treatment.
+# analysis in which only that share of chronic infections found by F/X screening start treatment;
+# --stages early treats only NC/CC (no DC/HCC treatment in J, F or X); --regimen norbv/rbv gives DC
+# and HCC the RBV-free or RBV-containing SVR (rbv also adds a ribavirin course to DC/HCC starts).
 # =============================================================================
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i+1] }
@@ -26,7 +28,15 @@ WHO_YEAR <- 2030L  # year of the WHO targets (pass/fail and the *_2026_2030 outp
 END_YEAR <- as.integer(arg("--end-year", config$end_year))
 # --linkage: share of the chronic infections found by F/X screening who start treatment (1 = ideal).
 LINKAGE <- as.numeric(arg("--linkage", 1))
-stopifnot(INFLOW %in% c("constant", "observed"))
+# --stages: "all" (main; every liver stage treated) or "early" (sensitivity; NC and CC only, so F/X
+# treatment capacity counts only the NC/CC chronic infections found).
+STAGES <- arg("--stages", "all")
+# --regimen: "main" (DC RBV-free SVR, HCC the RBV SVR, SOF/VEL cost only), "norbv" (DC and HCC both
+# RBV-free) or "rbv" (DC and HCC both with RBV, plus config$ribavirin_course_sgd per DC/HCC start).
+REGIMEN <- arg("--regimen", "main")
+stopifnot(INFLOW %in% c("constant", "observed"), STAGES %in% c("all", "early"),
+          REGIMEN %in% c("main", "norbv", "rbv"))
+TREATED_STAGES <- if (STAGES == "all") 1:4 else 1:2
 inflow_factor <- local({
   x <- read.csv(file.path(ROOT, "data/singstat_new_drug_abusers.csv"))
   m <- xtabs(new_drug_abusers ~ year + age_group, x)[, c("<20", "20-29", "30-39", "40-49", "50-59", "60+")]
@@ -75,9 +85,9 @@ draw_table <- do.call(rbind, lapply(seq_along(posterior_all), function(k) {
 # annual_events() (yearly new infections and HCV deaths) lives in model_metrics.R.
 
 strata <- c("D", "J", "F", "X")
-sum_state <- function(y, s, h=0:4) sum(y[unlist(lapply(h, function(x) state_cols(s,x)-1L))])  # h outer: keeps the sum order
+sum_state <- function(y, s, h=0:4, k=1:4) sum(y[unlist(lapply(h, function(x) state_cols(s,x,k)-1L))])  # h outer: keeps the sum order
 state_from <- function(z) as.numeric(z[nrow(z),2:481])
-set_tau <- function(pm, s, rate) { pm$tau_by_stratum[(s*4+1):(s*4+4)] <- rate; pm }
+set_tau <- function(pm, s, rate) { pm$tau_by_stratum[s*4+TREATED_STAGES] <- rate; pm }
 tau_j <- -log1p(-J_PROB)
 tau_fx <- -log1p(-config$fx_annual_start_probability)
 run_year <- function(y0, year, pm, cap=rep(Inf,4)) {
@@ -105,19 +115,21 @@ j_tests <- function(z, pm) list(antibody = j_entries(z, pm, c(0, 1, 2, 4)), rna 
 screen_plan <- function(y, s, quota) {
   n <- sum_state(y,s,c(0,1,2,4))
   ab <- sum_state(y,s,c(1,2,4)); rna <- sum_state(y,s,c(1,2)); chronic <- sum_state(y,s,2)
+  treatable <- if (STAGES == "all") chronic else sum_state(y,s,2,TREATED_STAGES)
   tested <- if (is.infinite(quota)) n else min(quota,n)
   p_ab <- if (n>0) ab/n else 0
   p_rna <- if (n>0) rna/n else 0
   p_c <- if (n>0) chronic/n else 0
+  p_t <- if (n>0) treatable/n else 0
   list(eligible=n, chronic_stock=chronic, screening_quota=quota, screened=tested,
        antibody_tests=tested, rna_tests=tested*p_ab, rna_positive=tested*p_rna,
-       chronic_identified=tested*p_c, treatment_capacity=tested*p_c*LINKAGE,
+       chronic_identified=tested*p_c, treatment_capacity=tested*p_t*LINKAGE,
        p_ab=p_ab,p_rna=p_rna,p_c=p_c)
 }
 stopifnot(screen_plan(rep(0,480),2,Inf)$treatment_capacity==0,
           screen_plan(rep(0,480),3,100)$antibody_tests==0)
 process_row <- function(id, year, s, plan, z, jt=NULL) {
-  events <- z[nrow(z),482:493]
+  events <- z[nrow(z),482:497]
   if (s==1) {
     ab <- jt$antibody; rna <- jt$rna; identified <- events[2]
     quota <- NA_real_; eligible <- NA_real_; chronic <- NA_real_
@@ -135,7 +147,7 @@ process_row <- function(id, year, s, plan, z, jt=NULL) {
     screening_quota=quota,screening_eligible=eligible,actual_screened=screened,
     antibody_tests=ab,rna_tests=rna,rna_positive=rnapos,
     chronic_stock_start=chronic,chronic_identified=identified,
-    treatment_capacity=capacity,treatment_starts=starts,
+    treatment_capacity=capacity,treatment_starts=starts,advanced_stage_starts=events[12+s+1],
     treatment_completions=events[4+s+1],treatment_cures=events[8+s+1],
     on_treatment_end=sum_state(state_from(z),s,3),
     unused_treatment_capacity=if (is.finite(capacity)) max(0,capacity-starts) else NA_real_,
@@ -148,12 +160,14 @@ price <- unlist(config$unit_cost_sgd)
 price["sof_vel_course"] <- config$sof_vel_usd_per_week*config$sof_vel_weeks*config$usd_to_sgd
 stopifnot(config$sof_vel_usd_per_week*config$sof_vel_weeks==30924,
           abs(price["sof_vel_course"]-40405.2984)<1e-6)
+price["ribavirin_course"] <- if (REGIMEN == "rbv") config$ribavirin_course_sgd else 0
+stopifnot(length(price["ribavirin_course"]) == 1, is.finite(price["ribavirin_course"]))
 add_cost <- function(d) {
   d$consultation_visits <- d$treatment_starts*config$consultations_per_start
   d$cost_antibody_sgd <- d$antibody_tests*price["antibody"]
   d$cost_rna_sgd <- d$rna_tests*price["rna"]
   d$cost_consultation_sgd <- d$consultation_visits*price["consultation"]
-  d$cost_daa_sgd <- d$treatment_starts*price["sof_vel_course"]
+  d$cost_daa_sgd <- d$treatment_starts*price["sof_vel_course"]+d$advanced_stage_starts*price["ribavirin_course"]
   d$cost_total_sgd <- rowSums(d[,c("cost_antibody_sgd","cost_rna_sgd",
     "cost_consultation_sgd","cost_daa_sgd")])
   if (any(d$year>=config$policy_start_year)) {
@@ -251,6 +265,9 @@ if (!check_equilibrium(snapshot)$pass) return(list(invalid = TRUE))
 policy_params <- base
 # Costed regimen is SOF/VEL alone. Use the model's RBV-free DC SVR branch.
 policy_params$alpha_DC <- policy_params$alpha_DC_neg
+# Regimen sensitivity: DC and HCC share one SVR, RBV-free or with RBV (NC/CC unchanged).
+if (REGIMEN != "main") policy_params$alpha_DC <- policy_params$alpha_HCC <-
+  if (REGIMEN == "rbv") policy_params$alpha_DC_pos else policy_params$alpha_DC_neg
 policy_params$tau_min_age <- 1L; policy_params$tau_max_age <- 6L
 policy_params$tau_by_stratum <- rep(0, 16)
 pre_pm <- policy_params
@@ -323,7 +340,9 @@ stopifnot(all(is.finite(process$cost_total_sgd)),all(process$cost_total_sgd>=0),
           all(table(process$scenario_id,process$year,process$stratum)==1),
           all(abs(process$cost_total_sgd-rowSums(process[,c("cost_antibody_sgd",
             "cost_rna_sgd","cost_consultation_sgd","cost_daa_sgd")]))<1e-7),
-          all(abs(process$cost_daa_sgd-process$treatment_starts*price["sof_vel_course"])<1e-7),
+          all(abs(process$cost_daa_sgd-process$treatment_starts*price["sof_vel_course"]-
+                    process$advanced_stage_starts*price["ribavirin_course"])<1e-7),
+          STAGES=="all" || all(process$advanced_stage_starts<1e-8),
           all(abs(process$consultation_visits-process$treatment_starts)<1e-7),
           all(process$treatment_starts[process$stratum %in% c("F","X")] <=
                 process$treatment_capacity[process$stratum %in% c("F","X")]+1e-6),
@@ -431,6 +450,9 @@ writeLines(c(paste("draws_requested", length(valid)), paste("draws_valid", sum(v
              if (INFLOW != "constant") paste("inflow", INFLOW),
              if (END_YEAR != WHO_YEAR) paste("end_year", END_YEAR),
              if (LINKAGE != 1) paste("linkage", LINKAGE),
+             if (STAGES != "all") paste("stages", STAGES),
+             if (REGIMEN != "main") paste("regimen", REGIMEN),
+             if (REGIMEN == "rbv") paste("ribavirin_course_sgd", price["ribavirin_course"]),
              if (!is.null(PARAM_FILE)) paste("param_override", jsonlite::toJSON(override, auto_unbox = TRUE, digits = NA))),
            file.path(OUT,"draw_validity.txt"))
 collect <- function(name) lapply(results,`[[`,name)
