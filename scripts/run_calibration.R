@@ -111,7 +111,9 @@ predictions <- data.frame(
   first_arrests_hat      = cs_best$first_arrests,
   entry_hat              = pm_best$beta,
   community_pwid_target  = targets$community_pwid,
-  community_pwid_hat     = cs_best$community_pwid
+  community_pwid_hat     = cs_best$community_pwid,
+  prison_pwid_target     = targets$prison_pwid,
+  prison_pwid_hat        = cs_best$prison_pwid
 )
 write.csv(predictions, file.path(OUT, "predictions.csv"), row.names = FALSE)
 write.csv(eq_best$by_age, file.path(OUT, "equilibrium.csv"), row.names = FALSE)
@@ -139,6 +141,7 @@ config <- list(
   c_first = exp(best$theta[IDX_C]),
   entry_scales = exp(best$theta[IDX_ENTRY]),
   community_pwid = cs_best$community_pwid,
+  prison_pwid = sum(cs_best$prison_pwid),
   git_sha = system("git rev-parse HEAD", intern = TRUE),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
   sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp")))
@@ -158,4 +161,4 @@ fit <- list(run_id = RUN_ID,
             data = data)
 saveRDS(fit, file.path(OUT, "fit.rds"))
 cat("best objective:", best$objective, "| equilibrium:", eq_best$pass,
-    "| c:", round(exp(best$theta[IDX_C]), 4), "| D+F:", round(cs_best$community_pwid), "| viraemic share 2015:", round(viraemic_share(out_best), 4), "\n")
+    "| c:", round(exp(best$theta[IDX_C]), 4), "| D+F+X:", round(cs_best$community_pwid), "| J:", round(sum(cs_best$prison_pwid)), "| viraemic share 2015:", round(viraemic_share(out_best), 4), "\n")

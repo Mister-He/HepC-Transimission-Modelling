@@ -1,7 +1,7 @@
 # =============================================================================
 # model_metrics.R — J-stratum summaries (model prison size, seroprevalence, viraemic
-# prevalence) at the 2015 snapshot, the two count targets (first arrests by age, community
-# PWID) and fit metrics against all calibration targets.
+# prevalence) at the 2015 snapshot, the three count targets (first arrests and prison PWID by
+# age, community PWID) and fit metrics against all calibration targets.
 # =============================================================================
 
 idx <- function(s, k, h, i)
@@ -41,15 +41,19 @@ J_summary_final <- function(out) J_summary_at(out, summary_row(out))
 # Calibration summaries at a row (default: the final, 2015, row):
 # - p_sero: J seroprevalence by age;
 # - first_arrests: D -> J flow per year by age, c_first * lambda3_i * D_i (pm = the run's params);
-# - community_pwid: D + F, all ages (injecting, not in prison). Entry is constant and nobody is
-#   treated before 2019 in any analysis, so the 2015 equilibrium value also stands for the 2017 survey year.
+# - community_pwid: D + F + X, all ages (not in prison; includes released people who stopped
+#   injecting, user decision 2026-12-15). Entry is constant and nobody is treated before 2019 in
+#   any analysis, so the 2015 equilibrium value also stands for the 2017 survey year;
+# - prison_pwid: J by age (everyone in prison, all HCV states).
 calib_summary <- function(out, pm, row = summary_row(out)) {
   age <- seq_along(targets$age_groups)
   D <- vapply(age, function(i) sum(out[row, state_cols(0, i = i - 1L)]), numeric(1))
-  F <- vapply(age, function(i) sum(out[row, state_cols(2, i = i - 1L)]), numeric(1))
-  list(p_sero = J_summary_at(out, row)$p_sero,
+  FX <- sum(out[row, state_cols(2:3)])
+  js <- J_summary_at(out, row)
+  list(p_sero = js$p_sero,
        first_arrests = pm$c_first * pm$lambda3 * D,
-       community_pwid = sum(D) + sum(F))
+       community_pwid = sum(D) + FX,
+       prison_pwid = js$N_hat)
 }
 
 fit_metrics <- function(cs) {
@@ -60,9 +64,12 @@ fit_metrics <- function(cs) {
     first_arrests_max_rel_err = max(abs(cs$first_arrests - targets$first_arrests) /
                                       pmax(targets$first_arrests, 1)),
     community_pwid = cs$community_pwid,
+    prison_pwid = sum(cs$prison_pwid),
+    prison_pwid_max_rel_err = max(abs(cs$prison_pwid - targets$prison_pwid) / pmax(targets$prison_pwid, 1)),
     nll_prev = nll_prev(p),
     nll_first_arrests = nll_first_arrests(cs$first_arrests),
-    nll_community = nll_community(cs$community_pwid)
+    nll_community = nll_community(cs$community_pwid),
+    nll_prison = nll_prison(cs$prison_pwid)
   )
 }
 

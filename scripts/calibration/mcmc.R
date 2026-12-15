@@ -4,7 +4,7 @@
 # =============================================================================
 
 # Exact target shared with Nelder-Mead: the truncated Normal prior of likelihood.R
-# (-nlp, up to a constant), the three likelihood terms (nll_targets), and the 2015 equilibrium check
+# (-nlp, up to a constant), the four likelihood terms (nll_targets), and the 2015 equilibrium check
 # as a hard support restriction (failure -> -Inf, no penalty).
 # Returns list(lp, ode) so that ODE calls can be counted separately.
 log_posterior_exact <- function(theta, base_params, data) {

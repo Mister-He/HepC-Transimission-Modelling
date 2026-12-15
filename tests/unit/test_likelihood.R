@@ -81,9 +81,13 @@ check_true(nll_first_arrests(fa) < nll_first_arrests(fa * 1.3) && nll_first_arre
 m <- targets$community_pwid; sdl <- targets$community_pwid_log_sd
 check_equal(nll_community(m), -dnorm(0, 0, sdl, log = TRUE), "nll_community is the log-normal density at the estimate")
 check_equal(nll_community(m * exp(sdl)) - nll_community(m), 0.5, "one log SD away adds 0.5")
-check_equal(nll_targets(list(p_sero = targets$seroprevalence, first_arrests = fa, community_pwid = m)),
-            nll_prev(targets$seroprevalence) + nll_first_arrests(fa) + nll_community(m),
-            "nll_targets sums the three terms")
+jp <- targets$prison_pwid; jsize <- targets$prison_pwid_nb_size
+check_equal(nll_prison(jp * 1.5), -sum(dnbinom(jp, size = jsize, mu = jp * 1.5, log = TRUE)),
+            "nll_prison is the negative binomial negative log density")
+check_true(nll_prison(jp) < nll_prison(jp * 2.6), "nll_prison is lower at the observed counts than at 2.6 times them")
+check_equal(nll_targets(list(p_sero = targets$seroprevalence, first_arrests = fa, community_pwid = m, prison_pwid = jp)),
+            nll_prev(targets$seroprevalence) + nll_first_arrests(fa) + nll_community(m) + nll_prison(jp),
+            "nll_targets sums the four terms")
 
 # build_params rejects the wrong number of parameters
 check_error(build_params(rep(0, 7), base_params),

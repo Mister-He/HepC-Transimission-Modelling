@@ -46,7 +46,8 @@ evaluate_draw <- function(theta) {
     cs <- calib_summary(out, pm)
     v <- c(setNames(cs$p_sero, paste0("p", seq_along(age_names))),
            setNames(cs$first_arrests, paste0("fa", seq_along(age_names))),
-           community = cs$community_pwid)
+           community = cs$community_pwid,
+           setNames(cs$prison_pwid, paste0("jp", seq_along(age_names))))
     if (any(!is.finite(v))) return(NULL)
     c(v, equilibrium_pass = isTRUE(eq$pass))
   }, error = function(e) NULL)
@@ -76,7 +77,7 @@ simulate_or_load <- function(theta, cache_file, label, source_files) {
   } else {
     result <- lapply(seq_len(nrow(theta)), function(i) evaluate_draw(theta[i, ]))
   }
-  keep <- vapply(result, function(x) is.numeric(x) && length(x) == 2L * length(age_names) + 2L, logical(1))
+  keep <- vapply(result, function(x) is.numeric(x) && length(x) == 3L * length(age_names) + 2L, logical(1))
   if (!any(keep)) stop("No finite ", label, " predictive draws available")
   out <- as.data.frame(do.call(rbind, result[keep])); out$n_requested <- nrow(theta)
   write.csv(out, cache_file, row.names = FALSE)
@@ -93,20 +94,21 @@ mcmc <- simulate_or_load(load_draws(mcmc_file), cache_for(mcmc_file), "MCMC post
 
 # One row per target: measure, label, column of the predictive draws, and the target interval.
 # Target intervals are the 95% range of each likelihood around the observation: Beta for
-# seroprevalence, negative binomial for first arrests, log-normal for community PWID.
+# seroprevalence, negative binomial for first arrests and prison PWID, log-normal for community PWID.
 target_table <- function() {
   y <- targets$seroprevalence; phi <- targets$beta_precision
   fa <- targets$first_arrests; size <- targets$first_arrests_nb_size
   m <- targets$community_pwid; sdl <- targets$community_pwid_log_sd
+  jp <- targets$prison_pwid; jsize <- targets$prison_pwid_nb_size
   data.frame(
-    measure = c(rep("seroprevalence", 6), rep("first_arrests", 6), "community_pwid"),
-    group = c(age_names, age_names, "All ages (D + F)"),
-    column = c(paste0("p", 1:6), paste0("fa", 1:6), "community"),
-    target = c(y, fa, m),
+    measure = c(rep("seroprevalence", 6), rep("first_arrests", 6), "community_pwid", rep("prison_pwid", 6)),
+    group = c(age_names, age_names, "All ages (D + F + X)", age_names),
+    column = c(paste0("p", 1:6), paste0("fa", 1:6), "community", paste0("jp", 1:6)),
+    target = c(y, fa, m, jp),
     target_lower = c(qbeta(0.025, y * phi, (1 - y) * phi), qnbinom(0.025, size = size, mu = fa),
-                     m * exp(-1.959964 * sdl)),
+                     m * exp(-1.959964 * sdl), qnbinom(0.025, size = jsize, mu = jp)),
     target_upper = c(qbeta(0.975, y * phi, (1 - y) * phi), qnbinom(0.975, size = size, mu = fa),
-                     m * exp(1.959964 * sdl)),
+                     m * exp(1.959964 * sdl), qnbinom(0.975, size = jsize, mu = jp)),
     stringsAsFactors = FALSE)
 }
 

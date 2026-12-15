@@ -43,13 +43,16 @@ build_params <- function(theta, base_params) {
   pm
 }
 
-# Three independent likelihood terms (targets in data/calibration_targets.json):
+# Four independent likelihood terms (targets in data/calibration_targets.json):
 # - seroprevalence: each age group's observed value y_i is Beta(p_i * phi, (1 - p_i) * phi)
 #   around the model value p_i, with fixed precision phi (variance p(1 - p) / (phi + 1));
 # - first arrests: the CNB 2015 new drug abusers by age are negative binomial around the model
 #   D -> J flow, with fixed size (CV about 1/sqrt(size) for large counts; handles the 60+ count
 #   of 1);
-# - community PWID: log(estimate) is Normal around log(model D + F), SD from the 95% interval.
+# - community PWID: log(estimate) is Normal around log(model D + F + X), SD from the 95% interval;
+# - prison PWID: the 2015 count of people in prison with a 2014-16 screening result, by age, is
+#   negative binomial around model J by age, with fixed size (user decision 2026-12-15: the screening
+#   is assumed to have reached the people in prison who inject).
 nll_prev <- function(p_hat) {
   p <- pmin(pmax(p_hat, EPS), 1 - EPS); phi <- targets$beta_precision
   -sum(dbeta(targets$seroprevalence, p * phi, (1 - p) * phi, log = TRUE))
@@ -58,14 +61,18 @@ nll_first_arrests <- function(m)
   -sum(dnbinom(targets$first_arrests, size = targets$first_arrests_nb_size, mu = pmax(m, EPS), log = TRUE))
 nll_community <- function(m)
   -dnorm(log(targets$community_pwid), log(max(m, EPS)), targets$community_pwid_log_sd, log = TRUE)
+nll_prison <- function(m)
+  -sum(dnbinom(targets$prison_pwid, size = targets$prison_pwid_nb_size, mu = pmax(m, EPS), log = TRUE))
 nll_targets <- function(cs)
-  nll_prev(cs$p_sero) + nll_first_arrests(cs$first_arrests) + nll_community(cs$community_pwid)
+  nll_prev(cs$p_sero) + nll_first_arrests(cs$first_arrests) + nll_community(cs$community_pwid) +
+    nll_prison(cs$prison_pwid)
 
 # Finite, positive model summaries (otherwise the parameter set is outside the support).
 summary_ok <- function(out, cs) {
   s <- J_summary_final(out)
   all(is.finite(s$N_hat)) && all(s$N_hat > 0) && all(is.finite(cs$p_sero)) &&
-    all(is.finite(cs$first_arrests)) && is.finite(cs$community_pwid) && cs$community_pwid > 0
+    all(is.finite(cs$first_arrests)) && is.finite(cs$community_pwid) && cs$community_pwid > 0 &&
+    all(is.finite(cs$prison_pwid))
 }
 
 # One 2015 snapshot for theta, shared by Nelder-Mead, the MCMC and the MCMC SBC: list(cs = target

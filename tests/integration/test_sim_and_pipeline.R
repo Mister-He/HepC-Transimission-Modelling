@@ -195,14 +195,14 @@ cal_out <- run_sim(build_params(rep(0, N_THETA), e$params), cal_data)
 check_true(check_equilibrium(cal_out)$pass,
            "base parameters satisfy the 10-year equilibrium gate")
 
-# The MCMC target is the likelihood.R prior + the three likelihood terms (no other terms).
+# The MCMC target is the likelihood.R prior + the four likelihood terms (no other terms).
 sys.source(file.path(root, "scripts", "calibration", "mcmc.R"), envir = environment())
 lp0 <- log_posterior_exact(rep(0, N_THETA), e$params, cal_data)$lp
 pm_cal <- build_params(rep(0, N_THETA), e$params)
 cs0 <- calib_summary(cal_out, pm_cal)
 check_equal(lp0, -nlp(rep(0, N_THETA)) - nll_prev(cs0$p_sero) - nll_first_arrests(cs0$first_arrests) -
-              nll_community(cs0$community_pwid),
-            tol = 1e-8, "the MCMC log posterior is prior + seroprevalence + first arrests + community")
+              nll_community(cs0$community_pwid) - nll_prison(cs0$prison_pwid),
+            tol = 1e-8, "the MCMC log posterior is prior + seroprevalence + first arrests + community + prison")
 # A run that is not at equilibrium (30 model years) is penalised by Nelder-Mead and outside the MCMC support.
 short_data <- cal_data; short_data$t_end <- 30
 short_eq <- simulate_theta(rep(0, N_THETA), e$params, short_data)$eq
@@ -216,7 +216,9 @@ check_identical(log_posterior_exact(rep(0, N_THETA), e$params, short_data)$lp, -
 pm_x2 <- build_params(c(rep(0, 6), rep(log(2), 6), 0), e$params)
 cs_x2 <- calib_summary(run_sim(pm_x2, cal_data), pm_x2)
 check_equal(cs_x2$first_arrests, 2 * cs0$first_arrests, tol = 1e-6, "doubling entry doubles first arrests")
-check_equal(cs_x2$community_pwid, 2 * cs0$community_pwid, tol = 1e-6, "doubling entry doubles community PWID")
+# X (released, stopped injecting) is long-lived and keeps a trace of the year-0 seed after 150 years.
+check_equal(cs_x2$community_pwid / cs0$community_pwid, 2, tol = 1e-4, "doubling entry doubles community PWID")
+check_equal(cs_x2$prison_pwid, 2 * cs0$prison_pwid, tol = 1e-6, "doubling entry doubles prison PWID")
 check_equal(cs_x2$p_sero, cs0$p_sero, tol = 1e-6, "doubling entry leaves seroprevalence unchanged")
 
 # The stored fit matches the current model, and a model change is detected.

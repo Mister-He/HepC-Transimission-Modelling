@@ -31,6 +31,9 @@ check_equal(setup_env$params$beta, sg$new_drug_abusers[sg$year == 2015] * pwid_s
 check_equal(targets$community_pwid, 11000, "community PWID target = Teo 2019 estimate")
 check_equal(targets$community_pwid_log_sd, (log(17000) - log(6500)) / (2 * 1.959964), tol = 1e-3,
             "community log SD comes from the 6,500-17,000 interval")
+pc <- read.csv(file.path(root, "output/prison_2015_counts.csv"))
+check_equal(targets$prison_pwid, pc$n_in_prison, "prison PWID target = 2015 prison count with a screening result, by age")
+check_equal(targets$prison_pwid_nb_size, 50, "prison PWID negative binomial size 50, as for first arrests")
 check_true(!"release_sero_2017_target" %in% names(targets),
            "the former 47 percent target is absent")
 check_true(is.null(targets$entry) && is.null(targets$population_sigma_log),

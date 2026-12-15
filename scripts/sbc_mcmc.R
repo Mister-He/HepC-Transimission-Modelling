@@ -31,12 +31,12 @@ dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 base <- targets <- read_targets("data/calibration_targets.json")  # equilibrium_data() reads targets
 check_fit_current(readRDS(FIT), setup_env$params, equilibrium_data(setup_env$data))
 
-# Noise-free 2015 summaries (6 seroprevalences, 6 first arrests, community PWID), or NULL when the
+# Noise-free 2015 summaries (6 seroprevalences, 6 first arrests, community PWID, 6 prison PWID), or NULL when the
 # draw fails the equilibrium check (outside the MCMC target's support).
 simulate <- function(theta) {
   r <- simulate_theta(theta, setup_env$params, equilibrium_data(setup_env$data))
   if (is.null(r) || is.null(r$eq) || !r$eq$pass) return(NULL)
-  c(r$cs$p_sero, r$cs$first_arrests, r$cs$community_pwid)
+  c(r$cs$p_sero, r$cs$first_arrests, r$cs$community_pwid, r$cs$prison_pwid)
 }
 ps <- prior_spec()
 cand <- sample_prior_random(4L * K, ps$mean, ps$sd, SEED, ps$lo, ps$hi)
@@ -54,6 +54,7 @@ for (k in seq_len(K)) {
   tg <- base; tg$seroprevalence <- rbeta(6, x[k, 1:6] * phi, (1 - x[k, 1:6]) * phi)
   tg$first_arrests <- rnbinom(6, size = base$first_arrests_nb_size, mu = x[k, 7:12])
   tg$community_pwid <- x[k, 13] * exp(rnorm(1, 0, base$community_pwid_log_sd))
+  tg$prison_pwid <- rnbinom(6, size = base$prison_pwid_nb_size, mu = x[k, 14:19])
   jsonlite::write_json(tg, file.path(OUT, sprintf("targets_ds%02d.json", k)), auto_unbox = TRUE, digits = NA,
                        pretty = TRUE)
 }
