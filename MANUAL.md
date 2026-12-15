@@ -177,7 +177,7 @@ after changing its inputs, then rerun everything after it.
 | Prison coverage 0% / 50% / 90% | `--j-probability 0` (or `0.5`, `0.9`) | `output/scenarios_2026_jcov/j000` … |
 | Linkage to care 60% / 80% | `--linkage 0.6` (or `0.8`) | `output/scenarios_2026_linkage/l060` … |
 | Treat early liver stages only (NC + CC) | `--stages early` | `output/scenarios_2026_stages/early` |
-| Regimen in DC/HCC: no RBV / with RBV | `--regimen norbv` (or `rbv`) | `output/scenarios_2026_regimen/norbv` … |
+| Regimen in DC/HCC: SOF/VEL (status quo) / SOF/VEL + RBV | `--regimen norbv` (or `rbv`) | `output/scenarios_2026_regimen/norbv` … |
 | Prison treatment from 2019 | `--j-start-year 2019` | `output/scenarios_2026_j2019` |
 | Observed 2016–2025 inflow | `--inflow observed` | `output/scenarios_2026_inflow` |
 | Genotype 3 share 10% / 50% | `Rscript scripts/gt3_params.R --root .` first, then `--param-file …` | `output/scenarios_2026_gt3/` |
@@ -452,8 +452,8 @@ Rscript scripts/scenarios_2026.R $SC --j-probability 0.9 --out-dir output/scenar
 Rscript scripts/scenarios_2026.R $SC --linkage 0.6 --out-dir output/scenarios_2026_linkage/l060   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --linkage 0.8 --out-dir output/scenarios_2026_linkage/l080   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --stages early --out-dir output/scenarios_2026_stages/early   # sensitivity: treat NC/CC only
-Rscript scripts/scenarios_2026.R $SC --regimen norbv --out-dir output/scenarios_2026_regimen/norbv # sensitivity: DC/HCC RBV-free SVR
-Rscript scripts/scenarios_2026.R $SC --regimen rbv --out-dir output/scenarios_2026_regimen/rbv     # sensitivity: DC/HCC with RBV (+ ribavirin cost)
+Rscript scripts/scenarios_2026.R $SC --regimen norbv --out-dir output/scenarios_2026_regimen/norbv # sensitivity: DC/HCC SOF/VEL alone (status quo)
+Rscript scripts/scenarios_2026.R $SC --regimen rbv --out-dir output/scenarios_2026_regimen/rbv     # sensitivity: DC/HCC SOF/VEL + RBV (+ ribavirin cost)
 Rscript scripts/decision_analysis.R --root .                            # after the main and J-coverage runs
 Rscript scripts/scenarios_2026.R $SC --j-start-year 2019 --out-dir output/scenarios_2026_j2019   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --inflow observed --out-dir output/scenarios_2026_inflow       # sensitivity

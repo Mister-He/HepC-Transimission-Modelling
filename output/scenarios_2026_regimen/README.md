@@ -1,12 +1,12 @@
-# 敏感性分析：DC/HCC 的治疗方案（是否加利巴韦林 RBV）（2026-11-26）
+# 敏感性分析：DC/HCC 的治疗方案，SOF/VEL（现行方案）vs SOF/VEL + RBV（2026-11-26）
 
 `scripts/scenarios_2026.R --regimen` 的生成结果。与 `output/scenarios_2026/` 使用同一后验、同一 2,000 个抽样（`--sample-seed 20261005`），J 治疗覆盖率 99.995%，运行到 2050 年。NC/CC 的 SVR 不变（0.979，不用 RBV）。
 
 | 子目录 | DC 的 SVR | HCC 的 SVR | 药物费用 | 命令参数 |
 | --- | --- | --- | --- | --- |
 | 主分析（`output/scenarios_2026/`） | 0.549（无 RBV） | 0.882（有 RBV） | 只算 SOF/VEL | — |
-| `norbv/` | 0.549 | 0.549 | 只算 SOF/VEL | `--regimen norbv --out-dir output/scenarios_2026_regimen/norbv` |
-| `rbv/` | 0.882 | 0.882 | SOF/VEL + 每个 DC/HCC 疗程 S$2,209.2 利巴韦林 | `--regimen rbv --out-dir output/scenarios_2026_regimen/rbv` |
+| `norbv/`（SOF/VEL，现行方案） | 0.549 | 0.549 | 只算 SOF/VEL | `--regimen norbv --out-dir output/scenarios_2026_regimen/norbv` |
+| `rbv/`（SOF/VEL + RBV） | 0.882 | 0.882 | SOF/VEL + 每个 DC/HCC 疗程 S$2,209.2 利巴韦林 | `--regimen rbv --out-dir output/scenarios_2026_regimen/rbv` |
 
 - 用户决定（2026-11-25）：两组在 DC 和 HCC 用一致的方案（主分析不变）；RBV 组加利巴韦林费用。
 - 利巴韦林价格：每片 200 mg S$5.26（新加坡网上零售药房 sgmeds.com，Rebetol，2026-11-25 访问；网站未注明币种，按新币计；未找到公立医院或卫生部价格），1,000 mg/日 × 12 周 = 420 片 = S$2,209.2（EASL 2020：SOF/VEL + RBV 12 周）。见 `output/scenarios_2026/cost_evidence.csv` 和配置 `ribavirin_course_sgd`。
