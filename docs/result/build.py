@@ -1,5 +1,8 @@
 """Render author drafts from aggregate tables and existing plots. No model execution."""
 import csv
+import sys
+sys.dont_write_bytecode = True
+import review
 import hashlib
 import html
 import json
@@ -70,27 +73,39 @@ def make_tables():
     data = scenarios(OUT)
     ids = ["J_only"] + [f"S{n}_F{p}" for n in (600, 1000, 2000, 5000, 8000)
                         for p in (25, 50, 75)] + ["SInf"]
-    selected = ["J_only", "S600_F50", "S2000_F75", "S5000_F75",
-                "S8000_F25", "S8000_F50", "S8000_F75", "SInf"]
-
     def reductions(d):
         return [bounds(d, k+"_reduction", 100, 1) for k in ("incidence", "mortality")]
 
-    table("main", ["Screens / F share", "Infections", "Deaths", "Infection fall (%)", "Death fall (%)"],
-          [20, 15, 11, 27, 27],
-          [[label(i), fmt(data[i]["incidence"]), fmt(data[i]["mortality"]), *reductions(data[i])]
-           for i in selected])
-    table("endpoints", ["Screens / F share", "Infection fall (%)", "Death fall (%)", "P80 (%)", "Cost"],
-          [21, 27, 27, 13, 12],
+    review.checks()
+    annual, totals, caps = review.report()
+    if [r[-1] for r in annual]!=[2000]*4 or totals[0][2:]!=["804 (637–1,030)","43 (35–53)","77.3 (64.4–91.5)"]:
+        raise ValueError("Paired comparison changed, check the abstract and results")
+    table("paired", ["Annual slots","Through","More acquisitions","Fewer liver deaths","Extra cost (S$ million)"],
+          [15,14,23,23,25],totals)
+    table("histories", ["Prison start","Annual slots","Loss in acquisition reduction","Gain in mortality reduction","Extra cost (S$ million)"],
+          [14,14,23,23,26],[r[:5] for r in annual])
+    table("budgets", ["Cap (S$ million)","Slots / F share","Above cap (%)","Below 80% (%)","Either (%)"],
+          [20,22,19,20,19],[[cap,label(arm),fmt(over,1,2),fmt(fail,1,2),fmt(either,1,2)]
+          for cap,deaths,arm,over,fail,either in caps])
+    service=[]
+    for year,folder in [(2026,OUT),(2019,review.ALT)]:
+        for r in rows(folder/"scenario_annual_services_costs.csv"):
+            if r["year"]=="2026" and r["scenario_id"] in ("S8000_F25","S8000_F75"):
+                service.append([year,r["scenario_id"][-2:]+"%",r["stratum"],fmt(r["actual_screened"]),
+                                fmt(r["rna_tests"]),fmt(r["treatment_starts"]),fmt(r["discounted_cost_total_sgd"],1e-6,1)])
+    table("services",["Prison start","F share","Setting","Screens","RNA tests","Starts","Cost (S$ million)"],
+          [15,12,13,14,14,12,20],sorted(service))
+    table("endpoints", ["Screens / F share", "Reduction in new infections (%)", "Reduction in liver deaths (%)", "Draws meeting infection benchmark (%)", "Cost (S$ million)"],
+          [18, 24, 23, 21, 14],
           [[label(i), *reductions(data[i]), fmt(data[i]["who_incidence_pass_prob"], 100, 2),
             fmt(data[i]["total_discounted_cost_2026_2030_sgd"], 1e-6, 1)] for i in ids])
-    table("cascade", ["Screens / F share", "Screened", "RNA tests", "Chronic", "Starts", "Completed", "Cured"],
-          [20, 14, 13, 13, 11, 17, 12],
+    table("cascade", ["Screens / F share", "Screened", "RNA tests", "Chronic detections", "Starts", "Completions", "Cures"],
+          [18, 13, 12, 16, 11, 18, 12],
           [[label(i)] + [fmt(data[i]["fx_"+k]) for k in ("actual_screened", "rna_tests",
             "chronic_identified", "treatment_starts", "treatment_completions", "treatment_cures")]
            for i in ids[1:]])
     cum = {d["scenario_id"]: d for d in rows(OUT / "scenario_cumulative_summary.csv")}
-    table("long", ["Screens / F share", "Infections averted", "Deaths averted", "Extra cost"],
+    table("long", ["Screens / F share", "Infections averted", "Deaths averted", "Extra cost (S$ million)"],
           [19, 27, 24, 30],
           [[label(i), bounds(cum[i], "infections_averted_vs_j_only_2026_2050"),
             bounds(cum[i], "liver_deaths_averted_vs_j_only_2026_2050"),
@@ -105,11 +120,11 @@ def make_tables():
         d = diag[row["parameter"]]
         mid, lo, hi = [math.exp(float(row[k])) for k in ("median", "q025", "q975")]
         params.append([name, f"{mid:.3f} ({lo:.3f}–{hi:.3f})", fmt(d["rhat"],1,4),
-                       fmt(d["ess_bulk"]), fmt(d["ess_tail"])])
-    table("parameters", ["Multiplier", "Median (95% UI)", "R-hat", "Bulk ESS", "Tail ESS"],
-          [25, 32, 13, 15, 15], params)
+                       fmt(d["ess_bulk"]), fmt(d["ess_tail"]), fmt(.0057*4*mid*[2.59,243.23,397.48,80.85,5.54,5.54][j],1,3) if j<6 else "—"])
+    table("parameters", ["Multiplier", "Median (95% UI)", "R-hat", "Bulk ESS", "Tail ESS","Intensity"],
+          [21, 28, 13, 12, 12, 14], params)
     table("population", ["Population", "People", "Viraemic HCV"], [31, 36, 33],
-          [list(d.values()) for d in rows(FIT / "model_prediction_2015_strata_pretty.csv")])
+          [[re.sub(r"[0-9]{4,}",lambda m:fmt(m[0]),x) for x in d.values()] for d in rows(FIT / "model_prediction_2015_strata_pretty.csv")])
     ranks = [r for r in rows("output/decision_analysis/decision_criteria_summary.csv")
              if r["set"]=="s17" and r["horizon"]=="2026-2050" and r["pareto_efficient"]=="TRUE"]
     table("ranking", ["Screens / F share", "Rank", "Score", "Courses", "Draws (%)", "Weights (%)"],
@@ -117,25 +132,47 @@ def make_tables():
           [[label(r["strategy"]), r["topsis_rank"], fmt(r["topsis_closeness"],1,3),
             fmt(r["treatment_courses"]), fmt(r["p_topsis_top"],100,2), fmt(r["p_top_random_weights"],100,1)]
            for r in sorted(ranks,key=lambda r:int(r["topsis_rank"]))])
-    sens = []
+    sens, extra = [], []
     for title, path in [("Main", ""), ("Prison from 2019", "_j2019"), ("Prison 0%", "_jcov/j000"),
                         ("Prison 50%", "_jcov/j050"), ("Prison 90%", "_jcov/j090"),
-                        ("Linkage 60%", "_linkage/l060"), ("Linkage 80%", "_linkage/l080"),
+                        ("Capacity 60%", "_linkage/l060"), ("Capacity 80%", "_linkage/l080"),
                         ("NC and CC only", "_stages/early"), ("No ribavirin", "_regimen/norbv"),
                         ("With ribavirin", "_regimen/rbv"), ("Varying entry", "_inflow"),
                         ("Genotype 3 at 10%", "_gt3/rho010"), ("Genotype 3 at 50%", "_gt3/rho050")]:
-        s = scenarios(Path(str(OUT)+path))
+        folder = Path(str(OUT)+path)
+        s = scenarios(folder)
+        with open(track(folder/"scenario_2030_draws.csv")) as f:
+            pairs=review.by_draw(csv.DictReader(f))
+        losses=review.contrast(pairs,8000,"incidence_reduction",100,True)
+        gains=review.contrast(pairs,8000,"mortality_reduction",100)
+        costs=review.contrast(pairs,8000,"total_discounted_cost_2026_2030_sgd",1e-6)
+        extra.append([title,review.interval(losses),review.interval(gains),review.interval(costs),
+                      fmt(sum(x>0 and y>0 for x,y in zip(losses,gains)))])
         pairs = [" / ".join(fmt(s[i][k+"_reduction"],100,1) for k in ("incidence", "mortality"))
                  for i in ["J_only","S8000_F25","S8000_F75","SInf"]]
         sens.append([title,*pairs,sum(float(s[i]["incidence_reduction"])>=0.8 for i in ids[1:-1])])
-    table("sensitivity", ["Assumption", "Prison only", "F 25%", "F 75%", "Everyone", "No."],
-          [24, 17, 17, 17, 17, 8], sens)
+    table("sensitivity", ["Assumption", "Prison only", "F 25%", "F 75%", "Everyone", "Capped strategies meeting infection benchmark"],
+          [20, 16, 16, 16, 16, 16], sens)
+    table("contrast_check",["Assumption","Acquisition loss (points)","Mortality gain (points)","Extra spending (S$ million)","Both signs"],[22,22,22,23,11],extra)
     def value(r,k):
         if r["input"] in ("lambda2","lambda3"):
             return "Table A"
         return r[k].split(";")[0]
-    table("ranges", ["Fixed input", "Base", "Low", "High"], [46,18,18,18],
-          [[r["label"]]+[value(r,k) for k in ("base","low","high")] for r in rows("output/tornado/ranges.csv")])
+    source = ["boelen2014","micallef2006","grebely2014","zhao2019","lim2018","lim2018","lim2018",
+              "kanwal2014","kanwal2014","vandermeer2012","morgan2013","pageaux2022","lim2018","lim2018",
+              "pageaux2022","dang2020","vansanten2014","lee2012","pawlotsky2020","pawlotsky2020",
+              "xiao2025","pawlotsky2020","xiao2025","pawlotsky2020"]
+    inputs=[]
+    for i,r in enumerate(rows("output/tornado/ranges.csv")):
+        name = "Combined multiplier, viraemia" if r["input"]=="hr_extrahepatic" else r["label"]
+        cols=[value(r,k) for k in ("base","low","high")]
+        if r["input"] in ("q","smr"):
+            cols[1]+=" (failed)"
+        src = "[@"+source[i]+"]" if i<len(source) else "S1.1"
+        if r["input"].startswith(("a3","ao","r3")):
+            src+=" / S2.3"
+        inputs.append([name,*cols,src])
+    table("ranges", ["Fixed input","Base","Low","High","Basis"], [36,14,20,14,16],inputs)
 
 
 QUERIES = [
@@ -152,12 +189,14 @@ QUERIES = [
     },
     {
         "Singapore Prison Service records": "Confirm the record extraction period, approved data citation and analysis cohort counts against the restricted study record.",
+        "late dates represent": "Confirm observed versus scheduled release dates, the last date of ascertainment and the convention for adjacent days. The reported counts come from the aggregate referee audit.",
         "These are implied counts": "Please confirm the original age definition and positive counts for the stored calibration targets. The aggregate file reports positives by admission age and the denominators for both age definitions.",
-        "annualisation require": "Please supply the original matrix, table number and transformation. Smith et al. and Park et al. give related methods. I could not verify the exact six rows, the factor of four or the split of ages 50 and above.",
-        "annual inputs directly": "Please supply the exact source tables and derivation of the genotype-specific multipliers, progression estimates and post-cure adjustments, especially the assumptions spanning multiple stages.",
+        "Reconstruction of the contact matrix": "Please supply the original matrix, table number and transformation. Smith et al. and Park et al. give related methods. I could not verify the exact six rows, the factor of four or the split of ages 50 and above.",
+        "annual inputs directly": "Please confirm the exact source estimands, competing risks, background deaths and whether genotype adjustment was already included. Check numerical weights and covariance for the geometric comparator.",
+        "other response assumptions": "Please provide source tables for 0.976, 0.988, 0.90 and 0.92, and justify timing and regimen in advanced disease. The mixed assumptions do not represent a clinical recommendation.",
         "0.8810": "Please reconcile the weighted value 0.8810 with 0.8818 in the archived run, and confirm the evidence for extrapolating response to HCC. The projections and model files are unchanged.",
         "published abstract": "Confirm the intended price basis, reconcile the weekly and course prices, and replace retail proxies with a local procurement source if one is available.",
-        "The model uses R": "Confirm software versions and the model release identifier. The archived run uses 13 parameters, fixed priors, a 10-year equilibrium comparison and a 2026 main start. Some older repository notes describe a different design."
+        "The archived reference fit": "Confirm software versions and the model release identifier. The archived run uses 13 parameters, fixed priors, a 10-year equilibrium comparison and a 2026 main start. Some older repository notes describe a different design."
     }
 ]
 
@@ -209,7 +248,7 @@ def word_comments(file, queries):
     files["word/document.xml"] = doc.encode()
     files["word/comments.xml"] = (f'<w:comments xmlns:w="{ns}">'+''.join(comments)+'</w:comments>').encode()
     files["word/footer1.xml"] = (f'<w:ftr xmlns:w="{ns}"><w:p><w:pPr><w:jc w:val="right"/></w:pPr>'
-        '<w:r><w:t xml:space="preserve">HCV elimination in Singapore     •     </w:t></w:r>'
+        '<w:r><w:t xml:space="preserve">Hepatitis C screening after release in Singapore     •     </w:t></w:r>'
         '<w:fldSimple w:instr="PAGE"/></w:p></w:ftr>').encode()
     for key, kind, rid in [("comments","comments","rQueries"), ("footer1","footer","rPageNumbers")]:
         rel = "word/_rels/document.xml.rels"
@@ -234,7 +273,7 @@ HEADER = r"""
 \setlength{\headheight}{15pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink} HCV elimination in Singapore}
+\fancyhead[L]{\small\sffamily\color{ink} Hepatitis C screening after release in Singapore}
 \fancyhead[R]{\small\sffamily Draft for author review}
 \fancyfoot[C]{\small\thepage}
 \setlength{\tabcolsep}{3pt}
@@ -266,10 +305,12 @@ def pdf_text(text):
     text = re.sub(r'(^!\[.*?\n\n\*\*Fig .+?$)',lambda m:
                   "```{=latex}\n\\begin{minipage}{\\linewidth}\n```\n\n"+m[1]+"\n\n```{=latex}\n\\end{minipage}\n```\n",text,flags=re.M)
     text = re.sub(r"^\*\*Table ",lambda _: "\\Needspace{8\\baselineskip}\n\n**Table ",text,flags=re.M)
-    for key, lines in {"1":17,"A":13,"B":13,"C":10,"D":11,"E":20,"F":13,"G":22,"H":22,"I":22,"J":13,"K":19,"L":32}.items():
+    for key, lines in {"1":13,"2":14,"F1":14,"F2":21,"A":13,"B":13,"C":10,"D":11,"E":20,"F":13,"G":22,"H":22,"I":22,"J":13,"K":19,"L":32}.items():
         text = text.replace("\\Needspace{8\\baselineskip}\n\n**Table "+key+".", "\\Needspace{"+str(lines)+"\\baselineskip}\n\n**Table "+key+".")
     text = re.sub(r"^# (S[0-9]+\. )", lambda m: "\\Needspace{7\\baselineskip}\n\n"+m[0],text,flags=re.M)
     text = text.replace("## S1.2. Calibration", "\\Needspace{17\\baselineskip}\n\n## S1.2. Calibration")
+    text = text.replace("# S8. Sensitivity analyses", "\\clearpage\n\n# S8. Sensitivity analyses")
+    text = text.replace("**Table K1.", "\\Needspace{24\\baselineskip}\n\n**Table K1.")
     text = text.replace("## S3.4. Baseline", "\\Needspace{16\\baselineskip}\n\n## S3.4. Baseline")
     text = text.replace("\n# References", "\n\\Needspace{10\\baselineskip}\n\n# References")
     return text.replace("\n# Author summary", "\n\\clearpage\n\n# Author summary")
@@ -277,21 +318,41 @@ def pdf_text(text):
 
 def render():
     make_tables()
+    diagnostics=review.predictive()
+    if not diagnostics.strip().startswith("0.2145"):
+        raise ValueError("Review predictive results in S3.5")
     bib, style = track("docs/references.bib"), track("docs/plos.csl")
     track(__file__)
+    track(HERE/"Response.md")
     for source in ["scripts/model/setup.R","scripts/model/sim.cpp","scripts/model/genotype.R",
                    "scripts/model/release_rate.stan","scripts/model/rearrest_rate.stan",
                    "scripts/model/preprocess.R","scripts/calibration/likelihood.R",
                    "scripts/calibration/equilibrium.R","scripts/calibration/mcmc.R",
-                   "scripts/decision_analysis.R","scripts/scenarios_2026.R","data/calibration_targets.json",
+                   "scripts/decision_analysis.R","scripts/scenarios_2026.R","output/calibration/r_20261103_agepop/targets.json",
+                   "scripts/calibration/model_metrics.R","scripts/check_calibration.R",
+                   "scripts/run_mcmc_reference.R","scripts/run_calibration.R","scripts/tornado.R",
+                   HERE/"review.py",HERE/"paired-outcomes.csv.gz",FIT/"model_prediction_2015_age_draws.csv",
+                   OUT/"scenario_2030_draws.csv", review.ALT/"scenario_2030_draws.csv",
+                   "output/tornado/failed_runs.csv","output/tornado/tornado_results.csv",
+                   "output/decision_analysis/topsis_weight_sensitivity.csv",
                    "data/scenario_policy_config.json","output/prison_2015_counts.csv",
                    OUT / "scenario_annual_services_costs.csv",OUT / "cost_evidence.csv",
                    OUT / "scenario_trajectories_long.csv", FIT / "mcmc_run_config.json",
                    FIT / "mcmc_chain_summary.csv",FIT / "covariance_drift.csv","output/tornado/pass_flips.csv",
                    "output/decision_analysis/budget_rule.csv","docs/summary_results.md","MANUAL.md"]:
         track(source)
+    for local in [HERE/"rebuttal.md",review.CAL/"r_20261215_prisonpwid/predictions.csv",
+                  review.CAL/"r_20261215_prisonpwid/solutions.csv",review.CAL/"r_20261215_prisonpwid/targets.json"]:
+        if local.exists():
+            track(local)
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         tmp = Path(tmp)
+        # Preserve access dates for online price and surveillance records.
+        local_style = tmp/"study.csl"
+        local_style.write_text(Path(style).read_text().replace(
+            '<if type="article-newspaper article-magazine" match="any">\n              <group delimiter=" " suffix=".">',
+            '<if variable="accessed">\n              <group delimiter=" " suffix=".">'))
+        style = str(local_style)
         header = tmp/"head.tex"
         header.write_text(HEADER)
         for i, name in enumerate(NAMES):
@@ -328,9 +389,20 @@ def render():
                           "S2–S4":"Model, calibration source and posterior diagnostics",
                           "S5–S6":"Main scenario summaries, trajectories and cost evidence",
                           "S7":"Decision criteria and budget tables","S8":"Scenario variants and tornado outputs"},
-              "coverage":"Modelling study with programme spending. No utility analysis. Ethics, author roles, data access, source queries and journal checks outstanding."}
+              "predictive_check":diagnostics, "coverage":"Modelling study with programme spending. No utility analysis. Ethics, author roles, data access, source queries and journal checks outstanding."}
     (HERE/"provenance.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
 
 
+def checklist():
+    source=(HERE/"Response.md").read_text()
+    title="Reporting checklist for the revised article"
+    body="# "+title+"\\n"+source.split("## "+title,1)[1]
+    subprocess.run(["pandoc","-f","markdown","-o","docs/S1_Checklist.docx"],
+                   input=body,text=True,check=True)
+
+
 if __name__ == "__main__":
-    render()
+    if sys.argv[1:]==["--checklist"]:
+        checklist()
+    else:
+        render()
