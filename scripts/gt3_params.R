@@ -5,7 +5,7 @@
 # moved accordingly (rho_overrides() in scripts/model/genotype.R). No refit.
 # Run: Rscript scripts/gt3_params.R --root .
 # Output: output/scenarios_2026_gt3/rho010/ and rho050/ (gt3_params.rds, gt3_params.csv);
-# then run scripts/scenarios_2026.R with --param-file (docs/training.md §5).
+# then run scripts/scenarios_2026.R with --param-file (MANUAL.md §10.5).
 # =============================================================================
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i + 1] }

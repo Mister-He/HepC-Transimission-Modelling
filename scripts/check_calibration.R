@@ -1,14 +1,10 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# plot_calibration.R — compares the calibration target intervals (seroprevalence and first
-# arrests by age, community PWID) with posterior predictive intervals of the model values from
-# the reference MCMC posterior (calibration figure).
+# check_calibration.R — compares the calibration target intervals (seroprevalence and first
+# arrests by age, community PWID) with posterior predictive intervals from the reference MCMC
+# posterior. Writes figures/calibration_interval_overlap.csv and the prediction cache
+# model_prediction_2015_age_draws.csv; scripts/figures.py draws the calibration figure.
 # =============================================================================
-
-suppressPackageStartupMessages({
-  library(ggplot2)
-  library(patchwork)
-})
 
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) {
@@ -20,11 +16,10 @@ fit_path <- normalizePath(arg("--fit", file.path(root,
   "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
 mcmc_file <- normalizePath(arg("--mcmc-file", file.path(root,
   "output/calibration/mcmc_reference/mcmc_draws.csv")), mustWork = TRUE)
-MCMC_LABEL <- arg("--mcmc-label", "Reference MCMC (production)")
-out_file <- file.path(root, arg("--out", "figures/calibration_agepop.png"))
+out_dir <- file.path(root, arg("--out-dir", "figures"))
 cores <- as.integer(arg("--cores", "4"))
 max_draws <- as.integer(arg("--max-draws", "2000"))
-dir.create(dirname(out_file), recursive = TRUE, showWarnings = FALSE)
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 source(file.path(root, "scripts/calibration/targets.R"))
 targets <- read_targets(file.path(root, "data/calibration_targets.json"))
@@ -126,46 +121,12 @@ summarise_draws <- function(x, source) {
              n_draws = nrow(x), row.names = NULL, stringsAsFactors = FALSE)
 }
 
-target_intervals <- function() {
-  tt <- target_table()
-  data.frame(tt[c("measure", "group")], source = "Target", estimate = tt$target,
-             lower = tt$target_lower, upper = tt$target_upper, n_draws = NA_integer_)
-}
-
-source_levels <- c("Target", MCMC_LABEL)
-source_shapes <- setNames(c(17, 15), source_levels)
-source_cols <- setNames(c("black", "#0072B2"), source_levels)
-
-panel <- function(d, which, y_label, title, formatter, groups) {
-  d <- d[d$measure == which, ]
-  d$group <- factor(d$group, levels = groups)
-  d$source <- factor(d$source, levels = source_levels)
-  ggplot(d, aes(x = group, y = estimate, colour = source, shape = source)) +
-    geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.12, linewidth = 0.6,
-                  position = position_dodge(width = 0.45)) +
-    geom_point(size = 2.2, position = position_dodge(width = 0.45)) +
-    scale_colour_manual(values = source_cols, name = NULL) +
-    scale_shape_manual(values = source_shapes, name = NULL) +
-    scale_y_continuous(labels = formatter, limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
-    labs(x = NULL, y = y_label, title = title) +
-    theme_classic(base_size = 11) + theme(legend.position = "bottom")
-}
-
-d_all <- rbind(target_intervals(), summarise_draws(mcmc, MCMC_LABEL))
-figure <- (panel(d_all, "seroprevalence", "HCV seroprevalence in prison", "Seroprevalence, 2015",
-                 function(x) paste0(round(100 * x), "%"), age_names) /
-           panel(d_all, "first_arrests", "People per year", "First arrests (CNB new drug abusers), 2015",
-                 scales::comma, age_names) |
-           panel(d_all, "community_pwid", "People", "Community PWID (D + F)", scales::comma,
-                 "All ages (D + F)")) +
-  plot_layout(widths = c(3, 1), guides = "collect") & theme(legend.position = "bottom")
-ggsave(out_file, figure, width = 10, height = 7, dpi = 300, bg = "white")
-
 tt <- target_table(); sm <- summarise_draws(mcmc, "MCMC")
 check <- data.frame(measure = tt$measure, age_group = tt$group, target = tt$target,
   target_lower = tt$target_lower, target_upper = tt$target_upper,
   MCMC_lower = sm$lower, MCMC_upper = sm$upper)
 check$MCMC_overlap <- check$MCMC_upper >= check$target_lower & check$MCMC_lower <= check$target_upper
-write.csv(check, file.path(dirname(out_file), "calibration_interval_overlap.csv"), row.names = FALSE)
-message("Wrote ", out_file, "; MCMC draws used: ",
+out_csv <- file.path(out_dir, "calibration_interval_overlap.csv")
+write.csv(check, out_csv, row.names = FALSE)
+message("Wrote ", out_csv, "; MCMC draws used: ",
         sum(as.logical(mcmc$equilibrium_pass)), "; MCMC overlaps: ", sum(check$MCMC_overlap), "/", nrow(check))

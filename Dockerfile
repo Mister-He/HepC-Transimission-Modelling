@@ -7,8 +7,7 @@
 #
 # Covers the R pipeline (tests, calibration, MCMC, scenarios). Not included:
 # cmdstanr/CmdStan (only scripts/model/preprocess.R, which also needs the
-# untracked data/sps.csv), ragg (legacy --figures true pies only) and the
-# Python figure/manuscript stack (requirements.txt). rocker/r-ver pins CRAN to
+# untracked data/sps.csv) and the Python figure/manuscript stack (requirements.txt). rocker/r-ver pins CRAN to
 # a dated snapshot, so package versions are fixed by the image tag.
 # =============================================================================
 
@@ -24,8 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gfortran \
     && rm -rf /var/lib/apt/lists/*
 
-RUN install2.r Rcpp RcppArmadillo jsonlite posterior writexl dplyr lubridate \
-    ggplot2 patchwork scales tidyr viridisLite
+RUN install2.r Rcpp RcppArmadillo jsonlite posterior writexl dplyr lubridate
 
 WORKDIR /workspace
 COPY . .

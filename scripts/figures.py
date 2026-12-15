@@ -5,7 +5,7 @@
 # export_figure: PNG at 300 dpi + SVG with editable text). Widths follow the
 # skill's PLOS snapshot (full 190.5 mm, text column 132 mm).
 # Inputs: output/scenarios_2026/*.csv (scenarios_2026.R), output/calibration/
-# mcmc_reference/ (run_mcmc_reference.R, plot_calibration.R, predict_2015_posterior.R),
+# mcmc_reference/ (run_mcmc_reference.R, check_calibration.R, predict_2015_posterior.R),
 # data/calibration_targets.json. Nothing is re-simulated.
 # Usage: python scripts/figures.py [ROOT] [--skill-dir DIR] [--only NAME ...]
 # =============================================================================
@@ -230,7 +230,7 @@ if want("calibration_agepop"):
     tg = json.loads((ROOT / "data/calibration_targets.json").read_text())
     ages = tg["age_groups"]
     # Target intervals are the 95% range of each likelihood around the observation (computed in
-    # plot_calibration.R): Beta seroprevalence, negative binomial first arrests, log-normal community.
+    # check_calibration.R): Beta seroprevalence, negative binomial first arrests, log-normal community.
     chk = pd.read_csv(ROOT / "figures/calibration_interval_overlap.csv")
     srcs = {"Target (likelihood, 95% range)": (None, "black", "^"),
             "Reference MCMC": (CAL / "mcmc_reference/model_prediction_2015_age_draws.csv", "#0072B2", "s")}

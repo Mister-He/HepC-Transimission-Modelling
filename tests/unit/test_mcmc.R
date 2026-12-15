@@ -1,7 +1,7 @@
 # =============================================================================
 # tests/unit/test_mcmc.R — the adaptive random-walk Metropolis sampler (arwm_budget, mcmc.R) recovers
-# known targets: a correlated Gaussian and a half-normal truncated by -Inf outside the support
-# (REVIEW_REPORT.md R-14). Run: Rscript tests/unit/test_mcmc.R
+# known targets: a correlated Gaussian and a half-normal truncated by -Inf outside the support.
+# Run: Rscript tests/unit/test_mcmc.R
 # =============================================================================
 
 args0 <- commandArgs(FALSE)

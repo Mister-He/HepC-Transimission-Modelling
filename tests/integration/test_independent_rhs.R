@@ -1,7 +1,7 @@
 # =============================================================================
 # tests/integration/test_independent_rhs.R — checks sim.cpp against an independent R derivation of the
 # full right-hand side (written from the model contract, not from sim.cpp), the liver/excess split of
-# HCV deaths, and the whole-step count of run_sim (REVIEW_REPORT.md R-01, R-14, R-15).
+# HCV deaths, and the whole-step count of run_sim.
 # =============================================================================
 
 args0 <- commandArgs(FALSE)

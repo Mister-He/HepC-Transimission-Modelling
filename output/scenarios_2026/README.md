@@ -44,7 +44,7 @@
 
 **J 覆盖率（`output/scenarios_2026_jcov/`）**：所有降幅都随 J 覆盖率上升。J 0% 时只有 8000/年 F75% 达到发病目标（88.0%），8000/年 F25% 死亡下降 29.6%；50% 时 3 个有限情景达到发病目标，90% 时与主分析相同（5 个）。任何覆盖率下都没有有限情景达到死亡目标；无容量上限在任何覆盖率下都达到死亡目标，J 0% 时仅勉强达标（65.4%，95% UI 65.1%–65.7%）。
 
-**次要结局：肝病 + 肝外死亡（2026-11-03 审查，`REVIEW_REPORT.md` R-01）**：主结局只计 DC/HCC 肝病死亡；`hcv_mortality*` 列另加病毒血症者的肝外超额死亡 `mu × 4.73 × (1.47 − 1)`（2015 年约占 231 例中的 75 例）。按此口径 2030 年死亡降幅：J-only 25.8%（24.4%–27.3%），8000/年 F25% 51.6%（48.4%–54.0%），无容量上限 80.6%（80.0%–81.3%）；仍只有无容量上限达到 65%。PASS/FAIL 用主口径。观测流入敏感性分析见 `output/scenarios_2026_inflow/`；单因素敏感性分析见 `output/tornado/`（无容量上限的死亡达标只在 ψ_DC 取高值 0.96 时不再成立，降至 59.4%）。基因型 3 比例敏感性分析（10%、50%）见 `output/scenarios_2026_gt3/`，达标情景与主分析相同。
+**次要结局：肝病 + 肝外死亡（2026-11-03 审查）**：主结局只计 DC/HCC 肝病死亡；`hcv_mortality*` 列另加病毒血症者的肝外超额死亡 `mu × 4.73 × (1.47 − 1)`（2015 年约占 231 例中的 75 例）。按此口径 2030 年死亡降幅：J-only 25.8%（24.4%–27.3%），8000/年 F25% 51.6%（48.4%–54.0%），无容量上限 80.6%（80.0%–81.3%）；仍只有无容量上限达到 65%。PASS/FAIL 用主口径。观测流入敏感性分析见 `output/scenarios_2026_inflow/`；单因素敏感性分析见 `output/tornado/`（无容量上限的死亡达标只在 ψ_DC 取高值 0.96 时不再成立，降至 59.4%）。基因型 3 比例敏感性分析（10%、50%）见 `output/scenarios_2026_gt3/`，达标情景与主分析相同。
 
 **ψ 更新（2026-11-04，作者决定）**：治愈后肝病死亡比 ψ 只作用于已治愈者（r），治疗中（t）保持未治疗死亡率；ψ_DC = 0.40（0.17–0.96，Pageaux 2022，肝病相关死亡 HR），ψ_HCC = 0.34（0.13–0.88，Dang 2020 肝病相关死亡 HR）。2015 年前无人治疗，校准不受影响（Nelder–Mead 重跑结果完全相同，MCMC 未重跑）。
 
@@ -79,7 +79,7 @@ F/X：实际筛查一次计一次抗体检测，抗体阳性期望数计 RNA 检
 - `scenario_cumulative_draws.csv`：逐抽样累计结局（2026–2030/2040/2050，相对无治疗及 J-only 的避免数、项目预算、增量预算、疗程数、每避免一例成本）；`scenario_cumulative_summary.csv`：其中位数、`_lo`、`_hi`；`scenario_trajectories_long.csv`：2015–2050 年度发病/死亡及相对 2015 比值（含无治疗）；`long_horizon_trajectories.png/.svg`：论文图 6。
 - `scenario_definitions.csv`：17 个情景、顺序和配额；`scenario_trajectories.csv`：2015–2030 年每个日历年内的发病/死亡例数与目标轨迹；`scenario_2030_summary.csv`：目标、服务量、折现费用及敏感性值（`scenario_2030_draws.csv` 为逐抽样关键结果，`draw_validity.txt` 为有效抽样数），每个指标含中位数、`_lo`、`_hi`（95% UI）及 `*_text` 格式化文本和 `joint_pass_probability`。
 - `scenario_annual_services_costs.csv`：仅 2026–2030 年 F/J/X 的服务、年度名义审计费用、折现费用及逐年累计折现费用；`scenario_treatment_summary.csv`：未折现启动、完成与治愈；`target_scenario_treatment_summary.csv`：达标子集。`scenario_results.xlsx` 汇总主要表。
-- `no_treatment_trajectory.csv`：无任何治疗反事实（2015–2030）的发病／死亡年度事件及相对 2015 比值（中位数及 95% UI），作为参照。`paper_fig1_schematic.png`–`paper_fig4_f_pool.png`：论文图，由 `scripts/figures.py` 从本目录 CSV 生成（`scripts/paper_figures.R` 为旧版）。
+- `no_treatment_trajectory.csv`：无任何治疗反事实（2015–2030）的发病／死亡年度事件及相对 2015 比值（中位数及 95% UI），作为参照。`paper_fig1_schematic.png`–`paper_fig4_f_pool.png`：论文图，由 `scripts/figures.py` 从本目录 CSV 生成。
 - `scenario_target_trajectories.png`：参照 `old_trajectory.png` 的左右组合图；左侧为 2015–2030 发病／死亡年度事件相对 2015 年的轨迹，右侧为 17 个情景的 2030 年降幅及门槛。`scenario_target_heatmap.png`：17 个情景的分项目标。
 - `scenario_cost_composition_pies.png`：J-only status quo 参照及所有死亡目标中位数达标情景的成本组成（2×3 网格，共用图例），单行排列；大扇区内部、窄扇区外部用引线标注百分比。`scenario_cumulative_costs.png`：折现费用与未折现启动左右图；`scenario_treatment_starts.png`：年度 F/X 启动与配额。其余图展示累计疗程、容量利用、筛查级联和年度成本。当前生成图均已去掉底部说明小字，完整方法口径保留在本文件。
 

@@ -172,16 +172,7 @@ jumps <- do.call(rbind, lapply(chains, function(ch) {
 }))
 write.csv(jumps, file.path(OUT, "mcmc_jumps.csv"), row.names = FALSE)
 
-# ---- trace plots (stored draws) ----
-if (requireNamespace("ggplot2", quietly = TRUE)) {
-  tp <- draws[keep_rows, c("chain", "iteration", TH)]
-  tl <- data.frame(chain = factor(rep(tp$chain, N_THETA)), iteration = rep(tp$iteration, N_THETA),
-                   parameter = factor(rep(TH, each = nrow(tp)), TH), value = unlist(tp[, TH]))
-  p <- ggplot2::ggplot(tl, ggplot2::aes(iteration, value, colour = chain)) +
-    ggplot2::geom_line(linewidth = 0.15) + ggplot2::facet_wrap(~parameter, scales = "free_y", ncol = 3) +
-    ggplot2::labs(x = "Retained iteration", y = "theta", colour = "Chain") + ggplot2::theme_classic(base_size = 8)
-  ggplot2::ggsave(file.path(OUT, "mcmc_traceplots.png"), p, width = 11, height = 9, dpi = 150)
-}
+# Trace plots are drawn by scripts/figures.py from mcmc_draws.csv.
 
 jsonlite::write_json(list(
   fit = FIT, targets = TARGETS, sampler = "adaptive random-walk Metropolis (arwm_budget, scripts/calibration/mcmc.R)",

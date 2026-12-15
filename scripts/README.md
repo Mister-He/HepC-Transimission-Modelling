@@ -20,10 +20,9 @@ Workflow, in order:
    - `sbc_mcmc.R`: a small direct SBC of the reference MCMC.
 4. **Checks:**
    - `predict_2015_posterior.R`: 2015 predictions by stratum.
-   - `plot_calibration.R`: the calibration figure.
+   - `check_calibration.R`: target-interval overlap check and the prediction cache for the calibration figure.
 5. **Scenarios:** `scenarios_2026.R` runs every policy for each posterior draw, to the config's
-   `end_year` (2050), with the WHO check in 2030. `post_calibration_analysis.R` is a thin entry point
-   that runs it.
+   `end_year` (2050), with the WHO check in 2030.
    - Sensitivity: `tornado.R` (one-way, fixed inputs) and `gt3_params.R` (writes the genotype 3
      share inputs for `scenarios_2026.R --param-file`).
    - `decision_analysis.R`: multi-criteria strategy selection (Pareto set, efficiency frontier,
@@ -31,9 +30,8 @@ Workflow, in order:
      scenarios and the 68 J-coverage combinations, from each run's `scenario_cumulative_draws.csv`.
 6. **Manuscript:**
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
-     outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. Run it
-     last; the older ggplot drawings in `paper_figures.R` and the other R scripts write the same
-     file names.
+     outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. It is the only figure code;
+     the R scripts write data only.
    - `build_paper.py` (with `paper/facts.py`, `paper/main_text.py`, `paper/si_text.py`,
      `paper/registry.py`, `paper/fmt.py`): builds the PLOS Medicine manuscript, S1 Text, S1 Checklist,
      TIFF figures and the evidence registries in `docs/paper/` from the saved outputs.

@@ -1,6 +1,6 @@
 # Methods summary (state of 2026-11-12)
 
-Short version of the Methods and S1 Text. Commands and run times are in `docs/training.md`.
+Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.md` §10.
 
 ## 1. Model
 - Deterministic age-structured compartmental model of PWID in Singapore (`scripts/model/sim.cpp`,

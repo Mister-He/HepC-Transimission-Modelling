@@ -1,6 +1,6 @@
 # One-way sensitivity analysis (tornado)
 
-Written by `Rscript scripts/tornado.R --root . --cores 14` (2026-11-03 review, `REVIEW_REPORT.md` R-05).
+Written by `Rscript scripts/tornado.R --root . --cores 14` (added by the 2026-11-03 review).
 The 13 calibrated parameters are held at the Nelder–Mead best fit (`output/calibration/r_20261103_agepop`);
 each fixed input is set to the low and then the high end of its range, without refitting, and
 `scripts/scenarios_2026.R --param-file` runs all 17 policies for that single parameter set.

@@ -39,14 +39,10 @@ All executable model and calibration code is under `scripts/`:
 - `scripts/model/`: `sim.cpp`, `setup.R`, model helpers, and rate files.
 - `scripts/calibration/`: JSON target loader, metrics, likelihood, equilibrium,
   deterministic calibration, the exact log posterior and adaptive Metropolis
-  sampler, and LHS prior sampling for the NPE cross-validation.
+  sampler, and LHS prior sampling for the MCMC SBC.
 - `scripts/run_calibration.R`: deterministic multi-start fit (prior centre).
 - `scripts/run_mcmc_reference.R`: reference MCMC, the production posterior.
-- `scripts/run_npe.R`, `scripts/npe_train.py`, `scripts/compare_npe_mcmc.R`:
-  single-round NPE with SBC and its comparison with the reference MCMC; an
-  independent cross-validation only.
-- `scripts/post_calibration_analysis.R`: the single post-calibration analysis
-  entry point. It is not run by training.
+- `scripts/scenarios_2026.R`: the post-calibration policy analysis.
 - `tests/`: unit tests for targets, indexing, likelihood, and equilibrium;
   integration tests for compilation, flows, reinfection, and pipeline wiring.
 
@@ -69,7 +65,7 @@ All executable model and calibration code is under `scripts/`:
   five-year equilibrium window; model year 150 is the 2015 snapshot.
 - The production posterior is the reference MCMC: adaptive random-walk
   Metropolis on the exact posterior with the independent Normal(best fit, 0.20)
-  prior documented in `training.md`, chains started from prior draws and a
+  prior documented in `MANUAL.md` §10, chains started from prior draws and a
   prior-scaled initial proposal covariance. Report its convergence diagnostics
   (R-hat, bulk/tail ESS, MCSE, acceptance, adaptation drift) with the results.
 - Single-round NPE trained on LHS prior simulations, with simulation-based
@@ -100,9 +96,9 @@ All executable model and calibration code is under `scripts/`:
 ## Results and generated files
 
 The protected documentation files are `AGENTS.md`, `equations.tex`, and
-`2026-09-18.pptx`. New training keeps only `training.md`, `evaluation.md`,
-and `model_card.md` in `docs/`; generated calibration files belong under
-`output/` and are not part of the protected documentation contract.
+`2026-09-18.pptx`. Commands and run notes live in `MANUAL.md` §10; generated
+calibration files belong under `output/` and are not part of the protected
+documentation contract.
 
 Run tests with:
 

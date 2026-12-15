@@ -12,7 +12,7 @@ All folders share one posterior target:
 - **Restriction:** parameter bounds and the 10-year equilibrium check.
 - **Solver:** daily RK4.
 
-See `docs/training.md` for the commands.
+See `MANUAL.md` §10 for the commands.
 
 | Folder | Role | Contents | Written by |
 | --- | --- | --- | --- |

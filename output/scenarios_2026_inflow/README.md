@@ -1,6 +1,6 @@
 # 敏感性分析：观测的 2016–2025 年新吸毒者流入
 
-`scripts/scenarios_2026.R --inflow observed --out-dir output/scenarios_2026_inflow`（2,000 个抽样，`--sample-seed 20261005`）的生成结果，由 2026-11-03 独立审查加入（`REVIEW_REPORT.md` R-02）。与主分析（`output/scenarios_2026/`）的唯一差别：2016–2025 年进入 D 的人数按 `data/singstat_new_drug_abusers.csv` 中各年龄组相对 2015 年的比例变化，2025 年的值保持到 2030 年；2015 年平衡态和校准不变。文件与主分析相同；图 `scenario_target_trajectories.png` 和 `paper_fig2_trajectories.png`（及 .svg）由 `python scripts/figures.py . --scen-dir output/scenarios_2026_inflow --only scenario_target_trajectories paper_fig2_trajectories` 绘制。
+`scripts/scenarios_2026.R --inflow observed --out-dir output/scenarios_2026_inflow`（2,000 个抽样，`--sample-seed 20261005`）的生成结果，由 2026-11-03 独立审查加入。与主分析（`output/scenarios_2026/`）的唯一差别：2016–2025 年进入 D 的人数按 `data/singstat_new_drug_abusers.csv` 中各年龄组相对 2015 年的比例变化，2025 年的值保持到 2030 年；2015 年平衡态和校准不变。文件与主分析相同；图 `scenario_target_trajectories.png` 和 `paper_fig2_trajectories.png`（及 .svg）由 `python scripts/figures.py . --scen-dir output/scenarios_2026_inflow --only scenario_target_trajectories paper_fig2_trajectories` 绘制。
 
 结果为 2026-11-04 重新校准后（肝病死亡为主结局）、ψ 更新后（只作用于已治愈者；ψ_DC 0.40，ψ_HCC 0.34）的重跑。
 

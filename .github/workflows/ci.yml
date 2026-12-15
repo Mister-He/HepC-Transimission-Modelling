@@ -7,7 +7,7 @@
 #   python-syntax      syntax-check the Python figure and manuscript scripts
 #
 # Heavy compute (multi-start calibration, reference MCMC, scenarios) is
-# intentionally NOT part of CI; see docs/training.md.
+# intentionally NOT part of CI; see MANUAL.md §10.
 # =============================================================================
 
 name: CI
@@ -47,7 +47,7 @@ jobs:
       - name: Install R packages
         run: |
           install.packages(
-            c("Rcpp", "RcppArmadillo", "dplyr", "ggplot2", "MASS", "patchwork", "jsonlite"),
+            c("Rcpp", "RcppArmadillo", "dplyr", "MASS", "jsonlite"),
             repos = "https://cloud.r-project.org", quiet = TRUE
           )
         shell: Rscript {0}

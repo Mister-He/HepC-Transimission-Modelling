@@ -30,7 +30,7 @@ parallel results are requested.
 - The j2019, inflow, gt3 and tornado runs below were run to 2030 before the horizon was extended (2026-11-12)
   and were not rerun; their 2030 results are unaffected.
 - `scenarios_2026_inflow/`: sensitivity analysis with the observed 2016–2025 CNB inflow series
-  (`--inflow observed`; `REVIEW_REPORT.md` R-02).
+  (`--inflow observed`).
 - `scenarios_2026_gt3/`: sensitivity analysis with a genotype 3 share of 10% (`rho010/`) and 50% (`rho050/`)
   instead of 78% (`--param-file`; posterior not refitted).
 - `tornado/`: one-way sensitivity of the 2030 results to each fixed input at the posterior mode

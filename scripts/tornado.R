@@ -4,7 +4,7 @@
 # parameters stay at the Nelder–Mead best fit (no refit); each input is set to its low and then
 # its high value, one at a time, and scripts/scenarios_2026.R runs all 17 policies for that
 # single parameter set (--param-file). Ranges: the Notation table of
-# Hepc_modelling_technical_details.pdf, otherwise the cited literature (REVIEW_REPORT.md R-05).
+# Hepc_modelling_technical_details.pdf, otherwise the cited literature.
 # Run: Rscript scripts/tornado.R --root . --cores 14
 # Output: output/tornado/ (tornado_results.csv, pass_flips.csv, failed_runs.csv, ranges.csv, runs/).
 # =============================================================================
