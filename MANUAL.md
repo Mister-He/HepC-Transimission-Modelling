@@ -22,8 +22,8 @@ reaches the WHO 2030 elimination targets**, and at what programme cost?
 - **Costs** are the programme budget only (tests, consultations, antiviral drugs). They do not
   include liver-disease care, or savings from disease averted. No QALYs.
 
-The written outputs are a PLOS Medicine-style manuscript, `docs/main.docx`, and its supplement,
-`docs/Supplementary Information.docx`. Both are built from the saved results by code.
+The current [manuscript and supplementary information](docs/result/README.md) are available
+in Word and PDF. Both use the archived aggregate results.
 
 ---
 
@@ -93,13 +93,14 @@ results: `docs/summary_results.md`.
 | `scripts/model/` | Simulator (`sim.cpp`), parameters (`setup.R`), prison-record preprocessing and Stan rate models | source |
 | `scripts/calibration/` | Targets, likelihood, prior, Nelder–Mead, MCMC sampler, equilibrium check, outcome counting | source |
 | `scripts/` (top level) | Entry-point scripts for each pipeline step (table in §5) | source |
-| `scripts/paper/` | Manuscript text (`main_text.py`, `si_text.py`) and the number reader (`facts.py`) | source |
+| `scripts/paper/` | Previous manuscript generator and evidence helpers | source |
 | `data/` | Calibration targets, policy/cost config, SingStat tables | source (partly untracked, see §7) |
 | `tests/` | Unit and integration tests | source |
 | `output/` | All results: calibration, scenarios, sensitivity runs, decision analysis | generated |
 | `figures/` | Calibration figure and checks | generated |
 | `docs/` | Manuscript `.docx`, references, equations, model contract, summaries | mixed |
-| `docs/paper/` | Evidence registries (claims ↔ sources) for the manuscript | generated |
+| `docs/result/` | Current drafts, editable sources, document build and provenance | mixed |
+| `docs/paper/` | Legacy checklist and supporting records | mixed |
 | `logs/` | Run logs and frozen script copies from long runs | generated, not tracked |
 
 **Read first:**
@@ -167,7 +168,7 @@ after changing its inputs, then rerun everything after it.
 | 5. Scenarios | `Rscript scripts/scenarios_2026.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005` | ~15–20 min per run | `output/scenarios_2026/` |
 | 5b. Strategy selection | `Rscript scripts/decision_analysis.R --root .` | ~20 s | `output/decision_analysis/` |
 | 6. Figures | `python scripts/figures.py .` | ~1 min | PNG + SVG next to each result |
-| 7. Manuscript | `python3 scripts/build_paper.py .` | ~1 min | `docs/main.docx`, `docs/Supplementary Information.docx`, `docs/S1_Checklist.docx` |
+| 7. Manuscript | `python3 docs/result/build.py` | ~1 min | Word and PDF drafts in `docs/result/` |
 
 **Sensitivity runs (same script, different options):**
 
@@ -248,11 +249,8 @@ The decision analysis needs the main run and the three coverage runs. Full comma
   - The tests include an independent R version of the model equations, which catches C++ bugs.
 - **Policy or cost change** (`data/scenario_policy_config.json`): rerun from step 5. No
   recalibration is needed.
-- **Manuscript text:** edit `scripts/paper/main_text.py` or `si_text.py`, then rebuild. Do not edit
-  the `.docx` files by hand; the next build overwrites them.
-  - Every number in the text is read from `output/` through `facts.py`.
-  - `checks()` stops the build if a result the text describes has changed. That is deliberate:
-    update the text and the check together.
+- **Manuscript text** lives in the two Markdown sources in `docs/result/`. Review narrative
+  numbers, figures and citations whenever results change. See §10.6 before rebuilding.
 - **Commits:** `<type>(scope): description`, few commits; review the staged diff first.
 - **Before a full rerun:** ask the project owner before running anything that overwrites the
   production results (the 2,000-draw scenario runs, or the MCMC).
@@ -522,21 +520,13 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
 ### 10.6 Manuscript
 
 ```bash
-python scripts/figures.py .   # redraws every figure (PNG + editable SVG)
-python3 scripts/build_paper.py . --python /path/to/python-with-pillow
+python3 docs/result/build.py
 ```
 
-- **`build_paper.py`** writes the PLOS Medicine files: `docs/main.docx`, `docs/Supplementary
-  Information.docx` (S1 Text), `docs/S1_Checklist.docx` (CHEERS 2022) and `docs/paper/figures/Fig1–4.tif`.
-  The docx files are double spaced with continuous line numbers and page numbers.
-- **Prose and numbers:** text is in `scripts/paper/main_text.py` and `si_text.py`; every number comes
-  from `scripts/paper/facts.py`, which reads `output/` and `figures/` (no simulation). The build stops
-  if a result the text relies on changes (`main_text.checks`).
-- **Evidence registries** (scientific-writing skill format) in `docs/paper/`: each factual line has a
-  claim ID bound to evidence IDs (`claims_*.csv`, `source_manifest.json`, `*_audit.md`). All are
-  `unverified` until an author checks them. If the skill is installed, the build runs its local audits;
-  the expected failures are the unverified claims and the missing statements.
-  `docs/paper/unresolved_issues.md` lists what the authors must supply or decide.
+This command refreshes marked tables from the saved CSV summaries, embeds existing figures
+and exports Word and PDF drafts. See [the document guide](docs/result/README.md) for
+dependencies, author queries and verification limits. The older `scripts/build_paper.py`
+recreates the retired drafts and checklist. Its checklist and registries refer to that version.
 
 `figures.py` redraws all figures from the saved outputs with the `scientific-visualization` skill
 (`~/.claude/skills/scientific-visualization`, or pass `--skill-dir`). It needs Python ≥ 3.11 with
