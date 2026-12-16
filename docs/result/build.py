@@ -347,14 +347,6 @@ def render():
             track(local)
     with tempfile.TemporaryDirectory(dir=HERE) as tmp:
         tmp = Path(tmp)
-        # Embed the vector diagram in the PDF and a print-resolution copy in Word.
-        track("Model schematic.pptx")
-        diagram = track(HERE/"model.tex")
-        subprocess.run(["xelatex","-halt-on-error","-interaction=batchmode",
-                        "-output-directory="+str(tmp),diagram],check=True)
-        subprocess.run(["pdftocairo","-png","-singlefile","-r","400",
-                        str(tmp/"model.pdf"),str(tmp/"model")],check=True)
-        (tmp/"model.png").replace(HERE/"model.png")
         # Preserve access dates for online price and surveillance records.
         local_style = tmp/"study.csl"
         local_style.write_text(Path(style).read_text().replace(
@@ -375,7 +367,7 @@ def render():
                 if ext=="pdf":
                     cmd += ["--pdf-engine=xelatex","-H",str(header),"-V","geometry:margin=22mm",
                             "-V","papersize:a4","-V","fontsize:11pt"]
-                    content = pdf_text(body.replace("docs/result/model.png",str(tmp/"model.pdf")))
+                    content = pdf_text(body)
                 subprocess.run(cmd, input=content,text=True,check=True)
                 if ext=="docx":
                     word_comments(out, QUERIES[i])

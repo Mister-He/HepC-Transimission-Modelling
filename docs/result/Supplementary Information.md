@@ -76,11 +76,11 @@ The 2017 pilot asked respondents how many contacts belonged to each named popula
 
 We assigned the pilot estimate of 11,000 (95% credible interval 6,500–17,000) to D plus F as a proxy for current community injecting. The untreated equilibrium stands for both 2015 and 2017. The 2019 estimate of 3,470 (1,540–7,830) provides an external comparison with a related instrument. It did not enter the archived likelihood.
 
-# S2. Incarceration, HCV transmission and liver disease
+# S2. Transmission and liver disease
 
 ## S2.1. State variables and contact process
 
-Write $x_{skhi}(t)$ for the expected count in stratum $s$, stage $k$, infection state $h$ and age $i$, with time in years. In Fig 1 of the article, panel A indexes $s$, panel B indexes $h$ and panel C indexes $k$. We repeat this structure at each age, giving $4\times4\times5\times6=480$ compartments.
+Write $x_{skhi}(t)$ for the expected count in stratum $s$, stage $k$, infection state $h$ and age $i$, with time in years. The $4\times4\times5\times6$ entries have the following interpretation.
 
 | Index | Categories in model order |
 |:---|:---|
@@ -237,17 +237,6 @@ $$
           -g_{si}r+(P^r x_r)_k .
 \end{aligned}
 $$
-
-**Following a course across release (Fig 1).** Consider people on treatment in prison with compensated cirrhosis at age $i$. Of the flow $\lambda_{2i}x_{J2ti}$ leaving prison each year, a fraction $\pi$ enters $x_{F2ti}$ and the rest enters $x_{X2ti}$. Both groups complete treatment at the same per capita rate. For $s\in\{F,X\}$, the equation for recovery at this liver stage reduces to
-
-$$
-\begin{aligned}
-\dot x_{s2ri}={}&\mathcal B_r+\kappa x_{s2ai}/\iota_1+\alpha_2 x_{s2ti}/\iota_2\\
-&-\left(\mathbf{1}_{\{s=F\}}\gamma_i+p^r_{23}+p^r_{24}\right)x_{s2ri}.
-\end{aligned}
-$$
-
-Here $\mathcal B_r$ is evaluated at $(s,2,i)$. No recovered person progresses from stage 1 to stage 2 because $p^r_{12}=0$. Both groups can progress to decompensation or cancer. Only F contributes a reinfection flow, which enters acute infection at stage 2. Section S4.3 gives the corresponding population-level result for screening in X.
 
 **Population balance.** Let $W=\sum_{s,k,h,i}x_{skhi}$. Every column of $M_i$ sums to zero. Age and stage outflows appear once as inflows elsewhere. The terms in $g_{si}$, $\tau$, $1/\iota_1$ and $1/\iota_2$ cancel when summing the five equations. Hence
 
