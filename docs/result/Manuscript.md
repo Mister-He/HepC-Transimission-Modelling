@@ -57,35 +57,41 @@ A programme allocates appointments before it knows who has chronic infection. We
 
 # Materials and methods
 
-## Population and model
+We used a deterministic, age-structured model to compare ways of allocating a fixed number of hepatitis C screening appointments after prison release in Singapore. We followed the population from 2015 and estimated how the allocation affected HCV acquisitions, liver deaths and programme spending under two histories of prison treatment.
 
-We followed people who had injected drugs in Singapore from a 2015 reference population. We distinguished people who injected drugs and had never been imprisoned (D), people in prison (J), people injecting after release (F) and people assumed to have stopped permanently after release (X). Eligibility in F and X had no time limit since release. First imprisonment moved people from D to J. Each release assigned them to F or X. People in F could return to prison (Fig 1).
+## Data sources
 
-![Movement between the four groups and timing of screening.](output/scenarios_2026/paper_fig1_schematic.png){width=96%}
+Singapore Prison Service records covered 33,557 stays among 20,720 people admitted during 2000–2017. For anyone ever held for drug consumption, we included all stays regardless of the reason for admission. We used the full cohort to estimate age-specific rates of release and re-arrest. We counted every recorded end date as a release, including dates after 2017, and censored stays with missing end dates on 31 December 2017. Of 8,725 cohort members in custody at the end of 2015, 3,367 had a known HCV screening result. We used this subset to audit the age-specific antibody proportions used for calibration (S1 Supplementary Information, Tables A and B).
 
-**Fig 1. Opportunities for treatment before and after release.** The dates illustrate the simultaneous start in 2026. The earlier-start experiment opens prison treatment in 2019. Community appointments begin in 2026 in both experiments.
+## Incarceration, HCV transmission and liver disease
 
-## Transmission and liver disease
+Building on the Singapore model of Park and colleagues [@park2025], we distinguished people who resumed injecting after release from those who had never been imprisoned. This distinction allowed us to offer screening after release to one group while modelling transmission between both groups (Fig 1). Within each of six age groups, we tracked four combinations of custody and injecting behaviour, five HCV states and four liver stages, giving 480 compartments.
 
-The model comprised 480 compartments. The annual hazard of acquisition for a person in age group $i$ in D or F was
+People entered the model when they began injecting, without HCV infection or cirrhosis (D in Fig 1A). They could acquire HCV by sharing injecting equipment with others in D or with people who had resumed injecting after release (F). We assumed that injecting ceased on admission to prison (J). An acute infection acquired before admission could still clear spontaneously or become chronic in prison (Fig 1B). We assigned a mean acute duration of 180 days and a 26% probability of spontaneous clearance [@micallef2006; @fasano2024]. With untreated chronic infection, a person could develop compensated cirrhosis during a prison stay or between stays (Fig 1C).
+
+At each release, we assumed that 72.4% resumed injecting and could return to prison (F). The remainder stopped injecting permanently (X). We based this split on the estimated proportion susceptible to re-arrest because the records did not measure injecting after release. We fitted a common ratio of first imprisonment to re-arrest rates across age groups. A person who left prison with cirrhosis retained that diagnosis on either path. A course of antiviral treatment could continue through release or readmission.
+
+![People move through prison and the community while retaining their HCV state and liver stage. Only D and F contribute to transmission.](docs/result/model.png){width=100%}
+
+**Fig 1. Incarceration, transmission and liver disease in the model.** Each person occupies one state in each panel. For example, a person with compensated cirrhosis who starts treatment in prison can finish the course after release (A, J to F or X). Cure moves that person from treatment to recovery (B) at the same liver stage (C). Reinfection is then possible in F. Liver complications remain possible in both F and X. The release fractions apply at each release. Ageing and deaths from other causes are omitted.
+
+The annual hazard of first infection or reinfection for someone injecting in age group $i$ was
 
 $$
 \gamma_i(t)=q e^{\theta_i}\sum_{j=1}^6 C_{ij}\frac{A_j(t)+B_j(t)}{N_j(t)}.
 $$
 
-Of the $N_j$ people currently injecting in age group $j$, $A_j$ had acute infection and $B_j$ untreated chronic infection. We used the directional sharing matrix $C$ and the per-event infection estimate $q$ to set the scale of exposure [@smith2018; @boelen2014]. We fitted a multiplier $e^{\theta_i}$ for each exposed age group. The product represents effective exposure. We assumed no transmission in prison or after cessation. People who recovered could acquire HCV again while injecting.
+Of the $N_j$ people in D and F in partner age group $j$, $A_j$ had acute infection and $B_j$ had untreated chronic infection. The matrix entry $C_{ij}$ describes sharing by people in age group $i$ with partners in group $j$. We scaled these contacts by an infection estimate per sharing event $q$ and fitted a multiplier $e^{\theta_i}$ for each exposed age group [@smith2018; @boelen2014]. We assumed no transmission in J or X. We assumed people ceased to be infectious when they started treatment and became infectious again if treatment failed.
 
-Chronic infection could progress from no cirrhosis to compensated cirrhosis and then to decompensated cirrhosis or hepatocellular carcinoma. Cure reduced subsequent progression from compensated cirrhosis and liver mortality in advanced disease [@pageaux2022; @dang2020]. The archived analysis used published annual transition probabilities as numerical hazards [@lim2018]. S1 Supplementary Information quantifies the resulting difference and gives the complete equations.
+In all four groups, compensated cirrhosis could progress to decompensation or hepatocellular carcinoma. Cancer could also develop after decompensation (Fig 1C). We held liver stage fixed during acute infection and treatment. After cure, people with compensated cirrhosis had lower rates of decompensation and cancer, and those with decompensation or cancer had lower liver mortality [@pageaux2022; @dang2020]. Screening after release could therefore prevent liver deaths in both F and X. A course started in F could also prevent transmission to injecting partners in D or F. The model used published annual progression probabilities directly as hazards [@lim2018]. Section S2 quantifies the effect of this approximation on transition probabilities and gives the full equations.
 
-## Prison records and calibration
+## Calibration
 
-The cohort included all stays of people ever held for drug consumption, irrespective of the reason for a particular stay. We fitted release and re-arrest models using 33,557 stays among 20,720 people admitted during 2000–2017. The release fit treated all recorded end dates as events, including dates after 2017. Only missing end dates invoked administrative censoring. We assumed that the fraction resuming injection equalled the fitted proportion susceptible to re-arrest (72.4%). We had no direct measure of resumption.
-
-We fitted 13 parameters at an untreated equilibrium using six age-specific prison HCV proportions, six drug-arrest proxies and an estimate of 11,000 PWID (95% credible interval 6,500–17,000) from the 2017 Singapore survey [@singstat_drug; @singstat_m891521; @teo2019]. We applied the survey estimate to people currently injecting in the community (D and F). We audited the stored HCV proportions against alternative aggregate definitions and compared replicated observations with the targets. Sections S1 and S3 describe discrepancies, sampling diagnostics and an alternative calibration that counts people who have stopped injecting.
+We fitted 13 parameters at an untreated equilibrium in 2015. At each age we compared predicted antibody prevalence in J with the stored prison proportion and first admissions from D to J with a proxy derived from drug arrest counts [@singstat_drug; @singstat_m891521]. We used the 2017 Singapore survey estimate of 11,000 PWID (95% credible interval 6,500–17,000) to constrain the combined population in D and F [@teo2019]. We compared observations replicated from the fitted model with each target. Section S3 describes posterior sampling, checks of fit and an alternative calibration that counts D, F and X in the community total.
 
 ## Programme comparisons
 
-Both histories are hypothetical. The simultaneous start assumes no treatment before 2026. The earlier start assumes prison treatment from 2019. Within each history all strategies shared the same population on 1 January 2026. Annual initiation probabilities before competing events were 99.995% in prison and 99% in F and X when capacity remained. D received no treatment. We assumed a mean treatment duration of 84 days. Courses continued across changes in custody and people could start another course after failure or reinfection.
+We simulated community screening from 1 January 2026 for people in F and X, regardless of time since release. We assumed prison treatment began either on the same date or in 2019. Within each hypothetical history, all strategies shared the same population at the start of 2026. Annual initiation probabilities before competing events were 99.995% in prison and 99% in F and X when capacity remained. D received no treatment. We assumed a mean treatment duration of 84 days. People could start another course after failure or reinfection.
 
 We considered prison treatment alone, 15 capped programmes and annual screening of every eligible person after release. Each capped programme allocated 25%, 50% or 75% of 600, 1,000, 2,000, 5,000 or 8,000 appointments to F and the balance to X. The smallest capacity reflects a one-year screening goal announced for Educate, Test, Treat! [@moh2025ett]. The other sizes and all allocations are illustrative.
 

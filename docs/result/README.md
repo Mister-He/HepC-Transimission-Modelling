@@ -16,9 +16,11 @@ Read the [point-by-point response](Response.md) alongside the [original referee 
 - **15 December 2026, calibration change at 4336a3f**. The working target file now counts D plus F plus X and adds screened prison counts. The separate deterministic fit in `output/calibration/r_20261215_prisonpwid/` informs S3.5 only. Do not combine a posterior fitted to these targets with the legacy scenario summaries. The archived target file for the policy results is `output/calibration/r_20261103_agepop/targets.json`.
 - **15 December 2026, referee revision**. The change from five to fifteen capped acquisition passes under earlier treatment motivated a side-by-side presentation of histories. The new analyses use stored draws, including paired contrasts, an illustrative budget rule and observation replicates. The response details unresolved measurement issues, refits and author declarations. We have no verified historical treatment reconstruction, chronic-incidence series or replacement scenario fits.
 
+- **16 December 2026**. Fig 1 and the integrated model description follow the data, model and treatment sequence in [Park et al.](https://www.medrxiv.org/content/10.1101/2025.10.24.25338708v1). The editable diagram source in [model.tex](model.tex) adapts slide 1 of [Model schematic.pptx](../../Model%20schematic.pptx) to the five infection states in the simulator. The build embeds a vector figure in the PDF and generates [model.png](model.png) for Word and Markdown. Supplement S2.4 works through the example in the caption. The archived analysis is unchanged.
+
 ## Rebuild and checks
 
-Run these commands from the repository root with Python 3.9+, base R, Pandoc with citeproc, XeLaTeX and a full TeX distribution.
+Run these commands from the repository root with Python 3.9+, base R, Pandoc with citeproc, XeLaTeX with TikZ and the standalone class, and Poppler (pdftocairo).
 
 ```sh
 python3 -B docs/result/review.py

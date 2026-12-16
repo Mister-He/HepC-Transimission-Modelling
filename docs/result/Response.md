@@ -1,6 +1,6 @@
 # Response to the referee
 
-**15 December 2026 · Author review draft**
+**16 December 2026 · Author review draft**
 
 We agree that the analysis cannot establish the optimal allocation of screening appointments or Singapore's current progress towards elimination. We have reframed the article around two hypothetical treatment histories and a paired comparison at a fixed appointment ceiling. We have retained the original fitted model wherever the data required to correct it are unavailable. Those estimates remain provisional.
 
@@ -14,7 +14,7 @@ The archived calibration record points to an earlier observation export. Recover
 
 ## 2. Release and re-arrest follow-up
 
-**Article, Prison records and calibration. Supplement S1.1 and Table A.** We corrected the censoring statement. Recorded releases contributed 28,402 events, including the 2,236 beyond the proposed cutoff. A strict cutoff would remove these events and about 779 person-years. We give the two risk-set definitions, release-day convention and cohort filter. The count of 8,725 covers individuals ever held for consumption who were in custody at year end.
+**Article, Data sources. Supplement S1.1 and Table A.** We corrected the censoring statement. Recorded releases contributed 28,402 events, including the 2,236 beyond the proposed cutoff. A strict cutoff would remove these events and about 779 person-years. We give the two risk-set definitions, release-day convention and cohort filter. The count of 8,725 covers individuals ever held for consumption who were in custody at year end.
 
 We cannot establish which dates represent actual rather than scheduled release. Reconstructing risk intervals requires that distinction. A corrected survival fit should resample people with all their stays together or estimate person-specific frailty, then propagate movement uncertainty. Table A retains the historical estimates.
 
@@ -34,7 +34,7 @@ We derived the equilibrium relation between releases, mortality and the size of 
 
 ## 5. Liver disease probabilities
 
-**Article, Transmission and liver disease. Supplement S2.2–S2.3 and Tables C–D.** We report the hazard implied by each published annual probability, derive the joint conversion for mutually exclusive first exits and distinguish first exits from state occupancy. The HCC parameter implies a one-year probability near 35% versus 43% in the source. The article reports the archived annual baseline of 529 acquisitions and 157 deaths. It does not predict the effect of the conversion on relative outcomes.
+**Article, Incarceration, HCV transmission and liver disease. Supplement S2.2–S2.3 and Tables C–D.** We report the hazard implied by each published annual probability, derive the joint conversion for mutually exclusive first exits and distinguish first exits from state occupancy. The HCC parameter implies a one-year probability near 35% versus 43% in the source. The article reports the archived annual baseline of 529 acquisitions and 157 deaths. It does not predict the effect of the conversion on relative outcomes.
 
 A corrected run requires confirmation of the underlying cause-specific risks, background deaths and genotype adjustment in [Lim et al.](https://doi.org/10.1093/ije/dyx270). Applying a second genotype adjustment may count the same effect twice. The revised supplement gives the geometric reference and covariance expression, with unknown weights and joint covariance identified. We have not substituted an unsupported set of refitted results.
 
@@ -46,7 +46,7 @@ Both histories support matched annual reductions and spending through 2030. The 
 
 ## 7. Exposure and contact matrix
 
-**Article, Transmission and liver disease. Supplement S2.1 and Table E.** We give the candidate transpose, grouping, oldest-band split and annualisation, including three numerical checks against [Smith et al.](https://pubmed.ncbi.nlm.nih.gov/29389769/). We distinguish participant-weighted means from sums, interpret the matrix as directional and report effective row intensities. The infection estimate per sharing event differs from transmission conditional on contamination. A row rescaling preserves the likelihood only with a corresponding parameter transformation, and the prior requires translated bounds and centres. Historic participant weights and source code for the exact mapping remain unverified. Alternative mixing and prior fits remain outstanding.
+**Article, Incarceration, HCV transmission and liver disease. Supplement S2.1 and Table E.** We give the candidate transpose, grouping, oldest-band split and annualisation, including three numerical checks against [Smith et al.](https://pubmed.ncbi.nlm.nih.gov/29389769/). We distinguish participant-weighted means from sums, interpret the matrix as directional and report effective row intensities. The infection estimate per sharing event differs from transmission conditional on contamination. A row rescaling preserves the likelihood only with a corresponding parameter transformation, and the prior requires translated bounds and centres. Historic participant weights and source code for the exact mapping remain unverified. Alternative mixing and prior fits remain outstanding.
 
 ## 8. Calibration discrepancies
 
@@ -103,7 +103,7 @@ The study reports clinical outcomes and programme spending. This map uses the [C
 | 13 | Outcome valuation | Natural units. No utility or monetary valuation of health. |
 | 14 | Service inputs | S4, S5.2 and Tables F2 and H. Historic unit prices need confirmation. |
 | 15 | Currency | S5.2. Illustrative Singapore dollars, 2026 base and 2025 exchange rate. |
-| 16 | Model choice | Population and model, S2 and S4. |
+| 16 | Model choice | Fig 1 and accompanying model description, S2 and S4. |
 | 17 | Computation | S2–S5 and S9. |
 | 18 | Subgroups | S2 and S6. Age, injecting history and custody. |
 | 19 | Distribution | No formal equity weights or distributional evaluation. |

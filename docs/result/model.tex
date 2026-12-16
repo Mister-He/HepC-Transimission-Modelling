@@ -1,0 +1,66 @@
+% Figure 1. Model schematic.pptx, slide 1, adapted to the five HCV states in sim.cpp.
+\documentclass[tikz,border=2pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{193E4C}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{rust}{HTML}{993F21}
+\definecolor{ruleline}{HTML}{ABBFCA}
+\begin{document}
+\sffamily
+\begin{tikzpicture}[
+  x=1cm,y=-1cm,text=ink,
+  box/.style={draw=ink,rounded corners=2pt,fill=ink!4,minimum height=1.02cm,
+              minimum width=3.18cm,inner sep=3pt,align=center},
+  exposed/.style={box,draw=sea,fill=sea!9},
+  flow/.style={draw=ink,line width=.8pt,-{Latex[length=2.2mm,width=1.6mm]}},
+  risk/.style={flow,draw=sea,line width=1.15pt},
+  lab/.style={font=\small,inner sep=2pt,align=center},
+  title/.style={anchor=west,font=\bfseries\large,inner sep=0pt},
+  turn/.style={rounded corners=4pt}]
+% Custody transitions preserve h and k.
+\node[title] at (0,0) {A\quad Imprisonment and release};
+\node[exposed] (D) at (1.86,1.47) {\textbf{D}\quad Injecting\\before first prison stay};
+\node[box] (J) at (8,1.47) {\textbf{J}\quad In prison\\No injecting};
+\node[exposed,minimum width=3.85cm] (F) at (14.35,1.47) {\textbf{F}\quad Resumes injecting\\after release};
+\node[box,minimum width=3.85cm] (X) at (14.35,2.99) {\textbf{X}\quad Stops injecting\\permanently};
+\draw[flow] (D) -- node[lab,above]{First prison\\admission} (J);
+\draw[flow] (J) -- node[lab,above]{Release} node[lab,below]{$\pi=0.724$} (F);
+\draw[flow,turn] (F.north) -- ++(0,-.46) -| node[lab,pos=.25,above]{Return to prison} (J.north);
+\draw[flow,turn] (J.south) |- node[lab,pos=.75,above]{Release} node[lab,pos=.75,below]{$1-\pi=0.276$} (X.west);
+\node[anchor=west,align=left,text=sea,inner sep=0pt] at (0,2.99)
+  {Only people in \textbf{D} and \textbf{F} share injecting\\equipment in the model.};
+\draw[ruleline] (0,3.88) -- (16.28,3.88);
+% Changes of infection state preserve the liver stage.
+\node[title] at (0,4.31) {B\quad Infection and recovery};
+\node[box,minimum width=2.58cm] (U) at (1.31,5.61) {Susceptible\\$(u)$};
+\node[box,minimum width=2.58cm] (A) at (5.79,5.61) {Acute\\infection $(a)$};
+\node[box,minimum width=2.94cm] (C) at (10.21,5.61) {Untreated chronic\\infection $(c)$};
+\node[box,minimum width=2.58cm] (T) at (14.96,5.61) {On treatment\\$(t)$};
+\node[box,minimum width=2.94cm] (R) at (10.21,7.27) {Recovered $(r)$};
+\draw[risk] (U) -- node[lab,above,text=sea]{Infection} node[lab,below,text=sea]{$\gamma_i$} (A);
+\draw[flow] (A) -- node[lab,above]{74\%} (C);
+\draw[flow] ([yshift=2.3mm]C.east) -- node[lab,above]{Start} ([yshift=2.3mm]T.west);
+\draw[flow] ([yshift=-2.3mm]T.west) -- node[lab,below]{Failure} ([yshift=-2.3mm]C.east);
+\draw[flow,turn] (A.south) |- node[lab,pos=.75,above]{Clearance} node[lab,pos=.75,below]{26\%} (R.west);
+\draw[flow,turn] (T.south) |- node[lab,pos=.75,above]{Cure} (R.east);
+\draw[risk,turn] (R.south) -- ++(0,.43) -| node[lab,pos=.25,above,text=sea]{Reinfection $\gamma_i$ in D and F} ([xshift=-.87cm]A.south);
+\node[anchor=west,align=left,inner sep=0pt] at (0,7.23)
+  {Treatment can continue\\across admission\\and release.};
+\draw[ruleline] (0,8.55) -- (16.28,8.55);
+% CC can progress directly to HCC. DC and HCC have additional mortality.
+\node[title] at (0,9.00) {C\quad Liver disease in all four groups};
+\node[box,minimum width=2.58cm] (NC) at (1.31,10.55) {No cirrhosis\\(NC)};
+\node[box] (CC) at (5.79,10.55) {Compensated\\cirrhosis (CC)};
+\node[box] (DC) at (10.21,10.55) {Decompensated\\cirrhosis (DC)};
+\node[box,minimum width=3.52cm] (HCC) at (14.50,10.55) {Hepatocellular\\carcinoma (HCC)};
+\draw[flow] (NC) -- (CC);
+\draw[flow] (CC) -- (DC);
+\draw[flow] (DC) -- (HCC);
+\draw[flow,turn] (CC.north) -- ++(0,-.48) -| (HCC.north);
+\node[box,minimum height=.72cm,draw=rust,fill=rust!5,text=rust] (death) at (12.35,12.05) {Liver death};
+\draw[flow,turn,draw=rust] (DC.south) |- (death.west);
+\draw[flow,turn,draw=rust] (HCC.south) |- (death.east);
+\node[anchor=west,align=left,inner sep=0pt] at (0,12.05)
+  {After cure, people with cirrhosis remain at risk\\of decompensation or liver cancer.};
+\end{tikzpicture}
+\end{document}
