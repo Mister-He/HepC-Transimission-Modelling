@@ -8,13 +8,13 @@ This response refers to the [revised article](Manuscript.pdf) and [supplement](S
 
 ## 1. Prison HCV measurements
 
-**Article, Results and Fig 2. Supplement S1.2 and Table B.** We withdraw the explanation based solely on age grouping. Applying the stored proportions to the year-end denominators implies 1,170 positives. The same-age composite and screen-only numerators total 1,165 and 1,156. Below 20 years the implied count is 13, compared with 6 under both audited definitions. Table B gives the denominators, numerators, two age clocks and differences in screening coverage. S1.2 explains how information from after admission can enter the composite.
+**Article, Population size and fit. Supplement S1.2 and Table B.** We withdraw the explanation based solely on age grouping. Applying the stored proportions to the year-end denominators implies 1,170 positives. The same-age composite and screen-only numerators total 1,165 and 1,156. Below 20 years the implied count is 13, compared with 6 under both audited definitions. Table B gives the denominators, numerators, two age clocks and differences in screening coverage. S1.2 explains how information from after admission can enter the composite.
 
 The archived calibration record points to an earlier observation export. Recovering the original assay, dated extraction and diagnostic rules requires the data custodian. Changing the target to a different definition without confirming eligibility and timing would introduce another assumption. We have not claimed that the newer fit addresses this discrepancy. A common-date reconstruction and refits of both definitions remain necessary.
 
 ## 2. Release and re-arrest follow-up
 
-**Article, Methods (prison records). Supplement S1.1 and Table A.** We corrected the censoring statement. Recorded releases contributed 28,402 events, including the 2,236 beyond the proposed cutoff. A strict cutoff would remove these events and about 779 person-years. We give the two risk-set definitions, release-day convention and cohort filter. The count of 8,725 covers individuals ever held for consumption who were in custody at year end.
+**Article, Data sources. Supplement S1.1 and Table A.** We corrected the censoring statement. Recorded releases contributed 28,402 events, including the 2,236 beyond the proposed cutoff. A strict cutoff would remove these events and about 779 person-years. We give the two risk-set definitions, release-day convention and cohort filter. The count of 8,725 covers individuals ever held for consumption who were in custody at year end.
 
 We cannot establish which dates represent actual rather than scheduled release. Reconstructing risk intervals requires that distinction. A corrected survival fit should resample people with all their stays together or estimate person-specific frailty, then propagate movement uncertainty. Table A retains the historical estimates.
 
@@ -34,7 +34,7 @@ We derived the equilibrium relation between releases, mortality and the size of 
 
 ## 5. Liver disease probabilities
 
-**Article, Methods and Fig 1. Supplement S2.2–S2.3 and Tables C–D.** We report the hazard implied by each published annual probability, derive the joint conversion for mutually exclusive first exits and distinguish first exits from state occupancy. The HCC parameter implies a one-year probability near 35% versus 43% in the source. The article reports the archived annual baseline of 529 acquisitions and 157 deaths. It does not predict the effect of the conversion on relative outcomes.
+**Article, Incarceration, HCV transmission and liver disease. Supplement S2.2–S2.3 and Tables C–D.** We report the hazard implied by each published annual probability, derive the joint conversion for mutually exclusive first exits and distinguish first exits from state occupancy. The HCC parameter implies a one-year probability near 35% versus 43% in the source. The article reports the archived annual baseline of 529 acquisitions and 157 deaths. It does not predict the effect of the conversion on relative outcomes.
 
 A corrected run requires confirmation of the underlying cause-specific risks, background deaths and genotype adjustment in [Lim et al.](https://doi.org/10.1093/ije/dyx270). Applying a second genotype adjustment may count the same effect twice. The revised supplement gives the geometric reference and covariance expression, with unknown weights and joint covariance identified. We have not substituted an unsupported set of refitted results.
 
@@ -46,23 +46,23 @@ Both histories support matched annual reductions and spending through 2030. The 
 
 ## 7. Exposure and contact matrix
 
-**Article, Methods and Fig 1. Supplement S2.1 and Table E.** We give the candidate transpose, grouping, oldest-band split and annualisation, including three numerical checks against [Smith et al.](https://pubmed.ncbi.nlm.nih.gov/29389769/). We distinguish participant-weighted means from sums, interpret the matrix as directional and report effective row intensities. The infection estimate per sharing event differs from transmission conditional on contamination. A row rescaling preserves the likelihood only with a corresponding parameter transformation, and the prior requires translated bounds and centres. Historic participant weights and source code for the exact mapping remain unverified. Alternative mixing and prior fits remain outstanding.
+**Article, Incarceration, HCV transmission and liver disease. Supplement S2.1 and Table E.** We give the candidate transpose, grouping, oldest-band split and annualisation, including three numerical checks against [Smith et al.](https://pubmed.ncbi.nlm.nih.gov/29389769/). We distinguish participant-weighted means from sums, interpret the matrix as directional and report effective row intensities. The infection estimate per sharing event differs from transmission conditional on contamination. A row rescaling preserves the likelihood only with a corresponding parameter transformation, and the prior requires translated bounds and centres. Historic participant weights and source code for the exact mapping remain unverified. Alternative mixing and prior fits remain outstanding.
 
 ## 8. Calibration discrepancies
 
-**Article, Fig 2. Supplement S3.2–S3.5 and Table F1.** We replaced the interval-overlap argument with one observation replicate for each of 2,000 cached fitted vectors. We report signed errors, lower-tail fractions and a joint discrepancy check. The probability of a replicated discrepancy at least as large as the observed one was 0.2145 under this check. First-imprisonment proxies from age 30 upwards lie below the fitted-mean intervals. The survey's reported credible interval and the assumed observation interval are separately labelled.
+**Article, Fig 3. Supplement S3.2–S3.5 and Table F1.** We replaced the interval-overlap argument with one observation replicate for each of 2,000 cached fitted vectors. We report signed errors, lower-tail fractions and a joint discrepancy check. The probability of a replicated discrepancy at least as large as the observed one was 0.2145 under this check. First-imprisonment proxies from age 30 upwards lie below the fitted-mean intervals. The survey's reported credible interval and the assumed observation interval are separately labelled.
 
 The supplement derives the first-imprisonment balance and explains why the reused administrative proxy and entry floor constrain the fit. Neither the aggregate prison count nor a predictive check on calibration observations constitutes independent validation. Alternative count likelihoods, precision choices, lower bounds, age-specific injecting fractions, omission of individual target families and external validation remain open.
 
 ## 9. Appointments and treatment starts
 
-**Article, Methods (screening capacity). Supplement S4.1, S5.2 and Tables F2 and H.** We replaced the linkage interpretation with an annual capacity multiplier. The revision distinguishes appointments, encounters, RNA tests, treatment starts and outcomes by setting. We describe repeat starts and transfers, give first-year use with both histories, exclude the prison diagnosis field as a yield measure and show the additional launch cost as a function of unknown testing needs.
+**Article, Programme comparisons. Supplement S4.1, S5.2 and Tables F2 and H.** We replaced the linkage interpretation with an annual capacity multiplier. The revision distinguishes appointments, encounters, RNA tests, treatment starts and outcomes by setting. We describe repeat starts and transfers, give first-year use with both histories, exclude the prison diagnosis field as a yield measure and show the additional launch cost as a function of unknown testing needs.
 
 The eligibility bound in S4.1 explains why counting starts cannot identify treatment among people actually screened. The outputs cannot identify unique attendees, waiting times, prior usable results or persistent refusal. A patient-linked or diagnosed-stock comparison remains necessary before estimating real-world linkage.
 
 ## 10. Acute and chronic incidence
 
-**Article, Methods (elimination benchmarks). Supplement S5.1.** We now call the counted events acquisitions. We cite the [WHO indicator](https://www.who.int/data/gho/data/indicators/indicator-details/GHO/hepatitis---new-infections) and derive the all-stratum chronic-onset integral, including movement during acute infection. It depends on acute person-time or, equivalently, a stock change and acute deaths. The annual summaries contain neither that information nor susceptible person-time. The five and fifteen counts therefore apply only to acquisition reductions. Chronic-onset counts, person-time rates and their joint thresholds require new trajectories. Multiplication by the chronic fraction would ignore the lag during rapid declines.
+**Article, Outcomes and uncertainty. Supplement S5.1.** We now call the counted events acquisitions. We cite the [WHO indicator](https://www.who.int/data/gho/data/indicators/indicator-details/GHO/hepatitis---new-infections) and derive the all-stratum chronic-onset integral, including movement during acute infection. It depends on acute person-time or, equivalently, a stock change and acute deaths. The annual summaries contain neither that information nor susceptible person-time. The five and fifteen counts therefore apply only to acquisition reductions. Chronic-onset counts, person-time rates and their joint thresholds require new trajectories. Multiplication by the chronic fraction would ignore the lag during rapid declines.
 
 ## 11. Uncertainty and incomplete sensitivity runs
 
@@ -94,11 +94,11 @@ The study reports clinical outcomes and programme spending. This map uses the [C
 | 4 | Analysis plan | No registered economic analysis plan documented. Budget risk limits are exploratory. |
 | 5 | Population | Article Methods and S1. |
 | 6 | Setting | Introduction and S1.1. |
-| 7 | Comparators | Methods and S4. |
-| 8 | Cost perspective | Methods and S5.2. Limited to programme services. |
-| 9 | Follow-up | Methods and S6. Longer follow-up captures delayed liver deaths. |
+| 7 | Comparators | Programme comparisons and S4. |
+| 8 | Cost perspective | Outcomes and uncertainty, S5.2. Limited to programme services. |
+| 9 | Follow-up | Programme comparisons, S6. Longer follow-up captures delayed liver deaths. |
 | 10 | Discounting | S5.2. The assumed 3% annual rate lacks a local policy justification. |
-| 11 | Health endpoints | Methods and S5.1. |
+| 11 | Health endpoints | Outcomes and uncertainty, S5.1. |
 | 12 | Measurement | S5.1 defines counts, integrals and differences. |
 | 13 | Outcome valuation | Natural units. No utility or monetary valuation of health. |
 | 14 | Service inputs | S4, S5.2 and Tables F2 and H. Historic unit prices need confirmation. |
