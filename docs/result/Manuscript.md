@@ -1,6 +1,6 @@
 ---
-title: "Prison treatment and community screening for hepatitis C elimination among people who have injected drugs in Singapore"
-subtitle: "An age-structured transmission modelling study"
+title: "How allocating hepatitis C screening after prison release affects infections and liver deaths in Singapore"
+subtitle: "An age-structured modelling study"
 ---
 
 **Research article · Draft for author review**
@@ -9,17 +9,19 @@ subtitle: "An age-structured transmission modelling study"
 
 ## Background
 
-People who stop injecting drugs can live with undiagnosed hepatitis C virus (HCV) infection for years. We examined how the allocation of community screening after release from prison affects progress towards two HCV elimination targets in Singapore.
+A service with a fixed number of hepatitis C screening appointments can reach people who still inject drugs after prison release or those who stopped years ago. We examined how shifting appointments between these groups affects infections, liver deaths and programme spending.
 
 ## Methods and findings
 
-We developed a dynamic model of incarceration, HCV transmission and liver disease among people who have injected drugs. We fitted release and re-arrest rates using Singapore Prison Service records and calibrated the model to prison HCV antibody prevalence, estimates of first arrests and the size of the community injecting population. We compared prison treatment alone with 15 strategies offering 600 to 8,000 community screens annually and a reference strategy screening everyone eligible after release. We projected annual new infections and liver deaths in 2030 relative to 2015 and cumulative outcomes through 2050. We report medians and 95% uncertainty intervals (UIs) from 2,000 posterior draws.
+We modelled hepatitis C virus (HCV) transmission, imprisonment and liver disease in Singapore. We calibrated the model to prison HCV indicators, drug-arrest counts used as a proxy for first imprisonment and a community survey. We compared programmes within 2,000 posterior draws under two hypothetical histories. Both assumed near-universal annual treatment initiation in prison in the absence of competing events, beginning in either 2026 or 2019. Community screening began in 2026.
 
-With treatment starting in 2026, prison treatment alone reduced new infections by 51.5% (95% UI 40.6–57.3) and liver deaths by 22.1% (21.2–23.0). At 8,000 screens per year, allocating 75% to people still injecting reduced infections by 99.7% (98.5–99.9) and deaths by 33.2% (31.7–34.5). Allocating 25% to this group reduced infections by 85.4% (78.3–88.9) and deaths by 44.0% (41.4–45.9). Five capped strategies reached the 80% infection reduction target at the median. Only screening everyone eligible reached the 65% mortality reduction target, with a reduction of 71.4% (71.3–71.6). When prison treatment began in 2019, the largest mortality reduction under a capped strategy was 56.1%. We inferred injecting behaviour from arrest histories and assumed full linkage from diagnosis to treatment within capacity.
+With no treatment before 2026, reallocating 4,000 of 8,000 annual appointments from people still injecting to people assumed to have stopped permanently resulted in a projected 43 fewer liver deaths (95% uncertainty interval [UI] 35–53), 804 more HCV acquisitions including reinfections (637–1,030) and S$77.3 million more in discounted programme spending (64.4–91.5 million) through 2030. The reallocation reduced the projected decline in annual acquisitions by 14.2 percentage points and increased the decline in annual liver deaths by 10.8 points. With prison treatment from 2019, these differences were 3.8 and 8.9 points. Prison treatment alone reduced annual acquisitions by 51.5% and 85.0%, respectively, relative to 2015.
+
+The model inferred injecting after release from return to custody. Unresolved prison data definitions, the conversion of disease probabilities to rates and the size of the population who stopped injecting limit interpretation of the magnitudes.
 
 ## Conclusions
 
-Community screening focused on people still injecting could bring new infections close to zero while leaving substantial liver mortality. Extending screening to people who have stopped injecting could prevent more deaths, with most of the benefit of prison treatment accruing after 2030.
+Under both histories, directing appointments to people who had stopped injecting reduced projected deaths while allowing more infections. To choose an allocation, services need to measure who attends, the severity of liver disease and the cost of reaching each group.
 
 **Keywords**  Hepatitis C, elimination, people who inject drugs, prison health, screening, Singapore
 
@@ -27,179 +29,167 @@ Community screening focused on people still injecting could bring new infections
 
 ## Why was this study done?
 
-- Prison provides an opportunity to treat hepatitis C. After release, people who still inject can acquire or pass on the virus. People who have stopped may still need treatment for an infection acquired years earlier.
-- We asked how a community programme with a fixed number of tests could reduce both new infections and deaths from liver disease.
+- People can live with hepatitis C for years after they stop injecting drugs. Screening services often have limited appointments and must decide whom to invite.
+- We asked whether the same number of appointments could have different effects on the spread of infection and deaths from liver disease.
 
 ## What did the researchers do and find?
 
-- We used prison records and community estimates from Singapore to model 17 ways to deliver hepatitis C care.
-- When people still injecting received 6,000 of 8,000 tests each year, the model projected a fall of almost 100% in new infections and a third in liver deaths by 2030. Reversing the allocation reduced infections by 85% and deaths by 44%.
-- The one strategy that met both targets screened everyone eligible each year. In its first year this meant about 50,000 community tests.
+- We modelled two programmes in Singapore. One allocated 6,000 of 8,000 annual appointments to people still injecting after release. The other allocated 6,000 to people who had stopped.
+- When prison and community treatment both began in 2026, the second programme led to 43 fewer projected liver deaths and 804 more infections over five years. It also cost about S$77 million more.
+- When prison treatment began seven years earlier, the difference in infections in 2030 was smaller. The second programme still prevented more liver deaths.
 
 ## What do these findings mean?
 
-- A programme that judges success by the number of new infections alone could overlook people at risk of dying from longstanding hepatitis C.
-- Asking about past injecting can help identify people who may benefit from a test even if they stopped years ago. How many people a programme can reach and link to care will determine how much of the projected benefit it achieves.
+- Counting new infections alone can miss the benefit of treating longstanding infection. Counting treatment starts alone can miss it too.
+- We assumed that people who had stopped injecting would never resume. A clinic cannot know this at booking. A practical comparison would record recent injecting, past injecting and liver disease at attendance and follow patients through treatment.
 
 # Introduction
 
-Stopping injection drug use removes one route of exposure to hepatitis C virus (HCV). It leaves a different problem for people who already have chronic infection. By the time cirrhosis develops, they may have had little contact with services for people who inject drugs (PWID) for many years. Antiviral treatment can reduce the risk of liver complications, although some risk persists after cure [@vandermeer2012; @morgan2013; @pageaux2022].
+A person who acquired hepatitis C while injecting drugs may first seek care for cirrhosis years after stopping. Cure can still reduce the risk of liver complications, although some risk persists [@vandermeer2012; @morgan2013; @pageaux2022]. By then the person may have lost contact with services for people who inject drugs (PWID).
 
-Globally, people aged 15–64 years who had injected in the preceding year accounted for an estimated 8.5% (95% uncertainty interval [UI] 4.6–13.1) of people living with viraemic HCV in 2015 [@grebely2019]. In Singapore, Chaillon and colleagues reported that most people living with HCV had a history of injecting drugs [@chaillon2021]. This broader group includes people who have stopped injecting. In a Singapore pilot study, 107 of 351 halfway house residents screened positive for HCV antibodies [@hsiang2022].
+Globally, people aged 15–64 years who had injected in the preceding year accounted for an estimated 8.5% (95% uncertainty interval [UI] 4.6–13.1) of people living with viraemic hepatitis C virus (HCV) infection in 2015 [@grebely2019]. In Singapore, Chaillon and colleagues reported that most people living with HCV had a history of injecting drugs [@chaillon2021]. This broader population includes people who have stopped. In a Singapore pilot study, 107 of 351 halfway house residents screened positive for HCV antibodies [@hsiang2022].
 
-Singapore has expanded access to direct-acting antiviral (DAA) therapy in prison. Among people treated through one hospital, sustained virological response rose from 92.1% during restricted access in 2013–2018 to 99.1% during unrestricted access in 2019 [@prison2021]. Community programmes such as Educate, Test, Treat! link halfway house residents to hospital care [@moh2025ett]. These services face a practical question. When tests are limited, how many should go to people who still inject and how many to those who have stopped?
+Singapore expanded access to direct-acting antivirals in prison in 2019. One hospital reported 320 patients treated during 2013–2018 and 681 in 2019. Sustained virological response increased from 83.8% to 98.2% by intention to treat and from 92.1% to 99.1% per protocol [@prison2021]. A correctional health review estimated that around 2,000 people had been treated and achieved sustained response since 2019 [@kumar2025]. Neither report provides annual national coverage. Community programmes such as Educate, Test, Treat! connect halfway house residents with hospital care [@moh2025ett].
 
-Earlier Singapore modelling examined how prioritising treatment by injecting status or cirrhosis could change the number of courses needed for elimination [@chaillon2021]. A subsequent preprint examined treatment across prison and community settings [@park2025]. Programme planners often have to allocate screening appointments before they know how many people will need treatment. Because the yield of screening varies between groups and falls as infections are treated, a fixed number of appointments can support very different numbers of treatment starts over time.
+Earlier Singapore modelling examined how prioritising treatment by injecting status or cirrhosis affects the number of courses needed for elimination [@chaillon2021]. A subsequent preprint by Park and colleagues used prison records, re-arrest and treatment in prison and the community. It described 5,086 people screened during 2014–2016 and modelled nine age groups and eight infection states [@park2025]. Our analysis builds on that approach. We used a year-end subset of 3,367 screened people, six age groups and five infection states crossed with four stages of liver disease. The studies draw on overlapping periods of prison surveillance. Individual overlap remains unknown.
 
-We estimated how annual screening capacity and its allocation after release affect the prospects of reducing new infections by 80% and HCV-related liver deaths by 65% by 2030 relative to 2015 [@who2021interim; @chaillon2021]. We then examined how those choices affect cumulative infections, liver deaths and programme spending through 2050.
+A programme allocates appointments before it knows who has chronic infection. We compared the health and budget consequences of moving appointments between people still injecting and people who had stopped, holding the annual ceiling fixed. We also examined how much the comparison depended on treatment before release.
 
 # Materials and methods
 
-## Study design and population
+## Population and model
 
-We developed a deterministic, age-structured compartmental model of people who have injected drugs in Singapore. We used 2015 as the reference year and compared strategies from January 2026. We followed the population through 2050 to capture deaths occurring many years after infection. All strategies shared the same history up to the point of comparison.
+We followed people who had injected drugs in Singapore from a 2015 reference population. We distinguished people who injected drugs and had never been imprisoned (D), people in prison (J), people injecting after release (F) and people assumed to have stopped permanently after release (X). Eligibility in F and X had no time limit since release. First imprisonment moved people from D to J. Each release assigned them to F or X. People in F could return to prison (Fig 1).
 
-We distinguished people injecting who had never been imprisoned (D), people in prison (J), and two groups living in the community after release. People in F continued injecting and could return to prison. People in X had stopped injecting permanently. New entrants joined D. First arrest moved them to J, and each release divided those leaving J between F and X (Fig 1). We used six age groups from under 20 to 60 years or older.
+![Movement between the four groups and timing of screening.](output/scenarios_2026/paper_fig1_schematic.png){width=96%}
 
-![First arrest connects D to J. Release leads to F or X. Re-arrest returns people in F to J.](output/scenarios_2026/paper_fig1_schematic.png){width=96%}
-
-**Fig 1. Opportunities for HCV treatment during imprisonment and after release.** People in D and F share an age-specific risk of infection. Prison treatment reaches J. Community screening reaches F and X, including people released before the programme began. The dates show the main analysis.
+**Fig 1. Opportunities for treatment before and after release.** The dates illustrate the simultaneous start in 2026. The earlier-start experiment opens prison treatment in 2019. Community appointments begin in 2026 in both experiments.
 
 ## Transmission and liver disease
 
-Within each age and population group, we tracked five infection states and four stages of liver disease, giving 480 compartments. The annual hazard of infection for a person of age group $i$ in D or F was
+The model comprised 480 compartments. The annual hazard of acquisition for a person in age group $i$ in D or F was
 
 $$
-\gamma_i(t)=q\sum_{j=1}^{6} C_{ij}\exp(\theta_i)\,
-\frac{A_j(t)+B_j(t)}{N_j(t)} .
+\gamma_i(t)=q e^{\theta_i}\sum_{j=1}^6 C_{ij}\frac{A_j(t)+B_j(t)}{N_j(t)}.
 $$
 
-Here $N_j$ counts people currently injecting, of whom $A_j$ have acute and $B_j$ chronic untreated infection. The matrix $C$ gives annual sharing contacts, $\exp(\theta_i)$ scales contacts for the exposed age group and $q$ is the transmission probability per sharing event [@boelen2014]. We assumed no transmission in prison or after cessation. People who cleared infection spontaneously or after treatment remained antibody positive and could acquire HCV again while injecting.
+Of the $N_j$ people currently injecting in age group $j$, $A_j$ had acute infection and $B_j$ untreated chronic infection. We used the directional sharing matrix $C$ and the per-event infection estimate $q$ to set the scale of exposure [@smith2018; @boelen2014]. We fitted a multiplier $e^{\theta_i}$ for each exposed age group. The product represents effective exposure. We assumed no transmission in prison or after cessation. People who recovered could acquire HCV again while injecting.
 
-Chronic infection could progress from no cirrhosis to compensated cirrhosis, then to decompensated cirrhosis or hepatocellular carcinoma. People with decompensated cirrhosis could also develop carcinoma. Cure reduced subsequent progression from compensated cirrhosis. In advanced disease, liver mortality fell after cure but continued throughout follow-up [@pageaux2022; @dang2020]. S1 Supplementary Information gives the transition equations, sources and numerical implementation.
+Chronic infection could progress from no cirrhosis to compensated cirrhosis and then to decompensated cirrhosis or hepatocellular carcinoma. Cure reduced subsequent progression from compensated cirrhosis and liver mortality in advanced disease [@pageaux2022; @dang2020]. The archived analysis used published annual transition probabilities as numerical hazards [@lim2018]. S1 Supplementary Information quantifies the resulting difference and gives the complete equations.
 
 ## Prison records and calibration
 
-We estimated age-specific release and re-arrest rates from 33,557 stays among 20,720 people ever held for drug consumption, with admissions from 2000 to 2017. We split each stay and each interval after release at age boundaries. A survival model allowed a proportion of released people never to return to prison. We used the estimated probability of eventual re-arrest to assign the fraction resuming injection at release. The records did not directly measure this behaviour.
+The cohort included all stays of people ever held for drug consumption, irrespective of the reason for a particular stay. We fitted release and re-arrest models using 33,557 stays among 20,720 people admitted during 2000–2017. The release fit treated all recorded end dates as events, including dates after 2017. Only missing end dates invoked administrative censoring. We assumed that the fraction resuming injection equalled the fitted proportion susceptible to re-arrest (72.4%). We had no direct measure of resumption.
 
-We ran the transmission model for 150 years with constant entry and no treatment to approximate equilibrium in 2015. We estimated six contact multipliers, six entry multipliers and the ratio of first-arrest to re-arrest hazards. The calibration used HCV antibody prevalence by age in prison, a proxy for first arrests by age from Central Narcotics Bureau statistics and a survey estimate of 11,000 people injecting in the community (95% confidence interval 6,500–17,000) [@singstat_drug; @singstat_m891521; @teo2019]. We compared the predicted prison population with the number held at the end of 2015 as a separate check.
+We fitted 13 parameters at an untreated equilibrium using six age-specific prison HCV proportions, six drug-arrest proxies and an estimate of 11,000 PWID (95% credible interval 6,500–17,000) from the 2017 Singapore survey [@singstat_drug; @singstat_m891521; @teo2019]. We applied the survey estimate to people currently injecting in the community (D and F). We audited the stored HCV proportions against alternative aggregate definitions and compared replicated observations with the targets. Sections S1 and S3 describe discrepancies, sampling diagnostics and an alternative calibration that counts people who have stopped injecting.
 
-We used independent truncated normal priors on the log scale and sampled the posterior with eight adaptive random-walk Metropolis chains. We applied every strategy to the same 2,000 randomly selected posterior draws. Within each draw, we calculated changes from baseline and differences between strategies before taking medians and the 2.5th and 97.5th percentiles. These intervals describe uncertainty in the 13 calibrated parameters.
+## Programme comparisons
 
-## Treatment and screening strategies
+Both histories are hypothetical. The simultaneous start assumes no treatment before 2026. The earlier start assumes prison treatment from 2019. Within each history all strategies shared the same population on 1 January 2026. Annual initiation probabilities before competing events were 99.995% in prison and 99% in F and X when capacity remained. D received no treatment. We assumed a mean treatment duration of 84 days. Courses continued across changes in custody and people could start another course after failure or reinfection.
 
-The main analysis introduced prison treatment and community screening together in 2026 to compare their effects from a common untreated baseline. Given the documented availability of DAAs in prison [@prison2021], we also modelled prison treatment from 2019, keeping the start of community screening in 2026.
+We considered prison treatment alone, 15 capped programmes and annual screening of every eligible person after release. Each capped programme allocated 25%, 50% or 75% of 600, 1,000, 2,000, 5,000 or 8,000 appointments to F and the balance to X. The smallest capacity reflects a one-year screening goal announced for Educate, Test, Treat! [@moh2025ett]. The other sizes and all allocations are illustrative.
 
-We assumed that a person with chronic infection remaining in prison for a year would have a 99.995% probability of starting treatment in the absence of competing events. Release and death could occur first. We offered a mean 12-week course of sofosbuvir–velpatasvir across all ages and liver stages. Treatment continued across release and re-arrest. People in D had no direct treatment offer.
+For $N$ people off treatment in a group at the beginning of a year, $B$ with eligible chronic infection and $Q$ appointments, we counted $\min(Q,N)$ screening encounters. These generated capacity for $\eta\min(Q,N)B/N$ treatment starts, zero for an empty group. We set $\eta=1$ and examined 0.8 and 0.6. People entering later or needing retreatment could take a place. A screening encounter included an antibody test and, for those expected to test positive, an RNA test. The model counts encounters and courses. It cannot link a test to a subsequent start or count unique attendees.
 
-We compared prison treatment alone with 15 strategies combining 600, 1,000, 2,000, 5,000 or 8,000 annual community screens with allocations of 25%, 50% or 75% to F. The balance went to X. The smallest capacity reflects the scale of a one-year screening goal announced for Educate, Test, Treat! [@moh2025ett]. We chose the other capacities and allocations to explore programme expansion. A final strategy screened every eligible person in F and X once each year. A separate projection without treatment provided the counterfactual for estimating the effect of prison treatment.
+## Outcomes and uncertainty
 
-At the beginning of each year, we excluded people already receiving treatment. For a group with $N$ eligible people, $B$ of whom had chronic infection, and $Q$ screening appointments, the annual treatment capacity was $\min(Q,N)B/N$, set to zero if the group was empty. Treatment starts accrued throughout the year, with a 99% annual probability before competing events and capacity limits. Unused places stayed within each group. People could be screened again in later years.
+We counted HCV acquisitions, including reinfections, and deaths attributed to decompensated cirrhosis or liver cancer. We compared percentage reductions in annual counts from 2015 with illustrative benchmarks of 80% and 65%, respectively [@who2021interim; @who2023validation]. WHO's new-infection indicator concerns incident chronic infection [@whoindicator]. Our acquisition measure precedes spontaneous clearance and chronic infection. The benchmarks describe this modelled population and do not establish national elimination.
 
-## Health outcomes, programme costs and strategy selection
+We used 4,000 posterior draws to describe the 2015 population and 2,000 for programme comparisons. For each draw we subtracted outcomes at 75% for F from those at 25% for F within the same treatment history. We report medians and central 95% UIs of these paired differences. We compared annual reductions in 2030 and cumulative spending from 2026 under both histories. Cumulative health outcomes through 2030 and 2050 were available only for the simultaneous start. UIs describe uncertainty in the 13 fitted parameters.
 
-We counted new infections, including reinfections, and deaths due to decompensated cirrhosis or hepatocellular carcinoma over each calendar year. We applied the relative reductions used in the World Health Organization (WHO) elimination framework to annual event counts in the modelled population [@who2023validation]. For each endpoint we compared the median reduction with the target. We also estimated the proportion of draws meeting both targets simultaneously. Country validation requires additional population and service indicators.
-
-We calculated cumulative events averted relative to no treatment and the additional events averted by community screening relative to prison treatment alone. Programme costs included antibody and RNA testing, consultations and antiviral courses at illustrative prices in Singapore dollars (S$), discounted at 3% annually to 2026 [@wong2019; @nhg_dsc; @parkway_rna]. We excluded downstream liver care costs and savings. We counted treatment courses, including repeat courses.
-
-For the decision analysis we compared infections averted, liver deaths averted, the probability of meeting both 2030 targets, programme spending and courses started. We identified strategies for which no alternative improved one criterion without worsening another. Among these Pareto-efficient strategies, we applied the technique for order preference by similarity to ideal solution (TOPSIS) with equal weights [@hwang1981; @thokala2016]. We varied the weights, time horizon and set of eligible strategies. We also examined the greatest benefit achievable within fixed budgets.
-
-## Sensitivity analyses
-
-We varied prison treatment initiation, entry into injecting, the proportion of infections with genotype 3, linkage from screening to treatment, eligibility by liver stage and antiviral regimen. We also varied 27 fixed inputs or groups of related inputs one at a time at the best numerical fit. S1 Supplementary Information describes the effects of these assumptions on both endpoints.
+Programme spending covers tests, pretreatment consultations and antiviral courses at illustrative prices in Singapore dollars (S$), discounted at 3% annually to 2026 [@wong2019; @nhg_dsc; @parkway_rna]. We excluded earlier spending, outreach, navigation, downstream treatment costs and savings. Health events were undiscounted.
 
 # Results
 
-## Hepatitis C among people who have injected drugs in Singapore
+## Moving 4,000 appointments each year
 
-We estimated that 59,599 people (95% UI 53,968–69,269) in Singapore had ever injected drugs in 2015. Of these, 10,676 (8,953–12,867) had viraemic HCV. The model placed 8,768 people (8,000–10,110) in prison, close to the 8,725 held for drug consumption at year end. A further 7,332 (6,513–8,610) were injecting in the community, near the lower end of the survey interval. The model tended to overestimate first arrests from age 30 onwards. The uncertainty intervals for model predictions and observations overlapped for all 13 targets (Fig 2).
+With both services starting in 2026, moving 4,000 of 8,000 annual appointments from people still injecting to people who had stopped led to **43 fewer projected liver deaths, 804 more acquisitions and S$77.3 million more spending** over five years (Table 1). Both programmes could offer up to 40,000 screening encounters over the five years.
 
-Across the eight chains, the largest split $\widehat R$ was 1.0053 and the smallest bulk effective sample size was 1,641. Acceptance was 11.6%–13.2%. The smallest tail effective sample size was 1,490. Monte Carlo error in each mean was below 2.7% of its posterior standard deviation. Relative changes in proposal covariance at the last update were 0.003–0.012.
+**Table 1. Paired cumulative effects of shifting the allocation for people still injecting from 75% to 25%, with both services starting in 2026.**
 
-![Age-specific prison seroprevalence and first arrests, and estimated size of the community injecting population.](figures/calibration_agepop.png){width=99%}
+<!-- paired -->
 
-**Fig 2. Calibration of the 2015 population.** The first two panels compare age groups. The last compares the number of people injecting in the community with the survey estimate. Intervals for the targets reflect the assumed observation distributions. The model intervals describe variation in the fitted quantities across posterior draws.
+| Annual slots | Through | More acquisitions | Fewer liver deaths | Extra cost (S$ million) |
+| :--------------- | -------------- | ----------------------- | ----------------------- | ------------------------- |
+| 8,000 | 2030 | 804 (637–1,030) | 43 (35–53) | 77.3 (64.4–91.5) |
+| 8,000 | 2050 | 945 (724–1,328) | 401 (327–494) | 98.3 (80.4–120.9) |
+| 600 | 2030 | 129 (113–145) | 2 (2–3) | 5.0 (3.9–6.1) |
+| 600 | 2050 | 459 (341–732) | 68 (55–83) | 24.6 (20.1–29.9) |
 
-We estimated 529 new infections (454–628) and 157 liver deaths (130–191) in 2015. Without treatment, annual counts remained close to these levels. The largest group living with infection had already stopped injecting. At the beginning of 2026, an estimated 5,894 people in X and 2,134 in F had chronic infection. Thus X accounted for approximately 73% of chronic infections among people eligible for community screening, calculated from the two medians.
+<!-- /paired -->
 
-## How allocating the same number of screens affected the two targets
+Figures are medians (95% UIs) across 2,000 matched draws. The change transfers 4,000 appointments annually at the larger ceiling and 300 at the smaller ceiling. All cumulative periods start in 2026. The cost difference includes prison and community care.
 
-Prison treatment alone reduced annual new infections to 258 and liver deaths to 122 in 2030. Adding 8,000 community screens a year reduced the number of new infections to 2 when people still injecting received 6,000 of the screens. With the allocation reversed, 78 new infections occurred in 2030. Liver deaths followed the opposite pattern, falling to 104 with the first allocation and 87 with the second (Table 1).
+## Why the prison treatment history matters
 
-**Table 1. Projected annual infections and liver deaths in 2030 under selected screening strategies.**
+Starting prison treatment in 2019 increased the projected reduction in annual acquisitions with prison treatment alone from 51.5% to 85.0% by 2030. The corresponding reductions in liver deaths were 22.1% and 40.8%. Five of 15 capped allocations reached the acquisition benchmark at the median with the simultaneous start, compared with all 15 with the earlier start. No capped allocation reached the mortality benchmark at the median under either history.
 
-<!-- main -->
+**Table 2. Paired changes in 2030 reductions and five-year spending by prison treatment history.**
 
-| Screens / F share | Infections | Deaths | Infection fall (%) | Death fall (%) |
-| :-------------------- | --------------- | ----------- | --------------------------- | --------------------------- |
-| Prison only | 258 | 122 | 51.5 (40.6–57.3) | 22.1 (21.2–23.0) |
-| 600 / 50% | 223 | 119 | 58.2 (47.4–63.6) | 23.8 (22.9–24.8) |
-| 2,000 / 75% | 110 | 115 | 79.3 (71.0–83.4) | 26.1 (25.0–27.3) |
-| 5,000 / 75% | 17 | 109 | 96.7 (93.7–98.2) | 30.2 (28.8–31.5) |
-| 8,000 / 25% | 78 | 87 | 85.4 (78.3–88.9) | 44.0 (41.4–45.9) |
-| 8,000 / 50% | 14 | 95 | 97.4 (94.8–98.6) | 39.4 (37.3–41.0) |
-| 8,000 / 75% | 2 | 104 | 99.7 (98.5–99.9) | 33.2 (31.7–34.5) |
-| Everyone | 1 | 45 | 99.8 (98.7–99.9) | 71.4 (71.3–71.6) |
+<!-- histories -->
 
-<!-- /main -->
+| Prison start | Annual slots | Loss in acquisition reduction | Gain in mortality reduction | Extra cost (S$ million) |
+| :-------------- | -------------- | ----------------------- | ----------------------- | -------------------------- |
+| 2026 | 8,000 | 14.2 (10.8–20.9) | 10.8 (9.4–11.9) | 77.3 (64.4–91.5) |
+| 2026 | 600 | 6.4 (5.5–7.2) | 0.7 (0.6–0.8) | 5.0 (3.9–6.1) |
+| 2019 | 8,000 | 3.8 (2.5–8.3) | 8.9 (7.9–9.6) | 51.1 (42.2–61.0) |
+| 2019 | 600 | 2.2 (1.6–3.6) | 0.8 (0.7–0.9) | 4.7 (3.9–5.7) |
 
-Reductions compare annual counts with 2015. Parentheses give 95% UIs. F denotes people injecting after release. Everyone refers to all eligible people in F and X each year. Prison treatment starts in 2026 in every row. Counts and reductions are separate posterior medians.
+<!-- /histories -->
 
-The two groups differed in both their size and the proportion living with chronic infection. In 2026, about one in three people eligible for screening in F had chronic infection, compared with one in seven in X. Allocating 75% of 8,000 screens to F led to 2,010 community treatment starts in F and 270 in X in the first year. Reversing the allocation led to 673 starts in F and 811 in X. The second allocation led to fewer community treatment starts overall but three times as many among people who had stopped injecting.
+The comparison follows Table 1. The first two outcomes describe how much smaller the acquisition reduction and how much larger the mortality reduction became, in percentage points. Both directions held in all 2,000 pairs for each row. Spending covers 2026–2030 only.
 
-![With rising allocation to F the fall in infections increases and the fall in liver deaths decreases.](output/scenarios_2026/paper_fig3_allocation.png){width=99%}
+With 8,000 appointments, the simultaneous start projected 2 acquisitions and 104 liver deaths in 2030 when 75% went to F, compared with 78 and 87 when 25% went to F. At the latter allocation, 1,895 of 2,000 draws reached the acquisition benchmark. Earlier prison treatment narrowed the difference in acquisition reductions from 14.2 to 3.8 percentage points. The gain in mortality reduction remained substantial at 8.9 points (Table 2).
 
-**Fig 3. Changes in new infections and liver deaths with screening allocation.** Each line connects three allocations at one annual capacity. Moving right shifts tests from people who have stopped injecting to those who still inject. Higher values indicate larger reductions. The horizontal benchmarks mark the 80% and 65% targets.
+## Who could be reached after release?
 
-At every capacity, increasing the share for F increased the reduction in new infections and decreased the reduction in liver deaths (Fig 3). Five strategies reached the incidence benchmark at the median. These allocated at least half of 5,000 screens to F or offered 8,000 screens at any of the three allocations. With 2,000 screens and 75% for F, the median reduction was 79.3% and 38.2% of draws reached 80%. With 8,000 screens and 25% for F, 94.75% of draws reached 80%.
+With the simultaneous start, an estimated 2,134 of 6,318 people eligible in F and 5,894 of 43,683 in X had chronic infection at the start of 2026. With earlier prison treatment, these counts were 409 of 6,413 and 4,230 of 43,802, respectively. Six thousand appointments could cover about 95% of F or 14% of X in the first experiment, using the median group sizes. Disease stage by eligibility group was unavailable in the saved summaries.
 
-None of the 15 capped strategies reached both targets in any of the 2,000 draws. Screening everyone eligible each year reached both in all draws. This required 250,744 community screens over five years, more than six times the 40,000 appointments available under the largest capped programme. Annual infections fell to 1 and deaths to 45 in 2030.
+At 75% for F, the simultaneous start yielded 2,010 community treatment starts in F and 270 in X in 2026. At 25% for F the counts were 673 and 811. The latter allocation generated fewer starts in the first year but more over five years (4,367 versus 3,414). Tables F2 and H in S1 Supplementary Information report activity by setting.
 
-## When would liver deaths fall by 65%?
+At 600 appointments the shift towards X resulted in two fewer projected deaths and 129 more acquisitions through 2030 under the simultaneous start. At 8,000 appointments with 25% for F, scaling available starts to 60% lowered the median mortality reduction from 44.0% to 36.6%. With treatment restricted to early liver disease, even screening everyone eligible reduced deaths by only 59.4% (95% UI 59.0–59.7). The direction of the allocation trade-off persisted across all 13 specifications examined, which shared the same assumptions about cessation and resumption (Table K1 in S1 Supplementary Information).
 
-With prison treatment alone, annual new infections first fell to a fifth of their 2015 level in 2036. Annual liver deaths reached 35% of their 2015 level in 2048 (Fig 4). Of the 1,651 liver deaths (1,397–1,983) that prison treatment averted through 2050 relative to no treatment, only 120 (103–144) were averted by 2030.
+![Reductions in annual acquisitions and liver deaths for the three allocations at each capacity.](output/scenarios_2026/paper_fig3_allocation.png){width=99%}
 
-![New infections and deaths relative to 2015 under five treatment strategies through 2050.](output/scenarios_2026/long_horizon_trajectories.png){width=99%}
+**Fig 2. Allocation and projected outcomes in 2030 with treatment from 2026.** Each line joins three tested allocations at one capacity. F denotes people still injecting after release. Incidence denotes acquisitions. Points show medians and error bars show central 95% UIs. Small horizontal offsets separate overlapping points. Reference lines indicate prison treatment alone, unrestricted screening and the study benchmarks.
 
-**Fig 4. Time to reach the incidence and mortality benchmarks.** Curves show annual events as a percentage of the 2015 count, with 95% UIs. Lower curves indicate fewer events. The horizontal lines show the levels corresponding to the 2030 targets. Crossing years refer to median trajectories.
+## Population size and fit
 
-With 8,000 screens per year, allocating 25% to F brought the mortality crossing forward to 2035, compared with 2041 for 75% to F. Through 2050 these allocations averted an additional 947 (782–1,138) and 546 (454–648) liver deaths, respectively, relative to prison treatment alone. The corresponding numbers of additional infections averted were 2,015 and 2,975. Screening everyone eligible brought the crossing forward to 2028 and averted an additional 1,433 deaths (1,176–1,788).
+The model estimated that 59,599 people (95% UI 53,968–69,269) had ever injected drugs in 2015. This total included 7,332 (6,513–8,610) currently injecting in the community, 8,768 (8,000–10,110) in prison and 43,510 (39,167–50,744) who had stopped after release. No direct observation constrained the last group. The prison cohort included 8,725 people in custody at year end. Its eligibility criteria differed from those of the model.
 
-## Programme spending and the choice of strategy
+The stored prison proportions imply 1,170 positives when applied to year-end screening denominators. The audit counted 1,165 using a composite indicator and 1,156 using screening results alone. Below age 20, the stored proportion was 12.75% compared with 5.88% using either audited definition. The fitted first-imprisonment counts exceeded the administrative proxies in every age band, with all four proxies from age 30 onwards below the fitted 95% intervals (Fig 3).
 
-Prison treatment alone cost an estimated S$211.6 million (180.3–252.4 million) over 2026–2030. The least expensive strategy reaching the incidence benchmark at the median offered 5,000 screens annually, with 75% for F. This added S$32.5 million (27.7–37.8 million). Screening everyone eligible added S$272.5 million (227.2–334.1 million).
+![Observed targets compared with model means and replicated observations.](docs/result/calibration-check.png){width=99%}
 
-![Programme budget and cumulative infections and deaths averted, with efficient strategies connected.](output/decision_analysis/decision_frontier.png){width=99%}
+**Fig 3. Calibration discrepancies in the archived model.** Diamonds show targets, pale bars show 95% intervals for replicated observations and dark points and lines show fitted medians and 95% intervals. The survey credible interval was 6,500–17,000. The lognormal observation model centred at 11,000 would instead give 6,801–17,791. Panel C uses observations replicated around the fitted population.
 
-**Fig 5. Programme spending and health gains through 2050.** Points show median cumulative outcomes relative to no treatment and discounted programme spending. Lines connect strategies on the lower cost frontier for each outcome. A programme restricted to a single allocation may still choose a point above a line to stay within budget.
+## Longer follow-up and programme budgets
 
-The choice changed with the outcome and time horizon (Fig 5). At a cumulative budget of S$400 million through 2050, the strategy averting the most liver deaths divided 8,000 screens equally. At S$450 million, it allocated 25% to F. Giving equal weight to all five criteria favoured allocating 75% of 8,000 screens to F through 2050. Screening everyone ranked first when we shortened the horizon to 2030 or doubled the weight given to liver deaths. S1 Supplementary Information reports how often each choice ranked first when we varied the weights.
+In the simultaneous-start experiment, the model projected 529 acquisitions (454–628) and 157 liver deaths (130–191) per year at the 2015 baseline. Through 2050, prison treatment alone averted 1,651 liver deaths (1,397–1,983) relative to no treatment, including 120 (103–144) by 2030. The additional benefit of shifting appointments towards X also grew over time (Table 1).
 
-## Earlier prison treatment and access to care
+![Annual events as a percentage of the 2015 counts with prison treatment from 2026.](output/scenarios_2026/long_horizon_trajectories.png){width=99%}
 
-Starting prison treatment in 2019 reduced new infections by 85.0% and liver deaths by 40.8% by 2030 without community screening. The largest mortality reduction with capped screening was then 56.1%. Without any prison treatment, only one capped strategy reached the incidence benchmark, allocating 75% of 8,000 screens to F.
+**Fig 4. Annual acquisitions and liver deaths through 2050.** Curves and bands show medians and 95% UIs for the simultaneous start. Horizontal lines mark 20% and 35% of baseline events. The earlier-start archive ends in 2030.
 
-When only 60% of people identified with chronic infection linked to care, three capped strategies reached the incidence benchmark. At 8,000 screens and 25% for F, the reduction in liver deaths fell from 44.0% to 36.6%. Restricting treatment to people without cirrhosis or with compensated cirrhosis reduced the mortality benefit even with screening for everyone. Deaths fell by 59.4% (59.0–59.7), short of the 65% benchmark.
+The five-year budgets for 8,000 appointments with 75% and 25% for F were S$255.8 million and S$332.7 million with the simultaneous start and S$59.9 million and S$111.2 million with the earlier start. The difference between histories excludes all spending before 2026. S1 Supplementary Information reports first-year resource use and the risk of exceeding illustrative budget limits.
 
 # Discussion
 
-In our projections, a screening programme could bring new HCV infections among people who have injected drugs in Singapore close to zero by 2030 and still leave more than 100 liver deaths in that year. With the same number of appointments, screening more people who had stopped injecting reduced deaths further while still meeting the incidence target at the median. The difference persisted for two decades. It arose because people most likely to transmit HCV and people most likely to die from past infection overlapped only partly.
+When people who had stopped injecting were allocated more appointments, the programme started fewer community courses in its first year but averted more liver deaths over five years in the simultaneous-start experiment. A service evaluated only on first-year starts would have favoured the opposite allocation. The choice also carries a cost. In both experiments, annual acquisitions in 2030 were higher and the five-year programme cost more.
 
-Two features of the model help interpret this finding. First, treatment during ongoing injecting can protect a person's future contacts as well as the person treated. Once someone stops injecting permanently, treatment benefits that individual directly. In our model, every additional screen offered to this latter group leaves transmission unchanged if screening among people still injecting stays fixed. This feature follows from the assumption of permanent cessation. Second, the magnitude of the mortality benefit depends on how many people have lived with untreated infection long enough to develop advanced disease and how much treatment changes their prognosis. The mortality results were particularly sensitive to survival after cure in people with decompensated cirrhosis.
+The model assigned different risks to the groups at release. Once a person entered X they could no longer acquire or transmit HCV, but their existing infection could progress. Holding appointments for F fixed therefore leaves transmission unchanged when more appointments go to X. The size of the mortality gain depends on disease stage, survival after cure and how many people remain reachable. A person who reports no recent injecting may later resume. This would give their treatment an additional prevention benefit that our model excludes.
 
-Chaillon and colleagues also found that prioritising people currently injecting reduced the treatment volume needed to control transmission [@chaillon2021]. Their estimate of 148 incident infections (87–284) in 2019 was substantially lower than our untreated estimate of 529 per year. The studies assign different meanings to the estimated population of 11,000. Their model described this population as people with an injecting history and assumed declining injecting. We used the survey estimate for people currently injecting in the community and held entry constant in the main analysis. The size of the population that has stopped injecting is therefore a particularly important quantity to measure before planning a national screening programme.
+In a larger online survey of 2,802 respondents, Quaye, Teo and colleagues estimated 3,470 PWID in Singapore in 2019 (95% credible interval 1,540–7,830), compared with 11,000 in the 2017 pilot [@quaye2023; @teo2019]. Our estimate of 7,332 lies within both credible intervals, near the upper end of the later one, although recruitment differences and possible undercounting in custody limit the comparison.
 
-Our analysis adds a constraint faced by community services. The number of people who can be screened may be fixed before their infection status is known. In our first programme year, shifting tests towards people who had stopped injecting reduced the total number starting treatment while increasing the number of deaths averted over follow-up. A service measured only by treatment starts could therefore appear less successful when it reaches people at greater risk of dying.
+Chaillon and colleagues projected 148 incident infections (87–284) in 2019 [@chaillon2021]. Their model applied the survey estimate to people with an injecting history and assumed declining injecting. We assigned it to people currently injecting in the community and held entry constant, yielding about 529 annual acquisitions without treatment. Both are model estimates. An exploratory fit including people who had stopped in the community total and adding prison count targets predicted 43,720 community members against 11,000. This poor fit makes the size of the group eligible after cessation an important uncertainty for service planning.
 
-The history of prison treatment matters for interpreting the 2030 projections. Singapore expanded prison access before 2026 [@prison2021]. Starting in 2026 isolates the effect of five years of treatment in both settings. Starting in 2019 gives prison treatment a seven-year head start and changes the conclusion about whether it could reach the incidence benchmark alone. Both comparisons leave a gap in mortality under every capped strategy. Reconstructing annual starts, retreatment and treatment completion in prison would help determine how large that gap is today.
+Treatment was available in Singapore before either hypothetical start [@prison2021]. The simultaneous start generated 3,189 prison courses in 2026 under prison treatment alone. The 681 patients treated at one hospital in 2019 represent a different year, catchment and counting unit. Reconstructing annual starts, repeat courses and prior cures across providers would narrow uncertainty about the population still requiring treatment in 2026. Neither experiment estimates current national progress towards elimination.
 
-For community services, the practical question is how to maintain contact after release. In a Singapore trial among halfway house residents, direct referral increased specialist review from 40.6% to 63.2% [@hsiang2022]. In the Australian C-LINK trial, 16 of 22 participants assigned to care navigation started treatment within six months of release, compared with 8 of 24 receiving usual care [@clink2022]. These trials measured different steps in care. Tracking screening, RNA confirmation and treatment initiation separately by current and past injecting history would show where people lose access. A programme relying on repeat offers may repeatedly miss the same people.
+Several features could change the size or direction of the comparison. We used return to custody as a proxy for resuming injection, omitted transmission in custody and offered no community treatment before first imprisonment. We could not resolve the original prison HCV numerator or verify whether recorded late release dates reflected actual release. Mortality after cessation determines how long people accumulate in X. Using 0.43 per year as the liver cancer death hazard implies an isolated one-year probability of 35%, below the source value of 43% [@lim2018]. These uncertainties lie outside the reported intervals. The projections need reassessment with verified inputs before choosing a quota.
 
-Several uncertainties affect the size of the projected benefits. People held for drug consumption include people who have never injected. Re-arrest is an imperfect measure of injecting after release, and the model places cessation at release. People can resume injecting, stop between arrests or acquire HCV in prison. These pathways would weaken the separation between groups. The model also omits direct community treatment for people never imprisoned. Reaching them could prevent additional infections. The estimates apply to the modelled population and cannot establish national elimination.
+Referral also affects who reaches care. In a Singapore trial among halfway house residents, direct referral increased specialist review from 40.6% to 63.2% [@hsiang2022]. In the Australian C-LINK trial, 16 of 22 participants assigned to care navigation started treatment within six months of release, compared with 8 of 24 receiving usual care [@clink2022]. These studies measured different steps in care. The model allows repeated screening and replacement of missed treatment starts. It could overstate benefit if the same people repeatedly face barriers.
 
-The calibration favoured fewer people injecting in the community than the survey midpoint. Arrest statistics inform both entry and first arrests, and the age distribution of sharing contacts remains uncertain. We lack independent longitudinal measurements of incidence and disease stage after release. The narrow mortality intervals reflect variation in the calibrated parameters with fixed natural history. Applying a less favourable estimate of survival after cure removed the apparent certainty of reaching both targets even when everyone received screening. Costs also depend on drug prices and the resources required to find people years after release. We excluded outreach, navigation and savings from prevented liver disease. The spending estimates therefore describe a limited programme budget.
-
-The model compared three allocations at each capacity. It cannot identify the minimum number of tests required for elimination. It does identify two outcomes worth following together. Services can monitor new infections among people still injecting and deaths from longstanding infection among everyone with an injecting history. The need for hepatitis C care continues after injecting stops.
+A community service could invite everyone with an injecting history and offer a confidential, voluntary question about recent use. People who decline to answer should retain access and be counted separately. Recording attendance, RNA positivity, liver stage, time since release, prior courses, treatment starts and costs by recent, past and undisclosed injecting history would allow services to compare the proposed allocations with outreach based on advanced disease.
 
 # Supporting information
 
@@ -213,6 +203,6 @@ The model compared three allocations at each capacity. It cannot identify the mi
 
 **Authorship and disclosures.** The author list, contributions, funding, competing interests and acknowledgements await confirmation.
 
-**Use of artificial intelligence.** OpenAI Codex assisted with source searches, manuscript drafting, mathematical exposition and document preparation. The project records also describe use of Claude in earlier preparation. The authors have yet to complete their review of the text, citations and analysis.
+**Use of artificial intelligence.** OpenAI Codex assisted with literature searches, drafting, mathematical exposition, paired comparisons, predictive checks and document preparation. The project records also describe use of Claude in earlier preparation. The authors have yet to complete their review of the text, citations and analysis.
 
 # References

@@ -1,22 +1,34 @@
-# Hepatitis C elimination among people who have injected drugs in Singapore
+# Hepatitis C screening after prison release in Singapore
 
-The manuscript asks how screening after release affects new infections and deaths from earlier infection when the number of appointments is fixed. The main comparison starts treatment in 2026. The earlier prison start in 2019 is a sensitivity analysis. These are projections for the modelled population.
+The paper compares two uses of the same annual appointment ceiling. The two prison treatment starts are hypothetical histories. Both support comparisons in 2030. Only the simultaneous start in 2026 has cumulative event draws through 2050.
 
-| Document | Read | Review with comments | Edit source |
+| Document | Read | Word with author queries | Source |
 |---|---|---|---|
-| Research article | [PDF](Manuscript.pdf) | [Word](Manuscript.docx) | [Markdown](Manuscript.md) |
+| Article | [PDF](Manuscript.pdf) | [Word](Manuscript.docx) | [Markdown](Manuscript.md) |
 | S1 Supplementary Information | [PDF](Supplementary%20Information.pdf) | [Word](Supplementary%20Information.docx) | [Markdown](Supplementary%20Information.md) |
 
-## What to review
+Read the [point-by-point response](Response.md) alongside the [original referee report](rebuttal.md). The final section of the response is the source for the [current reporting checklist](../S1_Checklist.docx). The report is a supplied review document. It is not a source of individual records.
 
-The Word comments identify missing source details and author decisions. Priorities include the prison data permissions, historical treatment coverage, exact contact matrix, age definition for antibody targets, advanced-stage treatment assumptions and unit prices. The source for the Singapore burden describes a majority with an injecting history. A precise national percentage requires further evidence.
+## Revision record
 
-The documents are drafts. Author review of the evidence, declarations, ethics, public repository identifier and submission requirements remains open. The older checklist and supporting records under `docs/paper/` relate to a previous version.
+- **November 2026**. The archived policy scenarios use the 13-parameter posterior, fixed log-scale priors and a ten-year stability comparison. The community target was D plus F. They assume near-universal initiation in prison without competing risks, and entry-based prison testing. They measure acute acquisitions. The 2019 history stops in 2030.
+- **15 December 2026, reviewed draft at 283dc6c**. The first pair of documents used the simultaneous start as the primary comparison. Older model descriptions in the parent contract, structured prompt, equations and limitations notes describe different assumptions. For the estimates in these documents, use S1–S5 and the archived configuration. The historical scripts in `scripts/paper/` and records in `docs/paper/` concern a previous paper.
+- **15 December 2026, calibration change at 4336a3f**. The working target file now counts D plus F plus X and adds screened prison counts. The separate deterministic fit in `output/calibration/r_20261215_prisonpwid/` informs S3.5 only. Do not combine a posterior fitted to these targets with the legacy scenario summaries. The archived target file for the policy results is `output/calibration/r_20261103_agepop/targets.json`.
+- **15 December 2026, referee revision**. The change from five to fifteen capped acquisition passes under earlier treatment motivated a side-by-side presentation of histories. The new analyses use stored draws, including paired contrasts, an illustrative budget rule and observation replicates. The response details unresolved measurement issues, refits and author declarations. We have no verified historical treatment reconstruction, chronic-incidence series or replacement scenario fits.
 
-## Rebuild
+## Rebuild and checks
 
-From the repository root, run `python3 docs/result/build.py` with Python 3.9 or later, Pandoc with citeproc, XeLaTeX and a full TeX distribution. The command reads saved aggregate CSV files and figures. It does not require the individual prison records or run calibration or policy projections.
+Run these commands from the repository root with Python 3.9+, base R, Pandoc with citeproc, XeLaTeX and a full TeX distribution.
 
-Edit prose in the two Markdown sources. The build replaces table blocks between matching HTML comments and regenerates the two Word documents, the two PDFs and [provenance.json](provenance.json). Keep a separate copy of any Word revisions or comment replies before rebuilding. The Word table of contents can be refreshed in Word. The PDF contents include page numbers.
+```sh
+python3 -B docs/result/review.py
+python3 -B docs/result/build.py
+python3 -B docs/result/build.py --checklist
+```
 
-The provenance record lists source hashes, numeric and cited lines, reference keys, section-level evidence and author queries. It records the inputs to the draft. Changes to model outputs require a fresh review of the narrative numbers, static tables, equations, interpretations and figures. The project bibliography and citation style are in the parent directory. The older command in `scripts/build_paper.py` recreates the superseded documents.
+The first command verifies aggregate inputs and prints paired results. The second refreshes generated Markdown tables, the predictive plot, Word files, PDFs and provenance. The third overwrites the Word checklist from the response. Preserve Word-only replies separately. Edit text in the Markdown sources, outside marked generated tables. Dated claims and other narrative numbers still need author review after any input change.
+
+- `review.py` reads saved results only. It checks the age denominators and implied count discrepancy, missing one-way runs, conversion arithmetic and complete matched sets. It reproduces the article contrasts by seed and draw. The new predictive figure uses base R with seed 20261215.
+- `paired-outcomes.csv.gz` holds a compact copy of the 34,000 aggregate strategy rows used here, with only the keys and the 2030 and 2050 cumulative events and spending. It contains no patient data. The original local file is `output/scenarios_2026/scenario_cumulative_draws.csv`. The annual endpoint draws for each history are under their respective scenario directories. Replace the compact archive deliberately if changing analysis versions.
+- `calibration-check.png` is generated from the historical age-specific predictions. `provenance.json` records hashes of available files at document build time, numeric and cited lines, the observation check and Word queries. It does not reconstruct historical runtime versions. The latest release dates and censoring indicators cannot be verified from the aggregate archive alone.
+- No model refit or policy simulation is part of the document commands. The reviewed source and the active branch differ. Verify the underlying observation definitions, mortality conversions, regimen assumptions and cohort authorisation before using these results to make clinical or programme decisions.
