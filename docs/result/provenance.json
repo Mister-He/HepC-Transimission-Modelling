@@ -37,8 +37,8 @@
     "output/tornado/ranges.csv": "98d40b66c8610edd407a70659d99bf85804f255933f244e816344601dceb6ce0",
     "docs/references.bib": "7cd85ee7ea62253ae96283de9bf11685cd781e40ead878cf0adcfd9d9ca6dcae",
     "docs/plos.csl": "9e4e46b754097ccc48377aeeeccf28e1d58c3fac169a46cbc7ef8a5fad97c35f",
-    "docs/result/build.py": "01ea57879991359820b1c61aacf0b65a1910f1a005347fbb07a8b978b066a20f",
-    "docs/result/Response.md": "08020a720f801354412cf785220b7bc04fbf418d952f58fa5711d55e06c673ba",
+    "docs/result/build.py": "d621d80bca0119f8f14bf94d7007bf13bf9d9833b0e490d4034840cd4d50bdee",
+    "docs/result/Response.md": "72d8f0570232214549a074449123f84d7c81d9e9fb4824dc9ad0fb9afff07823",
     "scripts/model/setup.R": "2494af968c3789bb3c8a6b6d8c70e3eeecdf24a4103913e69c67b7885a9ce65e",
     "scripts/model/sim.cpp": "15f0d5e2ee612aa2c4be35e408fb4899b680aedc34930c1bca08b190066c0cd0",
     "scripts/model/genotype.R": "ed85047ffa8af1270598da078336ce5d51db45f38465015d0b4098594727fd31",
@@ -77,12 +77,14 @@
     "output/calibration/r_20261215_prisonpwid/predictions.csv": "baaa137639a0a8ca5e15c82bc4a44eb206fd559276cacd09f0cc12f1aeba4df8",
     "output/calibration/r_20261215_prisonpwid/solutions.csv": "1bc7ed0fe90cdf0ca5daf0be291f4a8bd45593b6d909f631b7828895841faee8",
     "output/calibration/r_20261215_prisonpwid/targets.json": "eabffb547dca13c650972b6c01f2b10aef0a971fb5498fa25de6326408a6ac0a",
-    "docs/result/Manuscript.md": "fa45d4d3c41354771121d9341246c35697f7b1682a5d6c449667d2487a44df5c",
-    "output/scenarios_2026/paper_fig1_schematic.png": "833ec7ab103844915635b6059ba4cb3ee0195c797e83bab03dde8929518b0b15",
+    "Model schematic.pptx": "f4aae2cd2ba546e081894aafba8c80722f9b3d06eb141fa41ddfcc358e8e4fae",
+    "docs/result/model.tex": "90e0c84cb8392b0b8c928afc27869dc40afef7c54e725a1f81e4e95b23736f66",
+    "docs/result/Manuscript.md": "0e5d42ca29ffd41a5a259c0b4e3aba7871454b27c4617416e5c0b1527c333c66",
+    "docs/result/model.png": "cfeefb38c14ca312d356038a500327ef7515c55a47465063e2abd42e58886bc5",
     "output/scenarios_2026/paper_fig3_allocation.png": "04062ae1fc0112f81bcccccac961458ed4fac211ce509d9cf0d0b33c8f5a4945",
     "docs/result/calibration-check.png": "01d76ac581b038da9029bd9af1eee1edfe50a5f85f04b6c1046724d13db0f93e",
     "output/scenarios_2026/long_horizon_trajectories.png": "e50d289634c6e81613c772b8fcbd0a7a15d044c434b54e9554007b26396feb97",
-    "docs/result/Supplementary Information.md": "cf00dc14dc29e397e3e80b2c69d2a27a5ea9e930bc2d4aa64c3e200d3e07dfe0",
+    "docs/result/Supplementary Information.md": "ab71f296ac45227e31f83faa96e676aaa66ac3386d842c66aeb1c398d44ec82c",
     "output/calibration/mcmc_reference/mcmc_traceplots.png": "02b3ba818b99272b3f66ed183a53bb1f63fb33c203021e1193f46efe6b128db7",
     "output/scenarios_2026_jcov/jcov_heatmap.png": "e2e5dcc5f3d72d2ada9b5181c1b0c277bffad5e1a390577abcefe5cc48abdc43"
   },
@@ -156,88 +158,105 @@
         "park2025"
       ]
     },
-    "M0062": {
-      "section": "Population and model",
-      "line": 62,
-      "sha256": "845e333fb201aad8444ee20bee506398d6e073ab5ab9cb4bd503b58392abae5f",
+    "M0060": {
+      "section": "Materials and methods",
+      "line": 60,
+      "sha256": "23ce68716bdb25601c5a1a50de72773b30294de8d40ddfb9de2c6e10d4f67672",
       "references": []
     },
-    "M0066": {
-      "section": "Population and model",
-      "line": 66,
-      "sha256": "7504de127b06815ca07ac7166c05dba77b697d5d216127498ca898f16f68ed3f",
+    "M0064": {
+      "section": "Data sources",
+      "line": 64,
+      "sha256": "c158c826c4a299bdd1b3f34de7824145754775b919eed89ce1273737ffcd6bbc",
       "references": []
+    },
+    "M0068": {
+      "section": "Incarceration, HCV transmission and liver disease",
+      "line": 68,
+      "sha256": "28cf5878b5a436a604d55b563c9440fa043b3f93f98c087bd46e5962527fe454",
+      "references": [
+        "park2025"
+      ]
     },
     "M0070": {
-      "section": "Transmission and liver disease",
+      "section": "Incarceration, HCV transmission and liver disease",
       "line": 70,
-      "sha256": "0a0c97a3cd0332e498ec3659019ef833544942fc86c171d9c31d93bed5b930d4",
-      "references": []
+      "sha256": "c35399008b28ca9d137ec2fce01dd66ef71997de74454af33fd6ff63933aa1c7",
+      "references": [
+        "micallef2006",
+        "fasano2024"
+      ]
     },
-    "M0073": {
-      "section": "Transmission and liver disease",
-      "line": 73,
-      "sha256": "953e820137aa5bd2ecd64097cbfad1226c9d62cd50e7793e628ddc341865b65a",
+    "M0072": {
+      "section": "Incarceration, HCV transmission and liver disease",
+      "line": 72,
+      "sha256": "216c56a7d110496a7d9d18783d7be7792fd539427c42591d8f0329bbc654d2f4",
       "references": []
     },
     "M0076": {
-      "section": "Transmission and liver disease",
+      "section": "Incarceration, HCV transmission and liver disease",
       "line": 76,
-      "sha256": "4fa9284a01814b8c897f803db41844b4ffe9cfa03a21373e3988650ff04f81de",
+      "sha256": "49184b1bfa9022201f6b4e4ed636b48757f0cbb152e8b9402109ae019a2cd2cd",
+      "references": []
+    },
+    "M0081": {
+      "section": "Incarceration, HCV transmission and liver disease",
+      "line": 81,
+      "sha256": "953e820137aa5bd2ecd64097cbfad1226c9d62cd50e7793e628ddc341865b65a",
+      "references": []
+    },
+    "M0084": {
+      "section": "Incarceration, HCV transmission and liver disease",
+      "line": 84,
+      "sha256": "ae787c842acbabc5cf4b9e70315bccd64ff8c3ec4e131b05ab012ff6f8c639ea",
       "references": [
         "smith2018",
         "boelen2014"
       ]
     },
-    "M0078": {
-      "section": "Transmission and liver disease",
-      "line": 78,
-      "sha256": "29c03af5f15f8fe623f9a867258a9bf408ff282019096feb61242916d0e1a934",
+    "M0086": {
+      "section": "Incarceration, HCV transmission and liver disease",
+      "line": 86,
+      "sha256": "a1671fffa6e1760d51d57a0fc5e139b2758ee2e78ef7febd292c971064ab6e1b",
       "references": [
         "pageaux2022",
         "dang2020",
         "lim2018"
       ]
     },
-    "M0082": {
-      "section": "Prison records and calibration",
-      "line": 82,
-      "sha256": "e16224f54bc5e38d11081109060da8c3c8448cffc31434a1bc1d4f60f196caeb",
-      "references": []
-    },
-    "M0084": {
-      "section": "Prison records and calibration",
-      "line": 84,
-      "sha256": "d0b9cd5f515644d6f56d77b024f6e2d6c541cf73a68ac3e6fe0c8d5ca9c2164d",
+    "M0090": {
+      "section": "Calibration",
+      "line": 90,
+      "sha256": "dd4ad708b14f8c0617637af05f58be54f65f1f377b12b6f9be1b1d515362e68e",
       "references": [
         "singstat_drug",
         "singstat_m891521",
         "teo2019"
       ]
     },
-    "M0088": {
+    "M0094": {
       "section": "Programme comparisons",
-      "line": 88,
-      "sha256": "3780676a1da3389a1e54b588eee0f0dd4572b4efdb065bc31f60d6a98fa66946",
+      "line": 94,
+      "sha256": "d9b053c7ea8f1796476c0cadd5fe67f1013d97f0364b6c4457dddde9665e0939",
       "references": []
     },
-    "M0090": {
+    "M0096": {
       "section": "Programme comparisons",
-      "line": 90,
+      "line": 96,
       "sha256": "e003ff68f0bb9b45e2a74b474d3ff893d58c84d140e9e70ebc97d8f1c7ec7de1",
       "references": [
         "moh2025ett"
       ]
     },
-    "M0092": {
+    "M0098": {
       "section": "Programme comparisons",
-      "line": 92,
+      "line": 98,
       "sha256": "746ae18eb0ec9876f5d95fce4d8383219fb47160e4b55545139ed6de850230a0",
       "references": []
     },
-    "M0096": {
+    "M0102": {
       "section": "Outcomes and uncertainty",
-      "line": 96,
+      "line": 102,
       "sha256": "2e60d7c587d212e6f5ebfc3af4a75ec1e3ecb7279423eefd19f92e4a596c44eb",
       "references": [
         "who2021interim",
@@ -245,15 +264,15 @@
         "whoindicator"
       ]
     },
-    "M0098": {
+    "M0104": {
       "section": "Outcomes and uncertainty",
-      "line": 98,
+      "line": 104,
       "sha256": "f0dde53e1e59e11abcb96573f3258bb4440e163cf8768ba2937156397ded2f55",
       "references": []
     },
-    "M0100": {
+    "M0106": {
       "section": "Outcomes and uncertainty",
-      "line": 100,
+      "line": 106,
       "sha256": "4fe6d6277ad10d27e6b75b61e3a433bb059b0a9a58e53d069bbb79b745572cb6",
       "references": [
         "wong2019",
@@ -261,207 +280,207 @@
         "parkway_rna"
       ]
     },
-    "M0106": {
+    "M0112": {
       "section": "Moving 4,000 appointments each year",
-      "line": 106,
+      "line": 112,
       "sha256": "2694622df3b9fc977ab44607844d2d48c745f77912a8ea5eeca801df2f4a4ffb",
-      "references": []
-    },
-    "M0108": {
-      "section": "Moving 4,000 appointments each year",
-      "line": 108,
-      "sha256": "698faca74803bc67952ac102ed5c84a3dc4d94b4fd8ab42bbab881f66cd75a52",
       "references": []
     },
     "M0114": {
       "section": "Moving 4,000 appointments each year",
       "line": 114,
+      "sha256": "698faca74803bc67952ac102ed5c84a3dc4d94b4fd8ab42bbab881f66cd75a52",
+      "references": []
+    },
+    "M0120": {
+      "section": "Moving 4,000 appointments each year",
+      "line": 120,
       "sha256": "5b462619e3ef640310cb57410a2856749a7c19bb3eee2664be4e35069bd864e3",
-      "references": []
-    },
-    "M0115": {
-      "section": "Moving 4,000 appointments each year",
-      "line": 115,
-      "sha256": "c28e372f89f160dfa5e2bd38ea5fbe8c582c33951b870eb2c9b4052f34529c49",
-      "references": []
-    },
-    "M0116": {
-      "section": "Moving 4,000 appointments each year",
-      "line": 116,
-      "sha256": "ba8cf83b1216121f0af1682967e80eb8e50c5198a875a8169f9d71be4cf8ad3a",
-      "references": []
-    },
-    "M0117": {
-      "section": "Moving 4,000 appointments each year",
-      "line": 117,
-      "sha256": "8c1ac561fed602c4e2d09cc949ac716e2ada639287c56efce032aac403ed200a",
       "references": []
     },
     "M0121": {
       "section": "Moving 4,000 appointments each year",
       "line": 121,
-      "sha256": "603ea34a33f75b7952e2a51569229ba2dcc0e3510d0a7cdd65b60863c6a96674",
+      "sha256": "c28e372f89f160dfa5e2bd38ea5fbe8c582c33951b870eb2c9b4052f34529c49",
       "references": []
     },
-    "M0125": {
-      "section": "Why the prison treatment history matters",
-      "line": 125,
-      "sha256": "c9a36d29a8255bd15df6e3419e103619243ec43cc2b0244261d510647200c12b",
+    "M0122": {
+      "section": "Moving 4,000 appointments each year",
+      "line": 122,
+      "sha256": "ba8cf83b1216121f0af1682967e80eb8e50c5198a875a8169f9d71be4cf8ad3a",
+      "references": []
+    },
+    "M0123": {
+      "section": "Moving 4,000 appointments each year",
+      "line": 123,
+      "sha256": "8c1ac561fed602c4e2d09cc949ac716e2ada639287c56efce032aac403ed200a",
       "references": []
     },
     "M0127": {
-      "section": "Why the prison treatment history matters",
+      "section": "Moving 4,000 appointments each year",
       "line": 127,
-      "sha256": "cf587f3c04c434f091ecddedeea24e7f25729c1af72bb18ee69b42b4e7eaad70",
+      "sha256": "603ea34a33f75b7952e2a51569229ba2dcc0e3510d0a7cdd65b60863c6a96674",
+      "references": []
+    },
+    "M0131": {
+      "section": "Why the prison treatment history matters",
+      "line": 131,
+      "sha256": "c9a36d29a8255bd15df6e3419e103619243ec43cc2b0244261d510647200c12b",
       "references": []
     },
     "M0133": {
       "section": "Why the prison treatment history matters",
       "line": 133,
+      "sha256": "cf587f3c04c434f091ecddedeea24e7f25729c1af72bb18ee69b42b4e7eaad70",
+      "references": []
+    },
+    "M0139": {
+      "section": "Why the prison treatment history matters",
+      "line": 139,
       "sha256": "f57a40f0658ae539d52c11c75a9629afc4326172e86cb03271d07597c36f2241",
-      "references": []
-    },
-    "M0134": {
-      "section": "Why the prison treatment history matters",
-      "line": 134,
-      "sha256": "8df288ef2ab7207dead1d7e924fde8388da2b41853868801ee4c6df6f84d037f",
-      "references": []
-    },
-    "M0135": {
-      "section": "Why the prison treatment history matters",
-      "line": 135,
-      "sha256": "214d501d519ce1ea0cb9e313a19af5aba4b32adb04cffb58a9cd6f3b39a9fd0b",
-      "references": []
-    },
-    "M0136": {
-      "section": "Why the prison treatment history matters",
-      "line": 136,
-      "sha256": "97d67bb6b32616686624c294ffebeaa2ab16155a63f27fd73a09cfceb371935c",
       "references": []
     },
     "M0140": {
       "section": "Why the prison treatment history matters",
       "line": 140,
-      "sha256": "8468aeafec31f353db1072ed71122b9a10e7691c957272c121d1c71aad2d6a84",
+      "sha256": "8df288ef2ab7207dead1d7e924fde8388da2b41853868801ee4c6df6f84d037f",
+      "references": []
+    },
+    "M0141": {
+      "section": "Why the prison treatment history matters",
+      "line": 141,
+      "sha256": "214d501d519ce1ea0cb9e313a19af5aba4b32adb04cffb58a9cd6f3b39a9fd0b",
       "references": []
     },
     "M0142": {
       "section": "Why the prison treatment history matters",
       "line": 142,
-      "sha256": "4d66cde404e626748d72ac9dce175b9df95a7ed4d1fa93d1c056d34c6224da2d",
+      "sha256": "97d67bb6b32616686624c294ffebeaa2ab16155a63f27fd73a09cfceb371935c",
       "references": []
     },
     "M0146": {
-      "section": "Who could be reached after release?",
+      "section": "Why the prison treatment history matters",
       "line": 146,
-      "sha256": "17e4a1c09a0d9cd9d8f5406504093bd2b4a3480d7546ae3b77c03625fa433905",
+      "sha256": "8468aeafec31f353db1072ed71122b9a10e7691c957272c121d1c71aad2d6a84",
       "references": []
     },
     "M0148": {
-      "section": "Who could be reached after release?",
+      "section": "Why the prison treatment history matters",
       "line": 148,
-      "sha256": "1a7d27fe4147e3ef4bf4a707e3be7843b0b3377eb3a26820b5682e6e2da46617",
+      "sha256": "4d66cde404e626748d72ac9dce175b9df95a7ed4d1fa93d1c056d34c6224da2d",
       "references": []
     },
-    "M0150": {
+    "M0152": {
       "section": "Who could be reached after release?",
-      "line": 150,
-      "sha256": "a80f95fea304aa712ec83676f48c142c577d1d2698b45f500704a366ea9f9c13",
+      "line": 152,
+      "sha256": "17e4a1c09a0d9cd9d8f5406504093bd2b4a3480d7546ae3b77c03625fa433905",
       "references": []
     },
     "M0154": {
       "section": "Who could be reached after release?",
       "line": 154,
-      "sha256": "efd8c1c3f1682065759ffc7a30b7ebdbde2cfd26c33fb13c7f00326ab2218fd8",
+      "sha256": "1a7d27fe4147e3ef4bf4a707e3be7843b0b3377eb3a26820b5682e6e2da46617",
       "references": []
     },
-    "M0158": {
-      "section": "Population size and fit",
-      "line": 158,
-      "sha256": "944d6e02e87c29fa0d29817dad39d528e865800ef5c26be3ecf69944c4eee680",
+    "M0156": {
+      "section": "Who could be reached after release?",
+      "line": 156,
+      "sha256": "a80f95fea304aa712ec83676f48c142c577d1d2698b45f500704a366ea9f9c13",
       "references": []
     },
     "M0160": {
-      "section": "Population size and fit",
+      "section": "Who could be reached after release?",
       "line": 160,
-      "sha256": "dd790ec2d42e787982efc37a83e5ae2f188e11cc002304a2644568ecd0aa6cec",
+      "sha256": "efd8c1c3f1682065759ffc7a30b7ebdbde2cfd26c33fb13c7f00326ab2218fd8",
       "references": []
     },
     "M0164": {
       "section": "Population size and fit",
       "line": 164,
+      "sha256": "944d6e02e87c29fa0d29817dad39d528e865800ef5c26be3ecf69944c4eee680",
+      "references": []
+    },
+    "M0166": {
+      "section": "Population size and fit",
+      "line": 166,
+      "sha256": "dd790ec2d42e787982efc37a83e5ae2f188e11cc002304a2644568ecd0aa6cec",
+      "references": []
+    },
+    "M0170": {
+      "section": "Population size and fit",
+      "line": 170,
       "sha256": "c473380d5d9362cdf36409103229f3243bd11f83e4c77c2fdb02e5a7484a8038",
-      "references": []
-    },
-    "M0168": {
-      "section": "Longer follow-up and programme budgets",
-      "line": 168,
-      "sha256": "4fd8d73632a7a25fa5c80bf70024fd4399e87baa64c53650f9335e159ec9714d",
-      "references": []
-    },
-    "M0172": {
-      "section": "Longer follow-up and programme budgets",
-      "line": 172,
-      "sha256": "767148bd5f8b4f5d299519539cab3c66598933ab4cf0b8ef5bc8ac0d56c78390",
       "references": []
     },
     "M0174": {
       "section": "Longer follow-up and programme budgets",
       "line": 174,
-      "sha256": "5f7d2037835b4dfc458343d95ebd5a3c01a616f59b56928778a22f16dea0a3ac",
+      "sha256": "4fd8d73632a7a25fa5c80bf70024fd4399e87baa64c53650f9335e159ec9714d",
       "references": []
     },
     "M0178": {
-      "section": "Discussion",
+      "section": "Longer follow-up and programme budgets",
       "line": 178,
+      "sha256": "767148bd5f8b4f5d299519539cab3c66598933ab4cf0b8ef5bc8ac0d56c78390",
+      "references": []
+    },
+    "M0180": {
+      "section": "Longer follow-up and programme budgets",
+      "line": 180,
+      "sha256": "5f7d2037835b4dfc458343d95ebd5a3c01a616f59b56928778a22f16dea0a3ac",
+      "references": []
+    },
+    "M0184": {
+      "section": "Discussion",
+      "line": 184,
       "sha256": "97704b024912e1ec20dba0b1f26cec29718b1822d9b0583a63e0f88472823e51",
       "references": []
     },
-    "M0182": {
+    "M0188": {
       "section": "Discussion",
-      "line": 182,
+      "line": 188,
       "sha256": "c68783722f597cb65262a76f23a2b9bb245cd0d9899b870968361a632ab8a8f4",
       "references": [
         "quaye2023",
         "teo2019"
       ]
     },
-    "M0184": {
+    "M0190": {
       "section": "Discussion",
-      "line": 184,
+      "line": 190,
       "sha256": "d712fbe447cc42e19661e1924c1c64a0bfc1d2772e7d3cd0eb6cd09c5ec95f9e",
       "references": [
         "chaillon2021"
       ]
     },
-    "M0186": {
+    "M0192": {
       "section": "Discussion",
-      "line": 186,
+      "line": 192,
       "sha256": "958a1023fae4d6f27f0f1257a55b357859c641c65e669223d46fe15868ac7a2f",
       "references": [
         "prison2021"
       ]
     },
-    "M0188": {
+    "M0194": {
       "section": "Discussion",
-      "line": 188,
+      "line": 194,
       "sha256": "921aa0c286466b3ef4dc6582a760488cdfb3b74310378bf5aa15599b527921f7",
       "references": [
         "lim2018"
       ]
     },
-    "M0190": {
+    "M0196": {
       "section": "Discussion",
-      "line": 190,
+      "line": 196,
       "sha256": "8f1dfae3bf677fcb1732acfae6e2c64307d7a7b1a1485b9abffebb9281f92cc2",
       "references": [
         "hsiang2022",
         "clink2022"
       ]
     },
-    "M0196": {
+    "M0202": {
       "section": "Supporting information",
-      "line": 196,
+      "line": 202,
       "sha256": "891bc08c24809ed117ddc228b3d311a3b2698cee6e54970d0fcc75b283cdd00a",
       "references": []
     },
@@ -690,7 +709,7 @@
     "S0083": {
       "section": "S2.1. State variables and contact process",
       "line": 83,
-      "sha256": "6f73dd0bfc2439dccd5382f3557a91d853518d7d645081a03eb8b9da7fb9b694",
+      "sha256": "4983f8325876310af1614965e295603a30d075baa594f153bdd612a2fae8da9a",
       "references": []
     },
     "S0088": {
@@ -1073,558 +1092,582 @@
     "S0241": {
       "section": "S2.4. Complete equations and population balance",
       "line": 241,
-      "sha256": "327299d56a05dd5385e68eff35e46e4fc6e77deb61f4e3d6bf7ddb6f6100135f",
+      "sha256": "13a15ce9128f9c2a77c421f5a455d6b34587c2d0cc57458caf80357691c87658",
       "references": []
     },
-    "S0247": {
+    "S0245": {
       "section": "S2.4. Complete equations and population balance",
-      "line": 247,
-      "sha256": "5608365d02be18bdf769efc190b8370c440f0a4eb82201f9b27d9f4bc6083e7a",
+      "line": 245,
+      "sha256": "d97de5b7e98e64fb3afabc211aab4856241aa321b5dcbef9202c930c90a6f714",
+      "references": []
+    },
+    "S0246": {
+      "section": "S2.4. Complete equations and population balance",
+      "line": 246,
+      "sha256": "26966c873eb91b88953c5a5f79d7159dfb432ad0cd0ef85c9645b405f3bc2feb",
       "references": []
     },
     "S0250": {
       "section": "S2.4. Complete equations and population balance",
       "line": 250,
-      "sha256": "7f0d00dac978f9282ce6db2960552c7eb6f7f7a5621e9a4f8ef6bd90b16e0a18",
+      "sha256": "e8311874ab592fc35a19461cc9aa7e93d566a4d84086f1a73422540b5e857add",
       "references": []
     },
-    "S0253": {
+    "S0252": {
       "section": "S2.4. Complete equations and population balance",
-      "line": 253,
-      "sha256": "be09e95abc172c5e5d2ca8d6163e1dcac4bd43b6a108c49f2b96bc5c86c1a83e",
+      "line": 252,
+      "sha256": "327299d56a05dd5385e68eff35e46e4fc6e77deb61f4e3d6bf7ddb6f6100135f",
       "references": []
     },
-    "S0255": {
+    "S0258": {
       "section": "S2.4. Complete equations and population balance",
-      "line": 255,
-      "sha256": "93c8886b6285821c1a12736ac68007506655d6524ac9ba426de61338f35130a6",
+      "line": 258,
+      "sha256": "5608365d02be18bdf769efc190b8370c440f0a4eb82201f9b27d9f4bc6083e7a",
       "references": []
     },
     "S0261": {
-      "section": "S3.1. Initial conditions and equilibrium",
+      "section": "S2.4. Complete equations and population balance",
       "line": 261,
+      "sha256": "7f0d00dac978f9282ce6db2960552c7eb6f7f7a5621e9a4f8ef6bd90b16e0a18",
+      "references": []
+    },
+    "S0264": {
+      "section": "S2.4. Complete equations and population balance",
+      "line": 264,
+      "sha256": "be09e95abc172c5e5d2ca8d6163e1dcac4bd43b6a108c49f2b96bc5c86c1a83e",
+      "references": []
+    },
+    "S0266": {
+      "section": "S2.4. Complete equations and population balance",
+      "line": 266,
+      "sha256": "93c8886b6285821c1a12736ac68007506655d6524ac9ba426de61338f35130a6",
+      "references": []
+    },
+    "S0272": {
+      "section": "S3.1. Initial conditions and equilibrium",
+      "line": 272,
       "sha256": "b843c7fe6fec9618d297f1995f7580a24bc8397a3a4cb903c86bde2af4dff0a8",
       "references": []
     },
-    "S0263": {
+    "S0274": {
       "section": "S3.1. Initial conditions and equilibrium",
-      "line": 263,
+      "line": 274,
       "sha256": "950fcb315e747a09f67aa1382c4e5fea24c397cb8f95e26b0ee4dbba71110a46",
       "references": []
     },
-    "S0267": {
+    "S0278": {
       "section": "S3.2. Observation model",
-      "line": 267,
+      "line": 278,
       "sha256": "7245b22b4572f6f30f630f027abb4c9a8643b39671a870fa6d7208d986975403",
       "references": []
     },
-    "S0270": {
+    "S0281": {
       "section": "S3.2. Observation model",
-      "line": 270,
+      "line": 281,
       "sha256": "487ba8a8b9dda0a39de2c5a1ace37f3c9340d53a15163c9a0863dd4fd7473f82",
       "references": []
     },
-    "S0271": {
+    "S0282": {
       "section": "S3.2. Observation model",
-      "line": 271,
+      "line": 282,
       "sha256": "0af8a77334da32b7d464a32a53cf3e22246a0742298876d8b6b0af6d358823b5",
       "references": []
     },
-    "S0275": {
+    "S0286": {
       "section": "S3.2. Observation model",
-      "line": 275,
+      "line": 286,
       "sha256": "27f2c31186d9003e93079cdb12c4a10641b8bcb2ebc017cf595c49147158c27c",
-      "references": []
-    },
-    "S0279": {
-      "section": "S3.2. Observation model",
-      "line": 279,
-      "sha256": "e192174f75d404d2ac0ca9acbe45e7397c31ed7f3bb97fd225d82cb10771015d",
-      "references": []
-    },
-    "S0284": {
-      "section": "S3.2. Observation model",
-      "line": 284,
-      "sha256": "f9feded74456dab4b0a5957de57442db3b59c01a033b363bbb7ef09c19025157",
-      "references": []
-    },
-    "S0288": {
-      "section": "S3.2. Observation model",
-      "line": 288,
-      "sha256": "d9bad3f72eb036010e6732a6e1de6a5bf865737b36751e20fed555ed30a9b3c8",
       "references": []
     },
     "S0290": {
       "section": "S3.2. Observation model",
       "line": 290,
-      "sha256": "ba239062c178898027725d5ec6e21890f2a11da2b814ea247f7da7c87125be89",
-      "references": []
-    },
-    "S0294": {
-      "section": "S3.2. Observation model",
-      "line": 294,
-      "sha256": "7e49c7e3c2a7d73fd587105259152dc77108e75271ec81601391ddf1022bcc52",
+      "sha256": "e192174f75d404d2ac0ca9acbe45e7397c31ed7f3bb97fd225d82cb10771015d",
       "references": []
     },
     "S0295": {
       "section": "S3.2. Observation model",
       "line": 295,
-      "sha256": "13bd9fed3d1cb23502996943343497063dee9faba293c08e708caa24713a28a5",
-      "references": []
-    },
-    "S0296": {
-      "section": "S3.2. Observation model",
-      "line": 296,
-      "sha256": "326b92f12d50191115d8b2f89ee36c932f2b209e30368937478ab992bf9a4439",
+      "sha256": "f9feded74456dab4b0a5957de57442db3b59c01a033b363bbb7ef09c19025157",
       "references": []
     },
     "S0299": {
       "section": "S3.2. Observation model",
       "line": 299,
-      "sha256": "bfd50a817ebe08f0ee3800284ea3292fcb99c8d4ec290993aeae45ba065e9003",
+      "sha256": "d9bad3f72eb036010e6732a6e1de6a5bf865737b36751e20fed555ed30a9b3c8",
       "references": []
     },
-    "S0303": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 303,
-      "sha256": "a5bb8171a5f0c80b8fdae10b835fa21fbe30dc4d503b4ad6f146fc5e68a5f849",
+    "S0301": {
+      "section": "S3.2. Observation model",
+      "line": 301,
+      "sha256": "ba239062c178898027725d5ec6e21890f2a11da2b814ea247f7da7c87125be89",
       "references": []
     },
     "S0305": {
-      "section": "S3.3. Numerical fitting and sampling",
+      "section": "S3.2. Observation model",
       "line": 305,
-      "sha256": "32c080fa45711339fb596540bec8d2126dd3ed8dae45c5a8c28b4031ad504635",
+      "sha256": "7e49c7e3c2a7d73fd587105259152dc77108e75271ec81601391ddf1022bcc52",
       "references": []
     },
-    "S0308": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 308,
-      "sha256": "26a02924f7b21eacd06e4b193804a72ee0ca23220a9d7bac98be77c8cab56cb6",
+    "S0306": {
+      "section": "S3.2. Observation model",
+      "line": 306,
+      "sha256": "13bd9fed3d1cb23502996943343497063dee9faba293c08e708caa24713a28a5",
       "references": []
     },
-    "S0309": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 309,
-      "sha256": "0fe0c655254a175b23f0bf0169b97e98b2a043c77a125d5bb0e61344cd68c72a",
+    "S0307": {
+      "section": "S3.2. Observation model",
+      "line": 307,
+      "sha256": "326b92f12d50191115d8b2f89ee36c932f2b209e30368937478ab992bf9a4439",
       "references": []
     },
     "S0310": {
-      "section": "S3.3. Numerical fitting and sampling",
+      "section": "S3.2. Observation model",
       "line": 310,
-      "sha256": "9829476c9607a5a47ab8576377b15616d9a8145fe1388b8c19e485c948920cdf",
+      "sha256": "bfd50a817ebe08f0ee3800284ea3292fcb99c8d4ec290993aeae45ba065e9003",
       "references": []
     },
-    "S0313": {
+    "S0314": {
       "section": "S3.3. Numerical fitting and sampling",
-      "line": 313,
-      "sha256": "c6e95f5b8ca3811ff2c4d5c2977148f0fa62682eec5faca1317b4e3d41850750",
-      "references": [
-        "haario2001"
-      ]
+      "line": 314,
+      "sha256": "a5bb8171a5f0c80b8fdae10b835fa21fbe30dc4d503b4ad6f146fc5e68a5f849",
+      "references": []
+    },
+    "S0316": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 316,
+      "sha256": "32c080fa45711339fb596540bec8d2126dd3ed8dae45c5a8c28b4031ad504635",
+      "references": []
     },
     "S0319": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 319,
-      "sha256": "6596cf718be9c6e59c3e736d7693732105b98ed76de4215eeebc4b76208d24e5",
+      "sha256": "26a02924f7b21eacd06e4b193804a72ee0ca23220a9d7bac98be77c8cab56cb6",
+      "references": []
+    },
+    "S0320": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 320,
+      "sha256": "0fe0c655254a175b23f0bf0169b97e98b2a043c77a125d5bb0e61344cd68c72a",
       "references": []
     },
     "S0321": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 321,
-      "sha256": "d1b88963fd04a1cdc0be277abc5bd0e4fa239fd3c2db475c3ee8f49836e9469b",
-      "references": []
-    },
-    "S0322": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 322,
-      "sha256": "dce39d7250bef607bb32538df93fe74768e10001198b17ddad022bdebdcac6fb",
-      "references": []
-    },
-    "S0323": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 323,
-      "sha256": "1c9d97d34409285186cdbc07073b7057a63c0ed2031ecea6781d908bf76dba3d",
+      "sha256": "9829476c9607a5a47ab8576377b15616d9a8145fe1388b8c19e485c948920cdf",
       "references": []
     },
     "S0324": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 324,
-      "sha256": "efc11ef3a1338683993e65396be9b53cc64fcdad28c1d47a84bd8d5b13ea65e4",
-      "references": []
-    },
-    "S0325": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 325,
-      "sha256": "08af887f748f7e41fc1f9048f16d16d70be4ec232fee5446afdfc5f1fd762306",
-      "references": []
-    },
-    "S0326": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 326,
-      "sha256": "6e68d355ad4ffe41cffd89e088c64b7392037a87024efde3847b2439c3940d54",
-      "references": []
-    },
-    "S0327": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 327,
-      "sha256": "0a180c09ec90ce8e97a72c381d7ab1293b96a59a8391851c9a3e24b2baeefaa8",
-      "references": []
-    },
-    "S0328": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 328,
-      "sha256": "077b4e0d2098b21bb3f0a3c52227bee3cbac7f22a9573c1cf24ece3097236dba",
-      "references": []
-    },
-    "S0329": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 329,
-      "sha256": "6abc7783e7dedb8b67c9a192e7c8f7ed0629745b6bdd7cc4a3efce88c2f0c645",
-      "references": []
+      "sha256": "c6e95f5b8ca3811ff2c4d5c2977148f0fa62682eec5faca1317b4e3d41850750",
+      "references": [
+        "haario2001"
+      ]
     },
     "S0330": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 330,
-      "sha256": "4bfdfdcf5e6ef43c6b374e52786d16e1543fa6fc3802bde335bc74fabe4867f4",
-      "references": []
-    },
-    "S0331": {
-      "section": "S3.3. Numerical fitting and sampling",
-      "line": 331,
-      "sha256": "ab089b0b2ccb74f04111eca54b49a56cbda5e76681fcc05078b9d5a249927996",
+      "sha256": "6596cf718be9c6e59c3e736d7693732105b98ed76de4215eeebc4b76208d24e5",
       "references": []
     },
     "S0332": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 332,
-      "sha256": "d0591d446550a07f180198c9508eb8bcd39689dcef5138810508bfaa5cdea70c",
+      "sha256": "d1b88963fd04a1cdc0be277abc5bd0e4fa239fd3c2db475c3ee8f49836e9469b",
       "references": []
     },
     "S0333": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 333,
-      "sha256": "8d3ed5f905d5a4bc4de5bd03e1c1e0468cfddb115b98dbdfd15783196315f103",
+      "sha256": "dce39d7250bef607bb32538df93fe74768e10001198b17ddad022bdebdcac6fb",
+      "references": []
+    },
+    "S0334": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 334,
+      "sha256": "1c9d97d34409285186cdbc07073b7057a63c0ed2031ecea6781d908bf76dba3d",
+      "references": []
+    },
+    "S0335": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 335,
+      "sha256": "efc11ef3a1338683993e65396be9b53cc64fcdad28c1d47a84bd8d5b13ea65e4",
+      "references": []
+    },
+    "S0336": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 336,
+      "sha256": "08af887f748f7e41fc1f9048f16d16d70be4ec232fee5446afdfc5f1fd762306",
       "references": []
     },
     "S0337": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 337,
-      "sha256": "36a8c598766600276b8589f42c160f53f3508d6d267b92427ef173f59b7d68db",
-      "references": [
-        "vehtari2021"
-      ]
+      "sha256": "6e68d355ad4ffe41cffd89e088c64b7392037a87024efde3847b2439c3940d54",
+      "references": []
+    },
+    "S0338": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 338,
+      "sha256": "0a180c09ec90ce8e97a72c381d7ab1293b96a59a8391851c9a3e24b2baeefaa8",
+      "references": []
+    },
+    "S0339": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 339,
+      "sha256": "077b4e0d2098b21bb3f0a3c52227bee3cbac7f22a9573c1cf24ece3097236dba",
+      "references": []
+    },
+    "S0340": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 340,
+      "sha256": "6abc7783e7dedb8b67c9a192e7c8f7ed0629745b6bdd7cc4a3efce88c2f0c645",
+      "references": []
     },
     "S0341": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 341,
-      "sha256": "2b9ed77fbb24fe5cb1038fc6a211256c997b5e7d272c0d54d8c6d61b03a2c033",
+      "sha256": "4bfdfdcf5e6ef43c6b374e52786d16e1543fa6fc3802bde335bc74fabe4867f4",
+      "references": []
+    },
+    "S0342": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 342,
+      "sha256": "ab089b0b2ccb74f04111eca54b49a56cbda5e76681fcc05078b9d5a249927996",
       "references": []
     },
     "S0343": {
       "section": "S3.3. Numerical fitting and sampling",
       "line": 343,
+      "sha256": "d0591d446550a07f180198c9508eb8bcd39689dcef5138810508bfaa5cdea70c",
+      "references": []
+    },
+    "S0344": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 344,
+      "sha256": "8d3ed5f905d5a4bc4de5bd03e1c1e0468cfddb115b98dbdfd15783196315f103",
+      "references": []
+    },
+    "S0348": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 348,
+      "sha256": "36a8c598766600276b8589f42c160f53f3508d6d267b92427ef173f59b7d68db",
+      "references": [
+        "vehtari2021"
+      ]
+    },
+    "S0352": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 352,
+      "sha256": "2b9ed77fbb24fe5cb1038fc6a211256c997b5e7d272c0d54d8c6d61b03a2c033",
+      "references": []
+    },
+    "S0354": {
+      "section": "S3.3. Numerical fitting and sampling",
+      "line": 354,
       "sha256": "3ac9dee55dcd0ef732ca29c2df40cfaab0bea8b2ad5e6a7b01c577bdd5d611f8",
       "references": [
         "talts2018"
       ]
     },
-    "S0347": {
-      "section": "S3.4. Baseline estimates",
-      "line": 347,
-      "sha256": "12492ced1a64bc192cc232cb2e19b45f8eb1fad2513e85d898fa188a4e7cf791",
-      "references": []
-    },
-    "S0353": {
-      "section": "S3.4. Baseline estimates",
-      "line": 353,
-      "sha256": "9f67bf4032ca29bc9f343e18c92652cd141837b02bbf4ed001e573954fe98a83",
-      "references": []
-    },
-    "S0354": {
-      "section": "S3.4. Baseline estimates",
-      "line": 354,
-      "sha256": "8b36d0ff68672d51f8de1ee24aed71850027f02f5e7d84b4998d6e244a1ff229",
-      "references": []
-    },
-    "S0355": {
-      "section": "S3.4. Baseline estimates",
-      "line": 355,
-      "sha256": "692600b37c25e0aadbbd4f7c712e1d5b374053cf27d0df4045dad7ff36362eb6",
-      "references": []
-    },
-    "S0356": {
-      "section": "S3.4. Baseline estimates",
-      "line": 356,
-      "sha256": "d645b695f9ea89c39a482d4c5583877b38d30a5fc1da3817d6393ac016d5011d",
-      "references": []
-    },
-    "S0357": {
-      "section": "S3.4. Baseline estimates",
-      "line": 357,
-      "sha256": "072ba4822385bd299158742aefcaca33c19e36aee0e18fa6f0400069dea435fa",
-      "references": []
-    },
     "S0358": {
       "section": "S3.4. Baseline estimates",
       "line": 358,
-      "sha256": "98b94b5578bc9ba10dd4e5c9f3079b5e5bd9f05a0f1eeef548f4b74d57fb956e",
+      "sha256": "12492ced1a64bc192cc232cb2e19b45f8eb1fad2513e85d898fa188a4e7cf791",
       "references": []
     },
-    "S0362": {
+    "S0364": {
       "section": "S3.4. Baseline estimates",
-      "line": 362,
-      "sha256": "194f22ce6c1ed5e1ecb7cf5cd06a6aa084a6bf8597b277a1166970f69e8675b2",
+      "line": 364,
+      "sha256": "9f67bf4032ca29bc9f343e18c92652cd141837b02bbf4ed001e573954fe98a83",
+      "references": []
+    },
+    "S0365": {
+      "section": "S3.4. Baseline estimates",
+      "line": 365,
+      "sha256": "8b36d0ff68672d51f8de1ee24aed71850027f02f5e7d84b4998d6e244a1ff229",
       "references": []
     },
     "S0366": {
-      "section": "S3.5. Predictive checks and alternative targets",
+      "section": "S3.4. Baseline estimates",
       "line": 366,
-      "sha256": "3c35fe83587f5ef85925f967b2bd7b76230a76050696aa18de08e22329d408af",
+      "sha256": "692600b37c25e0aadbbd4f7c712e1d5b374053cf27d0df4045dad7ff36362eb6",
+      "references": []
+    },
+    "S0367": {
+      "section": "S3.4. Baseline estimates",
+      "line": 367,
+      "sha256": "d645b695f9ea89c39a482d4c5583877b38d30a5fc1da3817d6393ac016d5011d",
       "references": []
     },
     "S0368": {
-      "section": "S3.5. Predictive checks and alternative targets",
+      "section": "S3.4. Baseline estimates",
       "line": 368,
-      "sha256": "627eddf82209a3c774f0596e291cbf5c52214ffc5dfef8691d2047ab2749044a",
+      "sha256": "072ba4822385bd299158742aefcaca33c19e36aee0e18fa6f0400069dea435fa",
       "references": []
     },
-    "S0372": {
-      "section": "S3.5. Predictive checks and alternative targets",
-      "line": 372,
-      "sha256": "ea9c3df97f5b69766a15ebdbb418bd66b69c74fe448fff7a854ea92756fa5948",
+    "S0369": {
+      "section": "S3.4. Baseline estimates",
+      "line": 369,
+      "sha256": "98b94b5578bc9ba10dd4e5c9f3079b5e5bd9f05a0f1eeef548f4b74d57fb956e",
       "references": []
     },
     "S0373": {
-      "section": "S3.5. Predictive checks and alternative targets",
+      "section": "S3.4. Baseline estimates",
       "line": 373,
-      "sha256": "b5982c94c274cfc1f5a6a5b6430a169037084ec242179094a833617649c9f2da",
-      "references": []
-    },
-    "S0374": {
-      "section": "S3.5. Predictive checks and alternative targets",
-      "line": 374,
-      "sha256": "530ab3673a508df0522e96ee160a5d8d75fce6fe8337afe5bb3ea4353c43c0f6",
-      "references": []
-    },
-    "S0375": {
-      "section": "S3.5. Predictive checks and alternative targets",
-      "line": 375,
-      "sha256": "f22e6efe356daf3b579eb53c1c207018eac6c904af5312b7bf852b9d40f106a5",
-      "references": []
-    },
-    "S0376": {
-      "section": "S3.5. Predictive checks and alternative targets",
-      "line": 376,
-      "sha256": "db65a003f76dbc3aa524a2a1d43f7093adfc9289248c4ea20c7e332b238433e7",
+      "sha256": "194f22ce6c1ed5e1ecb7cf5cd06a6aa084a6bf8597b277a1166970f69e8675b2",
       "references": []
     },
     "S0377": {
       "section": "S3.5. Predictive checks and alternative targets",
       "line": 377,
-      "sha256": "ef7ad3bcd658e90835b3a81554bf5651c83459dca14be00e24101997aed08989",
+      "sha256": "3c35fe83587f5ef85925f967b2bd7b76230a76050696aa18de08e22329d408af",
       "references": []
     },
     "S0379": {
       "section": "S3.5. Predictive checks and alternative targets",
       "line": 379,
-      "sha256": "3b6ff85ee25ea83a19da912f94affe3df749e314d818012b5f9448604835ad48",
+      "sha256": "627eddf82209a3c774f0596e291cbf5c52214ffc5dfef8691d2047ab2749044a",
       "references": []
     },
-    "S0382": {
+    "S0383": {
       "section": "S3.5. Predictive checks and alternative targets",
-      "line": 382,
-      "sha256": "05da5630ac5d1c651a39b3077723d9ab9f1719fc0996f77c2a719621c9650bc8",
+      "line": 383,
+      "sha256": "ea9c3df97f5b69766a15ebdbb418bd66b69c74fe448fff7a854ea92756fa5948",
+      "references": []
+    },
+    "S0384": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 384,
+      "sha256": "b5982c94c274cfc1f5a6a5b6430a169037084ec242179094a833617649c9f2da",
       "references": []
     },
     "S0385": {
       "section": "S3.5. Predictive checks and alternative targets",
       "line": 385,
-      "sha256": "5cc1b6867dd61d7865fa297406e579f732a385a7405e00d16a1a1084907cb4e7",
+      "sha256": "530ab3673a508df0522e96ee160a5d8d75fce6fe8337afe5bb3ea4353c43c0f6",
+      "references": []
+    },
+    "S0386": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 386,
+      "sha256": "f22e6efe356daf3b579eb53c1c207018eac6c904af5312b7bf852b9d40f106a5",
       "references": []
     },
     "S0387": {
       "section": "S3.5. Predictive checks and alternative targets",
       "line": 387,
+      "sha256": "db65a003f76dbc3aa524a2a1d43f7093adfc9289248c4ea20c7e332b238433e7",
+      "references": []
+    },
+    "S0388": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 388,
+      "sha256": "ef7ad3bcd658e90835b3a81554bf5651c83459dca14be00e24101997aed08989",
+      "references": []
+    },
+    "S0390": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 390,
+      "sha256": "3b6ff85ee25ea83a19da912f94affe3df749e314d818012b5f9448604835ad48",
+      "references": []
+    },
+    "S0393": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 393,
+      "sha256": "05da5630ac5d1c651a39b3077723d9ab9f1719fc0996f77c2a719621c9650bc8",
+      "references": []
+    },
+    "S0396": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 396,
+      "sha256": "5cc1b6867dd61d7865fa297406e579f732a385a7405e00d16a1a1084907cb4e7",
+      "references": []
+    },
+    "S0398": {
+      "section": "S3.5. Predictive checks and alternative targets",
+      "line": 398,
       "sha256": "c58347a3be9c8ffca6ef1a8b7648c03a34ded50e0e51d991b8dc9ad9c57c2a16",
-      "references": []
-    },
-    "S0394": {
-      "section": "S4.1. Converting appointments to treatment capacity",
-      "line": 394,
-      "sha256": "6bd32a98551a8fafa8a41f8dfb477d000ed8158879a91ffaa8de440d8fe3c461",
-      "references": []
-    },
-    "S0401": {
-      "section": "S4.1. Converting appointments to treatment capacity",
-      "line": 401,
-      "sha256": "f269d4107c9358c49ab981f6dc67b1c0da4dbb4bd1b86230283bfe5d94e9ff27",
-      "references": []
-    },
-    "S0403": {
-      "section": "S4.1. Converting appointments to treatment capacity",
-      "line": 403,
-      "sha256": "c95b012bf0deea4aa88dfcc071dae0ae0da68b3961e493a4343c1b58a1f519da",
       "references": []
     },
     "S0405": {
       "section": "S4.1. Converting appointments to treatment capacity",
       "line": 405,
+      "sha256": "6bd32a98551a8fafa8a41f8dfb477d000ed8158879a91ffaa8de440d8fe3c461",
+      "references": []
+    },
+    "S0412": {
+      "section": "S4.1. Converting appointments to treatment capacity",
+      "line": 412,
+      "sha256": "f269d4107c9358c49ab981f6dc67b1c0da4dbb4bd1b86230283bfe5d94e9ff27",
+      "references": []
+    },
+    "S0414": {
+      "section": "S4.1. Converting appointments to treatment capacity",
+      "line": 414,
+      "sha256": "c95b012bf0deea4aa88dfcc071dae0ae0da68b3961e493a4343c1b58a1f519da",
+      "references": []
+    },
+    "S0416": {
+      "section": "S4.1. Converting appointments to treatment capacity",
+      "line": 416,
       "sha256": "54d5d25fb89a3b1e4ee551228ef310518461a869887f3706377ecba0746b0df3",
       "references": []
     },
-    "S0407": {
+    "S0418": {
       "section": "S4.1. Converting appointments to treatment capacity",
-      "line": 407,
+      "line": 418,
       "sha256": "e1f49fde11663ca937e03d1c2abcc0a8a1bbd69fbe2c8f20e36ee0481adec87f",
       "references": []
     },
-    "S0411": {
+    "S0422": {
       "section": "S4.2. Treatment clocks",
-      "line": 411,
+      "line": 422,
       "sha256": "1fde8a6e72e3821a5baaecdacccaf99ad44a0f27613f03597d72350989fb8f2a",
       "references": []
     },
-    "S0417": {
+    "S0428": {
       "section": "S4.2. Treatment clocks",
-      "line": 417,
+      "line": 428,
       "sha256": "06591bbbf9fbef05aa07edc81ff03d995a1484bccc52bbd718c9f7aeacf1d4e9",
       "references": []
     },
-    "S0420": {
+    "S0431": {
       "section": "S4.2. Treatment clocks",
-      "line": 420,
+      "line": 431,
       "sha256": "66f9af92194d74b6c45d5a1c346c9bc6ecd927a568d6fd5df24c6d801342f93b",
       "references": []
     },
-    "S0432": {
+    "S0443": {
       "section": "S4.3. Why allocating more tests to X can leave infections unchanged",
-      "line": 432,
+      "line": 443,
       "sha256": "f03cb18520c3ed83f5bd5c265c7783ca95ac9e25073b1f2c34f1645367a95b43",
       "references": []
     },
-    "S0434": {
+    "S0445": {
       "section": "S4.3. Why allocating more tests to X can leave infections unchanged",
-      "line": 434,
+      "line": 445,
       "sha256": "ff620aaf23653b14bd82f1ff8d4f624aca1ca341315ce5f7e9718b58fdfdae21",
       "references": []
     },
-    "S0440": {
+    "S0451": {
       "section": "S4.4. Time stepping and capacity events",
-      "line": 440,
+      "line": 451,
       "sha256": "a30ca1e04adf3af830ac2b61f0d7955da87b9c2c17c467da32122b3f3c6e19d5",
       "references": []
     },
-    "S0443": {
+    "S0454": {
       "section": "S4.4. Time stepping and capacity events",
-      "line": 443,
+      "line": 454,
       "sha256": "a3a4a1ec7636135f62ee19fe908f1e4c5210301c1267be2534d26df8cbd58849",
       "references": []
     },
-    "S0444": {
+    "S0455": {
       "section": "S4.4. Time stepping and capacity events",
-      "line": 444,
+      "line": 455,
       "sha256": "b7a261e2d12c25aec531427b726ad45508c7f9e09597cae0cbfb2b73c096608a",
       "references": []
     },
-    "S0447": {
+    "S0458": {
       "section": "S4.4. Time stepping and capacity events",
-      "line": 447,
+      "line": 458,
       "sha256": "5d6ebea1ae16135589593b84dbd6bf5cc7c8dea1ab1021fdf85f29d52da2d980",
       "references": []
     },
-    "S0460": {
+    "S0471": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 460,
+      "line": 471,
       "sha256": "ca7992f659b6ec6a17c20353ada99395eae2e2a78739fcf04ca1fd7396d5fa89",
       "references": []
     },
-    "S0462": {
+    "S0473": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 462,
+      "line": 473,
       "sha256": "6c4644b4b8dbd5130e40b1f4163f69f78eb6e4fc58b41363ec383cf2c6b95946",
       "references": [
         "whoindicator",
         "who2023validation"
       ]
     },
-    "S0465": {
+    "S0476": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 465,
+      "line": 476,
       "sha256": "bc4a09039655e26745acf9ca3b434cdca9da2929d5c6436d39780f80c101dff0",
       "references": []
     },
-    "S0466": {
+    "S0477": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 466,
+      "line": 477,
       "sha256": "0fc3cde3a8fd958230c25620a0bbd77cda90f514caa953542b65ee38ba6e71b6",
       "references": []
     },
-    "S0470": {
+    "S0481": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 470,
+      "line": 481,
       "sha256": "f05b37a48f5cb94553c3cc314ca3d8b5cf16c0e8d76aa6e06e989d3cafe7ff12",
       "references": []
     },
-    "S0472": {
+    "S0483": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 472,
+      "line": 483,
       "sha256": "10c322374b45f767c587d88d63f936f8097a7a9fc6097b7067d10878da234323",
       "references": [
         "who2021interim",
         "who2023validation"
       ]
     },
-    "S0475": {
+    "S0486": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 475,
+      "line": 486,
       "sha256": "9f325a02a8ef07d1b9c69291ea2bd6cf16624dbe5859481fc3b5590817a4556d",
       "references": []
     },
-    "S0476": {
+    "S0487": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 476,
+      "line": 487,
       "sha256": "61cce12e2ec28070cc885d3a929cd3282be230fe0fc2e2403fcd50bcc616e08a",
       "references": []
     },
-    "S0479": {
+    "S0490": {
       "section": "S5.1. Annual and cumulative outcomes",
-      "line": 479,
+      "line": 490,
       "sha256": "c9023fd11e7d59ad2aa7817e41b00b700dd89e940397533dc426ab280032a4af",
-      "references": []
-    },
-    "S0487": {
-      "section": "S5.2. Programme costs",
-      "line": 487,
-      "sha256": "e8ff2c0a2da93f5fdb56e5d648a36acd3a36e9e2fd0aa9f13ca6d83edc82c4a9",
-      "references": []
-    },
-    "S0492": {
-      "section": "S5.2. Programme costs",
-      "line": 492,
-      "sha256": "23087821ab2296fb85da940770a1bd4adafaee4994407e54c0f2dfc1688c4419",
-      "references": []
-    },
-    "S0497": {
-      "section": "S5.2. Programme costs",
-      "line": 497,
-      "sha256": "9f5aaf85e8c40c68f01006af083e7b8d424661b8893ef2c4c6ee5399fcbb00ac",
       "references": []
     },
     "S0498": {
       "section": "S5.2. Programme costs",
       "line": 498,
+      "sha256": "e8ff2c0a2da93f5fdb56e5d648a36acd3a36e9e2fd0aa9f13ca6d83edc82c4a9",
+      "references": []
+    },
+    "S0503": {
+      "section": "S5.2. Programme costs",
+      "line": 503,
+      "sha256": "23087821ab2296fb85da940770a1bd4adafaee4994407e54c0f2dfc1688c4419",
+      "references": []
+    },
+    "S0508": {
+      "section": "S5.2. Programme costs",
+      "line": 508,
+      "sha256": "9f5aaf85e8c40c68f01006af083e7b8d424661b8893ef2c4c6ee5399fcbb00ac",
+      "references": []
+    },
+    "S0509": {
+      "section": "S5.2. Programme costs",
+      "line": 509,
       "sha256": "746d90d3fd49b5587dfd4454466709d809decc75ec1327acff7bd4e4e1188123",
       "references": []
     },
-    "S0499": {
+    "S0510": {
       "section": "S5.2. Programme costs",
-      "line": 499,
+      "line": 510,
       "sha256": "7e682a739227a4c0895f2e272c20cb11a4c5080b8c946df3ae6cbaa483021f0b",
       "references": []
     },
-    "S0502": {
+    "S0513": {
       "section": "S5.2. Programme costs",
-      "line": 502,
+      "line": 513,
       "sha256": "1448780f2adb5be9cf36c09c14b153dc5df6b077eaf9268fa426436a47b4a68b",
       "references": [
         "nhg_dsc",
@@ -1634,1042 +1677,1042 @@
         "sgmeds_ribavirin"
       ]
     },
-    "S0504": {
+    "S0515": {
       "section": "S5.2. Programme costs",
-      "line": 504,
+      "line": 515,
       "sha256": "ac4564f71e2b5f6d5cc759f11a2392e43386f6fddf3cd913020a617cfd2406ac",
-      "references": []
-    },
-    "S0508": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 508,
-      "sha256": "d0418c64db1e0e6b578d500437d2293d64cdf5ac0d95e40bc390b7f93fd15366",
-      "references": []
-    },
-    "S0510": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 510,
-      "sha256": "9a63b6cdfe83340e7fea052fc8d86280b36fce9003e09d7772226570a512e105",
-      "references": []
-    },
-    "S0512": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 512,
-      "sha256": "4e4fb229e44ee56bf3a6980d05d5c05dfdd9caec83fed80508674f4ab1324d8e",
-      "references": []
-    },
-    "S0518": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 518,
-      "sha256": "924e814796efedc0f07d789ebaacb0759570b65b4b56078ad96e64c6c0bd7ff4",
       "references": []
     },
     "S0519": {
       "section": "S6. Paired comparisons and service use",
       "line": 519,
-      "sha256": "5cefadf799908b7e636337ff2032710c404c698492b27837930af20ff8955710",
-      "references": []
-    },
-    "S0520": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 520,
-      "sha256": "39b80baf8539b984fe2c5a921cfae526719f33cdddced9330b275916d2cd079e",
+      "sha256": "d0418c64db1e0e6b578d500437d2293d64cdf5ac0d95e40bc390b7f93fd15366",
       "references": []
     },
     "S0521": {
       "section": "S6. Paired comparisons and service use",
       "line": 521,
-      "sha256": "41e8abccc34677a4b4dcc31333ae822fcf81a65a3423e095f898912fd0040091",
-      "references": []
-    },
-    "S0522": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 522,
-      "sha256": "f4d39093711d5db8f34648fce497dcf8a4693d4f81fe9dbf25d8baac1d56ba6c",
+      "sha256": "9a63b6cdfe83340e7fea052fc8d86280b36fce9003e09d7772226570a512e105",
       "references": []
     },
     "S0523": {
       "section": "S6. Paired comparisons and service use",
       "line": 523,
-      "sha256": "b63edea619a94d210e42476562325a062ba02722d79cc46b41270be6551bd4f1",
-      "references": []
-    },
-    "S0524": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 524,
-      "sha256": "c8f00915fb6936c6afb8dad1fc074b4857700dd1dc7f1a33b1f540bd3eb56f44",
-      "references": []
-    },
-    "S0525": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 525,
-      "sha256": "6a75642eaec4c8be1b6906b832d2b5062cc69292e09a29586a7af14aefda6131",
-      "references": []
-    },
-    "S0526": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 526,
-      "sha256": "8f8c44eb7d76dda539a7070b8a1663655e8b2c60638e9b028835458683f6988a",
-      "references": []
-    },
-    "S0527": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 527,
-      "sha256": "9ac21bc9f57d2f628e93dd52a0679e6d77f10716b9aa9583fba77510c91ddba2",
-      "references": []
-    },
-    "S0528": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 528,
-      "sha256": "b226c9adfdceefa1e512a1cdf034492e305541c1a62cb9db508d7189b83a0d17",
+      "sha256": "4e4fb229e44ee56bf3a6980d05d5c05dfdd9caec83fed80508674f4ab1324d8e",
       "references": []
     },
     "S0529": {
       "section": "S6. Paired comparisons and service use",
       "line": 529,
-      "sha256": "fddcc44d1a887f36713f16f8e5495b0afc983df656868eaa5e309a75e7167983",
+      "sha256": "924e814796efedc0f07d789ebaacb0759570b65b4b56078ad96e64c6c0bd7ff4",
+      "references": []
+    },
+    "S0530": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 530,
+      "sha256": "5cefadf799908b7e636337ff2032710c404c698492b27837930af20ff8955710",
+      "references": []
+    },
+    "S0531": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 531,
+      "sha256": "39b80baf8539b984fe2c5a921cfae526719f33cdddced9330b275916d2cd079e",
+      "references": []
+    },
+    "S0532": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 532,
+      "sha256": "41e8abccc34677a4b4dcc31333ae822fcf81a65a3423e095f898912fd0040091",
       "references": []
     },
     "S0533": {
       "section": "S6. Paired comparisons and service use",
       "line": 533,
-      "sha256": "775a082980257c9124380ba3f537a1d4165fedd0fec27ea5aba175eab0029fb3",
+      "sha256": "f4d39093711d5db8f34648fce497dcf8a4693d4f81fe9dbf25d8baac1d56ba6c",
+      "references": []
+    },
+    "S0534": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 534,
+      "sha256": "b63edea619a94d210e42476562325a062ba02722d79cc46b41270be6551bd4f1",
       "references": []
     },
     "S0535": {
       "section": "S6. Paired comparisons and service use",
       "line": 535,
-      "sha256": "bee19dde64bb905c53c59eb8c4424548c14f311d51d0f8374f78dcfc9e7ffa97",
+      "sha256": "c8f00915fb6936c6afb8dad1fc074b4857700dd1dc7f1a33b1f540bd3eb56f44",
       "references": []
     },
-    "S0541": {
+    "S0536": {
       "section": "S6. Paired comparisons and service use",
-      "line": 541,
-      "sha256": "13519666030d42332f8e48c34845dfe40778730b481c833b2f1f5d89b53c2acf",
+      "line": 536,
+      "sha256": "6a75642eaec4c8be1b6906b832d2b5062cc69292e09a29586a7af14aefda6131",
       "references": []
     },
-    "S0542": {
+    "S0537": {
       "section": "S6. Paired comparisons and service use",
-      "line": 542,
-      "sha256": "5c3b2e7f7759d941c99f821275ba116fee7817ec4859a6af81d547b838f70674",
+      "line": 537,
+      "sha256": "8f8c44eb7d76dda539a7070b8a1663655e8b2c60638e9b028835458683f6988a",
       "references": []
     },
-    "S0543": {
+    "S0538": {
       "section": "S6. Paired comparisons and service use",
-      "line": 543,
-      "sha256": "33987cd45effba6f5116eaed547422b2d2eb84fa44c895b867c09110e7ff108d",
+      "line": 538,
+      "sha256": "9ac21bc9f57d2f628e93dd52a0679e6d77f10716b9aa9583fba77510c91ddba2",
+      "references": []
+    },
+    "S0539": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 539,
+      "sha256": "b226c9adfdceefa1e512a1cdf034492e305541c1a62cb9db508d7189b83a0d17",
+      "references": []
+    },
+    "S0540": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 540,
+      "sha256": "fddcc44d1a887f36713f16f8e5495b0afc983df656868eaa5e309a75e7167983",
       "references": []
     },
     "S0544": {
       "section": "S6. Paired comparisons and service use",
       "line": 544,
-      "sha256": "0d719800f201faef8060b9163a56e7c0e01f6c4fa4e995734dba7ebe9dc9017e",
-      "references": []
-    },
-    "S0545": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 545,
-      "sha256": "dbe4d0272b9872a43c16139f6e0b426d8b08d92466a9f172288226a90d48aa21",
+      "sha256": "775a082980257c9124380ba3f537a1d4165fedd0fec27ea5aba175eab0029fb3",
       "references": []
     },
     "S0546": {
       "section": "S6. Paired comparisons and service use",
       "line": 546,
-      "sha256": "75c43c60c7ddf3716669b6f11cf33b402e34008cae894c194dd22ac4f1ab690a",
-      "references": []
-    },
-    "S0547": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 547,
-      "sha256": "9725ffdca833cf17d726b4c2eeaac265aabe4d6dec1297c1280f89d7dffde2a5",
-      "references": []
-    },
-    "S0548": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 548,
-      "sha256": "700be23f23820836b7c900ecca4c03388b6081b0ec401b7af4df65854e63d34a",
-      "references": []
-    },
-    "S0549": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 549,
-      "sha256": "464b05c1cda1f447711299d5f4846db826954fbbf7083d79f0cc226f4aaa0134",
-      "references": []
-    },
-    "S0550": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 550,
-      "sha256": "0ce84caeb7e199b536fa819a23a291e6e30f65c24e44098eaee657f9727820ff",
-      "references": []
-    },
-    "S0551": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 551,
-      "sha256": "bdce055a057b0821479c4e9990eabd2cc9de03aaf330cad1048c76aa3ea18ec3",
+      "sha256": "bee19dde64bb905c53c59eb8c4424548c14f311d51d0f8374f78dcfc9e7ffa97",
       "references": []
     },
     "S0552": {
       "section": "S6. Paired comparisons and service use",
       "line": 552,
-      "sha256": "67ed2bb7d46704637f8f80fa462375bd0016e21e419d67d83538ea63f213b782",
+      "sha256": "13519666030d42332f8e48c34845dfe40778730b481c833b2f1f5d89b53c2acf",
       "references": []
     },
     "S0553": {
       "section": "S6. Paired comparisons and service use",
       "line": 553,
-      "sha256": "52b382c4b830dada762b39d49c9c7cfecdb3c4722be9f9e4716c7535c09315b6",
+      "sha256": "5c3b2e7f7759d941c99f821275ba116fee7817ec4859a6af81d547b838f70674",
       "references": []
     },
     "S0554": {
       "section": "S6. Paired comparisons and service use",
       "line": 554,
-      "sha256": "1a6885bc0ee64348367ea201806a96b9787f9b85b76d3537555b588ae9b588b3",
+      "sha256": "33987cd45effba6f5116eaed547422b2d2eb84fa44c895b867c09110e7ff108d",
       "references": []
     },
     "S0555": {
       "section": "S6. Paired comparisons and service use",
       "line": 555,
-      "sha256": "171b46198ce9d01c4c4fcacca36a9532fd436ff4bbb3af6fcdf8e86aebbb6a5a",
+      "sha256": "0d719800f201faef8060b9163a56e7c0e01f6c4fa4e995734dba7ebe9dc9017e",
       "references": []
     },
     "S0556": {
       "section": "S6. Paired comparisons and service use",
       "line": 556,
-      "sha256": "74202107e9d3daa79df58334cf83725e8e171f74ed2eae1b33f3be8904a95f4b",
+      "sha256": "dbe4d0272b9872a43c16139f6e0b426d8b08d92466a9f172288226a90d48aa21",
       "references": []
     },
     "S0557": {
       "section": "S6. Paired comparisons and service use",
       "line": 557,
-      "sha256": "7eb7207c3cd5e42df821ba1228222cedd6875d6b0dae71d2f419b179f083f654",
+      "sha256": "75c43c60c7ddf3716669b6f11cf33b402e34008cae894c194dd22ac4f1ab690a",
+      "references": []
+    },
+    "S0558": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 558,
+      "sha256": "9725ffdca833cf17d726b4c2eeaac265aabe4d6dec1297c1280f89d7dffde2a5",
+      "references": []
+    },
+    "S0559": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 559,
+      "sha256": "700be23f23820836b7c900ecca4c03388b6081b0ec401b7af4df65854e63d34a",
+      "references": []
+    },
+    "S0560": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 560,
+      "sha256": "464b05c1cda1f447711299d5f4846db826954fbbf7083d79f0cc226f4aaa0134",
       "references": []
     },
     "S0561": {
       "section": "S6. Paired comparisons and service use",
       "line": 561,
-      "sha256": "d290cd4e48a5f533ad7d86b4785e48a498e4a296873f2bb0cae2298553e0dc60",
+      "sha256": "0ce84caeb7e199b536fa819a23a291e6e30f65c24e44098eaee657f9727820ff",
+      "references": []
+    },
+    "S0562": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 562,
+      "sha256": "bdce055a057b0821479c4e9990eabd2cc9de03aaf330cad1048c76aa3ea18ec3",
       "references": []
     },
     "S0563": {
       "section": "S6. Paired comparisons and service use",
       "line": 563,
-      "sha256": "7a62d993e794e1a004fbfb9ef1e6afe0554495841330e807d8ba14551493bd5e",
+      "sha256": "67ed2bb7d46704637f8f80fa462375bd0016e21e419d67d83538ea63f213b782",
+      "references": []
+    },
+    "S0564": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 564,
+      "sha256": "52b382c4b830dada762b39d49c9c7cfecdb3c4722be9f9e4716c7535c09315b6",
       "references": []
     },
     "S0565": {
       "section": "S6. Paired comparisons and service use",
       "line": 565,
-      "sha256": "9dde38e11f1932d2aa9b4e42d3125df423923421511c7e027468e17e8cfca727",
+      "sha256": "1a6885bc0ee64348367ea201806a96b9787f9b85b76d3537555b588ae9b588b3",
       "references": []
     },
-    "S0571": {
+    "S0566": {
       "section": "S6. Paired comparisons and service use",
-      "line": 571,
-      "sha256": "697dfedaf79170349d3528c8fc55b77c03e9bd763476cbc6fc2611be5d17e0b1",
+      "line": 566,
+      "sha256": "171b46198ce9d01c4c4fcacca36a9532fd436ff4bbb3af6fcdf8e86aebbb6a5a",
+      "references": []
+    },
+    "S0567": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 567,
+      "sha256": "74202107e9d3daa79df58334cf83725e8e171f74ed2eae1b33f3be8904a95f4b",
+      "references": []
+    },
+    "S0568": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 568,
+      "sha256": "7eb7207c3cd5e42df821ba1228222cedd6875d6b0dae71d2f419b179f083f654",
       "references": []
     },
     "S0572": {
       "section": "S6. Paired comparisons and service use",
       "line": 572,
-      "sha256": "70c75b6d8427da2e5c904ffbd797df0798dcb6b0a3f0cbb7ecf533cccd3e2d39",
-      "references": []
-    },
-    "S0573": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 573,
-      "sha256": "afd25102ea6c1d1d991f9955a21be27d10f07f8be47fc390afd5406417d0289f",
+      "sha256": "d290cd4e48a5f533ad7d86b4785e48a498e4a296873f2bb0cae2298553e0dc60",
       "references": []
     },
     "S0574": {
       "section": "S6. Paired comparisons and service use",
       "line": 574,
-      "sha256": "7e08a51ad84bff6fc51f134381522b80c2a983b1edd7fb35add12d789e6001c4",
-      "references": []
-    },
-    "S0575": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 575,
-      "sha256": "206b9e2b6c8eb6a02d7a49c94a606af5d58fdf1eada72dc0b4c79f73d0ae13e6",
+      "sha256": "7a62d993e794e1a004fbfb9ef1e6afe0554495841330e807d8ba14551493bd5e",
       "references": []
     },
     "S0576": {
       "section": "S6. Paired comparisons and service use",
       "line": 576,
-      "sha256": "781069721f87fb94ad2a75c8bf874bebf0ca634df79b727dd0d2240d39cf418a",
-      "references": []
-    },
-    "S0577": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 577,
-      "sha256": "cd03c9aa93273e2543a3ab5b0156bbab4d847951c09f89a0062b3d1d4b21fec8",
-      "references": []
-    },
-    "S0578": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 578,
-      "sha256": "8d44fcdcb1e3250625ec9a45db26337c81b4f2b0ca89406039846fb15c14c539",
-      "references": []
-    },
-    "S0579": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 579,
-      "sha256": "54e38b6eff9d6779d846361bc29ee05f6376d4a1c059b95ad839d0ec338f9b98",
-      "references": []
-    },
-    "S0580": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 580,
-      "sha256": "01399e303315e7c0d30dc60eb51d4ad3a7b3019697137300b123a9ddaee35532",
-      "references": []
-    },
-    "S0581": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 581,
-      "sha256": "8c36121174598697755d9a57a6b58aa346593b4c96745be4c5d0e7e80dc22305",
+      "sha256": "9dde38e11f1932d2aa9b4e42d3125df423923421511c7e027468e17e8cfca727",
       "references": []
     },
     "S0582": {
       "section": "S6. Paired comparisons and service use",
       "line": 582,
-      "sha256": "5b0e20d41a33722a0f83d3db9ede5b49d1a6b21717a2bdf877954a0bb95daf7e",
+      "sha256": "697dfedaf79170349d3528c8fc55b77c03e9bd763476cbc6fc2611be5d17e0b1",
       "references": []
     },
     "S0583": {
       "section": "S6. Paired comparisons and service use",
       "line": 583,
-      "sha256": "0dfd9c251d5100b1ae7b1b1517423f19a00d58da5b17ab67ebbdcd80d9c881be",
+      "sha256": "70c75b6d8427da2e5c904ffbd797df0798dcb6b0a3f0cbb7ecf533cccd3e2d39",
       "references": []
     },
     "S0584": {
       "section": "S6. Paired comparisons and service use",
       "line": 584,
-      "sha256": "045a504000e7842a02f4571c5ecd55b72db0d90a1c1bd8568df977c310b4dfc4",
+      "sha256": "afd25102ea6c1d1d991f9955a21be27d10f07f8be47fc390afd5406417d0289f",
       "references": []
     },
     "S0585": {
       "section": "S6. Paired comparisons and service use",
       "line": 585,
-      "sha256": "d2760cc1f9f317a92688f5299963c1e9da5b63d39ef68d263503e1fd7396faaf",
+      "sha256": "7e08a51ad84bff6fc51f134381522b80c2a983b1edd7fb35add12d789e6001c4",
       "references": []
     },
     "S0586": {
       "section": "S6. Paired comparisons and service use",
       "line": 586,
-      "sha256": "1bf93b9a7bdde78cc2946fb8c6337264d24aaf69420bf61c326a90c1ea4a1cf2",
+      "sha256": "206b9e2b6c8eb6a02d7a49c94a606af5d58fdf1eada72dc0b4c79f73d0ae13e6",
+      "references": []
+    },
+    "S0587": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 587,
+      "sha256": "781069721f87fb94ad2a75c8bf874bebf0ca634df79b727dd0d2240d39cf418a",
+      "references": []
+    },
+    "S0588": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 588,
+      "sha256": "cd03c9aa93273e2543a3ab5b0156bbab4d847951c09f89a0062b3d1d4b21fec8",
+      "references": []
+    },
+    "S0589": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 589,
+      "sha256": "8d44fcdcb1e3250625ec9a45db26337c81b4f2b0ca89406039846fb15c14c539",
       "references": []
     },
     "S0590": {
       "section": "S6. Paired comparisons and service use",
       "line": 590,
-      "sha256": "e3d5da007b45a987e9ccf3eb98713d94815b448f39a778b2ad8aee8228d0433c",
+      "sha256": "54e38b6eff9d6779d846361bc29ee05f6376d4a1c059b95ad839d0ec338f9b98",
+      "references": []
+    },
+    "S0591": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 591,
+      "sha256": "01399e303315e7c0d30dc60eb51d4ad3a7b3019697137300b123a9ddaee35532",
       "references": []
     },
     "S0592": {
       "section": "S6. Paired comparisons and service use",
       "line": 592,
-      "sha256": "34f7606f8a0784172c112e8f3f10f93a27c803507c9ccf4f295359847661e92d",
+      "sha256": "8c36121174598697755d9a57a6b58aa346593b4c96745be4c5d0e7e80dc22305",
       "references": []
     },
-    "S0598": {
+    "S0593": {
       "section": "S6. Paired comparisons and service use",
-      "line": 598,
-      "sha256": "178c79eddbb682b205a3fdf59b0fbaada9a8a87b4d830ef3996d0d2220972a64",
+      "line": 593,
+      "sha256": "5b0e20d41a33722a0f83d3db9ede5b49d1a6b21717a2bdf877954a0bb95daf7e",
       "references": []
     },
-    "S0599": {
+    "S0594": {
       "section": "S6. Paired comparisons and service use",
-      "line": 599,
-      "sha256": "8a425f08c6a193478ca95e55e2ed4b644e73f8fcbe624c1c36b0f852ac6b8d71",
+      "line": 594,
+      "sha256": "0dfd9c251d5100b1ae7b1b1517423f19a00d58da5b17ab67ebbdcd80d9c881be",
       "references": []
     },
-    "S0600": {
+    "S0595": {
       "section": "S6. Paired comparisons and service use",
-      "line": 600,
-      "sha256": "5ee6735aeea692eaaf3649c461103e4918ea319a0af9ebe8dba0bf2a47986bac",
+      "line": 595,
+      "sha256": "045a504000e7842a02f4571c5ecd55b72db0d90a1c1bd8568df977c310b4dfc4",
+      "references": []
+    },
+    "S0596": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 596,
+      "sha256": "d2760cc1f9f317a92688f5299963c1e9da5b63d39ef68d263503e1fd7396faaf",
+      "references": []
+    },
+    "S0597": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 597,
+      "sha256": "1bf93b9a7bdde78cc2946fb8c6337264d24aaf69420bf61c326a90c1ea4a1cf2",
       "references": []
     },
     "S0601": {
       "section": "S6. Paired comparisons and service use",
       "line": 601,
-      "sha256": "f7f384ac9707b1d74e614c22df0cbf5ac265da9171691c4144857a9486ea768c",
-      "references": []
-    },
-    "S0602": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 602,
-      "sha256": "e8180b1bf89c8f637040fd9b8f392b49f31e9db6c116f13616a9e81e2de5e11a",
+      "sha256": "e3d5da007b45a987e9ccf3eb98713d94815b448f39a778b2ad8aee8228d0433c",
       "references": []
     },
     "S0603": {
       "section": "S6. Paired comparisons and service use",
       "line": 603,
-      "sha256": "0fe5e6918a1e6fbcbee30d1ee0d7be5e53f7d50dd5e9b1e296d2ecf5b5b6f94c",
-      "references": []
-    },
-    "S0604": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 604,
-      "sha256": "6ed928f2d7fb8fe22b87572916e5461bc169b20c7201784452a616e90f8fe647",
-      "references": []
-    },
-    "S0605": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 605,
-      "sha256": "835e48015c5e90faac0ba69df28d5de08ce57eb80bc57f1ebb82d385b6c3630b",
-      "references": []
-    },
-    "S0606": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 606,
-      "sha256": "2c1a28211d61a1752e600d11e4ce10e9d9bc309e3f3f947a0d9bf6acab52177b",
-      "references": []
-    },
-    "S0607": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 607,
-      "sha256": "6a35b5a3307d90515a6215551913299b81d073301f15903f2302e142eaf0eeb1",
-      "references": []
-    },
-    "S0608": {
-      "section": "S6. Paired comparisons and service use",
-      "line": 608,
-      "sha256": "bff85f89dbe848da8238c2e9ba64c89d80d4d2f61247d7c4332925803d4cdf13",
+      "sha256": "34f7606f8a0784172c112e8f3f10f93a27c803507c9ccf4f295359847661e92d",
       "references": []
     },
     "S0609": {
       "section": "S6. Paired comparisons and service use",
       "line": 609,
-      "sha256": "36cc03934a6cccf2843552169af70bef319c1d9908be84b12a4e559091659c2f",
+      "sha256": "178c79eddbb682b205a3fdf59b0fbaada9a8a87b4d830ef3996d0d2220972a64",
       "references": []
     },
     "S0610": {
       "section": "S6. Paired comparisons and service use",
       "line": 610,
-      "sha256": "62e3d940e939e964bbcf600b60365ec7c7712e5b430ce0fceb2fc2b2e1f7b269",
+      "sha256": "8a425f08c6a193478ca95e55e2ed4b644e73f8fcbe624c1c36b0f852ac6b8d71",
       "references": []
     },
     "S0611": {
       "section": "S6. Paired comparisons and service use",
       "line": 611,
-      "sha256": "3729812e23c1afe71529ba02d7c71f17eefca34bc4baf44ed2e84b19a6c6e145",
+      "sha256": "5ee6735aeea692eaaf3649c461103e4918ea319a0af9ebe8dba0bf2a47986bac",
       "references": []
     },
     "S0612": {
       "section": "S6. Paired comparisons and service use",
       "line": 612,
-      "sha256": "a9cb3bd8eac8e0ed99393acb78d044a2c7c28582b37852696aa0a2e85fc8c46c",
+      "sha256": "f7f384ac9707b1d74e614c22df0cbf5ac265da9171691c4144857a9486ea768c",
       "references": []
     },
     "S0613": {
       "section": "S6. Paired comparisons and service use",
       "line": 613,
-      "sha256": "c13aa3762033b9af74afb5576631292da3c00878fae314edb8c00dc2507c8416",
+      "sha256": "e8180b1bf89c8f637040fd9b8f392b49f31e9db6c116f13616a9e81e2de5e11a",
+      "references": []
+    },
+    "S0614": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 614,
+      "sha256": "0fe5e6918a1e6fbcbee30d1ee0d7be5e53f7d50dd5e9b1e296d2ecf5b5b6f94c",
+      "references": []
+    },
+    "S0615": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 615,
+      "sha256": "6ed928f2d7fb8fe22b87572916e5461bc169b20c7201784452a616e90f8fe647",
+      "references": []
+    },
+    "S0616": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 616,
+      "sha256": "835e48015c5e90faac0ba69df28d5de08ce57eb80bc57f1ebb82d385b6c3630b",
       "references": []
     },
     "S0617": {
       "section": "S6. Paired comparisons and service use",
       "line": 617,
-      "sha256": "13b316530e216dd335a28393a5fb054232d1b22819ed998431b7292e784c8b78",
+      "sha256": "2c1a28211d61a1752e600d11e4ce10e9d9bc309e3f3f947a0d9bf6acab52177b",
+      "references": []
+    },
+    "S0618": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 618,
+      "sha256": "6a35b5a3307d90515a6215551913299b81d073301f15903f2302e142eaf0eeb1",
       "references": []
     },
     "S0619": {
       "section": "S6. Paired comparisons and service use",
       "line": 619,
-      "sha256": "0ef13296e063a3a2405618ea9cd0c0aeb9edf2c156c5981efa1451cfcc5c5809",
+      "sha256": "bff85f89dbe848da8238c2e9ba64c89d80d4d2f61247d7c4332925803d4cdf13",
+      "references": []
+    },
+    "S0620": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 620,
+      "sha256": "36cc03934a6cccf2843552169af70bef319c1d9908be84b12a4e559091659c2f",
       "references": []
     },
     "S0621": {
       "section": "S6. Paired comparisons and service use",
       "line": 621,
-      "sha256": "30892fb882dec3ad81dc949117ce6661f19225940c68e01e49010060a90e4dd5",
+      "sha256": "62e3d940e939e964bbcf600b60365ec7c7712e5b430ce0fceb2fc2b2e1f7b269",
       "references": []
     },
-    "S0625": {
-      "section": "S7. Illustrative budgets and exploratory strategy rankings",
-      "line": 625,
-      "sha256": "c47d12a2c67d2f6e95d46c94269115145b9b554983674bb48245d8527d2aabaf",
+    "S0622": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 622,
+      "sha256": "3729812e23c1afe71529ba02d7c71f17eefca34bc4baf44ed2e84b19a6c6e145",
       "references": []
     },
-    "S0629": {
-      "section": "S7. Illustrative budgets and exploratory strategy rankings",
-      "line": 629,
-      "sha256": "b8b3a75656d899a167e2122f96f2c72d728d995f63ab9b379d3da02e64dffdd5",
+    "S0623": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 623,
+      "sha256": "a9cb3bd8eac8e0ed99393acb78d044a2c7c28582b37852696aa0a2e85fc8c46c",
       "references": []
     },
-    "S0631": {
-      "section": "S7. Illustrative budgets and exploratory strategy rankings",
-      "line": 631,
-      "sha256": "4a7200347317b4077067b945e036a260b94c60baac715454601545cadc449405",
+    "S0624": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 624,
+      "sha256": "c13aa3762033b9af74afb5576631292da3c00878fae314edb8c00dc2507c8416",
+      "references": []
+    },
+    "S0628": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 628,
+      "sha256": "13b316530e216dd335a28393a5fb054232d1b22819ed998431b7292e784c8b78",
+      "references": []
+    },
+    "S0630": {
+      "section": "S6. Paired comparisons and service use",
+      "line": 630,
+      "sha256": "0ef13296e063a3a2405618ea9cd0c0aeb9edf2c156c5981efa1451cfcc5c5809",
       "references": []
     },
     "S0632": {
-      "section": "S7. Illustrative budgets and exploratory strategy rankings",
+      "section": "S6. Paired comparisons and service use",
       "line": 632,
-      "sha256": "5a2b76748affeb985d9942b5ead632a200acc0044d13309d80831bd944ee7186",
+      "sha256": "30892fb882dec3ad81dc949117ce6661f19225940c68e01e49010060a90e4dd5",
       "references": []
     },
     "S0636": {
       "section": "S7. Illustrative budgets and exploratory strategy rankings",
       "line": 636,
-      "sha256": "f99633a5005182666baa8867a65810801cc6917a602276603b8b8c055b3dc7c4",
+      "sha256": "c47d12a2c67d2f6e95d46c94269115145b9b554983674bb48245d8527d2aabaf",
       "references": []
     },
     "S0640": {
-      "section": "S7.1. Exploratory rankings",
+      "section": "S7. Illustrative budgets and exploratory strategy rankings",
       "line": 640,
+      "sha256": "b8b3a75656d899a167e2122f96f2c72d728d995f63ab9b379d3da02e64dffdd5",
+      "references": []
+    },
+    "S0642": {
+      "section": "S7. Illustrative budgets and exploratory strategy rankings",
+      "line": 642,
+      "sha256": "4a7200347317b4077067b945e036a260b94c60baac715454601545cadc449405",
+      "references": []
+    },
+    "S0643": {
+      "section": "S7. Illustrative budgets and exploratory strategy rankings",
+      "line": 643,
+      "sha256": "5a2b76748affeb985d9942b5ead632a200acc0044d13309d80831bd944ee7186",
+      "references": []
+    },
+    "S0647": {
+      "section": "S7. Illustrative budgets and exploratory strategy rankings",
+      "line": 647,
+      "sha256": "f99633a5005182666baa8867a65810801cc6917a602276603b8b8c055b3dc7c4",
+      "references": []
+    },
+    "S0651": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 651,
       "sha256": "16da852e00c8008e2998c2652df09efee7e8f427bc49dad1bb4f006a2e5f8fd5",
       "references": [
         "cantor1994"
       ]
     },
-    "S0642": {
+    "S0653": {
       "section": "S7.1. Exploratory rankings",
-      "line": 642,
+      "line": 653,
       "sha256": "823707efad510d734fc0d5053c87ddf9d2029291e9e113309f5224ad82a3c2d1",
       "references": []
     },
-    "S0644": {
+    "S0655": {
       "section": "S7.1. Exploratory rankings",
-      "line": 644,
+      "line": 655,
       "sha256": "05a51fe61fac851ad9ebfef906252d0c080938fe50a70d1c8312c62f77d85ee3",
       "references": [
         "hwang1981",
         "thokala2016"
       ]
     },
-    "S0647": {
+    "S0658": {
       "section": "S7.1. Exploratory rankings",
-      "line": 647,
+      "line": 658,
       "sha256": "f9d0316b9307c08973e3160d910478b149a638a5345ba80d6943f0912cd0e31e",
       "references": []
     },
-    "S0648": {
+    "S0659": {
       "section": "S7.1. Exploratory rankings",
-      "line": 648,
+      "line": 659,
       "sha256": "8bb96b912d1c02e7377d2bb21cfe67b5afff754ad7dba7dc9a90de3580fa6e93",
-      "references": []
-    },
-    "S0652": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 652,
-      "sha256": "8b3f42b3268fa3248d4646df7f6a8439d9e7d549868df8eaa2fc8657d17c60ef",
-      "references": []
-    },
-    "S0654": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 654,
-      "sha256": "7c99918297cff55a509152e463ceedc56eb71839554a16a897be5664321b853a",
-      "references": []
-    },
-    "S0660": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 660,
-      "sha256": "47dad1e8d94f97e6b41e4156b03ae302050a422b57174594a33d592c0e2dc241",
-      "references": []
-    },
-    "S0661": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 661,
-      "sha256": "2d8f0a541d8e805c9835a89b0fb69438e81fa32dee58b1d1a53e15d93980a2f6",
-      "references": []
-    },
-    "S0662": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 662,
-      "sha256": "793df217581a550a5df19c24d870a4a9846acb0a14b60f8c3a4d521734dc48d3",
       "references": []
     },
     "S0663": {
       "section": "S7.1. Exploratory rankings",
       "line": 663,
-      "sha256": "831a5991f813bae35872977c090b9bc7b451253762659de52a5b44a5b8effcc5",
-      "references": []
-    },
-    "S0664": {
-      "section": "S7.1. Exploratory rankings",
-      "line": 664,
-      "sha256": "57cee8c41b87dd3b38eaeea076976b7fa7f7080fda3850e9f7cb16ae4a8d5bca",
+      "sha256": "8b3f42b3268fa3248d4646df7f6a8439d9e7d549868df8eaa2fc8657d17c60ef",
       "references": []
     },
     "S0665": {
       "section": "S7.1. Exploratory rankings",
       "line": 665,
-      "sha256": "4d6af5a2706e1202418b9d68275f18ea53dadbe22e6a54967c8e829f7fad6b9d",
+      "sha256": "7c99918297cff55a509152e463ceedc56eb71839554a16a897be5664321b853a",
       "references": []
     },
-    "S0666": {
+    "S0671": {
       "section": "S7.1. Exploratory rankings",
-      "line": 666,
-      "sha256": "7b33e2a6f7af483c5637194d5d2e94f735fe51b7566916f5c094b315c2f40d73",
+      "line": 671,
+      "sha256": "47dad1e8d94f97e6b41e4156b03ae302050a422b57174594a33d592c0e2dc241",
       "references": []
     },
-    "S0667": {
+    "S0672": {
       "section": "S7.1. Exploratory rankings",
-      "line": 667,
-      "sha256": "2a19fc90fb5f249cd1143bd5d9840c043f259862e997a5b4e3168913b00ec238",
+      "line": 672,
+      "sha256": "2d8f0a541d8e805c9835a89b0fb69438e81fa32dee58b1d1a53e15d93980a2f6",
       "references": []
     },
     "S0673": {
       "section": "S7.1. Exploratory rankings",
       "line": 673,
-      "sha256": "e48dce20e13ed9020954f97d4fb45ce922c937b3abcb07fc9df0a2802ee5f474",
+      "sha256": "793df217581a550a5df19c24d870a4a9846acb0a14b60f8c3a4d521734dc48d3",
+      "references": []
+    },
+    "S0674": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 674,
+      "sha256": "831a5991f813bae35872977c090b9bc7b451253762659de52a5b44a5b8effcc5",
       "references": []
     },
     "S0675": {
       "section": "S7.1. Exploratory rankings",
       "line": 675,
-      "sha256": "ad3c987f73256dd8c23fc1dd27f68e965e2ed130ea061b8ccb38b41a5e1ff2b1",
+      "sha256": "57cee8c41b87dd3b38eaeea076976b7fa7f7080fda3850e9f7cb16ae4a8d5bca",
       "references": []
     },
-    "S0679": {
-      "section": "S8. Sensitivity analyses",
-      "line": 679,
-      "sha256": "3ff1b22685653711fcba9cfc83b05ab5a536bf4a2e85730b4afa2dce4b77c1b5",
+    "S0676": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 676,
+      "sha256": "4d6af5a2706e1202418b9d68275f18ea53dadbe22e6a54967c8e829f7fad6b9d",
       "references": []
     },
-    "S0683": {
-      "section": "S8. Sensitivity analyses",
-      "line": 683,
-      "sha256": "c00bb1bc0139582b50cd0ae4ef70d124323dbc3b9aa41e0c564f2b90d206183e",
+    "S0677": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 677,
+      "sha256": "7b33e2a6f7af483c5637194d5d2e94f735fe51b7566916f5c094b315c2f40d73",
       "references": []
     },
-    "S0685": {
-      "section": "S8. Sensitivity analyses",
-      "line": 685,
-      "sha256": "40f6d37b31a60b13046df72242ed178f288c0a4bd4922a21b95bc83a27a0c7b0",
+    "S0678": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 678,
+      "sha256": "2a19fc90fb5f249cd1143bd5d9840c043f259862e997a5b4e3168913b00ec238",
+      "references": []
+    },
+    "S0684": {
+      "section": "S7.1. Exploratory rankings",
+      "line": 684,
+      "sha256": "e48dce20e13ed9020954f97d4fb45ce922c937b3abcb07fc9df0a2802ee5f474",
       "references": []
     },
     "S0686": {
-      "section": "S8. Sensitivity analyses",
+      "section": "S7.1. Exploratory rankings",
       "line": 686,
-      "sha256": "1a3834439c24544d9fe7a5a2ed1d1f0c7bd3f8e6bd7fe1402a5159d337077728",
-      "references": []
-    },
-    "S0687": {
-      "section": "S8. Sensitivity analyses",
-      "line": 687,
-      "sha256": "294098fcfdfa5e5a6c2065a0bc98e5ac3e3cd915cea02ba6984d6f3d04969bf8",
-      "references": []
-    },
-    "S0688": {
-      "section": "S8. Sensitivity analyses",
-      "line": 688,
-      "sha256": "baec91d21399cdb9a46f55515bec6134e089d528029e351e63ee8bf54f494dd4",
-      "references": []
-    },
-    "S0689": {
-      "section": "S8. Sensitivity analyses",
-      "line": 689,
-      "sha256": "95f22721f1feee6a659c44659aba12890e7ab12768864dd62580fb826e6fa9c3",
+      "sha256": "ad3c987f73256dd8c23fc1dd27f68e965e2ed130ea061b8ccb38b41a5e1ff2b1",
       "references": []
     },
     "S0690": {
       "section": "S8. Sensitivity analyses",
       "line": 690,
-      "sha256": "d7582f71ad756dfaee7671b8ab44cc8a49a6b5a90c4c56a5d9eb588b62362e3e",
-      "references": []
-    },
-    "S0691": {
-      "section": "S8. Sensitivity analyses",
-      "line": 691,
-      "sha256": "5e48b7ea0164c5def75509272ff0f978964646313a77237f22676ad312ce66b4",
-      "references": []
-    },
-    "S0692": {
-      "section": "S8. Sensitivity analyses",
-      "line": 692,
-      "sha256": "8095451866e6a489d8d2310fb96c958e64d075c2682b6fa9957826ebe490c467",
-      "references": []
-    },
-    "S0693": {
-      "section": "S8. Sensitivity analyses",
-      "line": 693,
-      "sha256": "83abd3b60731d07398dde882cdd5f8114a277e339972647c4f98a69f008d8b18",
+      "sha256": "3ff1b22685653711fcba9cfc83b05ab5a536bf4a2e85730b4afa2dce4b77c1b5",
       "references": []
     },
     "S0694": {
       "section": "S8. Sensitivity analyses",
       "line": 694,
-      "sha256": "2c253248a0ce23651cb1b64f5e1996e7c2bd8b29e91bf1e792cb865925304af7",
-      "references": []
-    },
-    "S0695": {
-      "section": "S8. Sensitivity analyses",
-      "line": 695,
-      "sha256": "d2a248a90b207eb85ec2451f042746010a9a523e33b6fa5201944b670d219981",
+      "sha256": "c00bb1bc0139582b50cd0ae4ef70d124323dbc3b9aa41e0c564f2b90d206183e",
       "references": []
     },
     "S0696": {
       "section": "S8. Sensitivity analyses",
       "line": 696,
-      "sha256": "d54e07f7d87f57e40cfd32c851967a2e986ef86ca1dbd9064d43b3ac2e5289bb",
+      "sha256": "40f6d37b31a60b13046df72242ed178f288c0a4bd4922a21b95bc83a27a0c7b0",
       "references": []
     },
     "S0697": {
       "section": "S8. Sensitivity analyses",
       "line": 697,
-      "sha256": "d1a08998243c3c34a7c764c26165dadfdc1c6bd693d0118686ca73bdc2d3faeb",
+      "sha256": "1a3834439c24544d9fe7a5a2ed1d1f0c7bd3f8e6bd7fe1402a5159d337077728",
+      "references": []
+    },
+    "S0698": {
+      "section": "S8. Sensitivity analyses",
+      "line": 698,
+      "sha256": "294098fcfdfa5e5a6c2065a0bc98e5ac3e3cd915cea02ba6984d6f3d04969bf8",
+      "references": []
+    },
+    "S0699": {
+      "section": "S8. Sensitivity analyses",
+      "line": 699,
+      "sha256": "baec91d21399cdb9a46f55515bec6134e089d528029e351e63ee8bf54f494dd4",
+      "references": []
+    },
+    "S0700": {
+      "section": "S8. Sensitivity analyses",
+      "line": 700,
+      "sha256": "95f22721f1feee6a659c44659aba12890e7ab12768864dd62580fb826e6fa9c3",
       "references": []
     },
     "S0701": {
       "section": "S8. Sensitivity analyses",
       "line": 701,
-      "sha256": "d2dd163e633c22a557e09b283d6b2bb8280282eaa890d6159f932413ca40918c",
+      "sha256": "d7582f71ad756dfaee7671b8ab44cc8a49a6b5a90c4c56a5d9eb588b62362e3e",
+      "references": []
+    },
+    "S0702": {
+      "section": "S8. Sensitivity analyses",
+      "line": 702,
+      "sha256": "5e48b7ea0164c5def75509272ff0f978964646313a77237f22676ad312ce66b4",
       "references": []
     },
     "S0703": {
       "section": "S8. Sensitivity analyses",
       "line": 703,
-      "sha256": "e062619e6be4a91e7d22598f809bfa0c2fbe0edafe313581e9af3c052a1bf0fa",
+      "sha256": "8095451866e6a489d8d2310fb96c958e64d075c2682b6fa9957826ebe490c467",
       "references": []
     },
-    "S0709": {
+    "S0704": {
       "section": "S8. Sensitivity analyses",
-      "line": 709,
-      "sha256": "9c9d989d335d9b401680a43be42b266f66d9f8c3f9128b6a48e01d416461a596",
+      "line": 704,
+      "sha256": "83abd3b60731d07398dde882cdd5f8114a277e339972647c4f98a69f008d8b18",
       "references": []
     },
-    "S0710": {
+    "S0705": {
       "section": "S8. Sensitivity analyses",
-      "line": 710,
-      "sha256": "10ee57b0d919b3c27a4772caef73e6377bdb97e21476dce1281c30d05cc5e70e",
+      "line": 705,
+      "sha256": "2c253248a0ce23651cb1b64f5e1996e7c2bd8b29e91bf1e792cb865925304af7",
       "references": []
     },
-    "S0711": {
+    "S0706": {
       "section": "S8. Sensitivity analyses",
-      "line": 711,
-      "sha256": "0458ee0e81d8ea5d7dae782bd23aa814c9f5e7060e1952c5383b2b17d356b723",
+      "line": 706,
+      "sha256": "d2a248a90b207eb85ec2451f042746010a9a523e33b6fa5201944b670d219981",
+      "references": []
+    },
+    "S0707": {
+      "section": "S8. Sensitivity analyses",
+      "line": 707,
+      "sha256": "d54e07f7d87f57e40cfd32c851967a2e986ef86ca1dbd9064d43b3ac2e5289bb",
+      "references": []
+    },
+    "S0708": {
+      "section": "S8. Sensitivity analyses",
+      "line": 708,
+      "sha256": "d1a08998243c3c34a7c764c26165dadfdc1c6bd693d0118686ca73bdc2d3faeb",
       "references": []
     },
     "S0712": {
       "section": "S8. Sensitivity analyses",
       "line": 712,
-      "sha256": "3d3401d8ae645987d1a926a6f26116be0661562858a0e70fac4377221f09968c",
-      "references": []
-    },
-    "S0713": {
-      "section": "S8. Sensitivity analyses",
-      "line": 713,
-      "sha256": "c47c76cd86b991ad21a6c69a0fd608c4dd0e2cb6e85d93146f02edfdbeb5234d",
+      "sha256": "d2dd163e633c22a557e09b283d6b2bb8280282eaa890d6159f932413ca40918c",
       "references": []
     },
     "S0714": {
       "section": "S8. Sensitivity analyses",
       "line": 714,
-      "sha256": "35d45110b06e43b0a2cd0a6037038102594033e4d0f6e9fe6cb0e7a76e2f7203",
-      "references": []
-    },
-    "S0715": {
-      "section": "S8. Sensitivity analyses",
-      "line": 715,
-      "sha256": "15abcca917bfa3a0b72ff206c9b6627820969a6eae284f3d8aa57d6f8e303504",
-      "references": []
-    },
-    "S0716": {
-      "section": "S8. Sensitivity analyses",
-      "line": 716,
-      "sha256": "1c2f322022a2458e7c75e9e2e4fc0325175146c77c9290c709e45d571683fc86",
-      "references": []
-    },
-    "S0717": {
-      "section": "S8. Sensitivity analyses",
-      "line": 717,
-      "sha256": "7174b05b5ade3fa15b7b4e3128dcd98e818a19849a03b008363338d0188bd2b8",
-      "references": []
-    },
-    "S0718": {
-      "section": "S8. Sensitivity analyses",
-      "line": 718,
-      "sha256": "e55010cd13a0a9d5f60b214ecc23beb4fdf4cc483918a45ffd08e9da21912f2d",
-      "references": []
-    },
-    "S0719": {
-      "section": "S8. Sensitivity analyses",
-      "line": 719,
-      "sha256": "1cb51bf6fcaf8dda06d856e3029fd33edac03cf024742e7c7978613059775628",
+      "sha256": "e062619e6be4a91e7d22598f809bfa0c2fbe0edafe313581e9af3c052a1bf0fa",
       "references": []
     },
     "S0720": {
       "section": "S8. Sensitivity analyses",
       "line": 720,
-      "sha256": "b5e9050e42658aecc30e5797072e6e08994e1f8415d1642991c970ba69d523d1",
+      "sha256": "9c9d989d335d9b401680a43be42b266f66d9f8c3f9128b6a48e01d416461a596",
       "references": []
     },
     "S0721": {
       "section": "S8. Sensitivity analyses",
       "line": 721,
-      "sha256": "abc5e889c9b454b6bbd6a3f4de7dcf2c8b103806e695f68c6438e2ce5046fb44",
+      "sha256": "10ee57b0d919b3c27a4772caef73e6377bdb97e21476dce1281c30d05cc5e70e",
+      "references": []
+    },
+    "S0722": {
+      "section": "S8. Sensitivity analyses",
+      "line": 722,
+      "sha256": "0458ee0e81d8ea5d7dae782bd23aa814c9f5e7060e1952c5383b2b17d356b723",
+      "references": []
+    },
+    "S0723": {
+      "section": "S8. Sensitivity analyses",
+      "line": 723,
+      "sha256": "3d3401d8ae645987d1a926a6f26116be0661562858a0e70fac4377221f09968c",
+      "references": []
+    },
+    "S0724": {
+      "section": "S8. Sensitivity analyses",
+      "line": 724,
+      "sha256": "c47c76cd86b991ad21a6c69a0fd608c4dd0e2cb6e85d93146f02edfdbeb5234d",
       "references": []
     },
     "S0725": {
       "section": "S8. Sensitivity analyses",
       "line": 725,
-      "sha256": "b6b5f79e3f55d45b3f1ebf1fa5d97221167e14bb43b109fe71ba37069a7bc7bd",
+      "sha256": "35d45110b06e43b0a2cd0a6037038102594033e4d0f6e9fe6cb0e7a76e2f7203",
+      "references": []
+    },
+    "S0726": {
+      "section": "S8. Sensitivity analyses",
+      "line": 726,
+      "sha256": "15abcca917bfa3a0b72ff206c9b6627820969a6eae284f3d8aa57d6f8e303504",
+      "references": []
+    },
+    "S0727": {
+      "section": "S8. Sensitivity analyses",
+      "line": 727,
+      "sha256": "1c2f322022a2458e7c75e9e2e4fc0325175146c77c9290c709e45d571683fc86",
+      "references": []
+    },
+    "S0728": {
+      "section": "S8. Sensitivity analyses",
+      "line": 728,
+      "sha256": "7174b05b5ade3fa15b7b4e3128dcd98e818a19849a03b008363338d0188bd2b8",
+      "references": []
+    },
+    "S0729": {
+      "section": "S8. Sensitivity analyses",
+      "line": 729,
+      "sha256": "e55010cd13a0a9d5f60b214ecc23beb4fdf4cc483918a45ffd08e9da21912f2d",
+      "references": []
+    },
+    "S0730": {
+      "section": "S8. Sensitivity analyses",
+      "line": 730,
+      "sha256": "1cb51bf6fcaf8dda06d856e3029fd33edac03cf024742e7c7978613059775628",
       "references": []
     },
     "S0731": {
-      "section": "S8.1. Timing and coverage in prison",
+      "section": "S8. Sensitivity analyses",
       "line": 731,
+      "sha256": "b5e9050e42658aecc30e5797072e6e08994e1f8415d1642991c970ba69d523d1",
+      "references": []
+    },
+    "S0732": {
+      "section": "S8. Sensitivity analyses",
+      "line": 732,
+      "sha256": "abc5e889c9b454b6bbd6a3f4de7dcf2c8b103806e695f68c6438e2ce5046fb44",
+      "references": []
+    },
+    "S0736": {
+      "section": "S8. Sensitivity analyses",
+      "line": 736,
+      "sha256": "b6b5f79e3f55d45b3f1ebf1fa5d97221167e14bb43b109fe71ba37069a7bc7bd",
+      "references": []
+    },
+    "S0742": {
+      "section": "S8.1. Timing and coverage in prison",
+      "line": 742,
       "sha256": "2df23ca61816427ba864faa253f505d6fc9dbacc3d1662fe0739fae976cc8b1c",
       "references": []
     },
-    "S0733": {
+    "S0744": {
       "section": "S8.1. Timing and coverage in prison",
-      "line": 733,
+      "line": 744,
       "sha256": "e17da30a66eed5e00523611a843ad5abd5532c6c4725889a62a34e73c154f9c7",
       "references": []
     },
-    "S0737": {
+    "S0748": {
       "section": "S8.2. Treatment capacity and clinical eligibility",
-      "line": 737,
+      "line": 748,
       "sha256": "347dbdf66e2132bffdcea73332c999fcd2b6740d870764c764837bf687f71257",
       "references": []
     },
-    "S0739": {
+    "S0750": {
       "section": "S8.2. Treatment capacity and clinical eligibility",
-      "line": 739,
+      "line": 750,
       "sha256": "33bcb70a9ec60e1a9614f56c2461d99b8d1002004f7921a34fb8b09bccb0ca94",
       "references": []
     },
-    "S0743": {
+    "S0754": {
       "section": "S8.3. Entry and genotype composition",
-      "line": 743,
+      "line": 754,
       "sha256": "834b6c5ac2f4daf8c1f32d4d40e69dfd99f282a78f7ee5f5bc93452585566b13",
       "references": []
     },
-    "S0747": {
+    "S0758": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 747,
+      "line": 758,
       "sha256": "00a5f0d27dff2c02139cf47452a301d9a62075b7eab39a43fb0eab9df2ba90ed",
       "references": []
     },
-    "S0749": {
+    "S0760": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 749,
+      "line": 760,
       "sha256": "13bf5eccddbe7f84f3f420d76f3357cdb414954741e1cefca3b559a2f97d2ce6",
       "references": []
     },
-    "S0757": {
+    "S0768": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 757,
+      "line": 768,
       "sha256": "0c3def834e3cd9db2d6704ae7b19cdf026623ec8322de2661b4e4fb56ecda5b2",
       "references": [
         "boelen2014"
       ]
     },
-    "S0758": {
+    "S0769": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 758,
+      "line": 769,
       "sha256": "22a73def5161de139a28798594a5feedb12257329e42e7ab769b3aebc67dcc0c",
       "references": [
         "micallef2006"
       ]
     },
-    "S0759": {
+    "S0770": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 759,
+      "line": 770,
       "sha256": "78ef76c036625ebbf2d7007f7fcd7f747aaf464b68b2acd2a7e236ef330d37d7",
       "references": [
         "grebely2014"
       ]
     },
-    "S0760": {
+    "S0771": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 760,
+      "line": 771,
       "sha256": "5f81947d9173368d48315cd370837d5d2a8cc79197a14c92da33f5988b42254b",
       "references": [
         "zhao2019"
       ]
     },
-    "S0761": {
+    "S0772": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 761,
+      "line": 772,
       "sha256": "0ba4c67557ccb5602f87fe2d02a4c2699bd98d06470cf74ebf435721676e7d57",
       "references": [
         "lim2018"
       ]
     },
-    "S0762": {
+    "S0773": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 762,
+      "line": 773,
       "sha256": "c3cd07ef9a56e9f2d60dcace15ff1b32ac4e38bafe541fbee0e1c3f6d5c5ae4c",
       "references": [
         "lim2018"
       ]
     },
-    "S0763": {
+    "S0774": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 763,
+      "line": 774,
       "sha256": "4ea0768d165e2321e8ffe14882c0075cc3768dd59fd6fd442e2830bfed664131",
       "references": [
         "lim2018"
       ]
     },
-    "S0764": {
+    "S0775": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 764,
+      "line": 775,
       "sha256": "55c797a16c346b30ca7afba101618ede763fd8c123c8edede2c9afc6c4745222",
       "references": [
         "kanwal2014"
       ]
     },
-    "S0765": {
+    "S0776": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 765,
+      "line": 776,
       "sha256": "3fae8ef04184c3567a5fac9b6b7101e1a76d1a4c3b6c148bec41c3af5bb101dc",
       "references": [
         "kanwal2014"
       ]
     },
-    "S0766": {
+    "S0777": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 766,
+      "line": 777,
       "sha256": "e26f3c9a303e6a229e272bad21cc1601050b0f7551b33156062dd76c242409d0",
       "references": [
         "vandermeer2012"
       ]
     },
-    "S0767": {
+    "S0778": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 767,
+      "line": 778,
       "sha256": "d95096fea14dc8081a8abed65e1dca7d037b317f7c9e2bad85a391cd48b80f8b",
       "references": [
         "morgan2013"
       ]
     },
-    "S0768": {
+    "S0779": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 768,
+      "line": 779,
       "sha256": "4402148d7ce3ce3dd191f84ba1fbd40144ef7fa15355b8a277cb922ef455548e",
       "references": [
         "pageaux2022"
       ]
     },
-    "S0769": {
+    "S0780": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 769,
+      "line": 780,
       "sha256": "aaff5cc2834b21626d4a7b4681e2d215636ddb75485c36164bf22a6b552e7f32",
       "references": [
         "lim2018"
       ]
     },
-    "S0770": {
+    "S0781": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 770,
+      "line": 781,
       "sha256": "dc4667251671db052aa5628b19bb42e9dc2d9b37246ea90522c7ec91e895f602",
       "references": [
         "lim2018"
       ]
     },
-    "S0771": {
+    "S0782": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 771,
+      "line": 782,
       "sha256": "73910eae8a30b9308bdfd1d79be9532abad2788aea5619522fde71448801b20d",
       "references": [
         "pageaux2022"
       ]
     },
-    "S0772": {
+    "S0783": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 772,
+      "line": 783,
       "sha256": "ceedc18121d89b536f3e879eecdada6b3bedfe425ef7f1a1451f470d9dc71120",
       "references": [
         "dang2020"
       ]
     },
-    "S0773": {
+    "S0784": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 773,
+      "line": 784,
       "sha256": "b1ef806e94c10c01e4a244d5689386eeb1b2eaf2fe222d672ca1a947573ddc75",
       "references": [
         "vansanten2014"
       ]
     },
-    "S0774": {
+    "S0785": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 774,
+      "line": 785,
       "sha256": "681f9e40539aac90ed8cf7f7776557480be6937fb539ea4b420d9ff886acd24b",
       "references": [
         "lee2012"
       ]
     },
-    "S0775": {
+    "S0786": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 775,
+      "line": 786,
       "sha256": "0253f867768e239604389d4995f997d15abaf0b030946e4dcbc9db558c1b8302",
       "references": [
         "pawlotsky2020"
       ]
     },
-    "S0776": {
+    "S0787": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 776,
+      "line": 787,
       "sha256": "0bb57099a3a2150a61c50935016ea61291b33eb793cb15e40d04f4c14f5c89a7",
       "references": [
         "pawlotsky2020"
       ]
     },
-    "S0777": {
+    "S0788": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 777,
+      "line": 788,
       "sha256": "b3004a5204e26f7d6fe8ba4e8935c416505871822ec1a82a7190ad74f4ddea35",
       "references": [
         "xiao2025"
       ]
     },
-    "S0778": {
+    "S0789": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 778,
+      "line": 789,
       "sha256": "320f195cc7c85cd0f07d431f57f3c2a3e509a8edcef81abbee02509d723ba3f7",
       "references": [
         "pawlotsky2020"
       ]
     },
-    "S0779": {
+    "S0790": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 779,
+      "line": 790,
       "sha256": "7f0558d99ed055ed39b6532e1e501fc90a5b6e7716733aeaf672bbec2d1d7f5e",
       "references": [
         "xiao2025"
       ]
     },
-    "S0780": {
+    "S0791": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 780,
+      "line": 791,
       "sha256": "a5eed176fa1efbc75a4d1e3d27c1a4a5e624072eefdbd308f31aeb96858fdd42",
       "references": [
         "pawlotsky2020"
       ]
     },
-    "S0781": {
+    "S0792": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 781,
+      "line": 792,
       "sha256": "c314ff2a9a2db846631d9f6d0caa3d78b08fba8c3401a49db18536f317fd339e",
       "references": []
     },
-    "S0782": {
+    "S0793": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 782,
+      "line": 793,
       "sha256": "c77d9735fa3dc5d8c6728b7d87f1c1d3af4c8cc91e19710ee2cc5f2c244baa36",
       "references": []
     },
-    "S0783": {
+    "S0794": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 783,
+      "line": 794,
       "sha256": "d326b3bdccf024cfbfd424e20e5be9b8f4e6c16308724aa769077493eaf0a2a6",
       "references": []
     },
-    "S0787": {
+    "S0798": {
       "section": "S8.4. Uncertainty in fixed inputs",
-      "line": 787,
+      "line": 798,
       "sha256": "9bc2569729c8c0ef4bdf6daa51809b06d4f557fd1e9b9591b233abfdc71047c0",
       "references": [
         "grebely2014"
       ]
     },
-    "S0791": {
+    "S0802": {
       "section": "S9. Computational record",
-      "line": 791,
+      "line": 802,
       "sha256": "670df0185e86b3eab13d340e452a0ecf0a7950d36de229d2f0648cbbb24bf6d0",
       "references": [
         "rcpp2011",
@@ -2677,9 +2720,9 @@
         "cmdstanr"
       ]
     },
-    "S0793": {
+    "S0804": {
       "section": "S9. Computational record",
-      "line": 793,
+      "line": 804,
       "sha256": "cf52ef2ee2e79e9296b6361a957199c5df490b5da7b15d2aa4b6954b27d258a5",
       "references": [
         "kassis2026"
