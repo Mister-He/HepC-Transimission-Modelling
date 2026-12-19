@@ -550,26 +550,78 @@ J denotes care in prison. F and X denote community settings at the time of the e
 | Screens / F share | Reduction in new infections (%) | Reduction in liver deaths (%) | Seeds meeting infection benchmark (%) | Cost (S$ million) |
 | :------------------ | ------------------------ | ----------------------- | --------------------- | -------------- |
 | Prison only | 50.2 (39.2–57.8) | 21.4 (16.7–27.5) | 0 | 206.3 |
+| 500 / 25% | 53.0 (42.0–60.8) | 23.2 (18.0–29.6) | 0 | 216.8 |
+| 500 / 50% | 55.7 (44.6–63.7) | 22.9 (17.8–29.3) | 0 | 214.6 |
+| 500 / 75% | 58.2 (47.4–66.5) | 22.5 (17.5–28.9) | 0 | 212.3 |
 | 600 / 25% | 53.5 (42.5–61.4) | 23.5 (18.3–30.0) | 0 | 218.9 |
 | 600 / 50% | 56.7 (45.7–64.8) | 23.2 (18.0–29.6) | 0 | 216.2 |
 | 600 / 75% | 59.8 (49.0–68.0) | 22.8 (17.7–29.2) | 0 | 213.4 |
 | 1,000 / 25% | 55.7 (44.6–63.7) | 24.8 (19.3–31.7) | 0 | 226.9 |
 | 1,000 / 50% | 60.9 (50.0–69.1) | 24.2 (18.9–31.0) | 0 | 222.5 |
 | 1,000 / 75% | 65.8 (55.0–73.9) | 23.6 (18.4–30.2) | 0 | 217.4 |
+| 1,500 / 25% | 58.2 (47.4–66.5) | 26.5 (20.6–33.6) | 0 | 235.7 |
+| 1,500 / 50% | 65.8 (55.0–73.9) | 25.5 (19.9–32.6) | 0 | 229.5 |
+| 1,500 / 75% | 72.4 (61.8–80.3) | 24.5 (19.1–31.4) | 3 | 221.9 |
 | 2,000 / 25% | 60.9 (50.0–69.1) | 28.3 (21.9–35.4) | 0 | 244.2 |
 | 2,000 / 50% | 70.3 (59.6–78.3) | 26.8 (20.9–34.1) | 0 | 235.8 |
 | 2,000 / 75% | 78.3 (67.7–85.4) | 25.4 (19.8–32.4) | 30 | 225.7 |
+| 2,500 / 25% | 63.3 (52.5–71.6) | 29.7 (23.1–37.1) | 0 | 252.3 |
+| 2,500 / 50% | 74.4 (63.9–82.1) | 28.2 (21.9–35.5) | 8 | 241.6 |
+| 2,500 / 75% | 82.8 (72.8–89.4) | 26.2 (20.5–33.4) | 80 | 228.7 |
+| 3,000 / 25% | 65.8 (55.0–73.9) | 31.2 (24.3–38.7) | 0 | 260.2 |
+| 3,000 / 50% | 78.3 (67.7–85.4) | 29.4 (22.8–36.9) | 30 | 247.1 |
+| 3,000 / 75% | 86.7 (77.7–92.6) | 26.9 (21.1–34.3) | 95 | 231.2 |
+| 3,500 / 25% | 68.2 (57.3–76.2) | 32.6 (25.4–40.4) | 0 | 267.7 |
+| 3,500 / 50% | 81.4 (71.2–88.2) | 30.6 (23.7–38.2) | 62 | 252.2 |
+| 3,500 / 75% | 90.1 (82.0–95.0) | 27.6 (21.7–35.1) | 99 | 233.4 |
+| 4,000 / 25% | 70.3 (59.6–78.3) | 34.0 (26.5–42.0) | 0 | 274.6 |
+| 4,000 / 50% | 84.2 (74.5–90.6) | 31.6 (24.6–39.4) | 85 | 257.1 |
+| 4,000 / 75% | 92.8 (85.6–96.7) | 28.3 (22.2–35.8) | 100 | 235.4 |
+| 4,500 / 25% | 72.4 (61.8–80.3) | 35.4 (27.6–43.5) | 3 | 281.2 |
+| 4,500 / 50% | 86.7 (77.7–92.6) | 32.6 (25.4–40.5) | 95 | 261.8 |
+| 4,500 / 75% | 94.7 (88.6–97.9) | 28.9 (22.7–36.5) | 100 | 237.2 |
 | 5,000 / 25% | 74.4 (63.9–82.1) | 36.7 (28.7–45.0) | 8 | 287.8 |
 | 5,000 / 50% | 89.1 (80.6–94.2) | 33.7 (26.3–41.6) | 98 | 266.2 |
 | 5,000 / 75% | 96.2 (91.1–98.7) | 29.5 (23.2–37.1) | 100 | 239.0 |
+| 5,500 / 25% | 76.5 (65.9–83.8) | 38.0 (29.8–46.5) | 17 | 294.2 |
+| 5,500 / 50% | 91.1 (83.2–95.6) | 34.7 (27.1–42.7) | 100 | 270.4 |
+| 5,500 / 75% | 97.3 (92.9–99.2) | 30.1 (23.7–37.7) | 100 | 240.7 |
+| 6,000 / 25% | 78.3 (67.7–85.4) | 39.2 (30.7–47.8) | 30 | 300.3 |
+| 6,000 / 50% | 92.8 (85.6–96.7) | 35.6 (27.8–43.7) | 100 | 274.5 |
+| 6,000 / 75% | 98.1 (94.2–99.5) | 30.6 (24.1–38.3) | 100 | 242.3 |
+| 6,500 / 25% | 79.9 (69.5–86.8) | 40.4 (31.6–49.2) | 50 | 306.3 |
+| 6,500 / 50% | 94.1 (87.7–97.5) | 36.4 (28.6–44.7) | 100 | 278.4 |
+| 6,500 / 75% | 98.7 (95.3–99.7) | 31.2 (24.6–38.8) | 100 | 244.1 |
+| 7,000 / 25% | 81.4 (71.2–88.2) | 41.5 (32.5–50.4) | 62 | 312.0 |
+| 7,000 / 50% | 95.3 (89.5–98.2) | 37.4 (29.3–45.7) | 100 | 282.3 |
+| 7,000 / 75% | 99.1 (96.1–99.9) | 31.7 (25.0–39.4) | 100 | 245.8 |
+| 7,500 / 25% | 82.8 (72.8–89.4) | 42.6 (33.3–51.7) | 80 | 317.6 |
+| 7,500 / 50% | 96.2 (91.1–98.7) | 38.2 (30.0–46.7) | 100 | 286.1 |
+| 7,500 / 75% | 99.3 (96.6–99.9) | 32.2 (25.4–39.9) | 100 | 247.7 |
 | 8,000 / 25% | 84.2 (74.5–90.6) | 43.6 (34.1–52.8) | 85 | 322.9 |
 | 8,000 / 50% | 97.0 (92.4–99.0) | 39.1 (30.7–47.6) | 100 | 289.7 |
 | 8,000 / 75% | 99.5 (97.0–100.0) | 32.7 (25.8–40.4) | 100 | 249.6 |
+| 8,500 / 25% | 85.5 (76.1–91.6) | 44.7 (34.9–53.9) | 89 | 328.1 |
+| 8,500 / 50% | 97.6 (93.4–99.3) | 39.9 (31.4–48.5) | 100 | 293.2 |
+| 8,500 / 75% | 99.6 (97.2–100.0) | 33.2 (26.1–40.9) | 100 | 251.9 |
+| 9,000 / 25% | 86.7 (77.7–92.6) | 45.7 (35.7–54.9) | 95 | 333.0 |
+| 9,000 / 50% | 98.1 (94.2–99.5) | 40.6 (32.1–49.3) | 100 | 296.7 |
+| 9,000 / 75% | 99.6 (97.2–100.0) | 33.6 (26.5–41.4) | 100 | 254.2 |
+| 9,500 / 25% | 88.0 (79.2–93.5) | 46.7 (36.4–56.0) | 96 | 337.8 |
+| 9,500 / 50% | 98.5 (94.9–99.7) | 41.4 (32.7–50.2) | 100 | 300.1 |
+| 9,500 / 75% | 99.6 (97.2–100.0) | 34.0 (26.8–41.9) | 100 | 256.6 |
+| 10,000 / 25% | 89.1 (80.6–94.2) | 47.7 (37.2–57.0) | 98 | 342.5 |
+| 10,000 / 50% | 98.8 (95.5–99.8) | 42.1 (33.3–50.9) | 100 | 303.4 |
+| 10,000 / 75% | 99.6 (97.2–100.0) | 34.4 (27.2–42.4) | 100 | 258.9 |
 | Everyone | 99.6 (97.2–100.0) | 70.6 (58.2–80.9) | 100 | 484.0 |
 
 <!-- /endpoints -->
 
 Values are percentage reductions from 2015 with 95% UIs. The fourth column reports the percentage of seeds with at least an 80% reduction in acquisitions. Only screening everyone reached the mortality benchmark and the two benchmarks jointly. It did so in 83 of 100 seeds; the remaining seeds missed the mortality benchmark. Cost is total discounted spending in millions of Singapore dollars.
+
+![Reductions in annual acquisitions and liver deaths in 2030 across the capacity grid.](output/scenarios_2026/capacity_curves.png){width=99%}
+
+**Fig B. Projected reductions in 2030 across all 21 capacities with treatment from 2026.** Lines join capacities from 500 to 10,000 appointments a year (plus 600) for each share for F; bands show central 95% UIs across the 100 seeds. Dotted and dashed lines show prison treatment alone and screening everyone. The horizontal lines mark the study benchmarks.
 
 Including excess extrahepatic deaths during viraemia changed the estimated mortality reduction to 25.8% (95% UI 20.5–31.1) for prison treatment alone. With 8,000 screens and 25% or 75% to F, the corresponding reductions were 51.4% (43.6–60.4) and 39.0% (32.9–46.7). Screening everyone reduced this broader measure by 81.1% (70.7–87.8). Table G uses liver deaths alone throughout.
 
@@ -579,21 +631,69 @@ Including excess extrahepatic deaths during viraemia changed the estimated morta
 
 | Screens / F share | Screened | RNA tests | Chronic detections | Starts | Completions | Cures |
 | :------------------ | ------------- | ------------ | ---------------- | ----------- | ------------------ | ------------ |
+| 500 / 25% | 2,500 | 644 | 368 | 368 | 786 | 750 |
+| 500 / 50% | 2,500 | 781 | 419 | 419 | 812 | 777 |
+| 500 / 75% | 2,500 | 917 | 456 | 456 | 837 | 802 |
 | 600 / 25% | 3,000 | 772 | 440 | 440 | 856 | 814 |
 | 600 / 50% | 3,000 | 937 | 499 | 499 | 883 | 846 |
 | 600 / 75% | 3,000 | 1,098 | 540 | 540 | 911 | 874 |
 | 1,000 / 25% | 5,000 | 1,286 | 723 | 723 | 1,115 | 1,062 |
 | 1,000 / 50% | 5,000 | 1,556 | 810 | 810 | 1,164 | 1,114 |
 | 1,000 / 75% | 5,000 | 1,819 | 858 | 858 | 1,194 | 1,144 |
+| 1,500 / 25% | 7,500 | 1,926 | 1,066 | 1,066 | 1,435 | 1,366 |
+| 1,500 / 50% | 7,500 | 2,324 | 1,173 | 1,173 | 1,494 | 1,425 |
+| 1,500 / 75% | 7,500 | 2,708 | 1,213 | 1,213 | 1,509 | 1,444 |
 | 2,000 / 25% | 10,000 | 2,565 | 1,398 | 1,398 | 1,746 | 1,658 |
 | 2,000 / 50% | 10,000 | 3,086 | 1,513 | 1,513 | 1,804 | 1,719 |
 | 2,000 / 75% | 10,000 | 3,584 | 1,527 | 1,527 | 1,785 | 1,707 |
+| 2,500 / 25% | 12,500 | 3,202 | 1,719 | 1,719 | 2,044 | 1,939 |
+| 2,500 / 50% | 12,500 | 3,843 | 1,831 | 1,831 | 2,093 | 1,992 |
+| 2,500 / 75% | 12,500 | 4,448 | 1,813 | 1,813 | 2,027 | 1,938 |
+| 3,000 / 25% | 15,000 | 3,837 | 2,026 | 2,026 | 2,328 | 2,212 |
+| 3,000 / 50% | 15,000 | 4,595 | 2,128 | 2,128 | 2,363 | 2,248 |
+| 3,000 / 75% | 15,000 | 5,299 | 2,071 | 2,071 | 2,240 | 2,144 |
+| 3,500 / 25% | 17,500 | 4,471 | 2,319 | 2,319 | 2,602 | 2,474 |
+| 3,500 / 50% | 17,500 | 5,342 | 2,411 | 2,411 | 2,616 | 2,487 |
+| 3,500 / 75% | 17,500 | 6,141 | 2,289 | 2,289 | 2,432 | 2,328 |
+| 4,000 / 25% | 20,000 | 5,103 | 2,600 | 2,600 | 2,866 | 2,726 |
+| 4,000 / 50% | 20,000 | 6,084 | 2,679 | 2,679 | 2,853 | 2,712 |
+| 4,000 / 75% | 20,000 | 6,973 | 2,481 | 2,481 | 2,602 | 2,492 |
+| 4,500 / 25% | 22,500 | 5,734 | 2,870 | 2,870 | 3,119 | 2,968 |
+| 4,500 / 50% | 22,500 | 6,821 | 2,923 | 2,923 | 3,078 | 2,926 |
+| 4,500 / 75% | 22,500 | 7,796 | 2,660 | 2,660 | 2,756 | 2,639 |
 | 5,000 / 25% | 25,000 | 6,363 | 3,126 | 3,126 | 3,362 | 3,201 |
 | 5,000 / 50% | 25,000 | 7,555 | 3,153 | 3,153 | 3,291 | 3,129 |
 | 5,000 / 75% | 25,000 | 8,612 | 2,818 | 2,818 | 2,894 | 2,772 |
+| 5,500 / 25% | 27,500 | 6,991 | 3,375 | 3,375 | 3,596 | 3,426 |
+| 5,500 / 50% | 27,500 | 8,284 | 3,373 | 3,373 | 3,493 | 3,320 |
+| 5,500 / 75% | 27,500 | 9,425 | 2,960 | 2,960 | 3,020 | 2,893 |
+| 6,000 / 25% | 30,000 | 7,617 | 3,614 | 3,614 | 3,820 | 3,641 |
+| 6,000 / 50% | 30,000 | 9,010 | 3,580 | 3,580 | 3,686 | 3,501 |
+| 6,000 / 75% | 30,000 | 10,234 | 3,089 | 3,089 | 3,136 | 3,005 |
+| 6,500 / 25% | 32,500 | 8,242 | 3,843 | 3,843 | 4,037 | 3,844 |
+| 6,500 / 50% | 32,500 | 9,733 | 3,776 | 3,776 | 3,869 | 3,672 |
+| 6,500 / 75% | 32,500 | 11,039 | 3,209 | 3,209 | 3,245 | 3,107 |
+| 7,000 / 25% | 35,000 | 8,866 | 4,063 | 4,063 | 4,249 | 4,038 |
+| 7,000 / 50% | 35,000 | 10,452 | 3,961 | 3,961 | 4,044 | 3,835 |
+| 7,000 / 75% | 35,000 | 11,840 | 3,323 | 3,323 | 3,349 | 3,201 |
+| 7,500 / 25% | 37,500 | 9,488 | 4,274 | 4,274 | 4,452 | 4,224 |
+| 7,500 / 50% | 37,500 | 11,169 | 4,136 | 4,136 | 4,210 | 3,989 |
+| 7,500 / 75% | 37,500 | 12,639 | 3,428 | 3,428 | 3,446 | 3,288 |
 | 8,000 / 25% | 40,000 | 10,109 | 4,476 | 4,476 | 4,648 | 4,402 |
 | 8,000 / 50% | 40,000 | 11,883 | 4,303 | 4,303 | 4,368 | 4,135 |
 | 8,000 / 75% | 40,000 | 13,437 | 3,522 | 3,522 | 3,529 | 3,370 |
+| 8,500 / 25% | 42,500 | 10,729 | 4,675 | 4,675 | 4,837 | 4,573 |
+| 8,500 / 50% | 42,500 | 12,595 | 4,461 | 4,461 | 4,515 | 4,270 |
+| 8,500 / 75% | 41,963 | 14,028 | 3,595 | 3,595 | 3,603 | 3,442 |
+| 9,000 / 25% | 45,000 | 11,348 | 4,867 | 4,867 | 5,019 | 4,735 |
+| 9,000 / 50% | 45,000 | 13,305 | 4,612 | 4,612 | 4,650 | 4,398 |
+| 9,000 / 75% | 42,588 | 14,348 | 3,666 | 3,666 | 3,670 | 3,507 |
+| 9,500 / 25% | 47,500 | 11,966 | 5,053 | 5,053 | 5,189 | 4,891 |
+| 9,500 / 50% | 47,500 | 14,014 | 4,759 | 4,759 | 4,781 | 4,520 |
+| 9,500 / 75% | 43,213 | 14,523 | 3,733 | 3,733 | 3,734 | 3,571 |
+| 10,000 / 25% | 50,000 | 12,583 | 5,232 | 5,232 | 5,348 | 5,040 |
+| 10,000 / 50% | 50,000 | 14,721 | 4,894 | 4,894 | 4,909 | 4,636 |
+| 10,000 / 75% | 43,838 | 14,644 | 3,799 | 3,799 | 3,798 | 3,634 |
 | Everyone | 249,977 | 56,816 | 8,984 | 8,984 | 8,930 | 8,195 |
 
 <!-- /cascade -->
@@ -606,21 +706,69 @@ Each column is a separate count of activity in F and X over five years. For inst
 
 | Screens / F share | Infections averted | Deaths averted | Extra cost (S$ million) |
 | :------------------- | --------------------------- | ------------------------ | ------------------------------ |
+| 500 / 25% | 245 (178–382) | 113 (83–144) | 17.9 (10.6–36.0) |
+| 500 / 50% | 467 (337–736) | 86 (63–108) | 7.6 (3.5–16.0) |
+| 500 / 75% | 668 (479–1,062) | 55 (41–70) | −2.8 (−6.9 to 0.5) |
 | 600 / 25% | 292 (211–455) | 134 (98–171) | 21.2 (12.6–42.6) |
 | 600 / 50% | 550 (396–869) | 102 (74–129) | 9.1 (4.3–19.2) |
 | 600 / 75% | 780 (557–1,244) | 66 (49–83) | −3.1 (−7.9 to 0.8) |
 | 1,000 / 25% | 467 (337–736) | 214 (157–275) | 33.6 (19.9–67.2) |
 | 1,000 / 50% | 850 (606–1,361) | 164 (120–209) | 15.0 (7.3–31.6) |
 | 1,000 / 75% | 1,171 (826–1,887) | 105 (78–133) | −3.6 (−10.9 to 2.7) |
+| 1,500 / 25% | 668 (479–1,062) | 307 (225–394) | 47.5 (28.1–94.4) |
+| 1,500 / 50% | 1,171 (826–1,887) | 236 (173–301) | 22.3 (11.2–46.7) |
+| 1,500 / 75% | 1,551 (1,087–2,514) | 151 (113–191) | −3.0 (−13.0 to 5.9) |
 | 2,000 / 25% | 850 (606–1,361) | 388 (287–502) | 59.6 (35.3–118.2) |
 | 2,000 / 50% | 1,435 (1,007–2,324) | 302 (223–387) | 29.3 (14.9–61.2) |
 | 2,000 / 75% | 1,841 (1,289–2,991) | 192 (145–246) | −1.1 (−13.5 to 9.8) |
+| 2,500 / 25% | 1,017 (722–1,636) | 463 (343–601) | 70.3 (41.7–139.1) |
+| 2,500 / 50% | 1,657 (1,160–2,687) | 364 (269–467) | 36.1 (18.7–75.2) |
+| 2,500 / 75% | 2,075 (1,450–3,361) | 229 (174–296) | 1.4 (−13.7 to 14.3) |
+| 3,000 / 25% | 1,171 (826–1,887) | 530 (394–692) | 80.1 (47.4–157.5) |
+| 3,000 / 50% | 1,841 (1,289–2,991) | 419 (312–542) | 42.7 (22.4–88.5) |
+| 3,000 / 75% | 2,277 (1,581–3,653) | 266 (202–344) | 4.1 (−12.7 to 19.1) |
+| 3,500 / 25% | 1,309 (921–2,115) | 590 (441–775) | 89.1 (52.5–173.9) |
+| 3,500 / 50% | 2,003 (1,400–3,248) | 471 (351–611) | 49.1 (26.2–101.2) |
+| 3,500 / 75% | 2,447 (1,690–3,888) | 301 (228–390) | 7.1 (−11.1 to 24.1) |
+| 4,000 / 25% | 1,435 (1,007–2,324) | 645 (483–851) | 96.9 (57.1–188.4) |
+| 4,000 / 50% | 2,145 (1,497–3,466) | 519 (389–676) | 55.1 (30.0–113.2) |
+| 4,000 / 75% | 2,578 (1,781–4,082) | 334 (253–433) | 10.4 (−8.5 to 29.3) |
+| 4,500 / 25% | 1,551 (1,087–2,514) | 694 (522–921) | 104.0 (61.1–201.4) |
+| 4,500 / 50% | 2,277 (1,581–3,653) | 562 (423–737) | 60.9 (33.6–124.6) |
+| 4,500 / 75% | 2,687 (1,859–4,243) | 366 (277–474) | 14.3 (−5.1 to 35.0) |
 | 5,000 / 25% | 1,657 (1,160–2,687) | 740 (556–985) | 110.7 (64.8–213.1) |
 | 5,000 / 50% | 2,395 (1,656–3,815) | 603 (455–795) | 66.7 (37.1–135.4) |
 | 5,000 / 75% | 2,783 (1,925–4,380) | 396 (299–513) | 18.6 (−1.5 to 41.9) |
+| 5,500 / 25% | 1,754 (1,227–2,845) | 782 (588–1,044) | 116.6 (68.2–223.7) |
+| 5,500 / 50% | 2,493 (1,722–3,957) | 642 (485–848) | 71.9 (40.6–145.6) |
+| 5,500 / 75% | 2,863 (1,982–4,498) | 424 (321–551) | 22.6 (2.1–49.8) |
+| 6,000 / 25% | 1,841 (1,289–2,991) | 820 (617–1,098) | 121.8 (71.2–233.2) |
+| 6,000 / 50% | 2,578 (1,781–4,082) | 677 (512–898) | 76.8 (43.9–155.3) |
+| 6,000 / 75% | 2,937 (2,032–4,599) | 451 (341–587) | 26.3 (5.6–56.6) |
+| 6,500 / 25% | 1,925 (1,347–3,125) | 855 (644–1,147) | 126.5 (74.1–241.9) |
+| 6,500 / 50% | 2,654 (1,834–4,192) | 711 (538–944) | 81.4 (47.1–164.5) |
+| 6,500 / 75% | 2,999 (2,074–4,688) | 477 (361–622) | 30.0 (9.2–63.4) |
+| 7,000 / 25% | 2,003 (1,400–3,248) | 888 (668–1,192) | 130.8 (76.7–249.9) |
+| 7,000 / 50% | 2,719 (1,882–4,291) | 742 (562–987) | 85.8 (50.2–173.2) |
+| 7,000 / 75% | 3,052 (2,110–4,765) | 501 (380–655) | 33.7 (12.8–70.2) |
+| 7,500 / 25% | 2,075 (1,450–3,361) | 917 (691–1,233) | 134.7 (79.1–257.1) |
+| 7,500 / 50% | 2,783 (1,925–4,380) | 771 (585–1,028) | 90.0 (53.2–181.4) |
+| 7,500 / 75% | 3,101 (2,140–4,832) | 524 (398–687) | 37.4 (16.5–77.0) |
 | 8,000 / 25% | 2,145 (1,497–3,466) | 945 (712–1,271) | 138.3 (81.4–263.9) |
 | 8,000 / 50% | 2,837 (1,964–4,460) | 798 (606–1,067) | 94.1 (56.0–188.8) |
 | 8,000 / 75% | 3,141 (2,156–4,895) | 546 (415–718) | 41.2 (20.0–83.8) |
+| 8,500 / 25% | 2,211 (1,540–3,563) | 970 (732–1,307) | 141.6 (83.5–270.1) |
+| 8,500 / 50% | 2,889 (2,000–4,533) | 824 (626–1,103) | 98.0 (58.8–195.8) |
+| 8,500 / 75% | 3,153 (2,156–4,953) | 568 (432–747) | 45.1 (22.8–90.9) |
+| 9,000 / 25% | 2,277 (1,581–3,653) | 993 (750–1,340) | 144.8 (85.6–275.8) |
+| 9,000 / 50% | 2,937 (2,032–4,599) | 848 (645–1,138) | 102.0 (61.4–202.5) |
+| 9,000 / 75% | 3,169 (2,156–4,998) | 588 (448–775) | 48.7 (25.6–98.4) |
+| 9,500 / 25% | 2,338 (1,620–3,737) | 1,015 (767–1,371) | 147.7 (87.5–281.2) |
+| 9,500 / 50% | 2,980 (2,061–4,660) | 871 (663–1,170) | 105.7 (64.0–208.9) |
+| 9,500 / 75% | 3,169 (2,156–5,011) | 607 (463–802) | 52.3 (28.0–105.6) |
+| 10,000 / 25% | 2,395 (1,656–3,815) | 1,035 (782–1,400) | 150.5 (89.4–286.2) |
+| 10,000 / 50% | 3,018 (2,087–4,715) | 893 (680–1,201) | 109.3 (66.4–215.1) |
+| 10,000 / 75% | 3,169 (2,156–5,011) | 626 (478–828) | 55.5 (30.2–112.5) |
 | Everyone | 3,169 (2,156–5,011) | 1,437 (1,066–1,984) | 269.6 (166.5–460.1) |
 
 <!-- /long -->
@@ -633,14 +781,14 @@ The two 8,000-screen strategies at the extremes of allocation illustrate the imp
 
 # S7. Illustrative budgets and exploratory strategy rankings
 
-We considered two illustrative risk limits, allowing at most 10% of seeds to miss the 2030 acquisition benchmark and at most 20% to exceed a cumulative 2026–2050 budget. These are post hoc examples of preferences. For each cap we retained the strategies meeting both constraints from the 17 considered, then minimised median cumulative liver deaths among them. We evaluated violations within the same 100 seeds.
+We considered two illustrative risk limits, allowing at most 10% of seeds to miss the 2030 acquisition benchmark and at most 20% to exceed a cumulative 2026–2050 budget. These are post hoc examples of preferences. For each cap we retained the strategies meeting both constraints from the 65 considered, then minimised median cumulative liver deaths among them. We evaluated violations within the same 100 seeds.
 
 <!-- budgets -->
 
 | Cap (S$ million) | Slots / F share | Above cap (%) | Below 80% (%) | Either (%) |
 | :-------------------- | ---------------------- | ------------------- | -------------------- | ------------------- |
 | 400 | 8,000 / 75% | 19 | 0 | 19 |
-| 450 | 5,000 / 50% | 17 | 2 | 19 |
+| 450 | 6,500 / 50% | 20 | 0 | 20 |
 
 <!-- /budgets -->
 
@@ -648,11 +796,11 @@ Either means at least one violation. The risk of exceeding each budget is distin
 
 ## S7.1. Exploratory rankings
 
-We compared 17 strategies over 2026–2030, 2026–2040 and 2026–2050. A separate comparison treated four prison initiation probabilities as choices. It excluded the combination of prison treatment alone with zero initiation, because that is no treatment, the comparator of every averted outcome, leaving 67 combinations. We followed the multi-seed procedure of the DEMOS-MISCAN-Lung screening model, in which every strategy is evaluated within the same 100 seeds and comparisons are paired by seed.
+We compared 65 strategies over 2026–2030, 2026–2040 and 2026–2050. A separate comparison treated four prison initiation probabilities as choices. It excluded the combination of prison treatment alone with zero initiation, because that is no treatment, the comparator of every averted outcome, leaving 259 combinations. We followed the multi-seed procedure of the DEMOS-MISCAN-Lung screening model, in which every strategy is evaluated within the same 100 seeds and comparisons are paired by seed.
 
 The analysis used three benefits (infections averted and deaths averted relative to no treatment, and joint target attainment) and two costs (programme budget and courses initiated). Strategy $a$ was dominated if another strategy $b$ was better on at least one criterion and worse on none, each judged by a one-sided paired $t$-test of the 100 seed differences at the 5% level. A constant non-zero difference counted as significant. Unlike the original loop, every strategy was compared with every other, including dominated strategies, so the set does not depend on the order of comparison.
 
-Within each seed, among the remaining strategies, we transformed each criterion to $\log(\max(x+1,1))$ and rescaled it to $z_{aj}\in[0,1]$ by its minimum and maximum, reversing costs. With $v_{aj}=w_jz_{aj}/\sqrt{\sum_b z_{bj}^2}$ and the best and worst values $v_j^+$ and $v_j^-$ among the eligible strategies, the TOPSIS score is [@hwang1981; @thokala2016]
+Within each seed, among the remaining strategies, we rescaled each criterion to $z_{aj}\in[0,1]$ by its minimum and maximum, reversing costs. DEMOS-MISCAN-Lung first transforms each criterion to $\log(\max(x+1,1))$; we report that version as a sensitivity analysis. With $v_{aj}=w_jz_{aj}/\sqrt{\sum_b z_{bj}^2}$ and the best and worst values $v_j^+$ and $v_j^-$ among the eligible strategies, the TOPSIS score is [@hwang1981; @thokala2016]
 
 $$
 S_a=\frac{\sqrt{\sum_j(v_{aj}-v_j^-)^2}}{\sqrt{\sum_j(v_{aj}-v_j^+)^2}+\sqrt{\sum_j(v_{aj}-v_j^-)^2}}.
@@ -660,28 +808,56 @@ $$
 
 The selected strategy had the highest mean score across seeds. We repeated the selection on 100 random subsets of 50 and of 75 seeds, and with 23 weight sets: equal weights, each criterion doubled or removed, benefits or costs only, and ten random sets. For each single criterion we also identified the strategy that was significantly better than the largest share of the others in paired tests.
 
-**Table J. Strategies on the five-criterion Pareto set through 2050.**
+**Table J. Strategies on the five-criterion Pareto set through 2050 (65 strategies).**
 
 <!-- ranking -->
 
 | Screens / F share | Rank | Score (SD) | Courses | Seeds ranked first (%) | Weight sets ranked first |
 | :----------------------- | ---------- | --------------- | -------------- | ------------------ | -------------------- |
-| Everyone | 1 | 0.629 (0.041) | 11,867 | 83 | 18 of 23 |
-| 8,000 / 75% | 2 | 0.452 (0.086) | 8,025 | 17 | 1 of 23 |
-| 5,000 / 75% | 3 | 0.440 (0.076) | 7,415 | 0 | 2 of 23 |
-| 8,000 / 50% | 4 | 0.412 (0.080) | 9,661 | 0 | 0 of 23 |
-| 2,000 / 75% | 5 | 0.398 (0.054) | 6,987 | 0 | 1 of 23 |
-| 5,000 / 50% | 6 | 0.382 (0.074) | 8,971 | 0 | 0 of 23 |
-| 1,000 / 75% | 7 | 0.370 (0.041) | 6,966 | 0 | 1 of 23 |
-| 8,000 / 25% | 8 | 0.353 (0.060) | 10,822 | 0 | 0 of 23 |
+| Everyone | 1 | 0.736 (0.077) | 11,867 | 83 | 19 of 23 |
+| 8,500 / 75% | 2 | 0.315 (0.127) | 8,138 | 0 | 0 of 23 |
+| 9,000 / 75% | 3 | 0.315 (0.128) | 8,256 | 0 | 0 of 23 |
+| 9,500 / 75% | 4 | 0.315 (0.129) | 8,369 | 0 | 0 of 23 |
+| 8,000 / 75% | 5 | 0.315 (0.125) | 8,025 | 0 | 0 of 23 |
+| 10,000 / 75% | 6 | 0.315 (0.130) | 8,476 | 7 | 0 of 23 |
+| 7,500 / 75% | 7 | 0.314 (0.124) | 7,922 | 0 | 0 of 23 |
+| 7,000 / 75% | 8 | 0.312 (0.122) | 7,818 | 0 | 1 of 23 |
+| 6,500 / 75% | 9 | 0.310 (0.120) | 7,714 | 0 | 0 of 23 |
+| 6,000 / 75% | 10 | 0.308 (0.117) | 7,614 | 0 | 0 of 23 |
+| 10,000 / 50% | 11 | 0.308 (0.134) | 9,916 | 10 | 1 of 23 |
+| 5,500 / 75% | 12 | 0.306 (0.115) | 7,514 | 0 | 0 of 23 |
+| 9,500 / 50% | 13 | 0.305 (0.133) | 9,860 | 0 | 0 of 23 |
+| 5,000 / 75% | 14 | 0.303 (0.112) | 7,415 | 0 | 0 of 23 |
+| 9,000 / 50% | 15 | 0.302 (0.132) | 9,802 | 0 | 0 of 23 |
+| 4,500 / 75% | 16 | 0.300 (0.109) | 7,316 | 0 | 0 of 23 |
+| 8,500 / 50% | 17 | 0.299 (0.131) | 9,739 | 0 | 0 of 23 |
+| 4,000 / 75% | 18 | 0.297 (0.106) | 7,223 | 0 | 0 of 23 |
+| 8,000 / 50% | 19 | 0.295 (0.129) | 9,661 | 0 | 0 of 23 |
+| 3,500 / 75% | 20 | 0.293 (0.103) | 7,150 | 0 | 0 of 23 |
+| 7,500 / 50% | 21 | 0.291 (0.128) | 9,573 | 0 | 0 of 23 |
+| 3,000 / 75% | 22 | 0.288 (0.099) | 7,100 | 0 | 0 of 23 |
+| 7,000 / 50% | 23 | 0.287 (0.125) | 9,471 | 0 | 0 of 23 |
+| 2,500 / 75% | 24 | 0.283 (0.094) | 7,043 | 0 | 0 of 23 |
+| 6,500 / 50% | 25 | 0.282 (0.123) | 9,362 | 0 | 0 of 23 |
+| 10,000 / 25% | 26 | 0.280 (0.115) | 10,968 | 0 | 0 of 23 |
+| 6,000 / 50% | 27 | 0.278 (0.120) | 9,244 | 0 | 0 of 23 |
+| 2,000 / 75% | 28 | 0.277 (0.089) | 6,987 | 0 | 1 of 23 |
+| 9,500 / 25% | 29 | 0.276 (0.114) | 10,934 | 0 | 0 of 23 |
+| 5,500 / 50% | 30 | 0.273 (0.117) | 9,114 | 0 | 0 of 23 |
+| 9,000 / 25% | 31 | 0.272 (0.112) | 10,900 | 0 | 0 of 23 |
+| 1,500 / 75% | 32 | 0.270 (0.083) | 6,935 | 0 | 1 of 23 |
+| 8,500 / 25% | 33 | 0.267 (0.111) | 10,863 | 0 | 0 of 23 |
+| 1,000 / 75% | 34 | 0.263 (0.076) | 6,966 | 0 | 0 of 23 |
+| 8,000 / 25% | 35 | 0.262 (0.109) | 10,822 | 0 | 0 of 23 |
+| 7,500 / 25% | 36 | 0.256 (0.107) | 10,759 | 0 | 0 of 23 |
 
 <!-- /ranking -->
 
 Ranks and scores use equal weights. The fifth column gives the percentage of seeds in which the strategy had the highest score. The last column counts the weight sets under which it had the highest mean score.
 
-Screening everyone had the highest mean score over all three horizons and ranked first in 100%, 83% and 83% of seeds through 2030, 2040 and 2050. It was selected in every subset of 50 or 75 seeds and under 18 of 23 weight sets. Doubling the weight on courses favoured 5,000 screens with 75% to F, and removing joint target attainment favoured 8,000 screens with 75% to F. Screening everyone was significantly better than every other strategy on infections and deaths averted. The lowest cost per event averted through 2050 came from 5,000 screens with 75% to F.
+Thirty-six of the 65 strategies remained on the Pareto set. Screening everyone had the highest mean score over all three horizons and ranked first in 100%, 100% and 83% of seeds through 2030, 2040 and 2050. Its mean score through 2050 was 0.736; the next strategies, 8,500 to 9,500 screens with 75% to F, scored about 0.315. It was selected in every subset of 50 or 75 seeds and under 19 of 23 weight sets. Removing joint target attainment favoured 10,000 screens with 50% to F, and weighting costs only favoured 1,500 screens with 75% to F. Screening everyone was significantly better than every other strategy on infections and deaths averted. The lowest cost per event averted through 2050 came from 4,000 screens with 75% to F for infections and 6,500 screens with 75% to F for liver deaths.
 
-Among the 67 combinations, screening everyone with the highest prison initiation probability was selected through 2030. Through 2040 and 2050 the selection moved to 600 screens with 25% to F and no prison treatment, which ranked first in only 10% and 25% of seeds. This choice depends on the logarithmic scaling: costs span two orders of magnitude, so the transformation stretches differences among cheap programmes and compresses differences in benefit. With min-max scaling of the untransformed criteria, screening everyone with the highest prison initiation probability was selected over every horizon. Including both spending and courses still gives treatment volume influence twice, and the joint benchmark reuses both health outcomes. The rankings quantify sensitivity under chosen rules and do not measure stakeholder agreement.
+Among the 259 combinations, 75 remained on the Pareto set through 2050. Screening everyone with the highest prison initiation probability was selected over every horizon, ranking first in 54%, 81% and 67% of seeds, and in every subset of seeds. Its score was nearly tied with screening everyone at 90% prison initiation. Five of 23 weight sets, those emphasising costs or removing joint target attainment, favoured 500 screens with 25% to F and no prison treatment. The logarithmic scaling of DEMOS-MISCAN-Lung selected the same strategy as the main analysis in both comparisons and over every horizon. Including both spending and courses still gives treatment volume influence twice, and the joint benchmark reuses both health outcomes. The rankings quantify sensitivity under chosen rules and do not measure stakeholder agreement.
 
 # S8. Sensitivity analyses
 
@@ -691,19 +867,19 @@ Among the 67 combinations, screening everyone with the highest prison initiation
 
 | Assumption | Prison only | F 25% | F 75% | Everyone | Capped strategies meeting infection benchmark |
 | :-------------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
-| Main | 50.2 / 21.4 | 84.2 / 43.6 | 99.5 / 32.7 | 99.6 / 70.6 | 5 |
-| Prison from 2019 | 83.8 / 40.2 | 95.4 / 55.6 | 99.8 / 46.5 | 99.9 / 76.3 | 15 |
-| Prison 0% | 0.0 / −0.1 | 41.3 / 29.5 | 87.2 / 24.1 | 88.9 / 64.5 | 1 |
-| Prison 50% | 22.7 / 13.6 | 67.4 / 38.9 | 97.2 / 30.2 | 97.8 / 69.4 | 3 |
-| Prison 90% | 40.5 / 19.1 | 79.5 / 42.5 | 99.2 / 32.1 | 99.4 / 70.4 | 4 |
-| Capacity 60% | 50.2 / 21.4 | 73.6 / 36.2 | 95.6 / 29.2 | 96.5 / 68.0 | 3 |
-| Capacity 80% | 50.2 / 21.4 | 79.6 / 40.2 | 98.5 / 31.1 | 99.0 / 70.1 | 4 |
-| NC and CC only | 48.9 / 17.5 | 82.1 / 33.1 | 97.1 / 26.6 | 97.3 / 58.7 | 5 |
-| No ribavirin | 50.2 / 21.4 | 84.2 / 43.2 | 99.5 / 32.4 | 99.6 / 71.1 | 5 |
-| With ribavirin | 50.4 / 21.6 | 84.5 / 45.8 | 99.5 / 33.7 | 99.7 / 70.7 | 5 |
-| Varying entry | 54.5 / 21.5 | 87.3 / 44.0 | 99.6 / 32.9 | 99.7 / 70.6 | 6 |
-| Genotype 3 at 10% | 49.9 / 19.2 | 84.2 / 43.5 | 99.6 / 31.1 | 99.7 / 70.2 | 5 |
-| Genotype 3 at 50% | 50.2 / 20.5 | 84.2 / 43.6 | 99.5 / 32.0 | 99.7 / 71.0 | 5 |
+| Main | 50.2 / 21.4 | 84.2 / 43.6 | 99.5 / 32.7 | 99.6 / 70.6 | 37 |
+| Prison from 2019 | 83.8 / 40.2 | 95.4 / 55.6 | 99.8 / 46.5 | 99.9 / 76.3 | 63 |
+| Prison 0% | 0.0 / −0.1 | 41.3 / 29.5 | 87.2 / 24.1 | 88.9 / 64.5 | 9 |
+| Prison 50% | 22.7 / 13.6 | 67.4 / 38.9 | 97.2 / 30.2 | 97.8 / 69.4 | 22 |
+| Prison 90% | 40.5 / 19.1 | 79.5 / 42.5 | 99.2 / 32.1 | 99.4 / 70.4 | 31 |
+| Capacity 60% | 50.2 / 21.4 | 73.6 / 36.2 | 95.6 / 29.2 | 96.5 / 68.0 | 23 |
+| Capacity 80% | 50.2 / 21.4 | 79.6 / 40.2 | 98.5 / 31.1 | 99.0 / 70.1 | 31 |
+| NC and CC only | 48.9 / 17.5 | 82.1 / 33.1 | 97.1 / 26.6 | 97.3 / 58.7 | 35 |
+| No ribavirin | 50.2 / 21.4 | 84.2 / 43.2 | 99.5 / 32.4 | 99.6 / 71.1 | 37 |
+| With ribavirin | 50.4 / 21.6 | 84.5 / 45.8 | 99.5 / 33.7 | 99.7 / 70.7 | 38 |
+| Varying entry | 54.5 / 21.5 | 87.3 / 44.0 | 99.6 / 32.9 | 99.7 / 70.6 | 42 |
+| Genotype 3 at 10% | 49.9 / 19.2 | 84.2 / 43.5 | 99.6 / 31.1 | 99.7 / 70.2 | 37 |
+| Genotype 3 at 50% | 50.2 / 20.5 | 84.2 / 43.6 | 99.5 / 32.0 | 99.7 / 71.0 | 37 |
 
 <!-- /sensitivity -->
 
@@ -737,7 +913,7 @@ Moving 4,000 of 8,000 annual appointments to X changes acquisition and mortality
 
 ![The effects of alternative prison initiation probabilities on incidence and mortality for every screening strategy.](output/scenarios_2026_jcov/jcov_heatmap.png){width=98%}
 
-**Fig B. Projected reductions in 2030 by prison treatment probability.** Each column changes the annual initiation probability in prison before competing events. At zero, the first row represents no treatment. The two panels use the same community programmes.
+**Fig C. Projected reductions in 2030 by prison treatment probability.** Each column changes the annual initiation probability in prison before competing events. At zero, the first row represents no treatment. The two panels use the same community programmes.
 
 Moving the start of prison treatment back to 2019 changes the number entering community screening with chronic infection in 2026. With the earlier start, prison treatment alone reached the acquisition benchmark at the median and screening everyone reduced mortality by 76.3%. With prison initiation set to zero, screening everyone reduced mortality by 64.5%, just below the benchmark. These are alternative treatment histories. Neither estimates the number actually treated in Singapore.
 
@@ -745,11 +921,11 @@ Moving the start of prison treatment back to 2019 changes the number entering co
 
 We multiplied available community starts by 0.8 or 0.6. With 8,000 screens and 25% to F, additional liver deaths averted through 2050 fell from 945 to 848 and 722, respectively. Everyone remains eligible for subsequent screening while off treatment. Persistent barriers affecting the same people each year would reduce the scope for repeat offers to recover missed diagnoses.
 
-Restricting initiation to NC and CC in J, F and X removed the mortality benchmark from reach at the median even under annual screening for everyone (3 of 100 seeds reached it). The acquisition benchmark still selected the same five capped strategies. Assigning a common response to DC and HCC, first without and then with ribavirin, changed the reduction in annual deaths at 8,000 screens and 25% to F from 43.2% to 45.8%. With screening for everyone the annual reductions were 71.1% and 70.7%. Over 2026–2050 the corresponding cumulative deaths averted relative to no treatment were 3,036 and 3,054. An intervention that extends survival can shift deaths into a later year, so a single year's ranking can differ from the cumulative ranking.
+Restricting initiation to NC and CC in J, F and X removed the mortality benchmark from reach at the median even under annual screening for everyone (3 of 100 seeds reached it). The acquisition benchmark was reached by 35 capped strategies, all within the 37 of the main analysis (3,500 screens with 50% and 7,000 with 25% to F dropped out). Assigning a common response to DC and HCC, first without and then with ribavirin, changed the reduction in annual deaths at 8,000 screens and 25% to F from 43.2% to 45.8%. With screening for everyone the annual reductions were 71.1% and 70.7%. Over 2026–2050 the corresponding cumulative deaths averted relative to no treatment were 3,036 and 3,054. An intervention that extends survival can shift deaths into a later year, so a single year's ranking can differ from the cumulative ranking.
 
 ## S8.3. Entry and genotype composition
 
-The varying-entry analysis multiplied each fitted $\beta_i$ by the ratio of the annual administrative count to its 2015 value from 2016 through 2025, then held the 2025 level constant. Six capped strategies reached the acquisition benchmark. We separately replaced $\rho=0.78$ with 0.10 or 0.50 and updated progression and response as in Table D. The five capped strategies reaching the acquisition benchmark remained the same. These scenarios use the same 100 seeds as the main analysis.
+The varying-entry analysis multiplied each fitted $\beta_i$ by the ratio of the annual administrative count to its 2015 value from 2016 through 2025, then held the 2025 level constant. Forty-two capped strategies reached the acquisition benchmark, against 37 in the main analysis. We separately replaced $\rho=0.78$ with 0.10 or 0.50 and updated progression and response as in Table D. The 37 capped strategies reaching the acquisition benchmark remained the same. These scenarios use the same 100 seeds as the main analysis.
 
 ## S8.4. Uncertainty in fixed inputs
 

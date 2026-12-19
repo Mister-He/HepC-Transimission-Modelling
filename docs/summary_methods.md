@@ -31,8 +31,8 @@ Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.
 
 ## 4. Policy scenarios
 - Main analysis: no treatment before 2026; from 2026 prison treatment (annual start probability
-  99.995%) plus 17 policies: J only (status quo), 15 finite community screening policies (600, 1,000,
-  2,000, 5,000, 8,000 tests a year × 25/50/75% to F, rest to X), and uncapped screening of all F and X.
+  99.995%) plus 65 policies: J only (status quo), 63 finite community screening policies (500–10,000
+  tests a year by 500, plus 600, × 25/50/75% to F, rest to X), and uncapped screening of all F and X.
 - Each year's tests find chronic infections in proportion to HCV states; those found set the year's
   treatment capacity in F or X (× linkage share in the linkage sensitivity analysis).
 - Comparators: no treatment (counterfactual for outcomes averted) and J only (status quo for
@@ -61,14 +61,14 @@ Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.
 
 ## 6. Strategy selection (`scripts/decision_analysis.R`)
 - Method of DEMOS-MISCAN-Lung (multi-seed, paired by seed).
-- Strategy sets: the 17 policies (s17) and the policy × prison-coverage combinations without no treatment
-  (67 candidates; set name s68).
+- Strategy sets: the 65 policies (main) and the policy × prison-coverage combinations without no treatment
+  (259 candidates; jgrid).
 - Criteria per horizon: infections averted, liver deaths averted (vs no treatment), both 2030 targets met
   (0/1 per seed) — benefits; programme budget, treatment courses — costs.
 - Pareto set: dominated if another strategy is significantly better on at least one criterion and
   significantly worse on none (one-sided paired t-tests over the seeds, 5%).
-- TOPSIS within each seed among the Pareto set (log(x + 1), min-max within the seed, costs reversed,
-  vector-normalised TOPSIS); the selected strategy has the highest mean closeness across seeds.
+- TOPSIS within each seed among the Pareto set (min-max within the seed, costs reversed, vector-normalised
+  TOPSIS; the log(x + 1) transform of DEMOS-MISCAN-Lung is a sensitivity analysis); the selected strategy has the highest mean closeness across seeds.
 - Single-criterion optimum: the strategy significantly beating the largest share of the others.
 - Stability: 100 random subsets of 50 and of 75 seeds; 23 weight sets (equal, each doubled or zeroed,
   benefits only, costs only, 10 random).

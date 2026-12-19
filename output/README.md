@@ -27,7 +27,7 @@ parallel results are requested.
   (`norbv/`, SVR 0.549 in both), or SOF/VEL + RBV (`rbv/`, SVR 0.882 in both, plus a ribavirin course cost). See its README.
 - `decision_analysis/`: multi-seed strategy selection (DEMOS-MISCAN-Lung method: paired-test Pareto set,
   per-seed TOPSIS averaged, single-criterion optima, seed-subset and weight stability) over the 17
-  scenarios and 67 J-coverage combinations (`scripts/decision_analysis.R`).
+  scenarios and 259 J-coverage combinations (`scripts/decision_analysis.R`).
   See `decision_analysis/README.md`.
 - `scenarios_2026_j2019/`: sensitivity analysis with prison treatment from 2019.
 - The j2019, inflow and gt3 runs below were rerun on the PSA seeds to 2050 (2026-12-19). The tornado was not

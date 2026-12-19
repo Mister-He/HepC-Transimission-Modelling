@@ -93,7 +93,7 @@ We fitted 13 parameters at an untreated equilibrium in 2015. At each age we comp
 
 We simulated community screening from 1 January 2026 for people in F and X, regardless of time since release. We assumed prison treatment began either on the same date or in 2019. Within each hypothetical history, all strategies shared the same population at the start of 2026. Annual initiation probabilities before competing events were 99.995% in prison and 99% in F and X when capacity remained. D received no treatment. We assumed a mean treatment duration of 84 days. People could start another course after failure or reinfection.
 
-We considered prison treatment alone, 15 capped programmes and annual screening of every eligible person after release. Each capped programme allocated 25%, 50% or 75% of 600, 1,000, 2,000, 5,000 or 8,000 appointments to F and the balance to X. The smallest capacity reflects a one-year screening goal announced for Educate, Test, Treat! [@moh2025ett]. The other sizes and all allocations are illustrative.
+We considered prison treatment alone, 63 capped programmes and annual screening of every eligible person after release. Each capped programme allocated 25%, 50% or 75% of an annual capacity to F and the balance to X. Capacities ran from 500 to 10,000 appointments in steps of 500, plus 600, which reflects a one-year screening goal announced for Educate, Test, Treat! [@moh2025ett]. The other sizes and all allocations are illustrative.
 
 For $N$ people off treatment in a group at the beginning of a year, $B$ with eligible chronic infection and $Q$ appointments, we counted $\min(Q,N)$ screening encounters. These generated capacity for $\eta\min(Q,N)B/N$ treatment starts, zero for an empty group. We set $\eta=1$ and examined 0.8 and 0.6. People entering later or needing retreatment could take a place. A screening encounter included an antibody test and, for those expected to test positive, an RNA test. The model counts encounters and courses. It cannot link a test to a subsequent start or count unique attendees.
 
@@ -128,7 +128,7 @@ Figures are medians (95% UIs) across 100 matched seeds. The change transfers 4,0
 
 ## Why the prison treatment history matters
 
-Starting prison treatment in 2019 increased the projected reduction in annual acquisitions with prison treatment alone from 50.2% to 83.8% by 2030. The corresponding reductions in liver deaths were 21.4% and 40.2%. Five of 15 capped allocations reached the acquisition benchmark at the median with the simultaneous start, compared with all 15 with the earlier start. No capped allocation reached the mortality benchmark at the median under either history.
+Starting prison treatment in 2019 increased the projected reduction in annual acquisitions with prison treatment alone from 50.2% to 83.8% by 2030. The corresponding reductions in liver deaths were 21.4% and 40.2%. With the simultaneous start, 37 of 63 capped programmes reached the acquisition benchmark at the median: from 2,500 appointments with 75% for F, 3,500 with 50% and 7,000 with 25%. With the earlier start all 63 did. No capped programme reached the mortality benchmark at the median under either history; the largest reduction in liver deaths, at 10,000 appointments with 25% for F, was 47.7% and 58.7%, respectively.
 
 **Table 2. Paired changes in 2030 reductions and five-year spending by prison treatment history.**
 
@@ -157,7 +157,7 @@ At 600 appointments the shift towards X resulted in two fewer projected deaths a
 
 ![Reductions in annual acquisitions and liver deaths for the three allocations at each capacity.](output/scenarios_2026/paper_fig3_allocation.png){width=99%}
 
-**Fig 2. Allocation and projected outcomes in 2030 with treatment from 2026.** Each line joins three tested allocations at one capacity. F denotes people still injecting after release. Incidence denotes acquisitions. Points show medians and error bars show central 95% UIs. Small horizontal offsets separate overlapping points. Reference lines indicate prison treatment alone, unrestricted screening and the study benchmarks.
+**Fig 2. Allocation and projected outcomes in 2030 with treatment from 2026.** Each line joins three tested allocations at one of five capacities; S1 Supplementary Information Fig B shows every capacity. F denotes people still injecting after release. Incidence denotes acquisitions. Points show medians and error bars show central 95% UIs. Small horizontal offsets separate overlapping points. Reference lines indicate prison treatment alone, unrestricted screening and the study benchmarks.
 
 ## Population size and fit
 

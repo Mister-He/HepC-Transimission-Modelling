@@ -1,6 +1,7 @@
 # Results summary (state of 2026-12-19, probabilistic analysis)
 
-Medians with 95% uncertainty intervals across **100 probabilistic seeds**. Each seed draws one row of the
+Medians with 95% uncertainty intervals across **100 probabilistic seeds**. Community screening grid: 21
+annual capacities (500–10,000 by 500, plus 600) × 25/50/75% to F = 63 capped policies. Each seed draws one row of the
 reference MCMC posterior and every fixed input (natural history, cure, mortality, prison rates, unit prices;
 `output/psa/README.md`); the same seeds are used for every strategy and sensitivity analysis.
 Sources: `output/scenarios_2026*/`, `output/decision_analysis/`, `output/psa/`, `output/tornado/`,
@@ -20,20 +21,21 @@ care for advanced liver disease and savings from disease averted.
 
 ## WHO 2030 targets (main analysis, treatment from 2026)
 - **J only (status quo):** new infections −50.2% (39.2–57.8), liver deaths −21.4% (16.7–27.5). Fails both.
-- **Finite screening:** 5 of 15 policies meet the incidence target at the median (8,000/yr any F share;
-  5,000/yr with 50% or 75% to F). **None meets the mortality target**; best 8,000/yr 25% to F −43.6%
-  (34.1–52.8). No finite policy meets both in any seed.
+- **Finite screening:** 37 of 63 policies meet the incidence target at the median, from 2,500/yr with 75%
+  to F, 3,500/yr with 50% and 7,000/yr with 25%. **None meets the mortality target**, even at 10,000/yr;
+  best 10,000/yr 25% to F −47.7%. No finite policy meets both in any seed.
 - **Uncapped screening:** −99.6% infections, −70.6% (58.2–80.9) liver deaths; the only policy meeting both,
   in **83 of 100 seeds**.
 - More tests to F → larger fall in infections, smaller fall in deaths. In 2026, 73% of chronic infections in
   F + X are in X, and F + X account for 89% of liver deaths.
-- **Prison coverage:** every reduction rises with coverage; without prison treatment only 8,000/yr 75% to F
-  meets incidence; uncapped screening reaches −64.5%, just **below** the mortality target (46 of 100 seeds).
+- **Prison coverage:** every reduction rises with coverage; without prison treatment 9 capped policies meet
+  incidence (from 6,500/yr 75% F); uncapped screening reaches −64.5%, just **below** the mortality target (46 of 100 seeds).
 - **Prison treatment from 2019 (sensitivity):** J only −83.8% infections (meets at the median), no capped
-  policy meets mortality (best −55.6%); uncapped screening meets both in 98 of 100 seeds.
-- Genotype 3 share 10% / 50%: same pass sets. Observed inflow: six finite policies meet incidence.
-- Budget 2026–2030: J only S$206.3M (123.4–386.0); cheapest incidence-passing policy (5,000/yr 75% F)
-  S$239.0M, +S$32.7M.
+  policy meets mortality (best 10,000/yr 25% F −58.7%); all 63 capped policies meet incidence; uncapped
+  screening meets both in 98 of 100 seeds.
+- Genotype 3 share 10% / 50%: same pass sets. Observed inflow: 42 finite policies meet incidence.
+- Budget 2026–2030: J only S$206.3M (123.4–386.0); cheapest incidence-passing policy (2,500/yr 75% F)
+  S$228.7M, +S$22.4M.
 
 ## Long horizon, 2026–2050
 - Median liver deaths reach 35% of 2015 in **2029** (uncapped), **2035** (8,000/yr 25% F), **2041**
@@ -55,25 +57,23 @@ care for advanced liver disease and savings from disease averted.
 - 600 / 1,000 / 2,000 tests a year with 75% to F are **budget-neutral** vs J only (95% UI of the extra budget
   includes 0): the infections they prevent need no treatment later.
 
-## Strategy selection (multi-seed method of DEMOS-MISCAN-Lung; main horizon 2026–2050, 17 policies)
+## Strategy selection (multi-seed method of DEMOS-MISCAN-Lung, linear scaling; horizon 2026–2050)
 - **Pareto set:** a policy is dominated if another is significantly better (paired t-tests over the 100
-  seeds) on at least one criterion and significantly worse on none. 8 of 17 policies remain (13 over
-  2026–2030).
-- **TOPSIS within each seed, averaged:** **uncapped screening first** over every horizon (mean closeness
-  0.629 through 2050; first in 83% of seeds), then 8,000/yr 75% F (0.452; 17%), 5,000/yr 75% F (0.440).
-  Selected in every random subset of 50 or 75 seeds and under 18 of 23 weight sets.
-- **Weights:** doubling the weight on courses → 5,000/yr 75% F; dropping the WHO target criterion →
-  8,000/yr 75% F; costs only → 1,000/yr 75% F.
+  seeds) on at least one criterion and significantly worse on none. 36 of 65 policies remain.
+- **TOPSIS within each seed (min-max scaling), averaged:** **uncapped screening first** over every horizon
+  (mean closeness 0.736 through 2050; first in 83% of seeds); next 8,500–9,500/yr 75% F (about 0.315).
+  Selected in every random subset of 50 or 75 seeds and under 19 of 23 weight sets.
+- **Weights:** dropping the WHO target criterion → 10,000/yr 50% F; costs only → 1,500/yr 75% F.
 - **Single criterion:** uncapped screening significantly beats every other policy on infections and liver
-  deaths averted; lowest cost per event averted 2026–2050: 5,000/yr 75% F.
-- **67 combinations (prison coverage as a choice; no treatment excluded):** uncapped screening with full
-  prison coverage first through 2030. Through 2040 and 2050 the log scaling of the method selects 600/yr
-  25% F without prison treatment (first in only 10% / 25% of seeds); with linear min-max scaling uncapped
-  screening with full prison coverage is first over every horizon. Treat this ranking as scaling-dependent.
-- The earlier median-based efficiency frontier and budget rule were removed in this version.
+  deaths averted; lowest cost per infection averted 4,000/yr 75% F, per liver death averted 6,500/yr 75% F.
+- **259 combinations (prison coverage as a choice; no treatment excluded):** uncapped screening with full
+  prison coverage first over every horizon (nearly tied with 90% coverage); cost-heavy weight sets favour
+  500/yr 25% F without prison treatment.
+- **Scaling:** the log(x + 1) scaling of DEMOS-MISCAN-Lung selects the same strategies.
+- The earlier median-based efficiency frontier and budget rule were removed.
 
 ## Linkage to care (sensitivity)
-- 80% / 60% linkage: 4 / 3 finite policies meet incidence at the median (main 5); none meets mortality.
+- 80% / 60% linkage: 31 / 23 finite policies meet incidence at the median (main 37); none meets mortality.
 - 8,000/yr 25% F: liver deaths −40.2% / −36.2% in 2030 (main −43.6%); 848 / 722 liver deaths averted vs J
   only to 2050 (main 945).
 - Uncapped screening −70.1% / −68.0%; meets both targets in 82 / 68 of 100 seeds.
@@ -81,8 +81,8 @@ care for advanced liver disease and savings from disease averted.
 ## Liver stages treated and regimen (sensitivity)
 - **Early stages only (NC + CC):** every 2030 fall in liver deaths is smaller (J only −17.5%, 8,000/yr 25% F
   −33.1%); uncapped screening −58.7% (50.0–65.5) **misses the mortality target at the median** (3 of 100
-  seeds meet it). The same 5 finite policies meet incidence.
-- **Regimen in DC/HCC, SOF/VEL (status quo) vs SOF/VEL + RBV:** small effect; same pass sets. 8,000/yr 25% F
+  seeds meet it). 35 finite policies meet incidence, all within the main 37.
+- **Regimen in DC/HCC, SOF/VEL (status quo) vs SOF/VEL + RBV:** small effect; RBV adds 6,500/yr 25% F to the incidence pass set. 8,000/yr 25% F
   −43.2% vs −45.8%. Uncapped screening −71.1% vs −70.7% in 2030, but RBV averts more liver deaths over
   2026–2050 (3,054 vs 3,036 vs no treatment) at a lower budget (S$525.1M vs S$541.6M; fewer second courses).
 

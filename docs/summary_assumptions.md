@@ -68,9 +68,9 @@ Section 14 (Table O); limitations are in the main text Discussion. Numbers are f
 ## Decision analysis
 - Five criteria with equal weights in the main analysis: infections averted, liver deaths averted,
   P(meeting both 2030 targets) (benefits); programme budget, treatment courses (costs).
-- Multi-seed method (DEMOS-MISCAN-Lung): Pareto set by paired t-tests over seeds; per-seed log and min–max
-  scaling, TOPSIS among the Pareto set, averaged over seeds. No treatment is not a candidate. The 67-combination
-  ranking through 2040/2050 depends on the log scaling (linear scaling selects uncapped screening).
+- Multi-seed method (DEMOS-MISCAN-Lung): Pareto set by paired t-tests over seeds; per-seed min–max
+  scaling (linear; user decision 2026-12-19; the log scaling of DEMOS-MISCAN-Lung gives the same selection),
+  TOPSIS among the Pareto set, averaged over seeds. No treatment is not a candidate.
 - Main decision horizon 2026–2050. Ranks depend on the weights, on correlated criteria (infections
   averted and courses) and on the set of strategies compared (rank reversal).
 

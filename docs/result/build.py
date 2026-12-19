@@ -198,7 +198,7 @@ QUERIES = [
         "Research article": "Please confirm the full byline, author order, affiliations, corresponding author and guarantor. The existing authorship record is incomplete.",
         "Chaillon and colleagues": "Chaillon et al. support the qualitative statement about injecting history. Please add a national surveillance source with a year, definition and denominator if you have a measured Singapore percentage. The global 8.5% refers to recent injecting.",
         "A subsequent preprint": "Confirm the relationship of this manuscript to Park et al. and update the citation if a journal version is available. Identify reused data or methods for the editor.",
-        "smallest capacity": "Please confirm the dates and reach of Educate, Test, Treat! and provide annual programme totals if available. The 600 screens represent a programme goal.",
+        "reflects a one-year screening goal": "Please confirm the dates and reach of Educate, Test, Treat! and provide annual programme totals if available. The 600 screens represent a programme goal.",
         "Starting prison treatment in 2019": "Please add a national series for prison treatment uptake and timing if available. The 2019 hospital study supports the timing of access, not the assumed annual initiation probability.",
         "Ethics and data access": "Supply the reviewing body, approval or exemption number and date, consent or waiver, data custodian permission and approved request procedure.",
         "permanent repository": "Please add the public code and aggregate data URL or DOI, software versions and any protocol registration. Keep individual records restricted.",

@@ -73,10 +73,10 @@ in Word and PDF. Both use the archived aggregate results.
   **production posterior**.
 
 **Scenarios:**
-- From 2026, 17 policies:
+- From 2026, 65 policies:
   - **J only**, prison treatment alone (the status quo);
-  - **15 community screening policies**: 600 to 8,000 tests a year, with 25%, 50% or 75% of the
-    tests going to F (the rest to X);
+  - **63 community screening policies**: 500 to 10,000 tests a year in steps of 500 (plus 600), with
+    25%, 50% or 75% of the tests going to F (the rest to X);
   - **uncapped screening** of everyone in F and X.
 - Each policy is run for each of 100 probabilistic seeds, from 2026 to 2050. A seed draws one row of the
   MCMC posterior plus every fixed input, the prison rates and the unit prices (`output/psa/`).
@@ -218,7 +218,7 @@ The decision analysis needs the main run and the three coverage runs. Full comma
 - **Finite screening:** no capped policy meets the 2030 liver-death target. Uncapped screening is the
   only policy that meets both targets, in 83 of 100 seeds.
 - **Decision analysis:** uncapped screening has the highest mean TOPSIS score over every horizon (first in
-  83% of seeds through 2050), then 8,000 tests a year with 75% to F.
+  83% of seeds through 2050), well ahead of 8,500–9,500 tests a year with 75% to F.
 - **Timing:** about 93% of the liver deaths that prison treatment averts occur after 2030, which is
   why the horizon runs to 2050.
 
@@ -507,13 +507,13 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
   - `--posterior-files` accepts any CSV with `theta1..theta13`;
   - `--min-valid-share` sets the share of draws that must pass equilibrium.
 - **Results (2026-12-19, 100 PSA seeds; mortality = liver deaths only):** main J only: incidence
-  −50.2% (39.2–57.8), liver deaths −21.4% (16.7–27.5). Five finite policies meet incidence at the median
-  (8,000/yr any F share; 5,000/yr F50%/F75%); none meets mortality (best 8,000/yr F25% 43.6%, joint 0%);
+  −50.2% (39.2–57.8), liver deaths −21.4% (16.7–27.5). 37 of 63 finite policies meet incidence at the median
+  (from 2,500/yr F75%, 3,500/yr F50%, 7,000/yr F25%); none meets mortality (best 10,000/yr F25% 47.7%, joint 0%);
   only no cap meets both (70.6%, 58.2–80.9; joint in 83 of 100 seeds). Coverage grid: every reduction rises
   with J coverage; no finite policy meets mortality at any coverage; without J treatment no cap reaches
   64.5%, just below the target. Sensitivity (J from 2019): J only −83.8% / −40.2%; no finite policy meets
-  mortality (best 8,000/yr F25% 55.6%); no cap meets both in 98 of 100 seeds (76.3%). Observed inflow: J only
-  −54.5% / −21.5%; six finite policies meet incidence, none meets mortality. Genotype 3 share 10% / 50%:
+  mortality (best 10,000/yr F25% 58.7%); no cap meets both in 98 of 100 seeds (76.3%). Observed inflow: J only
+  −54.5% / −21.5%; 42 finite policies meet incidence, none meets mortality. Genotype 3 share 10% / 50%:
   same pass sets as the main analysis (J only liver deaths −19.2% / −20.5%).
 - **Tornado (2026-11-04):** `q` low and `smr` low have no 2015 equilibrium (HCV dies out / not converged
   at 150 years; `output/tornado/failed_runs.csv`). Liver-death reductions move most with `psi_DC`,

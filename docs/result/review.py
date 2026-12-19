@@ -94,7 +94,7 @@ def report():
                     candidates.append((median(float(r["liver_deaths_2026_2050"]) for r in d.values()),
                                        arm,100*len(over)/n,100*len(fails)/n,100*len(over|fails)/n))
             caps.append([cap,*min(candidates)])
-    if [r[2] for r in caps] != ["S8000_F75","S5000_F50"]:
+    if [r[2] for r in caps] != ["S8000_F75","S6500_F50"]:
         raise ValueError("Revisit the spending comparisons in S7")
     return annual, totals, caps
 

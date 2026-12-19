@@ -28,7 +28,7 @@ Workflow, in order:
      share inputs for `scenarios_2026.R --param-file`).
    - `decision_analysis.R`: multi-seed strategy selection following DEMOS-MISCAN-Lung (paired t-test
      Pareto set, per-seed TOPSIS averaged over seeds, single-criterion optima, seed-subset and weight
-     stability) over the 17 main scenarios and 67 J-coverage combinations, from each run's
+     stability) over the 65 main scenarios and 259 J-coverage combinations, from each run's
      `scenario_cumulative_draws.csv`.
 6. **Manuscript:**
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
