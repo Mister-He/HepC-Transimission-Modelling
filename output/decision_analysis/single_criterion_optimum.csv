@@ -1,0 +1,25 @@
+"set","horizon","criterion","best_strategy","share_beaten"
+"s17","2026-2030","infections_averted","SInf",1
+"s17","2026-2030","liver_deaths_averted","SInf",1
+"s17","2026-2030","cpa_infection","S8000_F75",1
+"s17","2026-2030","cpa_liver_death","SInf",1
+"s17","2026-2040","infections_averted","SInf",1
+"s17","2026-2040","liver_deaths_averted","SInf",1
+"s17","2026-2040","cpa_infection","S5000_F75",1
+"s17","2026-2040","cpa_liver_death","SInf",1
+"s17","2026-2050","infections_averted","SInf",1
+"s17","2026-2050","liver_deaths_averted","SInf",1
+"s17","2026-2050","cpa_infection","S5000_F75",1
+"s17","2026-2050","cpa_liver_death","S5000_F75",0.9375
+"s68","2026-2030","infections_averted","SInf @ J 99.995%",1
+"s68","2026-2030","liver_deaths_averted","SInf @ J 99.995%",1
+"s68","2026-2030","cpa_infection","S8000_F75 @ J  0%",1
+"s68","2026-2030","cpa_liver_death","SInf @ J 99.995%",1
+"s68","2026-2040","infections_averted","SInf @ J 99.995%",1
+"s68","2026-2040","liver_deaths_averted","SInf @ J 99.995%",1
+"s68","2026-2040","cpa_infection","S5000_F75 @ J 99.995%",0.984848484848485
+"s68","2026-2040","cpa_liver_death","SInf @ J 99.995%",1
+"s68","2026-2050","infections_averted","SInf @ J 99.995%",1
+"s68","2026-2050","liver_deaths_averted","SInf @ J 99.995%",1
+"s68","2026-2050","cpa_infection","S5000_F75 @ J 99.995%",1
+"s68","2026-2050","cpa_liver_death","S5000_F75 @ J 99.995%",0.984848484848485

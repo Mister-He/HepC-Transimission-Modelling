@@ -1,6 +1,7 @@
-draws_requested 2000
-draws_valid 2000
+draws_requested 100
+draws_valid 100
 j_start_year 2026
 j_annual_start_probability 0.99995
 end_year 2050
 linkage 0.8
+psa_file output/psa/psa_draws.rds
