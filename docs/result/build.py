@@ -71,8 +71,10 @@ def label(key):
 
 def make_tables():
     data = scenarios(OUT)
-    ids = ["J_only"] + [f"S{n}_F{p}" for n in (600, 1000, 2000, 5000, 8000)
-                        for p in (25, 50, 75)] + ["SInf"]
+    defs = rows(OUT / "scenario_definitions.csv")
+    finite = sorted((float(d["screening_total"]), float(d["f_share"]), d["scenario_id"])
+                    for d in defs if d["scenario_type"] == "finite")
+    ids = ["J_only"] + [i for _, _, i in finite] + ["SInf"]
     def reductions(d):
         return [bounds(d, k+"_reduction", 100, 1) for k in ("incidence", "mortality")]
 
@@ -126,9 +128,9 @@ def make_tables():
     table("population", ["Population", "People", "Viraemic HCV"], [31, 36, 33],
           [[re.sub(r"[0-9]{4,}",lambda m:fmt(m[0]),x) for x in d.values()] for d in rows(FIT / "model_prediction_2015_strata_pretty.csv")])
     ranks = [r for r in rows("output/decision_analysis/decision_criteria_summary.csv")
-             if r["set"]=="s17" and r["horizon"]=="2026-2050" and r["pareto_efficient"]=="TRUE"]
+             if r["set"]=="main" and r["horizon"]=="2026-2050" and r["pareto_efficient"]=="TRUE"]
     weights = [r for r in rows("output/decision_analysis/topsis_weight_sensitivity.csv")
-               if r["set"]=="s17" and r["horizon"]=="2026-2050"]
+               if r["set"]=="main" and r["horizon"]=="2026-2050"]
     table("ranking", ["Screens / F share", "Rank", "Score (SD)", "Courses", "Seeds ranked first (%)", "Weight sets ranked first"],
           [23, 10, 15, 14, 18, 20],
           [[label(r["strategy"]), r["topsis_rank"], fmt(r["topsis_closeness"],1,3)+" ("+fmt(r["topsis_closeness_sd"],1,3)+")",

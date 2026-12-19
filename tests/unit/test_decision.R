@@ -20,6 +20,15 @@ check_identical(paired_sig(rep(1, n), rep(0, n)), c(greater = TRUE, less = FALSE
 check_identical(paired_sig(rep(1, n), rep(1, n)), c(greater = FALSE, less = FALSE),
                 "paired test: identical values are not significant")
 
+# Vectorised pairwise tests agree with paired_sig on every pair (random, constant and identical columns).
+set.seed(2); Mx <- cbind(matrix(rnorm(n * 5), n), rep(1, n), rep(1, n), rnorm(n) + 0.3)
+Mx[, 2] <- Mx[, 1] + 1; pw <- pairwise_sig(Mx)
+ok <- TRUE
+for (i in seq_len(ncol(Mx))) for (j in seq_len(ncol(Mx))) if (i != j) {
+  p <- paired_sig(Mx[, j], Mx[, i]); ok <- ok && pw$greater[j, i] == p[["greater"]] && pw$less[j, i] == p[["less"]]
+}
+check_true(ok, "pairwise_sig matches paired_sig on every pair")
+
 # Three strategies, two criteria (larger is better). B beats A on both; C trades off against B.
 A <- array(NA_real_, c(n, 3, 2))
 A[, 1, ] <- cbind(1 + e, 1 + e); A[, 2, ] <- cbind(2 + e, 2 + e); A[, 3, ] <- cbind(3 + e, 0 + e)
@@ -28,10 +37,11 @@ A2 <- A; A2[, 1, ] <- A[, 2, ] + rep(c(-1, 1), n)  # A equal to B on average (me
 check_true(pareto_multi_seed(A2)[1], "multi-seed Pareto: a non-significant difference does not dominate")
 
 M <- cbind(benefit = c(0, 9, 99), cost = c(0, 9, 99))
-S <- scale_seed(M, c(TRUE, FALSE))
+S <- scale_seed(M, c(TRUE, FALSE), "log")
 check_equal(S[, "benefit"], c(0, log(10) / log(100), 1), "scale_seed: log(x + 1) then min-max")
 check_equal(S[, "cost"], 1 - S[, "benefit"], "scale_seed: costs reversed")
 check_equal(scale_seed(cbind(c(2, 2)), TRUE)[, 1], c(1, 1), "scale_seed: constant column is 1")
+check_equal(scale_seed(cbind(c(0, 5, 10)), TRUE)[, 1], c(0, .5, 1), "scale_seed: linear min-max by default")
 cl <- topsis_scores(rbind(c(1, 1), c(0, 0), c(.5, .5)))
 check_equal(cl, c(1, 0, .5), "TOPSIS: best 1, worst 0, midpoint 0.5")
 check_true(topsis_scores(rbind(c(1, 0), c(0, 1)), c(3, 1))[1] > .5, "TOPSIS: weights favour the heavier criterion")

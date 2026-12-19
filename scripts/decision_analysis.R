@@ -4,8 +4,8 @@
 # DEMOS-MISCAN-Lung (outputs/DEMOS_LC_result/code/functions.R and plot.R). Input: the per-seed
 # cumulative outcomes of scenarios_2026.R --psa-file (scenario_cumulative_draws.csv; one row per
 # seed x strategy, every strategy evaluated with the same seeds, so comparisons are paired).
-# Strategy sets: the 17 main scenarios (s17) and the 17 x 4 J-coverage combinations (s68) less
-# no treatment (J only at 0% coverage), the comparator, so 67 candidates (set name kept as s68).
+# Strategy sets: the main scenarios (main) and the main scenarios x 4 J coverages (jgrid) less no
+# treatment (J only at 0% coverage), the comparator of every averted outcome.
 # Criteria per horizon (2026-2030, 2026-2040, 2026-end year):
 #   benefit: infections averted and liver deaths averted vs no treatment, WHO 2030 joint pass;
 #   cost:    discounted programme budget (testing, consultation, DAA) and treatment courses.
@@ -14,9 +14,10 @@
 #     on at least one criterion and significantly worse on none (one-sided paired t-tests across
 #     seeds, p < 0.05). Unlike the DEMOS-MISCAN-Lung loop, every strategy is compared with every
 #     other (also with dominated ones), so the result does not depend on the strategy order.
-#  2. TOPSIS within each seed among the Pareto set: each criterion log(max(x + 1, 1)) and min-max
-#     scaled within the seed (costs reversed), then vector-normalised TOPSIS closeness
-#     (compute_topsis_scores). The selected strategy has the highest mean closeness across seeds.
+#  2. TOPSIS within each seed among the Pareto set: each criterion min-max scaled within the seed
+#     (costs reversed; --scaling log first applies log(max(x + 1, 1)) as DEMOS-MISCAN-Lung does), then
+#     vector-normalised TOPSIS closeness (compute_topsis_scores). The selected strategy has the
+#     highest mean closeness across seeds.
 #  3. Single-criterion optima (find_optim): the strategy that significantly beats (paired t-test)
 #     the largest share of the others; ties go to fewer significant losses, then the higher mean.
 #  4. Stability: the selection is repeated on 100 random subsets of 50 and of 75 seeds, and under
@@ -28,7 +29,7 @@ CRITERIA <- c("infections_averted", "liver_deaths_averted", "who_joint_pass",
               "programme_cost", "treatment_courses")
 MAXIMISE <- c(TRUE, TRUE, TRUE, FALSE, FALSE)
 ALPHA <- 0.05
-SCALING <- "log"  # "log" (DEMOS-MISCAN-Lung) or "linear" (min-max on the raw values); --scaling
+SCALING <- "linear"  # main: min-max on the raw values (user decision 2026-12-19); "log" = DEMOS-MISCAN-Lung; --scaling
 
 # One-sided paired t-tests of x - y > 0 and x - y < 0 at level ALPHA, over the seeds where both are
 # observed. Constant differences (zero SD, e.g. a binary criterion equal in every seed) are
@@ -42,15 +43,30 @@ paired_sig <- function(x, y) {
   c(greater = t > crit, less = t < -crit)
 }
 
+# All pairwise paired tests at once for a complete matrix M [seed, strategy]: the paired difference
+# of columns j and i has mean m_j - m_i and variance S_jj + S_ii - 2 S_ij (S = covariance of the
+# columns), so the t statistics follow without looping. Returns list(greater, less) of m x m logical
+# matrices; greater[j, i] = column j significantly larger than column i. Same tests as paired_sig().
+pairwise_sig <- function(M) {
+  n <- nrow(M); m <- colMeans(M); S <- cov(M); v <- diag(S)
+  D <- outer(m, m, "-"); V <- outer(v, v, "+") - 2 * S
+  zero <- V <= 1e-12 * max(1, max(abs(v)))  # constant differences (incl. identical columns)
+  t <- D / sqrt(pmax(V, 0) / n); crit <- qt(1 - ALPHA, n - 1)
+  g <- ifelse(zero, D > 0, t > crit); l <- ifelse(zero, D < 0, t < -crit)
+  diag(g) <- diag(l) <- FALSE
+  list(greater = g, less = l)
+}
+
 # A: array [seed, strategy, criterion], oriented so that larger is better in every criterion.
 # Returns a logical vector: TRUE = on the multi-seed Pareto set.
 pareto_multi_seed <- function(A) {
-  m <- dim(A)[2]; k <- dim(A)[3]
-  sig <- array(FALSE, c(m, m, k, 2))  # sig[j, i, c, 1]: j significantly better than i on c
-  for (i in seq_len(m)) for (j in seq_len(m)) if (i != j) for (c in seq_len(k))
-    sig[j, i, c, ] <- paired_sig(A[, j, c], A[, i, c])
-  vapply(seq_len(m), function(i) !any(vapply(setdiff(seq_len(m), i), function(j)
-    any(sig[j, i, , 1]) && !any(sig[j, i, , 2]), logical(1))), logical(1))
+  m <- dim(A)[2]
+  better <- worse <- matrix(FALSE, m, m)  # [j, i]: j better / worse than i on some criterion
+  for (c in seq_len(dim(A)[3])) {
+    p <- pairwise_sig(matrix(A[, , c], dim(A)[1], m))
+    better <- better | p$greater; worse <- worse | p$less
+  }
+  !apply(better & !worse, 2, any)
 }
 
 # Per-seed scaling of one seed's strategy x criterion matrix (DEMOS-MISCAN-Lung proj_clean,
@@ -143,8 +159,8 @@ if (sys.nframe() == 0L) {
                stringsAsFactors = FALSE)
   }
   sets <- list(
-    s17 = list(data = main, label = function(d) d$scenario_id),
-    s68 = list(data = grid, label = function(d) sprintf("%s @ J %s%%", d$scenario_id,
+    main = list(data = main, label = function(d) d$scenario_id),
+    jgrid = list(data = grid, label = function(d) sprintf("%s @ J %s%%", d$scenario_id,
                                                         format(100 * d$coverage, drop0trailing = TRUE))))
   # Array [seed, strategy, column] from the long table; every seed has every strategy.
   to_array <- function(cr, ids, cols) {

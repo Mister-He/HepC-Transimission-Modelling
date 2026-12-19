@@ -32,7 +32,7 @@ def by_draw(reader):
             raise ValueError("Repeated strategy, seed and draw")
         arm[key] = r
     keys = result["J_only"].keys()
-    if len(result)!=17 or len(keys)!=N_SEEDS or any(d.keys()!=keys for d in result.values()):
+    if len(result)<17 or len(keys)!=N_SEEDS or any(d.keys()!=keys for d in result.values()):
         raise ValueError("Incomplete scenario pairs")
     return result
 

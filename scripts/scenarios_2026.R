@@ -47,7 +47,7 @@ inflow_factor <- local({
 stopifnot(config$policy_start_year == 2026, J_START >= 2017, J_START <= config$policy_start_year,  # 2016 is the equilibrium check
           J_PROB >= 0, J_PROB < 1,
           END_YEAR >= WHO_YEAR, LINKAGE > 0, LINKAGE <= 1,
-          identical(as.numeric(config$annual_screening_totals),c(600,1000,2000,5000,8000)),
+          all(c(600,1000,2000,5000,8000) %in% config$annual_screening_totals),  # levels named in the text
           config$discount_base_year==2026,config$discount_rate==0.03)
 old <- setwd(file.path(ROOT, "scripts/model")); setup_env <- new.env(parent = globalenv())
 sys.source("setup.R", setup_env); setwd(old)
@@ -211,7 +211,9 @@ scenario_table$scenario_label <- ifelse(scenario_table$scenario_type=="control",
   ifelse(scenario_table$scenario_type=="ideal","No screening cap",
     sprintf("%s / F %s%%",format(scenario_table$screening_total,trim=TRUE),
       round(100*scenario_table$f_share))))
-stopifnot(nrow(scenario_table)==17,sum(scenario_table$scenario_type=="finite")==15,
+n_finite <- length(config$annual_screening_totals)*length(config$f_allocation_fractions)
+stopifnot(nrow(scenario_table)==n_finite+2,sum(scenario_table$scenario_type=="finite")==n_finite,
+          !anyDuplicated(scenario_table$scenario_id),
           !any(scenario_table$screening_total==800))
 
 known_pass <- function(ratio,threshold) ifelse(is.finite(ratio),ratio<=threshold,NA)

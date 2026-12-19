@@ -80,12 +80,17 @@ def panel_label(ax, text):
 # ---------------------------------------------------------------- shared data
 defs = pd.read_csv(SC / "scenario_definitions.csv")
 summ = pd.read_csv(SC / "scenario_2030_summary.csv")
-caps = sorted(defs.loc[defs.scenario_type == "finite", "screening_total"].astype(float).astype(int).unique())
+# The scenario grid has 21 capacities (500-10,000 by 500, plus 600). Figures that draw one series per
+# capacity show the five named in the text; capacity_curves shows the whole grid.
+DISPLAY_CAPS = (600, 1000, 2000, 5000, 8000)
+all_caps = sorted(defs.loc[defs.scenario_type == "finite", "screening_total"].astype(float).astype(int).unique())
+caps = [c for c in all_caps if c in DISPLAY_CAPS]
 CAP_COL = dict(zip(caps, plt.get_cmap("plasma")(np.linspace(0.0, 0.7, len(caps)))))
 order = list(defs.scenario_id)
 label = dict(zip(defs.scenario_id, defs.scenario_label))
 label.update(J_only="J only [reference]", SInf="No cap [reference]")
-finite_ids = list(defs.loc[defs.scenario_type == "finite", "scenario_id"])
+finite_ids = list(defs.loc[(defs.scenario_type == "finite") & defs.screening_total.astype(float).isin(caps), "scenario_id"])
+order = [i for i in order if i in finite_ids or i in ("J_only", "SInf")]
 meta = defs.set_index("scenario_id")
 
 
@@ -622,12 +627,37 @@ if want("long_horizon_trajectories") and (SC / "scenario_trajectories_long.csv")
         fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3)
         save(fig, SC / "long_horizon_trajectories", ["scenario_trajectories_long.csv"])
 
+# ---------------------------------------------------------------- full capacity grid
+if want("capacity_curves"):
+    d = summ.merge(defs[["scenario_id", "screening_total", "f_share"]], on="scenario_id", suffixes=("", "_d"))
+    fin = d[d.scenario_type == "finite"].copy() if "scenario_type" in d else d[d.scenario_id.str.startswith("S") & (d.scenario_id != "SInf")]
+    fin["cap"] = fin.screening_total.astype(float)
+    ref = summ.set_index("scenario_id")
+    SHARE_COL = {0.25: "#D55E00", 0.5: "#009E73", 0.75: "#0072B2"}
+    with style_context("default", palette_name="okabe_ito_on_white"):
+        fig, axes = plt.subplots(1, 2, figsize=(FULL * MM, 90 * MM), layout="constrained", sharex=True)
+        for ax, (k, thr, title) in zip(axes, [("incidence_reduction", 0.80, "A  New infections, 2030"),
+                                              ("mortality_reduction", 0.65, "B  Liver deaths, 2030")]):
+            for sh, g in fin.groupby("f_share"):
+                g = g.sort_values("cap")
+                ax.fill_between(g.cap, g[k + "_lo"], g[k + "_hi"], color=SHARE_COL[round(sh, 2)], alpha=0.15, lw=0)
+                ax.plot(g.cap, g[k], color=SHARE_COL[round(sh, 2)], marker="o", ms=2.5, lw=1,
+                        label=f"{sh:.0%} of tests to F")
+            for sid, ls, lab in [("J_only", ":", "J only"), ("SInf", "--", "No cap")]:
+                ax.axhline(ref.loc[sid, k], color="0.35", ls=ls, lw=0.8, label=lab)
+            ax.axhline(thr, color="black", lw=0.6)
+            ax.text(fin.cap.min(), thr, f"2030 target ({thr:.0%})", va="bottom", fontsize=6.5)
+            ax.set(xlabel="Community screens per year", ylabel="Reduction vs 2015 (median, 95% UI)", ylim=(0, 1.05))
+            ax.yaxis.set_major_formatter(pct); ax.xaxis.set_major_formatter(comma); panel_label(ax, title)
+        fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=5)
+        save(fig, SC / "capacity_curves", ["scenario_2030_summary.csv", "scenario_definitions.csv"])
+
 # ---------------------------------------------------------------- decision analysis (decision_analysis.R)
 DA = ROOT / "output/decision_analysis"
 if want("decision_pareto") and (DA / "decision_criteria_summary.csv").exists():
     cs = pd.read_csv(DA / "decision_criteria_summary.csv")
     hz = sorted(cs.horizon.unique())[-1]  # main horizon: 2026 to the end year
-    d = cs[(cs.set == "s17") & (cs.horizon == hz)]
+    d = cs[(cs.set == "main") & (cs.horizon == hz)]
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig, axes = plt.subplots(1, 2, figsize=(FULL * MM, 95 * MM), layout="constrained")
         for ax, (b, title) in zip(axes, [("infections_averted", "A  New infections averted"),
@@ -654,8 +684,9 @@ if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
     hz = sorted(cs.horizon.unique())[-1]
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig, axes = plt.subplots(1, 2, figsize=(FULL * MM, 100 * MM), layout="constrained")
-        for ax, (st, title) in zip(axes, [("s17", "A  17 strategies (J coverage 99.995%)"),
-                                          ("s68", "B  67 strategies (J coverage grid, no treatment excluded)")]):
+        n_main = cs[(cs.set == "main") & (cs.horizon == hz)].shape[0]; n_grid = cs[(cs.set == "jgrid") & (cs.horizon == hz)].shape[0]
+        for ax, (st, title) in zip(axes, [("main", f"A  {n_main} strategies (J coverage 99.995%)"),
+                                          ("jgrid", f"B  {n_grid} strategies (J coverage grid, no treatment excluded)")]):
             d = cs[(cs.set == st) & (cs.horizon == hz) & cs.pareto_efficient].sort_values("topsis_closeness").tail(15)
             y = np.arange(len(d))
             ax.barh(y, d.topsis_closeness, xerr=d.topsis_closeness_sd, color="#0072B2", alpha=0.85, height=0.7,
@@ -663,7 +694,7 @@ if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
             for yi, (_, r) in zip(y, d.iterrows()):
                 ax.text(min(r.topsis_closeness + r.topsis_closeness_sd, 0.98) + 0.01, yi,
                         f"top in {r.p_topsis_top:.0%} of seeds", va="center", fontsize=6)
-            names = [label.get(s, s).replace(" [reference]", "") if st == "s17" else
+            names = [label.get(s, s).replace(" [reference]", "") if st == "main" else
                      " @ ".join([label.get(s.split(" @ ")[0], s).replace(" [reference]", ""), s.split(" @ ")[1]]) for s in d.strategy]
             ax.set(yticks=y, yticklabels=names, xlim=(0, 1.15), xlabel=f"TOPSIS closeness, mean ± SD over seeds ({hz})")
             panel_label(ax, title)
