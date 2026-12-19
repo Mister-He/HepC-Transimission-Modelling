@@ -624,33 +624,30 @@ if want("long_horizon_trajectories") and (SC / "scenario_trajectories_long.csv")
 
 # ---------------------------------------------------------------- decision analysis (decision_analysis.R)
 DA = ROOT / "output/decision_analysis"
-FR_COL = {"frontier": "#0072B2", "extendedly dominated": "#E69F00", "dominated": "0.6"}
-FR_MARK = {"frontier": "o", "extendedly dominated": "s", "dominated": "x"}
-if want("decision_frontier") and (DA / "efficiency_frontier.csv").exists():
-    fr = pd.read_csv(DA / "efficiency_frontier.csv")
-    hz = sorted(fr.horizon.unique())[-1]  # main horizon: 2026 to the end year
-    fr = fr[(fr.set == "s17") & (fr.horizon == hz)]
+if want("decision_pareto") and (DA / "decision_criteria_summary.csv").exists():
+    cs = pd.read_csv(DA / "decision_criteria_summary.csv")
+    hz = sorted(cs.horizon.unique())[-1]  # main horizon: 2026 to the end year
+    d = cs[(cs.set == "s17") & (cs.horizon == hz)]
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig, axes = plt.subplots(1, 2, figsize=(FULL * MM, 95 * MM), layout="constrained")
         for ax, (b, title) in zip(axes, [("infections_averted", "A  New infections averted"),
                                          ("liver_deaths_averted", "B  Liver deaths averted")]):
-            d = fr[fr.benefit == b]
-            for st, g in d.groupby("status"):
-                ax.scatter(g.effect, g.cost / 1e6, color=FR_COL[st], marker=FR_MARK[st], s=18, label=st.capitalize())
-            f = d[d.status == "frontier"].sort_values("cost")
-            ax.plot(f.effect, f.cost / 1e6, color=FR_COL["frontier"], lw=0.9)
-            key = []  # number the frontier points and list them in the empty upper-left corner (labels collide)
-            for i, (_, r) in enumerate(f.iterrows(), 1):
-                ax.annotate(str(i), (r.effect, r.cost / 1e6), xytext=(4, -4), textcoords="offset points",
-                            fontsize=6.5, va="top", fontweight="bold")
-                key.append(f"{i}  {label[r.strategy].replace(' [reference]', '')}")
-            ax.text(0.03, 0.97, "Frontier\n" + "\n".join(key), transform=ax.transAxes, ha="left", va="top",
-                    fontsize=6.5, linespacing=1.3)
-            ax.set(xlabel=f"{title[3:]} vs no treatment, {hz} (median)", ylabel="Programme budget, discounted (2026 S$ million)")
+            for eff, col, mk, lab in [(False, "0.6", "x", "Dominated"), (True, "#0072B2", "o", "Pareto set (paired tests over seeds)")]:
+                g = d[d.pareto_efficient == eff]
+                ax.errorbar(g[b], g.programme_cost / 1e6, xerr=[g[b] - g[b + "_lo"], g[b + "_hi"] - g[b]],
+                            yerr=[(g.programme_cost - g.programme_cost_lo) / 1e6, (g.programme_cost_hi - g.programme_cost) / 1e6],
+                            fmt=mk, color=col, ms=4, elinewidth=0.5, capsize=0, label=lab)
+            sel = d[d.selected]
+            ax.scatter(sel[b], sel.programme_cost / 1e6, s=90, facecolors="none", edgecolors="#D55E00", lw=1.2,
+                       label="Selected (highest mean TOPSIS)")
+            for _, r in d[d.pareto_efficient].iterrows():
+                ax.annotate(label[r.strategy].replace(" [reference]", ""), (r[b], r.programme_cost / 1e6),
+                            xytext=(3, 3), textcoords="offset points", fontsize=5.5)
+            ax.set(xlabel=f"{title[3:]} vs no treatment, {hz} (median, 95% UI)",
+                   ylabel="Programme budget, discounted (2026 S$ million)")
             ax.xaxis.set_major_formatter(comma); panel_label(ax, title)
-        fig.legend(handles=[Line2D([], [], ls="", color=FR_COL[k], marker=FR_MARK[k], label=k.capitalize()) for k in FR_COL],
-                   loc="outside lower center", ncols=3)
-        save(fig, DA / "decision_frontier", ["output/decision_analysis/efficiency_frontier.csv"])
+        fig.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center", ncols=3)
+        save(fig, DA / "decision_pareto", ["output/decision_analysis/decision_criteria_summary.csv"])
 
 if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
     cs = pd.read_csv(DA / "decision_criteria_summary.csv")
@@ -661,16 +658,17 @@ if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
                                           ("s68", "B  68 strategies (J coverage grid)")]):
             d = cs[(cs.set == st) & (cs.horizon == hz) & cs.pareto_efficient].sort_values("topsis_closeness").tail(15)
             y = np.arange(len(d))
-            ax.barh(y, d.topsis_closeness, color="#0072B2", alpha=0.85, height=0.7)
+            ax.barh(y, d.topsis_closeness, xerr=d.topsis_closeness_sd, color="#0072B2", alpha=0.85, height=0.7,
+                    error_kw=dict(elinewidth=0.6, capsize=0))
             for yi, (_, r) in zip(y, d.iterrows()):
-                ax.text(r.topsis_closeness + 0.01, yi, f"P(top) {r.p_topsis_top:.0%}, P(Pareto) {r.p_pareto_efficient:.0%}",
-                        va="center", fontsize=6)
+                ax.text(min(r.topsis_closeness + r.topsis_closeness_sd, 0.98) + 0.01, yi,
+                        f"top in {r.p_topsis_top:.0%} of seeds", va="center", fontsize=6)
             names = [label.get(s, s).replace(" [reference]", "") if st == "s17" else
                      " @ ".join([label.get(s.split(" @ ")[0], s).replace(" [reference]", ""), s.split(" @ ")[1]]) for s in d.strategy]
-            ax.set(yticks=y, yticklabels=names, xlim=(0, 1), xlabel=f"TOPSIS closeness, equal weights ({hz})")
+            ax.set(yticks=y, yticklabels=names, xlim=(0, 1.15), xlabel=f"TOPSIS closeness, mean ± SD over seeds, equal weights ({hz})")
             panel_label(ax, title)
-        fig.supxlabel("Pareto-efficient strategies (posterior medians; P(joint WHO pass) as a criterion), at most 15 shown. "
-                      "P(top), P(Pareto): share of posterior draws.", fontsize=7)
+        fig.supxlabel("Strategies on the multi-seed Pareto set (paired t-tests over the PSA seeds), at most 15 shown; "
+                      "TOPSIS within each seed, then averaged.", fontsize=7)
         save(fig, DA / "decision_topsis", ["output/decision_analysis/decision_criteria_summary.csv"])
 
 print("\n".join(f"wrote {w}.png/.svg" for w in written))

@@ -81,6 +81,16 @@ draw_table <- do.call(rbind, lapply(seq_along(posterior_all), function(k) {
   d <- posterior_all[[k]]; d <- d[sample.int(nrow(d), min(DRAWS_PER_SEED, nrow(d))), , drop = FALSE]
   data.frame(seed = k, draw = seq_len(nrow(d)), d)
 }))
+# --psa-file (output/psa/psa_draws.rds, scripts/psa_draws.R): the probabilistic analysis. Draw i is
+# PSA seed i: its posterior row, its fixed-input overrides and its unit-cost multipliers replace the
+# posterior sample above; seed is the PSA seed. A --param-file override is applied on top.
+PSA_FILE <- arg("--psa-file")
+psa <- NULL
+if (!is.null(PSA_FILE)) {
+  psa <- readRDS(file.path(ROOT, PSA_FILE))
+  draw_table <- data.frame(seed = psa$seeds, draw = seq_along(psa$seeds), psa$theta[, theta_cols, drop = FALSE])
+}
+base_price <- NULL  # set below; a PSA draw scales it by its cost multipliers
 
 # annual_events() (yearly new infections and HCV deaths) lives in model_metrics.R.
 
@@ -162,6 +172,7 @@ stopifnot(config$sof_vel_usd_per_week*config$sof_vel_weeks==30924,
           abs(price["sof_vel_course"]-40405.2984)<1e-6)
 price["ribavirin_course"] <- if (REGIMEN == "rbv") config$ribavirin_course_sgd else 0
 stopifnot(length(price["ribavirin_course"]) == 1, is.finite(price["ribavirin_course"]))
+base_price <- price
 add_cost <- function(d) {
   d$consultation_visits <- d$treatment_starts*config$consultations_per_start
   d$cost_antibody_sgd <- d$antibody_tests*price["antibody"]
@@ -256,8 +267,15 @@ cumulative_outcomes <- function(traj,no_tx,process,endpoint) {
 
 # One full policy analysis for one posterior parameter vector. Returns list(invalid = TRUE) if the
 # 2015 snapshot is not at equilibrium (NULL is reserved for a worker that died).
-evaluate_draw <- function(theta) {
-base <- build_params(theta, fit$base_params)
+evaluate_draw <- function(theta, i = NA) {
+bp <- fit$base_params
+if (!is.null(psa)) {
+  bp <- modifyList(bp, psa$override[[i]])
+  if (!is.null(PARAM_FILE)) bp <- modifyList(bp, override)
+  # add_cost() reads the global price; each forked worker evaluates its draws one at a time.
+  price <<- base_price * psa$cost[i, names(base_price)]
+}
+base <- build_params(theta, bp)
 snapshot_data <- setup_env$data; snapshot_data$t_start <- 0; snapshot_data$t_end <- 150
 snapshot_data$save_every <- round(1 / snapshot_data$dt)  # yearly rows: all the equilibrium check and the end state need
 snapshot <- run_sim(base, snapshot_data)
@@ -431,10 +449,11 @@ agg_draws <- function(dfs,keys) {
   }
   rownames(out) <- NULL; out
 }
+if (!is.null(psa)) cat("Running",nrow(scenario_table),"policies x",nrow(draw_table),"PSA seeds on",N_CORES,"cores...\n") else
 cat("Running",nrow(scenario_table),"policies x",nrow(draw_table),"posterior draws (",
     paste(table(draw_table$seed),collapse="+"),"per seed ) on",N_CORES,"cores...\n")
 results <- parallel::mclapply(seq_len(nrow(draw_table)),function(i)
-  tryCatch(evaluate_draw(as.numeric(draw_table[i,theta_cols])),error=function(e) e),
+  tryCatch(evaluate_draw(as.numeric(draw_table[i,theta_cols]),i),error=function(e) e),
   mc.cores=N_CORES,mc.preschedule=TRUE)
 if (any(vapply(results,function(r) is.null(r) || inherits(r,"try-error"),logical(1))))
   stop("A parallel worker returned no result (crashed or killed)")
@@ -453,6 +472,7 @@ writeLines(c(paste("draws_requested", length(valid)), paste("draws_valid", sum(v
              if (STAGES != "all") paste("stages", STAGES),
              if (REGIMEN != "main") paste("regimen", REGIMEN),
              if (REGIMEN == "rbv") paste("ribavirin_course_sgd", price["ribavirin_course"]),
+             if (!is.null(PSA_FILE)) paste("psa_file", PSA_FILE),
              if (!is.null(PARAM_FILE)) paste("param_override", jsonlite::toJSON(override, auto_unbox = TRUE, digits = NA))),
            file.path(OUT,"draw_validity.txt"))
 collect <- function(name) lapply(results,`[[`,name)
@@ -521,6 +541,9 @@ endpoint$j_starts_text <- local({
 endpoint$joint_pass_probability <- endpoint$who_joint_pass_prob
 annual <- process
 stopifnot(nrow(process)==nrow(scenario_table)*(WHO_YEAR-config$policy_start_year+1)*3)
+if (!is.null(psa)) writeLines(paste0("Probabilistic analysis: ",length(results)," seeds from ",PSA_FILE,
+  " (each seed: one reference MCMC posterior row, all fixed inputs and unit-cost multipliers drawn; scripts/psa_draws.R).",
+  " Medians and 95% UIs (2.5th-97.5th percentiles) across seeds."),file.path(OUT,"calibration_source.txt")) else
 writeLines(paste0("Posterior draws: ",DRAWS_PER_SEED," random draws from each posterior file (valid: ",
   paste(paste0("file ",sort(unique(draw_seed)),": ",as.vector(table(draw_seed))),collapse=", "),
   "); sampling seed ",SAMPLE_SEED,". Medians and 95% UIs (2.5th-97.5th percentiles) across draws.\nSources: ",

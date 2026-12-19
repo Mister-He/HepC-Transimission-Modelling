@@ -22,7 +22,7 @@ SKILL = os.path.expanduser("~/.claude/skills/scientific-writing/scripts")
 MAIN_FIGS = [("Fig1", "output/scenarios_2026/paper_fig1_schematic.png"), ("Fig2", "figures/calibration_agepop.png"),
              ("Fig3", "output/scenarios_2026/paper_fig2_trajectories.png"), ("Fig4", "output/scenarios_2026/paper_fig3_allocation.png"),
              ("Fig5", "output/scenarios_2026_jcov/jcov_heatmap.png"), ("Fig6", "output/scenarios_2026/long_horizon_trajectories.png"),
-             ("Fig7", "output/decision_analysis/decision_frontier.png"), ("Fig8", "output/decision_analysis/decision_topsis.png")]
+             ("Fig7", "output/decision_analysis/decision_pareto.png"), ("Fig8", "output/decision_analysis/decision_topsis.png")]
 
 CHEERS = [  # item, topic, where it is addressed (item wording to be checked against the official checklist)
     ("1", "Title", "Title page"), ("2", "Abstract", "Abstract"), ("3", "Background and objectives", "Introduction, last paragraph"),

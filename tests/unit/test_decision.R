@@ -1,6 +1,7 @@
 # =============================================================================
-# tests/unit/test_decision.R — unit tests for the decision-analysis rules in scripts/decision_analysis.R
-# (Pareto efficiency, 0-1 normalisation, TOPSIS, efficiency frontier, budget rule).
+# tests/unit/test_decision.R — unit tests for the multi-seed strategy selection in
+# scripts/decision_analysis.R (paired tests, multi-seed Pareto set, per-seed scaling, TOPSIS,
+# single-criterion optimum).
 # =============================================================================
 
 args0 <- commandArgs(FALSE)
@@ -9,28 +10,46 @@ root <- normalizePath(file.path(dirname(normalizePath(file_arg)), "..", ".."))
 source(file.path(root, "tests/helper.R"))
 source(file.path(root, "scripts/decision_analysis.R"))  # functions only; main block runs under Rscript
 
-# Benefit (max) and cost (min): A cheap/low, B dominated by C, C dear/high, D equals A on both.
-M <- cbind(benefit = c(1, 2, 3, 1), cost = c(1, 5, 4, 1))
-check_identical(pareto_efficient(M, c(TRUE, FALSE)), c(TRUE, FALSE, TRUE, TRUE),
-                "Pareto: strictly worse row is dominated; ties are not")
-N <- normalise01(M, c(TRUE, FALSE))
-check_equal(N[, "benefit"], c(0, .5, 1, 0), "normalise01: benefit scaled 0-1")
-check_equal(N[, "cost"], c(1, 0, .25, 1), "normalise01: cost reverse-coded")
-check_equal(normalise01(cbind(c(2, 2)), TRUE), c(1, 1), "normalise01: constant column is 1")
-cl <- topsis(rbind(c(1, 1), c(0, 0), c(.5, .5)), c(1, 1))
-check_equal(cl, c(1, 0, .5), "TOPSIS: ideal 1, anti-ideal 0, midpoint 0.5")
-check_equal(topsis(rbind(c(1, 0), c(0, 1)), c(3, 1))[1] > .5, TRUE, "TOPSIS: weights favour the heavier criterion")
-tp <- topsis_pareto(M, c(TRUE, FALSE), c(1, 1))
-check_true(is.na(tp[2]) && all(!is.na(tp[-2])), "TOPSIS is computed only on the Pareto set")
+set.seed(1)
+n <- 40; e <- rnorm(n, 0, 0.1)
+check_identical(paired_sig(1 + e, e), c(greater = TRUE, less = FALSE), "paired test: a clear gain is significant")
+check_identical(paired_sig(e + rnorm(n, 0, 1e-3), e), c(greater = FALSE, less = FALSE),
+                "paired test: a negligible difference is not significant")
+check_identical(paired_sig(rep(1, n), rep(0, n)), c(greater = TRUE, less = FALSE),
+                "paired test: a constant non-zero difference is significant")
+check_identical(paired_sig(rep(1, n), rep(1, n)), c(greater = FALSE, less = FALSE),
+                "paired test: identical values are not significant")
 
-# Frontier: O (0,0), A (10,1), B (30,2) is extendedly dominated by A-C mix, C (40,4), D (50,3) dominated.
-fr <- efficiency_frontier(c("O", "A", "B", "C", "D"), c(0, 10, 30, 40, 50), c(0, 1, 2, 4, 3))
-check_identical(fr$status, c("frontier", "frontier", "extendedly dominated", "frontier", "dominated"),
-                "frontier: strong and extended dominance flagged")
-check_equal(fr$icer_vs_previous[c(2, 4)], c(10, 10), "frontier: ICERs vs previous frontier strategy")
-check_identical(best_within_budget(c("O", "A", "C"), c(0, 10, 40), c(0, 1, 4), 20), "A",
-                "budget rule: most benefit within the cap")
-check_true(is.na(best_within_budget("A", 10, 1, 5)), "budget rule: NA when nothing is affordable")
+# Three strategies, two criteria (larger is better). B beats A on both; C trades off against B.
+A <- array(NA_real_, c(n, 3, 2))
+A[, 1, ] <- cbind(1 + e, 1 + e); A[, 2, ] <- cbind(2 + e, 2 + e); A[, 3, ] <- cbind(3 + e, 0 + e)
+check_identical(pareto_multi_seed(A), c(FALSE, TRUE, TRUE), "multi-seed Pareto: dominated strategy removed, trade-off kept")
+A2 <- A; A2[, 1, ] <- A[, 2, ] + rep(c(-1, 1), n)  # A equal to B on average (mean difference 0), noisy
+check_true(pareto_multi_seed(A2)[1], "multi-seed Pareto: a non-significant difference does not dominate")
+
+M <- cbind(benefit = c(0, 9, 99), cost = c(0, 9, 99))
+S <- scale_seed(M, c(TRUE, FALSE))
+check_equal(S[, "benefit"], c(0, log(10) / log(100), 1), "scale_seed: log(x + 1) then min-max")
+check_equal(S[, "cost"], 1 - S[, "benefit"], "scale_seed: costs reversed")
+check_equal(scale_seed(cbind(c(2, 2)), TRUE)[, 1], c(1, 1), "scale_seed: constant column is 1")
+cl <- topsis_scores(rbind(c(1, 1), c(0, 0), c(.5, .5)))
+check_equal(cl, c(1, 0, .5), "TOPSIS: best 1, worst 0, midpoint 0.5")
+check_true(topsis_scores(rbind(c(1, 0), c(0, 1)), c(3, 1))[1] > .5, "TOPSIS: weights favour the heavier criterion")
+
+# Selection: B is dominated by C; per-seed TOPSIS among A and C.
+X <- array(NA_real_, c(n, 3, 2))
+X[, 1, ] <- cbind(5 + e, 1 + e); X[, 2, ] <- cbind(4 + e, 3 + e); X[, 3, ] <- cbind(6 + e, 2 + e)
+sel <- select_strategy(X, maximise = c(TRUE, FALSE))
+check_identical(sel$eff, c(TRUE, FALSE, TRUE), "selection: Pareto set excludes the dominated strategy")
+check_true(all(is.na(sel$closeness[, 2])) && all(!is.na(sel$closeness[, c(1, 3)])),
+           "selection: TOPSIS only on the Pareto set")
+one <- select_strategy(X[, 1, , drop = FALSE], maximise = c(TRUE, FALSE))
+check_identical(one$winner, 1L, "selection works with a single strategy")
+
+mat <- cbind(1 + e, 2 + e, 3 + e, 3 + e)
+fo <- find_optim(mat)
+check_identical(fo$index, 3L, "find_optim: most significant wins, tie broken by fewest losses then mean")
+check_equal(fo$share_wins, c(0, 1 / 3, 2 / 3, 2 / 3), "find_optim: share of strategies beaten")
 
 n_fail <- test_report("test_decision.R")
 if (n_fail > 0) quit(status = 1)
