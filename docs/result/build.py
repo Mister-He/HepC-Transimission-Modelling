@@ -78,14 +78,14 @@ def make_tables():
 
     review.checks()
     annual, totals, caps = review.report()
-    if [r[-1] for r in annual]!=[2000]*4 or totals[0][2:]!=["804 (637–1,030)","43 (35–53)","77.3 (64.4–91.5)"]:
+    if [r[-1] for r in annual]!=[review.N_SEEDS]*4 or totals[0][2:]!=["828 (621–1,090)","43 (24–61)","74.5 (44.5–144.9)"]:
         raise ValueError("Paired comparison changed, check the abstract and results")
     table("paired", ["Annual slots","Through","More acquisitions","Fewer liver deaths","Extra cost (S$ million)"],
           [15,14,23,23,25],totals)
     table("histories", ["Prison start","Annual slots","Loss in acquisition reduction","Gain in mortality reduction","Extra cost (S$ million)"],
           [14,14,23,23,26],[r[:5] for r in annual])
     table("budgets", ["Cap (S$ million)","Slots / F share","Above cap (%)","Below 80% (%)","Either (%)"],
-          [20,22,19,20,19],[[cap,label(arm),fmt(over,1,2),fmt(fail,1,2),fmt(either,1,2)]
+          [20,22,19,20,19],[[cap,label(arm),fmt(over,1,0),fmt(fail,1,0),fmt(either,1,0)]
           for cap,deaths,arm,over,fail,either in caps])
     service=[]
     for year,folder in [(2026,OUT),(2019,review.ALT)]:
@@ -95,9 +95,9 @@ def make_tables():
                                 fmt(r["rna_tests"]),fmt(r["treatment_starts"]),fmt(r["discounted_cost_total_sgd"],1e-6,1)])
     table("services",["Prison start","F share","Setting","Screens","RNA tests","Starts","Cost (S$ million)"],
           [15,12,13,14,14,12,20],sorted(service))
-    table("endpoints", ["Screens / F share", "Reduction in new infections (%)", "Reduction in liver deaths (%)", "Draws meeting infection benchmark (%)", "Cost (S$ million)"],
+    table("endpoints", ["Screens / F share", "Reduction in new infections (%)", "Reduction in liver deaths (%)", "Seeds meeting infection benchmark (%)", "Cost (S$ million)"],
           [18, 24, 23, 21, 14],
-          [[label(i), *reductions(data[i]), fmt(data[i]["who_incidence_pass_prob"], 100, 2),
+          [[label(i), *reductions(data[i]), fmt(data[i]["who_incidence_pass_prob"], 100, 0),
             fmt(data[i]["total_discounted_cost_2026_2030_sgd"], 1e-6, 1)] for i in ids])
     table("cascade", ["Screens / F share", "Screened", "RNA tests", "Chronic detections", "Starts", "Completions", "Cures"],
           [18, 13, 12, 16, 11, 18, 12],
@@ -127,10 +127,13 @@ def make_tables():
           [[re.sub(r"[0-9]{4,}",lambda m:fmt(m[0]),x) for x in d.values()] for d in rows(FIT / "model_prediction_2015_strata_pretty.csv")])
     ranks = [r for r in rows("output/decision_analysis/decision_criteria_summary.csv")
              if r["set"]=="s17" and r["horizon"]=="2026-2050" and r["pareto_efficient"]=="TRUE"]
-    table("ranking", ["Screens / F share", "Rank", "Score", "Courses", "Draws (%)", "Weights (%)"],
-          [23, 10, 13, 16, 18, 20],
-          [[label(r["strategy"]), r["topsis_rank"], fmt(r["topsis_closeness"],1,3),
-            fmt(r["treatment_courses"]), fmt(r["p_topsis_top"],100,2), fmt(r["p_top_random_weights"],100,1)]
+    weights = [r for r in rows("output/decision_analysis/topsis_weight_sensitivity.csv")
+               if r["set"]=="s17" and r["horizon"]=="2026-2050"]
+    table("ranking", ["Screens / F share", "Rank", "Score (SD)", "Courses", "Seeds ranked first (%)", "Weight sets ranked first"],
+          [23, 10, 15, 14, 18, 20],
+          [[label(r["strategy"]), r["topsis_rank"], fmt(r["topsis_closeness"],1,3)+" ("+fmt(r["topsis_closeness_sd"],1,3)+")",
+            fmt(r["treatment_courses"]), fmt(r["p_topsis_top"],100,0),
+            f'{sum(w["top_strategy"]==r["strategy"] for w in weights)} of {len(weights)}']
            for r in sorted(ranks,key=lambda r:int(r["topsis_rank"]))])
     sens, extra = [], []
     for title, path in [("Main", ""), ("Prison from 2019", "_j2019"), ("Prison 0%", "_jcov/j000"),
@@ -173,6 +176,19 @@ def make_tables():
             src+=" / S2.3"
         inputs.append([name,*cols,src])
     table("ranges", ["Fixed input","Base","Low","High","Basis"], [36,14,20,14,16],inputs)
+    PSA_LABEL = {"kappa":"Spontaneous clearance","iota1":"Acute duration (years)","rho":"Genotype 3 share",
+        "a3NC":"Response GT3, NC/CC","aoNC":"Response other GT, NC/CC","a3DCm":"Response GT3, DC (no RBV)",
+        "aoDCm":"Response other GT, DC (no RBV)","a3DCp":"Response GT3, DC/HCC (RBV)","aoDCp":"Response other GT, DC/HCC (RBV)",
+        "p_NC_CC":"NC to CC","p_CC_DC":"CC to DC","p_HCC":"CC/DC to HCC","r3_cirr":"GT3 ratio, cirrhosis",
+        "r3_hcc":"GT3 ratio, HCC","phi_CC_DC":"Ratio after cure, CC to DC","phi_CC_HCC":"Ratio after cure, CC to HCC",
+        "phi_DC_HCC":"Ratio after cure, DC to HCC","mu_DC":"Liver mortality, DC","mu_HCC":"Liver mortality, HCC",
+        "psi_DC":"Mortality ratio after cure, DC","psi_HCC":"Mortality ratio after cure, HCC",
+        "smr":"Non-viraemic mortality multiplier","hr_extrahepatic":"Extrahepatic ratio, viraemia"}
+    def sig(x):
+        return f"{float(x):.4g}"
+    table("psa", ["Fixed input","Distribution","Base","2.5%","97.5%"], [24,26,16,17,17],
+          [[PSA_LABEL[r["input"]], r["distribution"], sig(r["base"]), sig(r["lo95"]), sig(r["hi95"])]
+           for r in rows("output/psa/psa_distributions.csv")])
 
 
 QUERIES = [
@@ -339,7 +355,7 @@ def render():
                    OUT / "scenario_annual_services_costs.csv",OUT / "cost_evidence.csv",
                    OUT / "scenario_trajectories_long.csv", FIT / "mcmc_run_config.json",
                    FIT / "mcmc_chain_summary.csv",FIT / "covariance_drift.csv","output/tornado/pass_flips.csv",
-                   "output/decision_analysis/budget_rule.csv","docs/summary_results.md","MANUAL.md"]:
+                   "output/decision_analysis/single_criterion_optimum.csv","output/decision_analysis/subset_stability.csv","output/psa/psa_distributions.csv","docs/summary_results.md","MANUAL.md"]:
         track(source)
     for local in [HERE/"rebuttal.md",review.CAL/"r_20261215_prisonpwid/predictions.csv",
                   review.CAL/"r_20261215_prisonpwid/solutions.csv",review.CAL/"r_20261215_prisonpwid/targets.json"]:

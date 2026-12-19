@@ -13,9 +13,9 @@ A service with a fixed number of hepatitis C screening appointments can reach pe
 
 ## Methods and findings
 
-We modelled hepatitis C virus (HCV) transmission, imprisonment and liver disease in Singapore. We calibrated the model to prison HCV indicators, drug-arrest counts used as a proxy for first imprisonment and a community survey. We compared programmes within 2,000 posterior draws under two hypothetical histories. Both assumed near-universal annual treatment initiation in prison in the absence of competing events, beginning in either 2026 or 2019. Community screening began in 2026.
+We modelled hepatitis C virus (HCV) transmission, imprisonment and liver disease in Singapore. We calibrated the model to prison HCV indicators, drug-arrest counts used as a proxy for first imprisonment and a community survey. We compared programmes within 100 probabilistic samples, each drawing the fitted parameters and every fixed input, under two hypothetical histories. Both assumed near-universal annual treatment initiation in prison in the absence of competing events, beginning in either 2026 or 2019. Community screening began in 2026.
 
-With no treatment before 2026, reallocating 4,000 of 8,000 annual appointments from people still injecting to people assumed to have stopped permanently resulted in a projected 43 fewer liver deaths (95% uncertainty interval [UI] 35–53), 804 more HCV acquisitions including reinfections (637–1,030) and S$77.3 million more in discounted programme spending (64.4–91.5 million) through 2030. The reallocation reduced the projected decline in annual acquisitions by 14.2 percentage points and increased the decline in annual liver deaths by 10.8 points. With prison treatment from 2019, these differences were 3.8 and 8.9 points. Prison treatment alone reduced annual acquisitions by 51.5% and 85.0%, respectively, relative to 2015.
+With no treatment before 2026, reallocating 4,000 of 8,000 annual appointments from people still injecting to people assumed to have stopped permanently resulted in a projected 43 fewer liver deaths (95% uncertainty interval [UI] 24–61), 828 more HCV acquisitions including reinfections (621–1,090) and S$74.5 million more in discounted programme spending (44.5–144.9 million) through 2030. The reallocation reduced the projected decline in annual acquisitions by 14.9 percentage points and increased the decline in annual liver deaths by 10.6 points. With prison treatment from 2019, these differences were 4.4 and 8.8 points. Prison treatment alone reduced annual acquisitions by 50.2% and 83.8%, respectively, relative to 2015.
 
 The model inferred injecting after release from return to custody. Unresolved prison data definitions, the conversion of disease probabilities to rates and the size of the population who stopped injecting limit interpretation of the magnitudes.
 
@@ -35,7 +35,7 @@ Under both histories, directing appointments to people who had stopped injecting
 ## What did the researchers do and find?
 
 - We modelled two programmes in Singapore. One allocated 6,000 of 8,000 annual appointments to people still injecting after release. The other allocated 6,000 to people who had stopped.
-- When prison and community treatment both began in 2026, the second programme led to 43 fewer projected liver deaths and 804 more infections over five years. It also cost about S$77 million more.
+- When prison and community treatment both began in 2026, the second programme led to 43 fewer projected liver deaths and 828 more infections over five years. It also cost about S$75 million more.
 - When prison treatment began seven years earlier, the difference in infections in 2030 was smaller. The second programme still prevented more liver deaths.
 
 ## What do these findings mean?
@@ -101,7 +101,7 @@ For $N$ people off treatment in a group at the beginning of a year, $B$ with eli
 
 We counted HCV acquisitions, including reinfections, and deaths attributed to decompensated cirrhosis or liver cancer. We compared percentage reductions in annual counts from 2015 with illustrative benchmarks of 80% and 65%, respectively [@who2021interim; @who2023validation]. WHO's new-infection indicator concerns incident chronic infection [@whoindicator]. Our acquisition measure precedes spontaneous clearance and chronic infection. The benchmarks describe this modelled population and do not establish national elimination.
 
-We used 4,000 posterior draws to describe the 2015 population and 2,000 for programme comparisons. For each draw we subtracted outcomes at 75% for F from those at 25% for F within the same treatment history. We report medians and central 95% UIs of these paired differences. We compared annual reductions in 2030 and cumulative spending from 2026 under both histories. Cumulative health outcomes through 2030 and 2050 were available only for the simultaneous start. UIs describe uncertainty in the 13 fitted parameters.
+We used 4,000 posterior draws to describe the 2015 population. Programme comparisons used 100 probabilistic samples (seeds). Each seed drew one joint row of the posterior for the 13 fitted parameters without refitting, every fixed natural history, treatment response and mortality input from the distributions in S1 Supplementary Information, one joint posterior draw of the release and re-arrest rates and a multiplier for each unit price. We did not draw the infection estimate per sharing event $q$, because only its product with the fitted contact multipliers is identified. Seven of the first 107 seeds had no untreated equilibrium in 2015 and were replaced by the next seeds. Every strategy and sensitivity analysis used the same 100 seeds. For each seed we subtracted outcomes at 75% for F from those at 25% for F within the same treatment history. We report medians and central 95% UIs of these paired differences. We compared annual reductions in 2030 and cumulative spending from 2026 under both histories. Cumulative health outcomes through 2030 and 2050 were available only for the simultaneous start. UIs describe joint uncertainty in the fitted parameters, fixed inputs and prices.
 
 Programme spending covers tests, pretreatment consultations and antiviral courses at illustrative prices in Singapore dollars (S$), discounted at 3% annually to 2026 [@wong2019; @nhg_dsc; @parkway_rna]. We excluded earlier spending, outreach, navigation, downstream treatment costs and savings. Health events were undiscounted.
 
@@ -109,7 +109,7 @@ Programme spending covers tests, pretreatment consultations and antiviral course
 
 ## Moving 4,000 appointments each year
 
-With both services starting in 2026, moving 4,000 of 8,000 annual appointments from people still injecting to people who had stopped led to **43 fewer projected liver deaths, 804 more acquisitions and S$77.3 million more spending** over five years (Table 1). Both programmes could offer up to 40,000 screening encounters over the five years.
+With both services starting in 2026, moving 4,000 of 8,000 annual appointments from people still injecting to people who had stopped led to **43 fewer projected liver deaths, 828 more acquisitions and S$74.5 million more spending** over five years (Table 1). Both programmes could offer up to 40,000 screening encounters over the five years.
 
 **Table 1. Paired cumulative effects of shifting the allocation for people still injecting from 75% to 25%, with both services starting in 2026.**
 
@@ -117,18 +117,18 @@ With both services starting in 2026, moving 4,000 of 8,000 annual appointments f
 
 | Annual slots | Through | More acquisitions | Fewer liver deaths | Extra cost (S$ million) |
 | :--------------- | -------------- | ----------------------- | ----------------------- | ------------------------- |
-| 8,000 | 2030 | 804 (637–1,030) | 43 (35–53) | 77.3 (64.4–91.5) |
-| 8,000 | 2050 | 945 (724–1,328) | 401 (327–494) | 98.3 (80.4–120.9) |
-| 600 | 2030 | 129 (113–145) | 2 (2–3) | 5.0 (3.9–6.1) |
-| 600 | 2050 | 459 (341–732) | 68 (55–83) | 24.6 (20.1–29.9) |
+| 8,000 | 2030 | 828 (621–1,090) | 43 (24–61) | 74.5 (44.5–144.9) |
+| 8,000 | 2050 | 989 (683–1,540) | 399 (296–556) | 98.5 (56.0–181.9) |
+| 600 | 2030 | 130 (116–150) | 2 (1–3) | 4.8 (2.9–9.9) |
+| 600 | 2050 | 489 (346–789) | 67 (47–93) | 24.2 (14.6–44.4) |
 
 <!-- /paired -->
 
-Figures are medians (95% UIs) across 2,000 matched draws. The change transfers 4,000 appointments annually at the larger ceiling and 300 at the smaller ceiling. All cumulative periods start in 2026. The cost difference includes prison and community care.
+Figures are medians (95% UIs) across 100 matched seeds. The change transfers 4,000 appointments annually at the larger ceiling and 300 at the smaller ceiling. All cumulative periods start in 2026. The cost difference includes prison and community care.
 
 ## Why the prison treatment history matters
 
-Starting prison treatment in 2019 increased the projected reduction in annual acquisitions with prison treatment alone from 51.5% to 85.0% by 2030. The corresponding reductions in liver deaths were 22.1% and 40.8%. Five of 15 capped allocations reached the acquisition benchmark at the median with the simultaneous start, compared with all 15 with the earlier start. No capped allocation reached the mortality benchmark at the median under either history.
+Starting prison treatment in 2019 increased the projected reduction in annual acquisitions with prison treatment alone from 50.2% to 83.8% by 2030. The corresponding reductions in liver deaths were 21.4% and 40.2%. Five of 15 capped allocations reached the acquisition benchmark at the median with the simultaneous start, compared with all 15 with the earlier start. No capped allocation reached the mortality benchmark at the median under either history.
 
 **Table 2. Paired changes in 2030 reductions and five-year spending by prison treatment history.**
 
@@ -136,24 +136,24 @@ Starting prison treatment in 2019 increased the projected reduction in annual ac
 
 | Prison start | Annual slots | Loss in acquisition reduction | Gain in mortality reduction | Extra cost (S$ million) |
 | :-------------- | -------------- | ----------------------- | ----------------------- | -------------------------- |
-| 2026 | 8,000 | 14.2 (10.8–20.9) | 10.8 (9.4–11.9) | 77.3 (64.4–91.5) |
-| 2026 | 600 | 6.4 (5.5–7.2) | 0.7 (0.6–0.8) | 5.0 (3.9–6.1) |
-| 2019 | 8,000 | 3.8 (2.5–8.3) | 8.9 (7.9–9.6) | 51.1 (42.2–61.0) |
-| 2019 | 600 | 2.2 (1.6–3.6) | 0.8 (0.7–0.9) | 4.7 (3.9–5.7) |
+| 2026 | 8,000 | 14.9 (9.3–22.4) | 10.6 (7.2–13.7) | 74.5 (44.5–144.9) |
+| 2026 | 600 | 6.4 (5.4–7.1) | 0.7 (0.4–1.0) | 4.8 (2.9–9.9) |
+| 2019 | 8,000 | 4.4 (2.0–9.0) | 8.8 (6.2–11.2) | 50.2 (29.5–94.7) |
+| 2019 | 600 | 2.4 (1.7–3.5) | 0.8 (0.5–1.0) | 4.6 (2.8–9.0) |
 
 <!-- /histories -->
 
-The comparison follows Table 1. The first two outcomes describe how much smaller the acquisition reduction and how much larger the mortality reduction became, in percentage points. Both directions held in all 2,000 pairs for each row. Spending covers 2026–2030 only.
+The comparison follows Table 1. The first two outcomes describe how much smaller the acquisition reduction and how much larger the mortality reduction became, in percentage points. Both directions held in all 100 pairs for each row. Spending covers 2026–2030 only.
 
-With 8,000 appointments, the simultaneous start projected 2 acquisitions and 104 liver deaths in 2030 when 75% went to F, compared with 78 and 87 when 25% went to F. At the latter allocation, 1,895 of 2,000 draws reached the acquisition benchmark. Earlier prison treatment narrowed the difference in acquisition reductions from 14.2 to 3.8 percentage points. The gain in mortality reduction remained substantial at 8.9 points (Table 2).
+With 8,000 appointments, the simultaneous start projected 3 acquisitions and 105 liver deaths in 2030 when 75% went to F, compared with 89 and 88 when 25% went to F. At the latter allocation, 85 of 100 seeds reached the acquisition benchmark. Earlier prison treatment narrowed the difference in acquisition reductions from 14.9 to 4.4 percentage points. The gain in mortality reduction remained substantial at 8.8 points (Table 2).
 
 ## Who could be reached after release?
 
-With the simultaneous start, an estimated 2,134 of 6,318 people eligible in F and 5,894 of 43,683 in X had chronic infection at the start of 2026. With earlier prison treatment, these counts were 409 of 6,413 and 4,230 of 43,802, respectively. Six thousand appointments could cover about 95% of F or 14% of X in the first experiment, using the median group sizes. Disease stage by eligibility group was unavailable in the saved summaries.
+With the simultaneous start, an estimated 2,183 of 6,244 people eligible in F and 6,012 of 43,237 in X had chronic infection at the start of 2026. With earlier prison treatment, these counts were 420 of 6,349 and 4,358 of 43,338, respectively. Six thousand appointments could cover about 96% of F or 14% of X in the first experiment, using the median group sizes. Disease stage by eligibility group was unavailable in the saved summaries.
 
-At 75% for F, the simultaneous start yielded 2,010 community treatment starts in F and 270 in X in 2026. At 25% for F the counts were 673 and 811. The latter allocation generated fewer starts in the first year but more over five years (4,367 versus 3,414). Tables F2 and H in S1 Supplementary Information report activity by setting.
+At 75% for F, the simultaneous start yielded 2,040 community treatment starts in F and 282 in X in 2026. At 25% for F the counts were 681 and 845. The latter allocation generated fewer starts in the first year but more over five years (4,476 versus 3,522). Tables F2 and H in S1 Supplementary Information report activity by setting.
 
-At 600 appointments the shift towards X resulted in two fewer projected deaths and 129 more acquisitions through 2030 under the simultaneous start. At 8,000 appointments with 25% for F, scaling available starts to 60% lowered the median mortality reduction from 44.0% to 36.6%. With treatment restricted to early liver disease, even screening everyone eligible reduced deaths by only 59.4% (95% UI 59.0–59.7). The direction of the allocation trade-off persisted across all 13 specifications examined, which shared the same assumptions about cessation and resumption (Table K1 in S1 Supplementary Information).
+At 600 appointments the shift towards X resulted in two fewer projected deaths and 130 more acquisitions through 2030 under the simultaneous start. At 8,000 appointments with 25% for F, scaling available starts to 60% lowered the median mortality reduction from 43.6% to 36.2%. With treatment restricted to early liver disease, even screening everyone eligible reduced deaths by only 58.7% (95% UI 50.0–65.5). The direction of the allocation trade-off persisted across all 13 specifications examined, which shared the same assumptions about cessation and resumption (Table K1 in S1 Supplementary Information).
 
 ![Reductions in annual acquisitions and liver deaths for the three allocations at each capacity.](output/scenarios_2026/paper_fig3_allocation.png){width=99%}
 
@@ -171,13 +171,13 @@ The stored prison proportions imply 1,170 positives when applied to year-end scr
 
 ## Longer follow-up and programme budgets
 
-In the simultaneous-start experiment, the model projected 529 acquisitions (454–628) and 157 liver deaths (130–191) per year at the 2015 baseline. Through 2050, prison treatment alone averted 1,651 liver deaths (1,397–1,983) relative to no treatment, including 120 (103–144) by 2030. The additional benefit of shifting appointments towards X also grew over time (Table 1).
+In the simultaneous-start experiment, the model projected 538 acquisitions (464–656) and 156 liver deaths (107–212) per year at the 2015 baseline. Through 2050, prison treatment alone averted 1,607 liver deaths (1,081–2,341) relative to no treatment, including 109 (70–182) by 2030. The additional benefit of shifting appointments towards X also grew over time (Table 1).
 
 ![Annual events as a percentage of the 2015 counts with prison treatment from 2026.](output/scenarios_2026/long_horizon_trajectories.png){width=99%}
 
 **Fig 4. Annual acquisitions and liver deaths through 2050.** Curves and bands show medians and 95% UIs for the simultaneous start. Horizontal lines mark 20% and 35% of baseline events. The earlier-start archive ends in 2030.
 
-The five-year budgets for 8,000 appointments with 75% and 25% for F were S$255.8 million and S$332.7 million with the simultaneous start and S$59.9 million and S$111.2 million with the earlier start. The difference between histories excludes all spending before 2026. S1 Supplementary Information reports first-year resource use and the risk of exceeding illustrative budget limits.
+The five-year budgets for 8,000 appointments with 75% and 25% for F were S$249.6 million and S$322.9 million with the simultaneous start and S$58.9 million and S$109.9 million with the earlier start. The difference between histories excludes all spending before 2026. S1 Supplementary Information reports first-year resource use and the risk of exceeding illustrative budget limits.
 
 # Discussion
 
@@ -187,9 +187,9 @@ The model assigned different risks to the groups at release. Once a person enter
 
 In a larger online survey of 2,802 respondents, Quaye, Teo and colleagues estimated 3,470 PWID in Singapore in 2019 (95% credible interval 1,540–7,830), compared with 11,000 in the 2017 pilot [@quaye2023; @teo2019]. Our estimate of 7,332 lies within both credible intervals, near the upper end of the later one, although recruitment differences and possible undercounting in custody limit the comparison.
 
-Chaillon and colleagues projected 148 incident infections (87–284) in 2019 [@chaillon2021]. Their model applied the survey estimate to people with an injecting history and assumed declining injecting. We assigned it to people currently injecting in the community and held entry constant, yielding about 529 annual acquisitions without treatment. Both are model estimates. An exploratory fit including people who had stopped in the community total and adding prison count targets predicted 43,720 community members against 11,000. This poor fit makes the size of the group eligible after cessation an important uncertainty for service planning.
+Chaillon and colleagues projected 148 incident infections (87–284) in 2019 [@chaillon2021]. Their model applied the survey estimate to people with an injecting history and assumed declining injecting. We assigned it to people currently injecting in the community and held entry constant, yielding about 538 annual acquisitions without treatment. Both are model estimates. An exploratory fit including people who had stopped in the community total and adding prison count targets predicted 43,720 community members against 11,000. This poor fit makes the size of the group eligible after cessation an important uncertainty for service planning.
 
-Treatment was available in Singapore before either hypothetical start [@prison2021]. The simultaneous start generated 3,189 prison courses in 2026 under prison treatment alone. The 681 patients treated at one hospital in 2019 represent a different year, catchment and counting unit. Reconstructing annual starts, repeat courses and prior cures across providers would narrow uncertainty about the population still requiring treatment in 2026. Neither experiment estimates current national progress towards elimination.
+Treatment was available in Singapore before either hypothetical start [@prison2021]. The simultaneous start generated 3,256 prison courses in 2026 under prison treatment alone. The 681 patients treated at one hospital in 2019 represent a different year, catchment and counting unit. Reconstructing annual starts, repeat courses and prior cures across providers would narrow uncertainty about the population still requiring treatment in 2026. Neither experiment estimates current national progress towards elimination.
 
 Several features could change the size or direction of the comparison. We used return to custody as a proxy for resuming injection, omitted transmission in custody and offered no community treatment before first imprisonment. We could not resolve the original prison HCV numerator or verify whether recorded late release dates reflected actual release. Mortality after cessation determines how long people accumulate in X. Using 0.43 per year as the liver cancer death hazard implies an isolated one-year probability of 35%, below the source value of 43% [@lim2018]. These uncertainties lie outside the reported intervals. The projections need reassessment with verified inputs before choosing a quota.
 

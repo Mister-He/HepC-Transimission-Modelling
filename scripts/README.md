@@ -21,13 +21,15 @@ Workflow, in order:
 4. **Checks:**
    - `predict_2015_posterior.R`: 2015 predictions by stratum.
    - `check_calibration.R`: target-interval overlap check and the prediction cache for the calibration figure.
-5. **Scenarios:** `scenarios_2026.R` runs every policy for each posterior draw, to the config's
-   `end_year` (2050), with the WHO check in 2030.
+5. **Scenarios:** `psa_draws.R` writes the 100 probabilistic seeds (posterior row, fixed inputs, prison
+   rates, unit prices; `output/psa/`); `scenarios_2026.R --psa-file output/psa/psa_draws.rds` runs every
+   policy for each seed, to the config's `end_year` (2050), with the WHO check in 2030.
    - Sensitivity: `tornado.R` (one-way, fixed inputs) and `gt3_params.R` (writes the genotype 3
      share inputs for `scenarios_2026.R --param-file`).
-   - `decision_analysis.R`: multi-criteria strategy selection (Pareto set, efficiency frontier,
-     budget rule, cost per outcome averted, TOPSIS with weight sensitivity) over the 17 main
-     scenarios and the 68 J-coverage combinations, from each run's `scenario_cumulative_draws.csv`.
+   - `decision_analysis.R`: multi-seed strategy selection following DEMOS-MISCAN-Lung (paired t-test
+     Pareto set, per-seed TOPSIS averaged over seeds, single-criterion optima, seed-subset and weight
+     stability) over the 17 main scenarios and 67 J-coverage combinations, from each run's
+     `scenario_cumulative_draws.csv`.
 6. **Manuscript:**
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
      outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. It is the only figure code;

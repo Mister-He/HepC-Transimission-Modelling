@@ -14,6 +14,7 @@ OUT = ROOT / "output/scenarios_2026"
 ALT = ROOT / "output/scenarios_2026_j2019"
 CAL = ROOT / "output/calibration"
 TOR = ROOT / "output/tornado"
+N_SEEDS = 100  # probabilistic analysis: one row per PSA seed (output/psa/README.md)
 
 
 def interval(values, digits=1):
@@ -31,7 +32,7 @@ def by_draw(reader):
             raise ValueError("Repeated strategy, seed and draw")
         arm[key] = r
     keys = result["J_only"].keys()
-    if len(result)!=17 or len(keys)!=2000 or any(d.keys()!=keys for d in result.values()):
+    if len(result)!=17 or len(keys)!=N_SEEDS or any(d.keys()!=keys for d in result.values()):
         raise ValueError("Incomplete scenario pairs")
     return result
 
@@ -88,11 +89,12 @@ def report():
                 cost = [float(r["programme_cost_sgd_2026_2050"])/1e6 for r in d.values()]
                 fails = {k for k in d if float(e[arm][k]["incidence_reduction"])<0.8}
                 over = {k for k in d if float(d[k]["programme_cost_sgd_2026_2050"])>cap*1e6}
-                if len(fails)<=200 and len(over)<=400:
+                n = len(d)
+                if len(fails)<=0.1*n and len(over)<=0.2*n:
                     candidates.append((median(float(r["liver_deaths_2026_2050"]) for r in d.values()),
-                                       arm,len(over)/20,len(fails)/20,len(over|fails)/20))
+                                       arm,100*len(over)/n,100*len(fails)/n,100*len(over|fails)/n))
             caps.append([cap,*min(candidates)])
-    if [r[2] for r in caps] != ["S8000_F50","S8000_F25"]:
+    if [r[2] for r in caps] != ["S8000_F75","S5000_F50"]:
         raise ValueError("Revisit the spending comparisons in S7")
     return annual, totals, caps
 

@@ -68,11 +68,15 @@ Section 14 (Table O); limitations are in the main text Discussion. Numbers are f
 ## Decision analysis
 - Five criteria with equal weights in the main analysis: infections averted, liver deaths averted,
   P(meeting both 2030 targets) (benefits); programme budget, treatment courses (costs).
-- Min–max normalisation within each strategy set; TOPSIS among Pareto-efficient strategies.
+- Multi-seed method (DEMOS-MISCAN-Lung): Pareto set by paired t-tests over seeds; per-seed log and min–max
+  scaling, TOPSIS among the Pareto set, averaged over seeds. No treatment is not a candidate. The 67-combination
+  ranking through 2040/2050 depends on the log scaling (linear scaling selects uncapped screening).
 - Main decision horizon 2026–2050. Ranks depend on the weights, on correlated criteria (infections
   averted and courses) and on the set of strategies compared (rank reversal).
 
 ## Uncertainty
-- Intervals reflect posterior uncertainty in the 13 calibrated parameters only (2,000 reference-MCMC
-  draws; the model is deterministic). Not included: fixed epidemiological inputs (one-way analysis
-  instead), model structure, prices, screening uptake, linkage, completion. Intervals are too narrow.
+- Intervals come from 100 probabilistic seeds: posterior uncertainty in the 13 calibrated parameters plus
+  the fixed epidemiological inputs, prison rates and unit prices (`output/psa/`). The calibrated parameters
+  are not refitted to each seed's fixed inputs, so the 2015 fit loosens (seroprevalence RMSE 0.044 vs 0.023).
+  `q` is not drawn (only q × contact is identified). Not included: model structure, screening uptake,
+  linkage, completion.

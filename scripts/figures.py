@@ -655,7 +655,7 @@ if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig, axes = plt.subplots(1, 2, figsize=(FULL * MM, 100 * MM), layout="constrained")
         for ax, (st, title) in zip(axes, [("s17", "A  17 strategies (J coverage 99.995%)"),
-                                          ("s68", "B  68 strategies (J coverage grid)")]):
+                                          ("s68", "B  67 strategies (J coverage grid, no treatment excluded)")]):
             d = cs[(cs.set == st) & (cs.horizon == hz) & cs.pareto_efficient].sort_values("topsis_closeness").tail(15)
             y = np.arange(len(d))
             ax.barh(y, d.topsis_closeness, xerr=d.topsis_closeness_sd, color="#0072B2", alpha=0.85, height=0.7,
@@ -665,7 +665,7 @@ if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
                         f"top in {r.p_topsis_top:.0%} of seeds", va="center", fontsize=6)
             names = [label.get(s, s).replace(" [reference]", "") if st == "s17" else
                      " @ ".join([label.get(s.split(" @ ")[0], s).replace(" [reference]", ""), s.split(" @ ")[1]]) for s in d.strategy]
-            ax.set(yticks=y, yticklabels=names, xlim=(0, 1.15), xlabel=f"TOPSIS closeness, mean ± SD over seeds, equal weights ({hz})")
+            ax.set(yticks=y, yticklabels=names, xlim=(0, 1.15), xlabel=f"TOPSIS closeness, mean ± SD over seeds ({hz})")
             panel_label(ax, title)
         fig.supxlabel("Strategies on the multi-seed Pareto set (paired t-tests over the PSA seeds), at most 15 shown; "
                       "TOPSIS within each seed, then averaged.", fontsize=7)

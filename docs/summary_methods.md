@@ -42,30 +42,36 @@ Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.
   50%; one-way variation of 27 fixed inputs at the posterior mode (tornado); linkage 80% / 60%;
   treatment of early liver stages only (NC + CC; `--stages early`); DC/HCC regimen SOF/VEL (status quo)
   or SOF/VEL + RBV (`--regimen norbv|rbv`). The first four run to 2030; the others run to 2050.
-- Every scenario run for each of 2,000 posterior draws (`scripts/scenarios_2026.R`), summarised as
-  median and 95% UI (2.5th–97.5th percentiles).
+- Probabilistic analysis: 100 seeds (`scripts/psa_draws.R`, `output/psa/`). Each seed draws one row of the
+  reference MCMC posterior (no refit), every fixed input from its distribution (log-normal rates and ratios,
+  Beta probabilities; `q` excluded because only q × contact is identified), one joint draw of each prison
+  rate fit and a Gamma(16, 16) multiplier per unit price; seeds without a 2015 equilibrium are replaced (7 of
+  107). Every scenario run uses the same seeds (`scripts/scenarios_2026.R --psa-file`), summarised as median
+  and 95% UI (2.5th–97.5th percentiles).
 
 ## 5. Outcomes
 - Primary (WHO 2030 elimination targets): reduction in 2030 vs 2015 of yearly new infections (target
   80%) and yearly liver (DC/HCC) deaths (target 65%); yearly counts by trapezoid rule on daily output.
-  Share of draws meeting both targets.
+  Share of seeds meeting both targets.
 - Secondary: HCV deaths including the extrahepatic excess of viraemic people.
 - Long horizon: projection to 2050 (`end_year`); cumulative new infections and liver deaths over
-  2026–2030 and 2026–2050, averted vs no treatment and vs J only, per draw (not discounted).
+  2026–2030 and 2026–2050, averted vs no treatment and vs J only, per seed (not discounted).
 - Programme budget (testing, consultations, DAA; discounted 3% to 2026), treatment courses, incremental
   budget vs J only, and cost per infection / liver death averted vs J only (NA if < 1 averted).
 
 ## 6. Strategy selection (`scripts/decision_analysis.R`)
-- Strategy sets: the 17 policies (s17) and the 68 policy × prison-coverage combinations (s68).
-- Criteria per horizon: infections averted, liver deaths averted (vs no treatment), P(both 2030
-  targets) — benefits; programme budget, treatment courses — costs. Min–max normalised to 0–1 within the
-  set, costs reverse-coded.
-- Rules: (a) most benefit within a budget cap; (b) lowest cost per outcome averted vs no treatment;
-  (c) TOPSIS among Pareto-efficient strategies (equal weights). Cost-effectiveness frontier per benefit
-  with strong and extended dominance.
-- Uncertainty: Pareto, TOPSIS and the budget rule repeated within each posterior draw → P(Pareto),
-  P(ranked first), P(best within cap). Weight sensitivity: each weight doubled or zeroed, benefits only,
-  costs only, 1,000 random weight vectors from the simplex.
+- Method of DEMOS-MISCAN-Lung (multi-seed, paired by seed).
+- Strategy sets: the 17 policies (s17) and the policy × prison-coverage combinations without no treatment
+  (67 candidates; set name s68).
+- Criteria per horizon: infections averted, liver deaths averted (vs no treatment), both 2030 targets met
+  (0/1 per seed) — benefits; programme budget, treatment courses — costs.
+- Pareto set: dominated if another strategy is significantly better on at least one criterion and
+  significantly worse on none (one-sided paired t-tests over the seeds, 5%).
+- TOPSIS within each seed among the Pareto set (log(x + 1), min-max within the seed, costs reversed,
+  vector-normalised TOPSIS); the selected strategy has the highest mean closeness across seeds.
+- Single-criterion optimum: the strategy significantly beating the largest share of the others.
+- Stability: 100 random subsets of 50 and of 75 seeds; 23 weight sets (equal, each doubled or zeroed,
+  benefits only, costs only, 10 random).
 - Main decision horizon 2026–2050.
 
 ## 7. Reporting

@@ -17,8 +17,8 @@ reaches the WHO 2030 elimination targets**, and at what programme cost?
   - liver (decompensated cirrhosis and liver cancer) deaths down 65%.
 - **Framing (PhD thesis, Chapter 2): risk-concentrated prevention.** Whom to target, through which
   delivery point (prison or community), and how intensively.
-- **Strategy choice:** Pareto efficiency plus TOPSIS ranking, the same decision approach as
-  Chapter 1.
+- **Strategy choice:** multi-seed Pareto set and TOPSIS ranking, the same decision approach as
+  Chapter 1 (DEMOS-MISCAN-Lung).
 - **Costs** are the programme budget only (tests, consultations, antiviral drugs). They do not
   include liver-disease care, or savings from disease averted. No QALYs.
 
@@ -78,7 +78,8 @@ in Word and PDF. Both use the archived aggregate results.
   - **15 community screening policies**: 600 to 8,000 tests a year, with 25%, 50% or 75% of the
     tests going to F (the rest to X);
   - **uncapped screening** of everyone in F and X.
-- Each policy is run for each of 2,000 posterior draws, from 2026 to 2050.
+- Each policy is run for each of 100 probabilistic seeds, from 2026 to 2050. A seed draws one row of the
+  MCMC posterior plus every fixed input, the prison rates and the unit prices (`output/psa/`).
 - Results are reported as the median with a 95% uncertainty interval (UI).
 
 Full methods: `docs/summary_methods.md`. All assumptions: `docs/summary_assumptions.md`. Headline
@@ -165,8 +166,9 @@ after changing its inputs, then rerun everything after it.
 | 2. Posterior (MCMC) | `Rscript scripts/run_mcmc_reference.R` | ~2–5 h | `output/calibration/mcmc_reference/` |
 | 3. MCMC check (optional) | `Rscript scripts/sbc_mcmc.R --n-datasets 8 --cores 8` | ~2 h | `output/calibration/mcmc_sbc/` |
 | 4. 2015 fit checks | `Rscript scripts/predict_2015_posterior.R --max-draws 4000 --cores 14` and `Rscript scripts/check_calibration.R --cores 14 --max-draws 2000` | ~10 min | `mcmc_reference/`, `figures/` |
-| 5. Scenarios | `Rscript scripts/scenarios_2026.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005` | ~15–20 min per run | `output/scenarios_2026/` |
-| 5b. Strategy selection | `Rscript scripts/decision_analysis.R --root .` | ~20 s | `output/decision_analysis/` |
+| 5. Seeds | `Rscript scripts/psa_draws.R --root . --n 100 --cores 14` | ~10 s | `output/psa/` |
+| 5a. Scenarios | `Rscript scripts/scenarios_2026.R --root . --psa-file output/psa/psa_draws.rds --cores 14` | ~1 min per run | `output/scenarios_2026/` |
+| 5b. Strategy selection | `Rscript scripts/decision_analysis.R --root . --cores 14` | ~20 s | `output/decision_analysis/` |
 | 6. Figures | `python scripts/figures.py .` | ~1 min | PNG + SVG next to each result |
 | 7. Manuscript | `python3 docs/result/build.py` | ~1 min | Word and PDF drafts in `docs/result/` |
 
@@ -202,23 +204,21 @@ The decision analysis needs the main run and the three coverage runs. Full comma
 | Does policy X meet the WHO 2030 targets? | `output/scenarios_2026/scenario_2030_summary.csv` |
 | Year-by-year infections and deaths to 2050 | `output/scenarios_2026/scenario_trajectories_long.csv` |
 | Cumulative outcomes averted, budget, cost per death averted | `output/scenarios_2026/scenario_cumulative_summary.csv` |
-| Which strategy to choose (Pareto, frontier, TOPSIS) | `output/decision_analysis/` (start with its `README.md`) |
+| Which strategy to choose (multi-seed Pareto set, TOPSIS) | `output/decision_analysis/` (start with its `README.md`) |
 | How good is the calibration? | `output/calibration/mcmc_reference/`, `figures/calibration_agepop.png` |
 | Plain-language summary of everything | `docs/summary_results.md` |
 
 **Column conventions:**
 - `x` is the median, `x_lo` and `x_hi` the 95% UI bounds.
-- `*_prob` is the share of posterior draws for which a condition holds.
+- `*_prob` is the share of seeds for which a condition holds.
 - `*_text` is a formatted string, for example `"44.0 (95% UI: 41.4–45.9)"`.
 
 **Headline results (2026–2050, median):**
-- **J only:** misses both 2030 targets (infections −51.5%, liver deaths −22.1%).
+- **J only:** misses both 2030 targets (infections −50.2%, liver deaths −21.4%).
 - **Finite screening:** no capped policy meets the 2030 liver-death target. Uncapped screening is the
-  only policy that meets both targets.
-- **Decision analysis:**
-  - TOPSIS ranks 8,000 tests a year with 75% to F first (99.2% of draws).
-  - The efficiency frontier is the 75%-to-F policies, then 8,000 tests a year with 50% to F, then
-    uncapped screening.
+  only policy that meets both targets, in 83 of 100 seeds.
+- **Decision analysis:** uncapped screening has the highest mean TOPSIS score over every horizon (first in
+  83% of seeds through 2050), then 8,000 tests a year with 75% to F.
 - **Timing:** about 93% of the liver deaths that prison treatment averts occur after 2030, which is
   why the horizon runs to 2050.
 
@@ -253,7 +253,7 @@ The decision analysis needs the main run and the three coverage runs. Full comma
   numbers, figures and citations whenever results change. See §10.6 before rebuilding.
 - **Commits:** `<type>(scope): description`, few commits; review the staged diff first.
 - **Before a full rerun:** ask the project owner before running anything that overwrites the
-  production results (the 2,000-draw scenario runs, or the MCMC).
+  production results (the 100-seed scenario runs, the seed table, or the MCMC).
 
 ---
 
@@ -266,12 +266,11 @@ The decision analysis needs the main run and the three coverage runs. Full comma
 | J only | Status quo: prison treatment only, no community screening |
 | F25 / F50 / F75 | Share of community tests going to F (the rest to X) |
 | S8000_F75 | 8,000 tests a year, 75% to F; SInf = uncapped screening |
-| UI | Uncertainty interval (2.5th–97.5th percentile over posterior draws) |
+| UI | Uncertainty interval (2.5th–97.5th percentile over the 100 seeds) |
 | Joint pass | Meets both WHO 2030 targets |
 | Programme budget | Testing + consultation + drug costs, discounted 3% a year to 2026 |
-| Pareto-efficient | No other strategy is at least as good on every criterion and better on one |
+| Pareto-efficient | No other strategy is significantly better on one criterion and not significantly worse on any (paired tests over seeds) |
 | TOPSIS | Ranks strategies by closeness to an ideal point across criteria |
-| Extended dominance | A strategy beaten by a mix of two neighbours on the cost–benefit frontier |
 | SBC | Simulation-based calibration: checks that the sampler recovers known parameters |
 | ψ_DC, ψ_HCC | Residual liver-death risk after cure, in DC and HCC |
 
@@ -444,7 +443,8 @@ python scripts/figures.py . --only calibration_agepop
 ### 10.5 2026 treatment scenarios
 
 ```bash
-SC="--root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005"  # zsh: use ${=SC} (zsh does not split $SC)
+Rscript scripts/psa_draws.R --root . --n 100 --cores 14                 # the 100 seeds (output/psa/)
+SC="--root . --psa-file output/psa/psa_draws.rds --cores 14"            # zsh: use ${=SC} (zsh does not split $SC)
 Rscript scripts/scenarios_2026.R $SC                                    # main: J from 2026, coverage 99.995%, to 2050
 Rscript scripts/scenarios_2026.R $SC --j-probability 0   --out-dir output/scenarios_2026_jcov/j000
 Rscript scripts/scenarios_2026.R $SC --j-probability 0.5 --out-dir output/scenarios_2026_jcov/j050
@@ -454,7 +454,7 @@ Rscript scripts/scenarios_2026.R $SC --linkage 0.8 --out-dir output/scenarios_20
 Rscript scripts/scenarios_2026.R $SC --stages early --out-dir output/scenarios_2026_stages/early   # sensitivity: treat NC/CC only
 Rscript scripts/scenarios_2026.R $SC --regimen norbv --out-dir output/scenarios_2026_regimen/norbv # sensitivity: DC/HCC SOF/VEL alone (status quo)
 Rscript scripts/scenarios_2026.R $SC --regimen rbv --out-dir output/scenarios_2026_regimen/rbv     # sensitivity: DC/HCC SOF/VEL + RBV (+ ribavirin cost)
-Rscript scripts/decision_analysis.R --root .                            # after the main and J-coverage runs
+Rscript scripts/decision_analysis.R --root . --cores 14                 # after the main and J-coverage runs
 Rscript scripts/scenarios_2026.R $SC --j-start-year 2019 --out-dir output/scenarios_2026_j2019   # sensitivity
 Rscript scripts/scenarios_2026.R $SC --inflow observed --out-dir output/scenarios_2026_inflow       # sensitivity
 # genotype 3 share 10% / 50%: write the --param-file inputs first (see output/scenarios_2026_gt3/README.md)
@@ -480,7 +480,9 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
   S$5.26 per 200 mg, Singapore online retail; `cost_evidence.csv`) per DC/HCC start, counted by the new
   `sim.cpp` event columns 494–497 (`advanced_stage_starts` in the process output).
 - **Decision analysis:** `scripts/decision_analysis.R` reads `scenario_cumulative_draws.csv` from the main run
-  and the three J-coverage runs and writes `output/decision_analysis/` (see its README). About 20 s.
+  and the three J-coverage runs (all `--psa-file` runs) and writes `output/decision_analysis/` (see its
+  README): multi-seed Pareto set by paired t-tests, per-seed TOPSIS averaged, single-criterion optima,
+  seed-subset and weight stability (DEMOS-MISCAN-Lung). `--scaling linear` drops the log transform. About 20 s.
 - **Inflow sensitivity (`--inflow observed`, added by the 2026-11-03 review):** entry into D in 2016–2025
   follows the observed CNB new drug abusers by age (`data/singstat_new_drug_abusers.csv`) relative to 2015;
   2025 is held to 2030. The main analysis keeps entry constant.
@@ -490,8 +492,13 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
   parameters at the Nelder–Mead best fit and sets each fixed input to its low and high value
   (`output/tornado/ranges.csv`), running all 17 policies each time (`scenarios_2026.R --param-file`).
 
-- **Draws:** 2,000 draws from the reference MCMC posterior (the default `--posterior-files`). The full
-  analysis is run per draw, then summarised as the median and 95% UI.
+- **Seeds (2026-12-19):** `--psa-file output/psa/psa_draws.rds` runs the 100 probabilistic seeds of
+  `scripts/psa_draws.R`: seed s calls set.seed(s), takes one row of the reference MCMC posterior (no refit),
+  draws every fixed input (`output/psa/psa_distributions.csv`; `q` is not drawn because only q × contact is
+  identified), one joint draw of each prison-rate fit and a Gamma(16, 16) multiplier per unit price. Seeds
+  without a 2015 equilibrium are replaced (7 of 107). A `--param-file` override (genotype 3 runs) is applied
+  on top. Without `--psa-file` the script still samples `--draws-per-seed` posterior draws with fixed
+  inputs (the earlier design). Results are the median and 95% UI across seeds.
 - **Design (user decision 2026-10-30):** main analysis = no treatment before 2026 (the model stays at
   the 2015 equilibrium; 2016–2025 within 0.05% of 2015), J treatment and F/X screening from 2026.
   `--j-start-year` (default `j_start_year` in `data/scenario_policy_config.json`, 2026) and
@@ -499,15 +506,15 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
 - **Options:**
   - `--posterior-files` accepts any CSV with `theta1..theta13`;
   - `--min-valid-share` sets the share of draws that must pass equilibrium.
-- **Results (2026-11-04, ψ for cured people only; mortality = liver deaths only):** main J only: incidence
-  −51.5% (40.6–57.3), liver deaths −22.1% (21.2–23.0). Five finite policies meet incidence (8,000/yr any
-  F share; 5,000/yr F50%/F75%); none meets mortality (best 8,000/yr F25% 44.0%, joint 0%); only no cap
-  meets both (71.4%, 71.3–71.6). Coverage grid: every reduction rises with J coverage; no finite policy
-  meets mortality at any coverage; no cap meets it at every coverage, only just without J treatment
-  (65.4%). Sensitivity (J from 2019): J only −85.0% / −40.8%; no finite policy meets mortality (best
-  8,000/yr F25% 56.1%); only no cap meets both (76.4%). Observed inflow: J only −56.0% / −22.2%; six
-  finite policies meet incidence (adds 2,000/yr F75%), none meets mortality. Genotype 3 share 10% / 50%:
-  same pass sets as the main analysis (J only liver deaths −19.7% / −21.2%).
+- **Results (2026-12-19, 100 PSA seeds; mortality = liver deaths only):** main J only: incidence
+  −50.2% (39.2–57.8), liver deaths −21.4% (16.7–27.5). Five finite policies meet incidence at the median
+  (8,000/yr any F share; 5,000/yr F50%/F75%); none meets mortality (best 8,000/yr F25% 43.6%, joint 0%);
+  only no cap meets both (70.6%, 58.2–80.9; joint in 83 of 100 seeds). Coverage grid: every reduction rises
+  with J coverage; no finite policy meets mortality at any coverage; without J treatment no cap reaches
+  64.5%, just below the target. Sensitivity (J from 2019): J only −83.8% / −40.2%; no finite policy meets
+  mortality (best 8,000/yr F25% 55.6%); no cap meets both in 98 of 100 seeds (76.3%). Observed inflow: J only
+  −54.5% / −21.5%; six finite policies meet incidence, none meets mortality. Genotype 3 share 10% / 50%:
+  same pass sets as the main analysis (J only liver deaths −19.2% / −20.5%).
 - **Tornado (2026-11-04):** `q` low and `smr` low have no 2015 equilibrium (HCV dies out / not converged
   at 150 years; `output/tornado/failed_runs.csv`). Liver-death reductions move most with `psi_DC`,
   `psi_HCC` and `p_HCC`; no cap fails the mortality target only with `psi_DC` high (0.96: 59.4%;
