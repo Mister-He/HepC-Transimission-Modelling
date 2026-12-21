@@ -78,7 +78,7 @@ def make_tables():
 
     review.checks()
     annual, totals, caps = review.report()
-    if [r[-1] for r in annual]!=[2000]*4 or totals[0][2:]!=["804 (637–1,030)","43 (35–53)","77.3 (64.4–91.5)"]:
+    if [r[-1] for r in annual]!=[2000]*4 or totals[0][2:]!=["782 (290–1,325)","47 (38–57)","79.7 (60.6–99.3)"]:
         raise ValueError("Paired comparison changed, check the abstract and results")
     table("paired", ["Annual slots","Through","More acquisitions","Fewer liver deaths","Extra cost (S$ million)"],
           [15,14,23,23,25],totals)
@@ -142,7 +142,8 @@ def make_tables():
         folder = Path(str(OUT)+path)
         s = scenarios(folder)
         with open(track(folder/"scenario_2030_draws.csv")) as f:
-            pairs=review.by_draw(csv.DictReader(f))
+            valid=int(dict(l.split(" ",1) for l in open(track(folder/"draw_validity.txt")).read().splitlines())["draws_valid"])
+            pairs=review.by_draw(csv.DictReader(f),valid)
         losses=review.contrast(pairs,8000,"incidence_reduction",100,True)
         gains=review.contrast(pairs,8000,"mortality_reduction",100)
         costs=review.contrast(pairs,8000,"total_discounted_cost_2026_2030_sgd",1e-6)
@@ -319,7 +320,7 @@ def pdf_text(text):
 def render():
     make_tables()
     diagnostics=review.predictive()
-    if not diagnostics.strip().startswith("0.2145"):
+    if not diagnostics.strip().startswith("0.5355"):
         raise ValueError("Review predictive results in S3.5")
     bib, style = track("docs/references.bib"), track("docs/plos.csl")
     track(__file__)

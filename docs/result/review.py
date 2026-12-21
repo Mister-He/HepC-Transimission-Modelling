@@ -22,7 +22,7 @@ def interval(values, digits=1):
         median(values),q[0],q[-1])
 
 
-def by_draw(reader):
+def by_draw(reader, expected=2000):
     result = {}
     for r in reader:
         arm = result.setdefault(r["scenario_id"], {})
@@ -31,7 +31,7 @@ def by_draw(reader):
             raise ValueError("Repeated strategy, seed and draw")
         arm[key] = r
     keys = result["J_only"].keys()
-    if len(result)!=17 or len(keys)!=2000 or any(d.keys()!=keys for d in result.values()):
+    if len(result)!=17 or len(keys)!=expected or any(d.keys()!=keys for d in result.values()):
         raise ValueError("Incomplete scenario pairs")
     return result
 
@@ -82,7 +82,7 @@ def report():
                 if h==2030 and max(abs(a-b) for a,b in zip(cost,contrast(e,n,"total_discounted_cost_2026_2030_sgd",1e-6)))>1e-5:
                     raise ValueError("Cost comparisons differ between archives")
                 totals.append([f"{n:,}",h,interval(inf,0),interval(death,0),interval(cost)])
-        for cap in (400,450):
+        for cap in (500,550):
             candidates=[]
             for arm,d in cum.items():
                 cost = [float(r["programme_cost_sgd_2026_2050"])/1e6 for r in d.values()]
@@ -92,7 +92,7 @@ def report():
                     candidates.append((median(float(r["liver_deaths_2026_2050"]) for r in d.values()),
                                        arm,len(over)/20,len(fails)/20,len(over|fails)/20))
             caps.append([cap,*min(candidates)])
-    if [r[2] for r in caps] != ["S8000_F50","S8000_F25"]:
+    if [r[2] for r in caps] != ["S8000_F75","S8000_F75"]:
         raise ValueError("Revisit the spending comparisons in S7")
     return annual, totals, caps
 
@@ -132,16 +132,18 @@ def predictive():
     stopifnot(length(y)==13)
     set.seed(20261215)
     p=as.matrix(d[paste0("p",1:6)])
-    m=as.matrix(d[paste0("fa",1:6)])
-    b=matrix(rbeta(length(p),100*p,100*(1-p)),ncol=6)
-    n=matrix(rnbinom(length(m),size=50,mu=m),ncol=6)
-    a=rlnorm(nrow(d),log(d$community),0.2453)
+    phi=PHI; sdl=SDL; N=sum(y[7:12])
+    # First arrests are fitted as an age composition: model shares q scaled to the target total N.
+    q=as.matrix(d[paste0("fa",1:6)]); q=q/rowSums(q); m=N*q
+    b=matrix(rbeta(length(p),phi*p,phi*(1-p)),ncol=6)
+    n=t(apply(q,1,function(r) rmultinom(1,N,r)))
+    a=rlnorm(nrow(d),log(d$community),sdl)
     sims=cbind(b,n,a)
     fit=cbind(p,m,d$community)
     discrepancy=function(x) {
-      rowSums((x[,1:6]-p)^2/(p*(1-p)/101))+
-      rowSums((x[,7:12]-m)^2/(m+m^2/50))+
-      (log(x[,13]/d$community)/0.2453)^2
+      rowSums((x[,1:6]-p)^2/(p*(1-p)/(phi+1)))+
+      rowSums((x[,7:12]-m)^2/m)+
+      (log(x[,13]/d$community)/sdl)^2
     }
     cat(mean(discrepancy(sims)>=discrepancy(matrix(y,nrow(d),13,byrow=TRUE))),"\n")
     print(round(apply(fit,2,median)-y,4))
@@ -156,7 +158,7 @@ def predictive():
       limits=function(v) t(apply(v[,ix,drop=FALSE]*mul,2,quantile,c(.025,.5,.975)))
       r=limits(sims); f=limits(fit); o=y[ix]*mul; z=seq_along(ix)
       plot(z,o,ylim=c(0,max(o,r,f)*1.05),xlim=c(.5,length(z)+.5),type="n",xaxt="n",
-           bty="l",xlab="",ylab=c("Per cent","Events per year","People")[i])
+           bty="l",xlab="",ylab=c("Per cent",paste0("Arrests (composition of ",N,")"),"People")[i])
       abline(h=axTicks(2),col="#eeeeee")
       axis(1,z,if(i==3)"D + F" else ages,cex.axis=.83)
       title(main=c("A   Prison antibody target","B   First imprisonment proxy","C   Community PWID")[i],adj=0,cex.main=1.05)
@@ -173,5 +175,6 @@ def predictive():
     '''
     target=json.loads((CAL/"r_20261103_agepop/targets.json").read_text())
     y=target["seroprevalence"]+target["first_arrests"]+[target["community_pwid"]]
+    code=code.replace("PHI",str(target["beta_precision"])).replace("SDL",str(target["community_pwid_log_sd"]))
     return subprocess.check_output(["Rscript","--vanilla","-e",code],cwd=ROOT,
                                    input=" ".join(map(str,y))+"\n",text=True)
