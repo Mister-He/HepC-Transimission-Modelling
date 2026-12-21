@@ -5,12 +5,13 @@ policy scenarios and the decision analysis. The full table with basis and likely
 Section 14 (Table O); limitations are in the main text Discussion. Numbers are from the current outputs.
 
 ## Population and entry
-- **Who injects.** New drug abusers whose main drug was heroin or methamphetamine are treated as the
-  people who start injecting: 86.1% of the 1,309 new abusers in 2015 (113 heroin + 1,014
-  methamphetamine; SingStat M891521). The table records the main drug, not the route, so smokers of
-  these drugs inflate entry and injectors of other drugs are missed. Net direction unknown.
-- **Same share at every age.** The drug table has no age breakdown.
-- **Entry is constant.** Entry into D = calibrated scale (≥ 1) × 0.861 × CNB 2015 new abusers by age,
+- **Who injects.** Singapore records the main drug of new drug abusers, not the route. The share who
+  inject comes from a 2012–13 national survey of people who used drugs in Cambodia (Sopheab 2018):
+  3.2% under 21, 7.1% at 21–29, 12.5% at 30+ (applied to ages <20, 20–29, 30+). Sensitivity: 7.34% at
+  every age (Kajang Prison, Malaysia). No regional systematic review reports this share by age.
+- **Only the age pattern of first arrests is fitted.** About 105 first arrests a year cannot coexist with
+  D + F near the survey estimate at equilibrium; the model implies about 1,443 a year.
+- **Entry is constant.** Entry into D = calibrated scale (≥ 1) × injecting share × CNB 2015 new abusers by age,
   held at the 2015 level in every year, before 2015 and to 2050. The observed-inflow sensitivity
   (2016–2025 CNB series) holds the 2025 level afterwards (run to 2030 only).
 - **Steady state in 2015.** 150 model years with constant parameters; 2016–2025 stays at the 2015

@@ -376,13 +376,14 @@ Rscript scripts/run_calibration.R --run-id r_20261103_agepop \
   (SD 0.9), clipped to the bounds, run in parallel.
 - **Restarts:** each start reruns Nelder–Mead from its own solution while the objective still
   falls by more than 0.001 (`--nm-restarts`, at most 5 restarts).
-- **Result (2026-11-03, mortality fix):** all 8 starts end within 1 of
-  each other (objective 19.25–20.13). Best (`uninformative`, 19.25): seroprevalence RMSE 0.023, largest
-  error 0.040 (60+ 0.468 vs 0.429; 50–59 0.493 vs 0.531); `c` 2.20; D + F 7,096 (Teo 11,000, 6,500–17,000).
-    - Entry scales sit at about 1.0–1.13 (lower bound 1).
-  - First arrests are too high at older ages (30–39 279 vs 251; 40–49 98 vs 81; 50–59 24 vs 18;
-    60+ 3.4 vs 1): people who start injecting young age into the older groups before their first
-    arrest, and entry cannot fall below the scaled CNB counts.
+- **Result (2026-12-21, age-specific injecting share):** all 8 starts converged, objective
+  2.980–2.984. Best (`perturb_4`, 2.9805): seroprevalence RMSE 0.023; largest first-arrest share
+  error 0.008; `c` 0.98; D + F 9,937 (Teo 11,000, 6,500–17,000). Entry scales 15.0, 16.1, 13.0, 7.7,
+  1.5, 1.0 (60+ at the lower bound). Model first arrests about 1,417 a year against the proxy total
+  105 (not fitted).
+  - Prior sensitivity (`output/calibration/sens_entry_prior_sd1/`, `--entry-prior-sd 1`): `c` 0.64,
+    D + F 7,252, entry scales 8.4, 11.3, 8.1, 1.3, 1.0, 1.0.
+  - Kajang share sensitivity (`output/calibration/sens_pwid_kajang/nm/`): objective 2.977, D + F 9,730.
 - **SMR sensitivity** (`output/calibration/smr_sensitivity/`) is from the 2026-10-22 7-parameter
   design and was not rerun.
 
@@ -403,17 +404,16 @@ Rscript scripts/run_mcmc_reference.R   # about 5 hours on 8 cores
 - **Sampler:** adaptive random-walk Metropolis (`arwm_budget` in `scripts/calibration/mcmc.R`). The
   initial proposal is `0.1² × diag(prior variance)`; adaptation uses the recent half of warmup
   only. Starts are truncated-prior draws.
-- **Result (2026-11-04, 2.0 hours on 8 cores):**
-  - R-hat ≤ 1.006;
-  - bulk ESS 1,641–3,177 and tail ESS ≥ 1,490;
-  - MCSE of the mean ≤ 0.026 posterior SD;
-  - acceptance 0.12–0.13 (below the 0.15 flag; mixing is still adequate by ESS).
-- **Posterior:** `c` median 2.71 (95% interval 1.54–5.23) against a prior median of about 1.05;
-  posterior SD 0.72 × the truncated prior SD. Entry scales <20 to 50–59 have medians 1.08–1.15
-  (upper 95% limits 1.39–1.61); 60+ is wider (median 1.49, up to 4.05).
-- **Prior-dominated parameters** (posterior SD above 0.7 × the truncated prior SD): θ5 (50–59
-  contact scale, 0.74) and θ13 (`c`, 0.72; its location still moves well above the prior). θ6
-  (60+ contact) is at 0.66 and θ12 (60+ entry) at 0.63.
+- **Result (2026-12-21, 2.6 hours on 8 cores):**
+  - R-hat ≤ 1.004;
+  - bulk ESS 2,700–4,306 and tail ESS ≥ 2,147;
+  - MCSE of the mean ≤ 0.024 posterior SD;
+  - acceptance 0.138–0.166 (two chains below the 0.15 flag; mixing is adequate by ESS).
+- **Posterior:** `c` median 1.00 (95% interval 0.55–2.39). Entry scales (natural scale) 14.7
+  (6.0–31.7), 16.3 (9.8–27.2), 12.9 (6.2–24.4), 5.7 (1.1–21.4), 4.0 (1.1–24.9), 4.4 (1.1–62.7).
+  Kajang posterior (`output/calibration/sens_pwid_kajang/mcmc/`): R-hat ≤ 1.006, bulk ESS ≥ 1,242.
+- **Prior-dominated parameters:** the 50–59 and 60+ contact scales and the 40+ entry scales have wide
+  posteriors (see `mcmc_parameter_summary.csv`).
 - `--targets` swaps the target file. The MCMC SBC uses it.
 
 ### 10.3 Optional: direct MCMC SBC
@@ -424,8 +424,8 @@ Rscript scripts/sbc_mcmc.R --n-datasets 8 --cores 8   # 15,000 warmup, 45,000 ev
 
 - The truths are the first 8 random prior draws (`prior_sampling.R`) that pass the equilibrium
   check (`theta_true.csv`), with synthetic targets drawn from the three likelihood terms. Each dataset gets one 45,000-evaluation chain.
-- **Result (2026-11-04):** pooled cov95 0.952 and cov90 0.894 over 104 ranks; mean rank 0.507; max split
-  R-hat 1.012 (one chain per dataset). Lowest per-parameter cov95: 7 of 8 (θ2, θ8, θ9, θ11, θ13).
+- **Result (2026-12-22):** pooled cov95 0.981 and cov90 0.933 over 104 ranks; mean rank 0.512; max split
+  R-hat 1.016 (one chain per dataset). Lowest per-parameter cov95: 7 of 8 (θ5, θ11).
 - **Limitation:** 8 datasets are a check against gross miscalibration only, not a full SBC.
 
 ### 10.4 2015 predictions and calibration figure
@@ -437,16 +437,17 @@ python scripts/figures.py . --only calibration_agepop
 ```
 
 - **Prediction outputs:** `output/calibration/mcmc_reference/model_prediction_2015_strata.*`.
-  Ever-PWID 59,599 (95% interval: 53,968–69,269); D 1,000 (511–1,767); F 6,303 (5,736–7,296);
-  D + F 7,332 (6,513–8,610) against the Teo target 11,000; J 8,768 (8,000–10,110). The prison
-  size is not fitted; it is close to the 8,725 people held for drug consumption at the end of 2015
+  Ever-PWID 64,139 (95% interval: 40,067–104,715); D 3,017 (1,393–5,834); F 6,979 (4,323–11,477);
+  D + F 10,034 (6,485–15,811) against the Teo target 11,000; J 9,824 (6,101–16,294). The prison
+  size is not fitted; compare the 8,725 people held for drug consumption at the end of 2015
   (`n_held` in `output/prison_2015_counts.csv`). 3,367 of them had a screening result (`n_in_prison`).
 - **Calibration figure** (drawn by `figures.py`): `figures/calibration_agepop.png` has three panels (seroprevalence,
   first arrests, community PWID). Each target is shown with the 95% range of its likelihood,
   against 95% posterior intervals of the model values (no observation noise) from the reference MCMC.
 - **Overlap check:** `figures/calibration_interval_overlap.csv` records whether each 95% interval
-  overlaps its target (MCMC: 13 of 13). The posterior medians of first
-  arrests sit above the CNB counts at ages 30+, but within the negative binomial range.
+  overlaps its target (MCMC: 12 of 13; the 60+ first-arrest share target is exactly 0, so its range
+  has zero width). The model first-arrest total, 1,443 (904–2,336), is reported in an unfitted row
+  against the proxy 105.
 
 ### 10.5 2026 treatment scenarios
 
@@ -506,18 +507,19 @@ Rscript scripts/scenarios_2026.R $SC --param-file output/scenarios_2026_gt3/rho0
 - **Options:**
   - `--posterior-files` accepts any CSV with `theta1..theta13`;
   - `--min-valid-share` sets the share of draws that must pass equilibrium.
-- **Results (2026-11-04, ψ for cured people only; mortality = liver deaths only):** main J only: incidence
-  −51.5% (40.6–57.3), liver deaths −22.1% (21.2–23.0). Five finite policies meet incidence (8,000/yr any
-  F share; 5,000/yr F50%/F75%); none meets mortality (best 8,000/yr F25% 44.0%, joint 0%); only no cap
-  meets both (71.4%, 71.3–71.6). Coverage grid: every reduction rises with J coverage; no finite policy
-  meets mortality at any coverage; no cap meets it at every coverage, only just without J treatment
-  (65.4%). Sensitivity (J from 2019): J only −85.0% / −40.8%; no finite policy meets mortality (best
-  8,000/yr F25% 56.1%); only no cap meets both (76.4%). Observed inflow: J only −56.0% / −22.2%; six
-  finite policies meet incidence (adds 2,000/yr F75%), none meets mortality. Genotype 3 share 10% / 50%:
-  same pass sets as the main analysis (J only liver deaths −19.7% / −21.2%).
-- **Tornado (2026-11-04):** `q` low and `smr` low have no 2015 equilibrium (HCV dies out / not converged
-  at 150 years; `output/tornado/failed_runs.csv`). Liver-death reductions move most with `psi_DC`,
-  `psi_HCC` and `p_HCC`; no cap fails the mortality target only with `psi_DC` high (0.96: 59.4%;
+- **Results (2026-12-22, age-specific injecting share):** main J only: incidence −50.5% (39.8–56.6),
+  liver deaths −23.2% (22.1–24.3). Three finite policies meet incidence at the median (8,000/yr F50% and
+  F75%; 5,000/yr F75%); none meets mortality (best 8,000/yr F25% 44.0%); only no cap meets mortality
+  (71.3%, 70.1–71.6; joint 1,837 of 2,000 draws). Coverage grid: no finite policy meets mortality at any
+  coverage; without J treatment no cap reaches 64.5%, just below the target. Sensitivity (J from 2019):
+  J only −83.8% / −42.3%; all 15 finite policies meet incidence, none meets mortality (best 8,000/yr F25%
+  56.7%); no cap 76.5%. Observed inflow: J only −54.5% / −23.3%; four finite policies meet incidence
+  (adds 5,000/yr F50%). Genotype 3 share 10% / 50%: same pass sets as the main analysis (J only liver
+  deaths −20.8% / −22.2%; 1,998 valid draws at 10%). Kajang share (`output/scenarios_2026_pwid_kajang/`):
+  four finite policies meet incidence; same allocation trade-off in all 2,000 pairs.
+- **Tornado (2026-12-22):** `q` low and `smr` low have no 2015 equilibrium (HCV dies out / not converged
+  at 150 years; `output/tornado/failed_runs.csv`). `q` high (0.0105) removes the incidence pass from every
+  passing policy; no cap loses the mortality target only with `psi_DC` high (0.96: 59.2%;
   `pass_flips.csv`).
 - **Figures:** after the runs, `python scripts/figures.py .` (main, includes `jcov_heatmap`), then
   `python scripts/figures.py . --scen-dir output/scenarios_2026_j2019 --only scenario_target_trajectories paper_fig2_trajectories`

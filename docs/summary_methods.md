@@ -15,15 +15,15 @@ Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.
 ## 2. Inputs
 - **Prison rates** (release, re-arrest, π) from Singapore Prison Service records of 20,720 people,
   Bayesian survival models in Stan (cure-type model for re-arrest).
-- **Entry** from CNB 2015 new drug abusers × heroin/methamphetamine share (0.861).
+- **Entry** from CNB 2015 new drug abusers × age-specific share who inject (Cambodia 2012–13 survey: 3.2%, 7.1%, 12.5% at 30+; Kajang Prison 7.34% as sensitivity).
 - Natural history, treatment efficacy, mortality from the literature (S1 Text Table A).
 
 ## 3. Calibration and validation
 - 13 parameters (6 contact multipliers, 6 entry scales, first-arrest factor c), fixed priors.
-- Likelihood: beta for prison seroprevalence by age (2015), negative binomial for first arrests by age,
+- Likelihood: beta for prison seroprevalence by age (2015), multinomial for the age composition of first arrests (total not fitted),
   log-normal for the community PWID estimate (Teo 2019, 11,000).
 - Multistart Nelder–Mead for the posterior mode, then adaptive random-walk Metropolis (8 chains;
-  R-hat ≤ 1.005, bulk ESS ≥ 1,641). Simulation-based calibration on simulated data sets.
+  R-hat ≤ 1.004, bulk ESS ≥ 2,700). Simulation-based calibration on simulated data sets.
 - Validation: all 13 posterior predictive intervals overlap their targets; the unfitted 2015 prison
   population (8,768) matches the number held (8,725); unit and integration tests, including an
   independent R implementation of the model equations. No observed series of infections or deaths
