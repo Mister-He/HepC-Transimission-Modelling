@@ -57,7 +57,7 @@ in Word and PDF. Both use the archived aggregate results.
 | Input | Source |
 |---|---|
 | Prison release and re-arrest rates | Singapore Prison Service records, fitted with Stan survival models |
-| Inflow of new injectors | CNB 2015 new drug abusers × 0.861 (heroin + methamphetamine share) |
+| Inflow of new injectors | CNB 2015 new drug abusers × age-specific injecting share (Cambodia 2012–13: 3.2%, 7.1%, 12.5% at 30+) |
 | Natural history, treatment efficacy, mortality | Published literature |
 
 **Calibration:**
@@ -320,22 +320,29 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
 
 - **Parameters (13):** θ1–θ6 are log contact scales (relative to `C_contact` in `setup.R`);
   θ7–θ12 are log entry scales `s_i` (entry into D_i = `s_i` × `beta_i`, held constant in every
-  year; `beta` in `setup.R` = CNB 2015 new drug abusers × 0.861, unrounded); θ13 is log `c`, the first-arrest multiplier (`build_params()` in
+  year; `beta` in `setup.R` = CNB 2015 new drug abusers × the age-specific injecting share, unrounded); θ13 is log `c`, the first-arrest multiplier (`build_params()` in
   `scripts/calibration/likelihood.R`).
 - **Bounds:** contact scales 0.01–1,000; entry scales 1–100 (user decision: the CNB counts are a
   lower bound); `c` 0.5–100 (user decision: first arrest at least half the re-arrest rate).
 - **Prior (fixed, not centred on any fit):** independent Normal, truncated to the bounds:
-  θ1–θ6 ~ N(0, 1.5), θ7–θ12 ~ N(0, 1) truncated at 0 (half-normal), θ13 ~ N(0, 0.5)
+  θ1–θ6 ~ N(0, 1.5), θ7–θ12 ~ N(0, 2.5) truncated at 0 (half-normal; SD 1 before 2026-12-21,
+  kept as a prior sensitivity via `--entry-prior-sd 1`), θ13 ~ N(0, 0.5)
   (`prior_spec()`; density `nlp()`, shared by Nelder–Mead and MCMC).
 - **Likelihood (`nll_targets()`), three independent terms** (`data/calibration_targets.json`):
   - seroprevalence: each age group's observed 2015 prison seroprevalence is
     `Beta(p·φ, (1−p)·φ)` around the model value `p`, φ = 100 (`beta_precision`);
-  - first arrests: CNB 2015 new drug abusers by age (257, 644, 292, 94, 21, 1) × 0.861, rounded
-    (221, 554, 251, 81, 18, 1), are negative binomial around the model D → J flow `c·λ3_i·D_i`,
-    size 50 (`first_arrests_nb_size`);
-  - PWID share 0.861 = (heroin 113 + methamphetamine 1,014) / 1,309: the 2015 new drug abusers by
-    main drug (SingStat M891521, `data/singstat_drug_abusers_by_drug.csv`); no age split, so the same
-    share at every age (user decision 2026-10-30);
+  - first arrests: CNB 2015 new drug abusers by age (257, 644, 292, 94, 21, 1) × the injecting
+    share, rounded (8, 46, 36, 12, 3, 0; total 105). Only their **age composition** is fitted:
+    multinomial, conditional on the total, with probabilities equal to the model shares of the
+    D → J flow `c·λ3_i·D_i` (user decision 2026-12-21). The absolute total is reported, not
+    fitted: at equilibrium about 105 first arrests a year caps D + F near 1,830 under the rate
+    bounds, far below the community estimate (`docs/pwid_injecting_prevalence.md`);
+  - injecting share (user decision 2026-12-21, replacing the heroin/methamphetamine main-drug
+    share 0.861, which measured drug mix, not route): Cambodia 2012–13 national survey of people
+    who used drugs (BMC Infect Dis 2018, doi:10.1186/s12879-018-3472-3, Table 1), PWID / all
+    respondents 13/410 (15–20 → <20), 56/788 (21–29 → 20–29), 46/369 (30+ → each of the four older
+    groups). No regional systematic review reports this quantity by age. Sensitivity: Kajang Prison,
+    Malaysia, 187/2,549 = 7.34% at every age (`output/calibration/sens_pwid_kajang/`);
   - community PWID: Teo et al. 2019 (network scale-up, 2017 survey) 11,000 (6,500–17,000)
     injecting drug users in Singapore; log-normal around the model D + F, log SD 0.245
     (`community_pwid_log_sd`). The model value is the 2015 equilibrium, which also stands for

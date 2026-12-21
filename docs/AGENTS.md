@@ -51,8 +51,12 @@ All executable model and calibration code is under `scripts/`:
 - Age-specific targets are used unchanged. The supplied values are the
   seroprevalence targets for this calibration round; no `0.74` multiplier is
   applied.
-- The only calibration observations are the six age-specific seroprevalence
-  targets and six prison-population counts in `data/calibration_targets.json`.
+- The calibration observations are the six age-specific prison seroprevalence
+  targets (Beta), the age composition of the proxy first arrests (CNB 2015 x
+  injecting share, rounded; multinomial conditional on the total, total not
+  fitted) and the community PWID estimate against D + F (log-normal), all in
+  `data/calibration_targets.json`. The 0.861 heroin/methamphetamine share is
+  retired (user decision 2026-12-21); Kajang 7.34% is the share sensitivity.
   No halfway-house/release-cohort target is used.
 - Population targets use the existing log-normal observation model with
   `sigma_pop = 0.10`.
@@ -74,7 +78,8 @@ All executable model and calibration code is under `scripts/`:
   MAP/Hessian and pilot proposals are not part of this repository, nor is a
   Laplace approximation.
 - Inflow is held at the 2015 level (CNB 2015 age-specific new drug abusers x
-  the heroin/methamphetamine share, times the calibrated entry scales) in every
+  the age-specific share of people who use drugs who inject, Cambodia 2012-13:
+  13/410, 56/788, 46/369 at 30+; times the calibrated entry scales) in every
   year, 2015 equilibrium and 2016--2030 projection (main analysis). The observed
   2016--2025 SingStat/CNB series in `data/singstat_new_drug_abusers.csv`, with
   2025 held through 2030, is a sensitivity analysis (`scenarios_2026.R --inflow
