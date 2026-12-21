@@ -90,23 +90,30 @@ model_inputs <- c(file.path(root, c("scripts/model/setup.R", "scripts/model/sim.
   "scripts/calibration/model_metrics.R", "scripts/calibration/equilibrium.R")), fit_path)
 cache_for <- function(f) file.path(dirname(f), "model_prediction_2015_age_draws.csv")
 mcmc <- simulate_or_load(load_draws(mcmc_file), cache_for(mcmc_file), "MCMC posterior", c(mcmc_file, model_inputs))
+# First arrests are fitted as an age composition (multinomial, conditional on the total): fs1-6 are
+# the model's age shares of the D -> J flow; fa_total is the absolute flow, reported but not fitted.
+fa_cols <- paste0("fa", seq_along(age_names))
+mcmc$fa_total <- rowSums(mcmc[fa_cols])
+for (i in seq_along(age_names)) mcmc[[paste0("fs", i)]] <- mcmc[[fa_cols[i]]] / mcmc$fa_total
 
 # One row per target: measure, label, column of the predictive draws, and the target interval.
 # Target intervals are the 95% range of each likelihood around the observation: Beta for
-# seroprevalence, negative binomial for first arrests, log-normal for community PWID.
+# seroprevalence, the binomial margin of the multinomial for each first-arrest age share,
+# log-normal for community PWID. The absolute first-arrest total is listed for reporting only
+# (no likelihood, so no interval).
 target_table <- function() {
   y <- targets$seroprevalence; phi <- targets$beta_precision
-  fa <- targets$first_arrests; size <- targets$first_arrests_nb_size
+  fa <- targets$first_arrests; n <- sum(fa); fs <- fa / n
   m <- targets$community_pwid; sdl <- targets$community_pwid_log_sd
   data.frame(
-    measure = c(rep("seroprevalence", 6), rep("first_arrests", 6), "community_pwid"),
-    group = c(age_names, age_names, "All ages (D + F)"),
-    column = c(paste0("p", 1:6), paste0("fa", 1:6), "community"),
-    target = c(y, fa, m),
-    target_lower = c(qbeta(0.025, y * phi, (1 - y) * phi), qnbinom(0.025, size = size, mu = fa),
-                     m * exp(-1.959964 * sdl)),
-    target_upper = c(qbeta(0.975, y * phi, (1 - y) * phi), qnbinom(0.975, size = size, mu = fa),
-                     m * exp(1.959964 * sdl)),
+    measure = c(rep("seroprevalence", 6), rep("first_arrest_share", 6), "community_pwid", "first_arrests_total"),
+    group = c(age_names, age_names, "All ages (D + F)", "All ages (not fitted)"),
+    column = c(paste0("p", 1:6), paste0("fs", 1:6), "community", "fa_total"),
+    target = c(y, fs, m, n),
+    target_lower = c(qbeta(0.025, y * phi, (1 - y) * phi), qbinom(0.025, n, fs) / n,
+                     m * exp(-1.959964 * sdl), NA),
+    target_upper = c(qbeta(0.975, y * phi, (1 - y) * phi), qbinom(0.975, n, fs) / n,
+                     m * exp(1.959964 * sdl), NA),
     stringsAsFactors = FALSE)
 }
 
@@ -129,4 +136,5 @@ check$MCMC_overlap <- check$MCMC_upper >= check$target_lower & check$MCMC_lower 
 out_csv <- file.path(out_dir, "calibration_interval_overlap.csv")
 write.csv(check, out_csv, row.names = FALSE)
 message("Wrote ", out_csv, "; MCMC draws used: ",
-        sum(as.logical(mcmc$equilibrium_pass)), "; MCMC overlaps: ", sum(check$MCMC_overlap), "/", nrow(check))
+        sum(as.logical(mcmc$equilibrium_pass)), "; MCMC overlaps: ", sum(check$MCMC_overlap, na.rm = TRUE), "/",
+        sum(!is.na(check$MCMC_overlap)), " fitted targets")

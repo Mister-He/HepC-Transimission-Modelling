@@ -230,12 +230,13 @@ if want("calibration_agepop"):
     tg = json.loads((ROOT / "data/calibration_targets.json").read_text())
     ages = tg["age_groups"]
     # Target intervals are the 95% range of each likelihood around the observation (computed in
-    # check_calibration.R): Beta seroprevalence, negative binomial first arrests, log-normal community.
+    # check_calibration.R): Beta seroprevalence, binomial margin of the multinomial first-arrest age
+    # shares, log-normal community. The absolute first-arrest total is in the CSV but not drawn.
     chk = pd.read_csv(ROOT / "figures/calibration_interval_overlap.csv")
     srcs = {"Target (likelihood, 95% range)": (None, "black", "^"),
             "Reference MCMC": (CAL / "mcmc_reference/model_prediction_2015_age_draws.csv", "#0072B2", "s")}
     panels = [("seroprevalence", [f"p{i}" for i in range(1, 7)], "HCV seroprevalence in prison, 2015", pct),
-              ("first_arrests", [f"fa{i}" for i in range(1, 7)], "First arrests per year, 2015\n(CNB new drug abusers)", comma),
+              ("first_arrest_share", [f"fs{i}" for i in range(1, 7)], "Age share of first arrests, 2015\n(CNB new drug abusers × share injecting)", pct),
               ("community_pwid", ["community"], "Community PWID (D + F)", comma)]
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig = plt.figure(figsize=(FULL * MM, 150 * MM), layout="constrained")
@@ -249,6 +250,9 @@ if want("calibration_agepop"):
                     est, lo, hi = c.target.to_numpy(), c.target_lower.to_numpy(), c.target_upper.to_numpy()
                 else:
                     dr = pd.read_csv(f); dr = dr[dr.equilibrium_pass.astype(bool)]
+                    fa = dr[[f"fa{i}" for i in range(1, 7)]].to_numpy()
+                    for i in range(6):
+                        dr[f"fs{i + 1}"] = fa[:, i] / fa.sum(1)
                     v = dr[cols].to_numpy()
                     est, lo, hi = np.median(v, 0), np.quantile(v, .025, 0), np.quantile(v, .975, 0)
                     assert np.allclose(lo, c["MCMC_lower"], rtol=1e-6) and np.allclose(hi, c["MCMC_upper"], rtol=1e-6), \

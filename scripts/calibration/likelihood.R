@@ -10,8 +10,9 @@ EPS <- 1e-10
 EQ_PENALTY_FACTOR <- 1e6
 BOUND_PENALTY_FACTOR <- 1e6
 CONTACT_LO <- rep(0.01, 6); CONTACT_HI <- rep(1000, 6)
-# theta7-12 = log entry scales: entry into D_i = s_i * CNB 2015 new drug abusers_i (setup.R beta).
-# s_i >= 1 (user decision: the CNB counts are a lower bound on entry into injecting).
+# theta7-12 = log entry scales: entry into D_i = s_i * setup.R beta_i (CNB 2015 new drug abusers_i x
+# the age-specific share who inject). s_i >= 1 (user decision: these counts are a lower bound on
+# entry into injecting).
 ENTRY_LO <- rep(1, 6); ENTRY_HI <- rep(100, 6)
 # theta13 = log c: first arrest lambda1_i = c * lambda3_i. c >= 0.5 (user decision: first arrest
 # at least half the re-arrest rate).
@@ -22,11 +23,13 @@ THETA_LO <- log(c(CONTACT_LO, ENTRY_LO, C_LO)); THETA_HI <- log(c(CONTACT_HI, EN
 # depend on the data: independent Normal on theta, truncated to the bounds.
 # - theta1-6 (log contact scales relative to setup.R's C_contact): Normal(0, 1.5); 95% range
 #   of a scale 0.05-19.
-# - theta7-12 (log entry scales): Normal(0, 1) truncated at 0, i.e. half-normal; median scale
-#   2.0, 95% below 7.1.
+# - theta7-12 (log entry scales): Normal(0, 2.5) truncated at 0, i.e. half-normal; median scale
+#   5.4, 95% below 134 (so the 1-100 bounds bind first). Widened from SD 1 on 2026-12-21 (user
+#   decision) because beta now counts only the share who inject (about 105/yr rather than 1,127/yr),
+#   so the community PWID target, not the prior, sets the entry scale.
 # - theta13 (log c): Normal(0, 0.5), centred on first arrest as fast as re-arrest.
 PRIOR_MEAN <- rep(0, N_THETA)
-PRIOR_SD <- c(rep(1.5, 6), rep(1, 6), 0.5)
+PRIOR_SD <- c(rep(1.5, 6), rep(2.5, 6), 0.5)
 prior_spec <- function() list(mean = PRIOR_MEAN, sd = PRIOR_SD, lo = THETA_LO, hi = THETA_HI)
 nlp <- function(theta) 0.5 * sum(((theta - PRIOR_MEAN) / PRIOR_SD)^2)  # -log prior + const
 
@@ -46,16 +49,20 @@ build_params <- function(theta, base_params) {
 # Three independent likelihood terms (targets in data/calibration_targets.json):
 # - seroprevalence: each age group's observed value y_i is Beta(p_i * phi, (1 - p_i) * phi)
 #   around the model value p_i, with fixed precision phi (variance p(1 - p) / (phi + 1));
-# - first arrests: the CNB 2015 new drug abusers by age are negative binomial around the model
-#   D -> J flow, with fixed size (CV about 1/sqrt(size) for large counts; handles the 60+ count
-#   of 1);
+# - first arrests: the AGE COMPOSITION of the proxy first-arrest counts (CNB 2015 new drug abusers
+#   x the age-specific share who inject, rounded) is multinomial, conditional on their total, with
+#   probabilities equal to the model's D -> J flow shares c * lambda3_i * D_i / sum. The absolute
+#   total is not fitted (user decision 2026-12-21): at equilibrium about 105 first arrests a year
+#   cannot coexist with D + F near the community estimate, so the total is reported separately;
 # - community PWID: log(estimate) is Normal around log(model D + F), SD from the 95% interval.
 nll_prev <- function(p_hat) {
   p <- pmin(pmax(p_hat, EPS), 1 - EPS); phi <- targets$beta_precision
   -sum(dbeta(targets$seroprevalence, p * phi, (1 - p) * phi, log = TRUE))
 }
-nll_first_arrests <- function(m)
-  -sum(dnbinom(targets$first_arrests, size = targets$first_arrests_nb_size, mu = pmax(m, EPS), log = TRUE))
+nll_first_arrests <- function(m) {
+  m <- pmax(m, EPS)
+  -dmultinom(targets$first_arrests, prob = m / sum(m), log = TRUE)
+}
 nll_community <- function(m)
   -dnorm(log(targets$community_pwid), log(max(m, EPS)), targets$community_pwid_log_sd, log = TRUE)
 nll_targets <- function(cs)

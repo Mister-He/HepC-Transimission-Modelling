@@ -42,6 +42,9 @@ for (nm in c("smr_viraemic", "smr_nonviraemic")) {  # sensitivity only: override
 }
 for (f in c("model_metrics.R", "equilibrium.R", "likelihood.R", "calibrate_nm.R"))
   sys.source(file.path(ROOT, "scripts", "calibration", f), envir = environment())
+# --entry-prior-sd: prior sensitivity only (S1 Text); overrides the half-normal SD of theta7-12.
+ENTRY_PRIOR_SD <- arg("--entry-prior-sd")
+if (!is.null(ENTRY_PRIOR_SD)) PRIOR_SD[IDX_ENTRY] <- as.numeric(ENTRY_PRIOR_SD)
 data         <- equilibrium_data(setup_env$data)
 
 # Save calibration results insdie output/
@@ -130,7 +133,8 @@ config <- list(
   fitted_parameters = N_THETA, 
   optimizer = "Nelder-Mead",
   target_source = "data/calibration_targets.json",
-  inflow_rule = "entry scale (theta7-12) x setup.R beta (CNB 2015 age-specific counts x heroin/methamphetamine share), held constant in every year",
+  inflow_rule = "entry scale (theta7-12) x setup.R beta (CNB 2015 age-specific counts x age-specific share injecting), held constant in every year",
+  prior_sd = PRIOR_SD,
   best_objective = best$objective, 
   equilibrium_pass = eq_best$pass,
   viraemic_share_2015 = viraemic_share(out_best),  # reported only; it varies over time

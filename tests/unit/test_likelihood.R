@@ -56,10 +56,10 @@ check_true(!within_bounds(c(rep(0, 12), log(0.49))) && within_bounds(c(rep(0, 12
 check_true(!within_bounds(c(rep(0, 6), -0.01, rep(0, 6))), "an entry scale below 1 is out of bounds")
 
 # Fixed prior (not centred on any fit): log contact scales Normal(0, 1.5), log entry scales
-# Normal(0, 1) truncated at 0 (half-normal), log c Normal(0, 0.5).
+# Normal(0, 2.5) truncated at 0 (half-normal), log c Normal(0, 0.5).
 ps <- prior_spec()
 check_equal(ps$mean, rep(0, N_THETA), "prior means are 0 (no data-dependent centre)")
-check_equal(ps$sd, c(rep(1.5, 6), rep(1, 6), 0.5), "prior SDs: 1.5 contact, 1 entry, 0.5 log c")
+check_equal(ps$sd, c(rep(1.5, 6), rep(2.5, 6), 0.5), "prior SDs: 1.5 contact, 2.5 entry, 0.5 log c")
 check_equal(nlp(c(rep(0, 12), 1)), 2, "the prior term is 0.5 * sum((theta / sd)^2)")
 check_equal(nlp(c(1.5, rep(0, 12))), 0.5, "a contact scale one prior SD from 0 adds 0.5")
 
@@ -72,12 +72,15 @@ check_equal(nll_prev(rep(0.3, 6)), -sum(dbeta(y, 0.3 * phi, 0.7 * phi, log = TRU
 check_true(!exists("nll_pop") && !exists("pattern_penalty") && !exists("prior_centre"),
            "no population likelihood, pattern penalty or fit-centred prior")
 
-# First arrests: negative binomial around the model flow; community PWID: log-normal.
-fa <- targets$first_arrests; size <- targets$first_arrests_nb_size
-check_equal(nll_first_arrests(fa * 1.2), -sum(dnbinom(fa, size = size, mu = fa * 1.2, log = TRUE)),
-            "nll_first_arrests is the negative binomial negative log density")
-check_true(nll_first_arrests(fa) < nll_first_arrests(fa * 1.3) && nll_first_arrests(fa) < nll_first_arrests(fa * 0.7),
-           "the first-arrest NLL is lowest near the observed counts")
+# First arrests: multinomial on the age composition (total not fitted); community PWID: log-normal.
+fa <- targets$first_arrests
+check_equal(nll_first_arrests(fa * 1.2 + 1), -dmultinom(fa, prob = (fa * 1.2 + 1) / sum(fa * 1.2 + 1), log = TRUE),
+            "nll_first_arrests is the multinomial negative log density of the age composition")
+check_equal(nll_first_arrests(fa * 7), nll_first_arrests(fa), tol = 1e-10,
+            "scaling the model first arrests leaves the NLL unchanged (total not fitted)")
+check_true(nll_first_arrests(fa + 1e-6) < nll_first_arrests(fa + c(5, 0, 0, 0, 0, 0)) &&
+             nll_first_arrests(fa + 1e-6) < nll_first_arrests(rev(fa) + 1),
+           "the first-arrest NLL is lowest at the observed age composition")
 m <- targets$community_pwid; sdl <- targets$community_pwid_log_sd
 check_equal(nll_community(m), -dnorm(0, 0, sdl, log = TRUE), "nll_community is the log-normal density at the estimate")
 check_equal(nll_community(m * exp(sdl)) - nll_community(m), 0.5, "one log SD away adds 0.5")

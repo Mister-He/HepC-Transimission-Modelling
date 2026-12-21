@@ -57,8 +57,9 @@ fit_metrics <- function(cs) {
   data.frame(
     prevalence_rmse = sqrt(mean((p - y)^2)),
     prevalence_max_abs_err = max(abs(p - y)),
-    first_arrests_max_rel_err = max(abs(cs$first_arrests - targets$first_arrests) /
-                                      pmax(targets$first_arrests, 1)),
+    first_arrest_share_max_abs_err = max(abs(cs$first_arrests / sum(cs$first_arrests) -
+                                               targets$first_arrests / sum(targets$first_arrests))),
+    first_arrests_total = sum(cs$first_arrests),
     community_pwid = cs$community_pwid,
     nll_prev = nll_prev(p),
     nll_first_arrests = nll_first_arrests(cs$first_arrests),

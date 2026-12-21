@@ -183,7 +183,7 @@ jsonlite::write_json(list(
   regularisation = "1e-6 * diag(prior variance)",
   prior = "independent Normal(prior_mean, prior_sd) on theta, truncated to the bounds (likelihood.R)",
   prior_mean = prior_mean, prior_sd = prior_sd, theta_lo = THETA_LO, theta_hi = THETA_HI,
-  target = "Beta seroprevalence + negative binomial first arrests + log-normal community PWID; equilibrium failure = -Inf",
+  target = "Beta seroprevalence + multinomial first-arrest age composition + log-normal community PWID; equilibrium failure = -Inf",
   integration_dt = DT, seed = SEED,
   seeds = list(prior_variance = SEED + 3000, chain = "SEED+1000+i (initial prior draws and sampling)"),
   startup_sec = startup_sec, pre_chain_sec = pre_chain_sec, method_sec = method_sec,

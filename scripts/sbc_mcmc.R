@@ -7,7 +7,7 @@
 # True parameters are the first K random prior draws (prior_sampling.R) whose simulation passes
 # the equilibrium check; they and their noise-free outputs are saved as theta_true.csv and
 # x_true.csv. Observations follow the MCMC likelihood: seroprevalence
-# ~ Beta(p * phi, (1 - p) * phi), first arrests ~ negative binomial(size, mu), community PWID
+# ~ Beta(p * phi, (1 - p) * phi), first arrests ~ multinomial(target total, model age shares), community PWID
 # ~ log-normal, with the settings of the targets file. Each dataset gets one chain with the
 # production sampler settings, --n-warmup warmup proposals and --max-evals evaluations.
 # Usage: Rscript scripts/sbc_mcmc.R [--root .] [--n-datasets 8] [--max-evals 45000] [--cores 8]
@@ -52,7 +52,7 @@ set.seed(SEED)
 for (k in seq_len(K)) {
   phi <- base$beta_precision
   tg <- base; tg$seroprevalence <- rbeta(6, x[k, 1:6] * phi, (1 - x[k, 1:6]) * phi)
-  tg$first_arrests <- rnbinom(6, size = base$first_arrests_nb_size, mu = x[k, 7:12])
+  tg$first_arrests <- as.vector(rmultinom(1, sum(base$first_arrests), x[k, 7:12] / sum(x[k, 7:12])))
   tg$community_pwid <- x[k, 13] * exp(rnorm(1, 0, base$community_pwid_log_sd))
   jsonlite::write_json(tg, file.path(OUT, sprintf("targets_ds%02d.json", k)), auto_unbox = TRUE, digits = NA,
                        pretty = TRUE)

@@ -19,12 +19,14 @@ check_true(is.null(targets$population) && is.null(targets$x_prev),
 sg <- read.csv(file.path(root, "data/singstat_new_drug_abusers.csv"))
 dr <- read.csv(file.path(root, "data/singstat_drug_abusers_by_drug.csv"))
 new <- dr[dr$year == 2015 & dr$abuser_group == "new", ]
-pwid_share <- sum(new$count[new$main_drug %in% c("Heroin", "Methamphetamine")]) / new$count[new$main_drug == "Total"]
 check_equal(new$count[new$main_drug == "Total"], sum(sg$new_drug_abusers[sg$year == 2015]),
             "drug-type total equals the age-split total of 2015 new drug abusers")
-check_equal(pwid_share, 1127 / 1309, tol = 1e-12, "heroin + methamphetamine share of 2015 new drug abusers")
+pwid_share <- targets$pwid_share_by_age
+check_equal(pwid_share, c(13 / 410, 56 / 788, rep(46 / 369, 4)), tol = 1e-12,
+            "age-specific injecting share = Cambodia 2012-13 survey, Table 1 (30+ shared by four age groups)")
+check_true(is.null(targets$first_arrests_nb_size), "no negative binomial size: first arrests are multinomial")
 check_equal(targets$first_arrests, round(sg$new_drug_abusers[sg$year == 2015] * pwid_share),
-            "first-arrest target = CNB 2015 new drug abusers x PWID share, rounded")
+            "first-arrest target = CNB 2015 new drug abusers x injecting share, rounded")
 setup_env <- new.env(); old <- setwd(file.path(root, "scripts/model")); sys.source("setup.R", setup_env); setwd(old)
 check_equal(setup_env$params$beta, sg$new_drug_abusers[sg$year == 2015] * pwid_share, tol = 1e-12,
             "entry into D (setup.R beta) = CNB 2015 new drug abusers x PWID share, unrounded")
