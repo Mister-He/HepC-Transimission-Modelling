@@ -1,42 +1,70 @@
-# 2026 年 HCV 政策分析执行说明
+# Task: replace the 86.1% PWID share and redo the analysis (21 Dec 2026)
 
-## 输入与边界
+Source: `docs/pwid_recalibration_handoff.md` (user prompts verbatim) and the grilling session of
+21 Dec 2026. The previous task specification (2026 policy analysis, in Chinese) is still the
+contract for the scenario design; read it with `git show 8b6710f:docs/structured_prompt.md`.
+Nothing below changes the policy scenarios, costs or figure design.
 
-- 保留 2015 年平衡态校准与目标文件。生产后验为参考 MCMC（`output/calibration/mcmc_reference/mcmc_draws.csv`；先验中心来自 Nelder–Mead 最优解经 `prior_centre()` 移入边界内）；政策分析对其中 2,000 个后验抽样逐一运行全部情景，再汇总为中位数及 95% UI。单轮 NPE 只做交叉验证，不进入政策分析。不得把历史治疗新设定隐含为重新校准。
-- 模型仍有 D/J/F/X、四个肝病阶段、六个年龄组和 u/a/c/t/r 五种 HCV 状态；全部年龄参与政策分析。D 保持原有零治疗背景。
-- 所有政策共享 2015–2018 无治疗及 2019–2025 J 背景治疗历史，并在同一 2026 年初状态分支。
+## Goal
 
-## 固定治疗与容量
+The 2015 entry into D and the first-arrest target both multiply CNB 2015 new drug abusers by
+0.861, the share whose main drug was heroin or methamphetamine. That is the drug mix, not the
+share who inject. Replace it with an age-specific injecting share, refit, and rerun every result
+the manuscript and S1 Text use.
 
-- J 于 2019 年起，对各年龄和肝病阶段的 c 使用可配置的有限连续时间启动率。默认无竞争事件时一年启动概率 0.99995；无年度限额。该数值不是保证每人实际治疗。正在 t 的疗程继续完成；失败或再感染后的重新启动再计一次。
-- F/X 于 2026 年起，对 c 使用年概率 0.99 所对应的基础速率。每日危险率为 `-log(1-p)/365`，求解器按年计时，输入 `-log(1-p)`。不把该速率与年度治疗配额混为一谈。
-- 年初一次计算 `N=u+a+c+r`、`P_Ab=(a+c+r)/N`、`P_RNA=(a+c)/N`、`P_c=c/N`；零分母得到零。实际筛查 `min(配额,N)`，抗体检测等于实际筛查，RNA 检测为实际筛查乘 `P_Ab`，RNA 阳性为实际筛查乘 `P_RNA`，慢性可治疗识别及当年治疗启动容量为实际筛查乘 `P_c`。
-- 这是聚合配额近似，不新增确诊待治 compartment，也不推断每位治疗者经历了逐人检测。年内不再按变化的患病率重新生成配额；同一人可在不同年份被重复计入筛查估计。F/X 未用名额不自动互转。
-- C++ 求解器按当年的治疗启动事件积分，在触顶的积分步内定位事件并关闭对应 stratum 的 c→t；J、D 和既有 t 不受影响。跨年保留全部疾病状态，重置累计启动计数。输出为疗程启动次数，非独立人数。
+## Decisions (user, 21 Dec 2026)
 
-## 情景与评价
+| # | Decision |
+|---|---|
+| D1 | **Main share:** Cambodia 2012–13 national survey of people who used drugs ([BMC Infect Dis 2018, Table 1](https://link.springer.com/article/10.1186/s12879-018-3472-3)): PWID / all respondents 13/410 for ages 15–20, 56/788 for 21–29, 46/369 for 30+. A further search found no regional systematic review reporting the share of people who use drugs who inject, by age (Degenhardt 2023 *Lancet Glob Health* and related reviews use people who inject as the denominator); say so in S1 Text. 86.1% is dropped, not kept as a sensitivity. |
+| D2 | **Age mapping:** 13/410 → <20; 56/788 → 20–29; 46/369 → 30–39, 40–49, 50–59 and 60+. Entry `beta` = CNB 2015 counts (257, 644, 292, 94, 21, 1) × share, unrounded (8.149, 45.766, 36.401, 11.718, 2.618, 0.125; total 104.78). First-arrest target = rounded (8, 46, 36, 12, 3, 0; total 105). |
+| D3 | **Likelihood (approved earlier, Q2 of the handoff):** first arrests enter as a multinomial on their age composition, conditional on the target total. The absolute total is not fitted; report model vs 105 separately. Keep the six prison seroprevalence targets (Beta, φ = 100) and the community PWID target 11,000 (6,500–17,000) against D + F (log-normal, SD 0.2453). |
+| D4 | **Entry-scale prior:** half-normal SD 2.5 on the log scale (was SD 1), bounds 1–100 unchanged. Other priors and bounds unchanged. Report the prior sensitivity (posterior mode under SD 1) in S1 Text. |
+| D5 | **Sensitivity:** Kajang Prison, Malaysia, 187/2,549 = 7.34% at every age ([Al-Darraji thesis, Tables 3.1, 3.3](https://hdl.handle.net/10523/10729)); target (19, 47, 21, 7, 2, 0). Full refit (Nelder–Mead + MCMC) and the main scenario run. |
+| D6 | **Rerun everything** on the main share, including the MCMC SBC. Untracked previous draws and experimental fits were archived to `logs/archive_pre_pwid_recal_20261221.tar.gz` (see `logs/README.md`). |
+| D7 | One Conventional Commit per step on `review/liver-deaths-recalibration`; no co-author line; no push. |
 
-- 对照：J-only。有限情景：总筛查 600、1000、2000、5000、8000 人/年 × F 分配 25%、50%、75%，共 15 项。600 是以 HCSA–ETT 公开筛查计划作量级参照的本研究假设；其他容量及分配比例均不是已公布政策。删除旧 800 人情景。
-- 理想情景：F、X 每年年初的非在治目标人群全部筛查一次，筛查资源上限为 Inf，但实际检测量及治疗配额有限。
-- 主结果：2030 年模型总体和 F/X 子群的年度新感染流量相对 2015 年下降 80%，HCV 相关死亡流量相对 2015 年下降 65%，两项目标分别及联合报告。不得将模型子群 PASS 等同于新加坡全国消除。
-- 输出年度和累计筛查、RNA 检测、RNA 阳性、识别慢性、启动、完成、治愈、在治人数、未用容量、费用及 WHO 式目标；优先呈现图表与政策汇总。结果为逐抽样计算后的中位数与 95% UI；达标概率为逐抽样双目标达标的比例。
+## Code changes
 
-## 成本口径
+1. `scripts/model/setup.R`: `beta` = CNB 2015 × the D2 shares, with the citation.
+2. `data/calibration_targets.json`: `first_arrests` = D2 rounded counts; add `pwid_share_by_age`
+   and its source; drop `first_arrests_nb_size`. `targets.R` validates the new fields.
+3. `scripts/calibration/likelihood.R`: multinomial `nll_first_arrests()`; entry prior SD 2.5.
+4. Propagate: `model_metrics.R`, `check_calibration.R` (target intervals = binomial margins of the
+   age shares, plus an unfitted total row), `sbc_mcmc.R` (synthetic first arrests from
+   `rmultinom`), `run_mcmc_reference.R` labels, `figures.py` (calibration panel B = age shares),
+   tests (`test_targets.R`, `test_likelihood.R`, integration).
+5. Kajang sensitivity runs from a git worktree under `logs/` whose only changes are the D5 share in
+   `setup.R` and the target file; its outputs are copied to
+   `output/calibration/sens_pwid_kajang/` and `output/scenarios_2026_pwid_kajang/`.
 
-- 成本配置放在 `data/scenario_policy_config.json`，证据及链接放在 `output/scenarios_2026/cost_evidence.csv`。SOF/VEL 400/100 mg 每日一次 12 周；用户指定 2019 年文献中的 SOF/VEL 替代情景价 USD 2,577/周，即 USD 30,924/疗程，按新加坡统计局 2025 年均汇率 1.3066 换成 S$40,405.2984。该价是模型假设，不是政府采购价；需记录论文摘要中的 USD 32,325/疗程与全文周价乘法不一致。2019 美元药价和 2025/2026 年服务收费不做 CPI 上调，平移为 2026 SGD 价格基准。DC 使用 RBV-free 效果分支。
-- F/X：实际筛查一次抗体检测；抗体阳性一次 RNA 检测；每次真实 c→t 启动一次预治疗 consultation、一次完整 SOF/VEL 疗程费用。费用在事件发生年份一次记账。当前不含随访、SVR12、护理导航及基因型检测。
-- J：2019 年首次把当时 a+c+r 存量计入抗体检测，其后按模型进入 J 的 a+c+r 流量计入入狱抗体检测；每次真实 J c→t 启动计一次 RNA、consultation 和完整疗程。此为指定简化假设，不是全部入狱者普筛；重复入狱可重复检测。J 中启动后转至 F/X 的疗程不重新计 F/X 启动或药费。
-- **仅计算完整 2026–2030 日历年** F/J/X 成本；2019–2025 J 治疗仍改变期初状态，但历史费用不进入成本输出。按 `C_y/(1.03)^(y-2026)` 折现年度费用，图和累计成本统一使用 2026 SGD 折现值；服务次数不折现。报告按 stratum、费用项目与 J-only 增量的折现费用。保留 0.5、1、1.5 倍统一价格敏感性。
+## Run order (detached with `nohup`, 16 cores)
 
-## 图形交付
+1. `Rscript scripts/run_tests.R --scope all` passes.
+2. Nelder–Mead into the existing run id `r_20261103_agepop` (every downstream default and
+   `docs/result` read that path; old files stay in git). About 1 h.
+3. Reference MCMC (about 2 h), MCMC SBC (about 2 h), `predict_2015_posterior.R`,
+   `check_calibration.R`.
+4. Scenarios: main, jcov 0/0.5/0.9, linkage 0.6/0.8, stages early, regimen norbv/rbv, j2019,
+   inflow observed, `gt3_params.R` then gt3 10%/50% (about 3 h). Then `decision_analysis.R`, `tornado.R`.
+5. Prior sensitivity: Nelder–Mead with entry SD 1 into `output/calibration/sens_entry_prior_sd1/`.
+6. Kajang worktree: Nelder–Mead, MCMC, main scenarios.
+7. Figures: `figures.py` (all), including `calibration_agepop`.
 
-- 采用已有 Nature style（classic 主题、字体、线宽、viridis 情景色、300 dpi），F/J/X 在成本与启动图中使用同一配色和情景排序。
-- 参照 `output/scenarios_2026/old_trajectory.png` 更新组合图：左侧两个分面给出 2015–2030 发病与死亡年度事件流量相对各自 2015 年的比例，标注 J 2019 和 F/X 2026 起始年；右侧两个分面给出全部 17 个情景 2030 年发病与死亡降幅及门槛。不得把事件数称作人年发生率。
-- 目标热图展示 15 个有限政策、J-only 和无上限参考，分别给出发病、死亡与联合达标，缺值为 Unknown。
-- 成本组成饼图仅纳入双目标达标情景，另将 J-only status quo 作为未达标参照；所有饼图单行排列，共用 legend。各扇区标注百分比，狭小扇区使用外置标签和指向扇区的引线；各情景标题显示 2026–2030 折现总额。达标筛选与热图共用同一结果。
-- 左右并列图分别以 F/J/X 堆叠 2026–2030 折现成本和未折现启动次数；年度 F/X 启动图区分筛查名额、筛查推导治疗配额及真实启动。删除旧 trade-off 图及其专用数据。
-- 所有当前生成的图移除图像最底部的小字说明；必要的单位、阈值与折现口径放在标题、副标题、轴标题、图例或结果说明文档中。
+## Manuscript
 
-## 验证
+Follow `docs/result/README.md`. Delete `docs/result/paired-outcomes.csv.gz` so `review.py`
+rebuilds it. Replace hardcoded checks in `review.py` and `build.py` that encode the old results
+(17 × 2000 draws stays; budget picks, totals, predictive first value, negative binomial size
+50, tornado failures) with checks read from the new outputs. Rewrite every 86.1%, 1,127,
+221/554/…, negative binomial and prior statement in `Manuscript.md` and
+`Supplementary Information.md`; add the evidence paragraph (D1), the feasibility argument for
+D3, the Kajang and prior sensitivities. Rebuild Word and PDF; verify every narrative number
+against the new CSVs. Update `MANUAL.md` §10, `output/calibration/README.md` and `docs/AGENTS.md`
+(likelihood and inflow sentences).
 
-运行 `Rscript scripts/run_tests.R --scope all`、`Rscript scripts/scenarios_2026.R --root .`。检查共用政策分支、J/F/X 起始年、零容量、触顶无超额、独立性、跨年重置、空群与 Inf、疗程事件流、2030 全年、15+2 情景、折现及汇率、费用项目和 stratum 对账、年度累计一致性、饼图与热图筛选一致、图形渲染和旧图清理。结果统一写入 `output/scenarios_2026/`。
+## Done when
+
+Tests pass; MCMC R-hat ≤ 1.01 and bulk ESS ≥ 400; all scenario folders regenerated with the new
+posterior; manuscript and SI build without assertion errors and contain no 0.861/86.1% or
+negative-binomial statements; the final report lists headline changes against the old results.
