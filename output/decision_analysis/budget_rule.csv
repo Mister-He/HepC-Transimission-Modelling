@@ -1,101 +1,83 @@
 "set","horizon","benefit","budget_cap_sgd","best_strategy","p_best_strategy"
-"s17","2026-2030","infections_averted",2.5e+08,"S5000_F75",0.220846233230134
-"s17","2026-2030","infections_averted",3e+08,"S8000_F75",0.972
-"s17","2026-2030","infections_averted",3.5e+08,"S8000_F75",1
-"s17","2026-2030","infections_averted",4e+08,"S8000_F75",0.9935
-"s17","2026-2030","infections_averted",4.5e+08,"S8000_F75",0.872
-"s17","2026-2030","infections_averted",5e+08,"SInf",0.518
-"s17","2026-2030","liver_deaths_averted",2.5e+08,"S5000_F75",0.220846233230134
-"s17","2026-2030","liver_deaths_averted",3e+08,"S8000_F50",0.444
-"s17","2026-2030","liver_deaths_averted",3.5e+08,"S8000_F25",0.7315
-"s17","2026-2030","liver_deaths_averted",4e+08,"S8000_F25",0.974
-"s17","2026-2030","liver_deaths_averted",4.5e+08,"S8000_F25",0.809
-"s17","2026-2030","liver_deaths_averted",5e+08,"SInf",0.635
-"s17","2026-2040","infections_averted",3e+08,"S8000_F75",0.556673728813559
-"s17","2026-2040","infections_averted",3.5e+08,"S8000_F75",0.973
-"s17","2026-2040","infections_averted",4e+08,"S8000_F75",1
-"s17","2026-2040","infections_averted",4.5e+08,"S8000_F75",0.9605
-"s17","2026-2040","infections_averted",5e+08,"S8000_F75",0.706
-"s17","2026-2040","infections_averted",5.5e+08,"SInf",0.694
-"s17","2026-2040","liver_deaths_averted",3e+08,"S8000_F75",0.377648305084746
-"s17","2026-2040","liver_deaths_averted",3.5e+08,"S5000_F50",0.3655
-"s17","2026-2040","liver_deaths_averted",4e+08,"S8000_F50",0.427
-"s17","2026-2040","liver_deaths_averted",4.5e+08,"S8000_F25",0.8655
-"s17","2026-2040","liver_deaths_averted",5e+08,"S8000_F25",0.668
-"s17","2026-2040","liver_deaths_averted",5.5e+08,"SInf",0.7315
-"s17","2026-2050","infections_averted",3e+08,"S5000_F75",0.419178082191781
-"s17","2026-2050","infections_averted",3.5e+08,"S8000_F75",0.925350701402806
-"s17","2026-2050","infections_averted",4e+08,"S8000_F75",0.9995
-"s17","2026-2050","infections_averted",4.5e+08,"S8000_F75",0.99
-"s17","2026-2050","infections_averted",5e+08,"S8000_F75",0.8455
-"s17","2026-2050","infections_averted",5.5e+08,"SInf",0.535
-"s17","2026-2050","liver_deaths_averted",3e+08,"S5000_F75",0.419178082191781
-"s17","2026-2050","liver_deaths_averted",3.5e+08,"S5000_F50",0.385771543086172
-"s17","2026-2050","liver_deaths_averted",4e+08,"S8000_F50",0.459
-"s17","2026-2050","liver_deaths_averted",4.5e+08,"S8000_F25",0.8425
-"s17","2026-2050","liver_deaths_averted",5e+08,"S8000_F25",0.815
-"s17","2026-2050","liver_deaths_averted",5.5e+08,"SInf",0.56
-"s68","2026-2030","infections_averted",5e+07,"S1000_F50 @ J  0%",0.6195
-"s68","2026-2030","infections_averted",1e+08,"S2000_F75 @ J  0%",0.948
-"s68","2026-2030","infections_averted",1.5e+08,"S2000_F75 @ J  0%",0.8415
-"s68","2026-2030","infections_averted",2e+08,"S8000_F75 @ J  0%",0.5755
-"s68","2026-2030","infections_averted",2.5e+08,"S8000_F75 @ J 50%",0.189
-"s68","2026-2030","infections_averted",3e+08,"S8000_F75 @ J 99.995%",0.972
-"s68","2026-2030","infections_averted",3.5e+08,"S8000_F75 @ J 99.995%",1
-"s68","2026-2030","infections_averted",4e+08,"S8000_F75 @ J 99.995%",0.9935
-"s68","2026-2030","infections_averted",4.5e+08,"S8000_F75 @ J 99.995%",0.872
-"s68","2026-2030","infections_averted",5e+08,"SInf @ J 99.995%",0.518
-"s68","2026-2030","liver_deaths_averted",5e+07,"S1000_F50 @ J  0%",0.6195
-"s68","2026-2030","liver_deaths_averted",1e+08,"S2000_F75 @ J  0%",0.9455
-"s68","2026-2030","liver_deaths_averted",1.5e+08,"J_only @ J 50%",0.2775
-"s68","2026-2030","liver_deaths_averted",2e+08,"S8000_F75 @ J  0%",0.394
-"s68","2026-2030","liver_deaths_averted",2.5e+08,"S5000_F75 @ J 99.995%",0.1455
-"s68","2026-2030","liver_deaths_averted",3e+08,"S8000_F50 @ J 99.995%",0.4045
-"s68","2026-2030","liver_deaths_averted",3.5e+08,"S8000_F25 @ J 99.995%",0.7275
-"s68","2026-2030","liver_deaths_averted",4e+08,"S8000_F25 @ J 99.995%",0.8805
-"s68","2026-2030","liver_deaths_averted",4.5e+08,"SInf @ J  0%",0.3025
-"s68","2026-2030","liver_deaths_averted",5e+08,"SInf @ J 99.995%",0.635
-"s68","2026-2040","infections_averted",5e+07,"J_only @ J  0%",0.9805
-"s68","2026-2040","infections_averted",1e+08,"S600_F75 @ J  0%",0.7645
-"s68","2026-2040","infections_averted",1.5e+08,"S1000_F75 @ J  0%",0.9505
-"s68","2026-2040","infections_averted",2e+08,"S2000_F75 @ J  0%",0.955
-"s68","2026-2040","infections_averted",2.5e+08,"S5000_F75 @ J  0%",0.4235
-"s68","2026-2040","infections_averted",3e+08,"S8000_F75 @ J 99.995%",0.5255
-"s68","2026-2040","infections_averted",3.5e+08,"S8000_F75 @ J 99.995%",0.973
-"s68","2026-2040","infections_averted",4e+08,"S8000_F75 @ J 99.995%",1
-"s68","2026-2040","infections_averted",4.5e+08,"S8000_F75 @ J 99.995%",0.9605
-"s68","2026-2040","infections_averted",5e+08,"S8000_F75 @ J 99.995%",0.705
-"s68","2026-2040","infections_averted",5.5e+08,"SInf @ J 99.995%",0.694
-"s68","2026-2040","liver_deaths_averted",5e+07,"J_only @ J  0%",0.9805
-"s68","2026-2040","liver_deaths_averted",1e+08,"S1000_F25 @ J  0%",0.6895
-"s68","2026-2040","liver_deaths_averted",1.5e+08,"S1000_F75 @ J  0%",0.7615
-"s68","2026-2040","liver_deaths_averted",2e+08,"S2000_F75 @ J  0%",0.9165
-"s68","2026-2040","liver_deaths_averted",2.5e+08,"S2000_F75 @ J 50%",0.0935
-"s68","2026-2040","liver_deaths_averted",3e+08,"S8000_F75 @ J 99.995%",0.3465
-"s68","2026-2040","liver_deaths_averted",3.5e+08,"S8000_F50 @ J 50%",0.0655
-"s68","2026-2040","liver_deaths_averted",4e+08,"S8000_F25 @ J 90%",0.001
-"s68","2026-2040","liver_deaths_averted",4.5e+08,"S8000_F25 @ J 99.995%",0.8445
-"s68","2026-2040","liver_deaths_averted",5e+08,"S8000_F25 @ J 99.995%",0.5995
-"s68","2026-2040","liver_deaths_averted",5.5e+08,"SInf @ J 99.995%",0.7315
-"s68","2026-2050","infections_averted",5e+07,"J_only @ J  0%",1
-"s68","2026-2050","infections_averted",1e+08,"S600_F50 @ J  0%",0.46
-"s68","2026-2050","infections_averted",1.5e+08,"S1000_F75 @ J  0%",0.5625
-"s68","2026-2050","infections_averted",2e+08,"S1000_F75 @ J  0%",0.592
-"s68","2026-2050","infections_averted",2.5e+08,"S2000_F75 @ J  0%",0.5515
-"s68","2026-2050","infections_averted",3e+08,"S5000_F75 @ J 99.995%",0.2515
-"s68","2026-2050","infections_averted",3.5e+08,"S8000_F75 @ J 99.995%",0.9235
-"s68","2026-2050","infections_averted",4e+08,"S8000_F75 @ J 99.995%",0.9995
-"s68","2026-2050","infections_averted",4.5e+08,"S8000_F75 @ J 99.995%",0.99
-"s68","2026-2050","infections_averted",5e+08,"S8000_F75 @ J 99.995%",0.8455
-"s68","2026-2050","infections_averted",5.5e+08,"SInf @ J 99.995%",0.535
-"s68","2026-2050","liver_deaths_averted",5e+07,"J_only @ J  0%",1
-"s68","2026-2050","liver_deaths_averted",1e+08,"S600_F50 @ J  0%",0.46
-"s68","2026-2050","liver_deaths_averted",1.5e+08,"S1000_F75 @ J  0%",0.5625
-"s68","2026-2050","liver_deaths_averted",2e+08,"S1000_F75 @ J  0%",0.584
-"s68","2026-2050","liver_deaths_averted",2.5e+08,"S2000_F75 @ J  0%",0.5495
-"s68","2026-2050","liver_deaths_averted",3e+08,"S5000_F75 @ J 99.995%",0.2515
-"s68","2026-2050","liver_deaths_averted",3.5e+08,"S5000_F50 @ J 99.995%",0.319
-"s68","2026-2050","liver_deaths_averted",4e+08,"S8000_F50 @ J 99.995%",0.4585
-"s68","2026-2050","liver_deaths_averted",4.5e+08,"S8000_F25 @ J 99.995%",0.834
-"s68","2026-2050","liver_deaths_averted",5e+08,"S8000_F25 @ J 99.995%",0.7855
-"s68","2026-2050","liver_deaths_averted",5.5e+08,"SInf @ J 99.995%",0.56
+"s17","2026-2030","infections_averted",3e+08,"S5000_F75",0.117329737019555
+"s17","2026-2030","infections_averted",3.5e+08,"S8000_F75",0.784058790276993
+"s17","2026-2030","infections_averted",4e+08,"S8000_F75",0.895287958115183
+"s17","2026-2030","infections_averted",4.5e+08,"S8000_F75",0.937913486005089
+"s17","2026-2030","infections_averted",5e+08,"S8000_F75",0.903469079939668
+"s17","2026-2030","infections_averted",5.5e+08,"S8000_F75",0.779949874686717
+"s17","2026-2030","infections_averted",6e+08,"SInf",0.338669334667334
+"s17","2026-2030","liver_deaths_averted",3e+08,"S5000_F75",0.113958192852326
+"s17","2026-2030","liver_deaths_averted",3.5e+08,"S5000_F25",0.0429621254946297
+"s17","2026-2030","liver_deaths_averted",4e+08,"S8000_F25",0.464397905759162
+"s17","2026-2030","liver_deaths_averted",4.5e+08,"S8000_F25",0.576590330788804
+"s17","2026-2030","liver_deaths_averted",5e+08,"S8000_F25",0.587229763700352
+"s17","2026-2030","liver_deaths_averted",5.5e+08,"S8000_F25",0.507769423558897
+"s17","2026-2030","liver_deaths_averted",6e+08,"SInf",0.577288644322161
+"s17","2026-2040","infections_averted",3.5e+08,"S5000_F75",0.188316679477325
+"s17","2026-2040","infections_averted",4e+08,"S8000_F75",0.786935286935287
+"s17","2026-2040","infections_averted",4.5e+08,"S8000_F75",0.9006586169045
+"s17","2026-2040","infections_averted",5e+08,"S8000_F75",0.924439812402293
+"s17","2026-2040","infections_averted",5.5e+08,"S8000_F75",0.873850868232891
+"s17","2026-2040","infections_averted",6e+08,"S8000_F75",0.750630994447249
+"s17","2026-2040","infections_averted",6.5e+08,"SInf",0.362406015037594
+"s17","2026-2040","liver_deaths_averted",3.5e+08,"S5000_F75",0.185242121445042
+"s17","2026-2040","liver_deaths_averted",4e+08,"S5000_F50",0.175213675213675
+"s17","2026-2040","liver_deaths_averted",4.5e+08,"S8000_F50",0.216794731064764
+"s17","2026-2040","liver_deaths_averted",5e+08,"S8000_F25",0.379885356956748
+"s17","2026-2040","liver_deaths_averted",5.5e+08,"S8000_F25",0.42849846782431
+"s17","2026-2040","liver_deaths_averted",6e+08,"S8000_F25",0.403836446239273
+"s17","2026-2040","liver_deaths_averted",6.5e+08,"SInf",0.573934837092732
+"s17","2026-2050","infections_averted",3.5e+08,"S2000_F75",0.183860232945092
+"s17","2026-2050","infections_averted",4e+08,"S8000_F75",0.733418367346939
+"s17","2026-2050","infections_averted",4.5e+08,"S8000_F75",0.865395401009534
+"s17","2026-2050","infections_averted",5e+08,"S8000_F75",0.928004235044997
+"s17","2026-2050","infections_averted",5.5e+08,"S8000_F75",0.902713773681516
+"s17","2026-2050","infections_averted",6e+08,"S8000_F75",0.806075949367089
+"s17","2026-2050","infections_averted",6.5e+08,"SInf",0.308232931726908
+"s17","2026-2050","liver_deaths_averted",3.5e+08,"S2000_F75",0.183860232945092
+"s17","2026-2050","liver_deaths_averted",4e+08,"S8000_F75",0.17219387755102
+"s17","2026-2050","liver_deaths_averted",4.5e+08,"S8000_F50",0.203028603477285
+"s17","2026-2050","liver_deaths_averted",5e+08,"S8000_F25",0.375330862890418
+"s17","2026-2050","liver_deaths_averted",5.5e+08,"S8000_F25",0.435227854582693
+"s17","2026-2050","liver_deaths_averted",6e+08,"S8000_F25",0.446582278481013
+"s17","2026-2050","liver_deaths_averted",6.5e+08,"SInf",0.507530120481928
+"s68","2026-2030","infections_averted",1e+08,"S2000_F75 @ J  0%",0.712
+"s68","2026-2030","infections_averted",2e+08,"S5000_F75 @ J  0%",0.559
+"s68","2026-2030","infections_averted",3e+08,"S8000_F75 @ J 50%",0.104
+"s68","2026-2030","infections_averted",4e+08,"S8000_F75 @ J 99.995%",0.855
+"s68","2026-2030","infections_averted",5e+08,"S8000_F75 @ J 99.995%",0.8975
+"s68","2026-2030","infections_averted",6e+08,"SInf @ J 99.995%",0.3385
+"s68","2026-2030","liver_deaths_averted",1e+08,"S2000_F75 @ J  0%",0.5755
+"s68","2026-2030","liver_deaths_averted",2e+08,"S5000_F50 @ J  0%",0.5015
+"s68","2026-2030","liver_deaths_averted",3e+08,"S5000_F75 @ J 99.995%",0.0505
+"s68","2026-2030","liver_deaths_averted",4e+08,"S8000_F25 @ J 99.995%",0.363
+"s68","2026-2030","liver_deaths_averted",5e+08,"S8000_F25 @ J 99.995%",0.434
+"s68","2026-2030","liver_deaths_averted",6e+08,"SInf @ J 99.995%",0.577
+"s68","2026-2040","infections_averted",1e+08,"S600_F75 @ J  0%",0.864
+"s68","2026-2040","infections_averted",2e+08,"S2000_F75 @ J  0%",0.5815
+"s68","2026-2040","infections_averted",3e+08,"S5000_F75 @ J  0%",0.2445
+"s68","2026-2040","infections_averted",4e+08,"S8000_F75 @ J 99.995%",0.6445
+"s68","2026-2040","infections_averted",5e+08,"S8000_F75 @ J 99.995%",0.887
+"s68","2026-2040","infections_averted",6e+08,"S8000_F75 @ J 99.995%",0.743
+"s68","2026-2040","infections_averted",7e+08,"SInf @ J 99.995%",0.477
+"s68","2026-2040","liver_deaths_averted",1e+08,"S1000_F25 @ J  0%",0.4935
+"s68","2026-2040","liver_deaths_averted",2e+08,"S2000_F75 @ J  0%",0.4675
+"s68","2026-2040","liver_deaths_averted",3e+08,"S5000_F75 @ J  0%",0.1735
+"s68","2026-2040","liver_deaths_averted",4e+08,"S5000_F50 @ J 99.995%",0.107
+"s68","2026-2040","liver_deaths_averted",5e+08,"S8000_F25 @ J 99.995%",0.3365
+"s68","2026-2040","liver_deaths_averted",6e+08,"S8000_F25 @ J 99.995%",0.3625
+"s68","2026-2040","liver_deaths_averted",7e+08,"SInf @ J 99.995%",0.688
+"s68","2026-2050","infections_averted",1e+08,"S600_F25 @ J  0%",0.5275
+"s68","2026-2050","infections_averted",2e+08,"S1000_F75 @ J  0%",0.7705
+"s68","2026-2050","infections_averted",3e+08,"S2000_F75 @ J  0%",0.472
+"s68","2026-2050","infections_averted",4e+08,"S8000_F75 @ J 99.995%",0.575
+"s68","2026-2050","infections_averted",5e+08,"S8000_F75 @ J 99.995%",0.8765
+"s68","2026-2050","infections_averted",6e+08,"S8000_F75 @ J 99.995%",0.796
+"s68","2026-2050","infections_averted",7e+08,"SInf @ J 99.995%",0.422
+"s68","2026-2050","liver_deaths_averted",1e+08,"S600_F25 @ J  0%",0.5275
+"s68","2026-2050","liver_deaths_averted",2e+08,"S1000_F75 @ J  0%",0.765
+"s68","2026-2050","liver_deaths_averted",3e+08,"S2000_F75 @ J  0%",0.4715
+"s68","2026-2050","liver_deaths_averted",4e+08,"S8000_F75 @ J 99.995%",0.1275
+"s68","2026-2050","liver_deaths_averted",5e+08,"S8000_F25 @ J 99.995%",0.3385
+"s68","2026-2050","liver_deaths_averted",6e+08,"S8000_F25 @ J 99.995%",0.411
+"s68","2026-2050","liver_deaths_averted",7e+08,"SInf @ J 99.995%",0.6205

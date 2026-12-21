@@ -1,0 +1,42 @@
+{
+  "target_year": 2015,
+  "age_groups": [
+    "<20",
+    "20-29",
+    "30-39",
+    "40-49",
+    "50-59",
+    "60+"
+  ],
+  "seroprevalence": [
+    0.127450980392157,
+    0.191808191808192,
+    0.300248138957816,
+    0.482758620689655,
+    0.531418312387792,
+    0.428571428571429
+  ],
+  "beta_precision": 100,
+  "equilibrium_horizon_years": 150,
+  "pwid_share_by_age": [
+    0.03170731707317073,
+    0.07106598984771574,
+    0.12466124661246612,
+    0.12466124661246612,
+    0.12466124661246612,
+    0.12466124661246612
+  ],
+  "pwid_share_source": "Cambodia 2012-13 survey of people who used drugs (BMC Infect Dis 2018, doi:10.1186/s12879-018-3472-3, Table 1): PWID/all 13/410 (15-20), 56/788 (21-29), 46/369 (30+)",
+  "first_arrests": [
+    8,
+    46,
+    36,
+    12,
+    3,
+    0
+  ],
+  "first_arrests_likelihood": "multinomial age composition conditional on the total; total not fitted",
+  "community_pwid": 11000,
+  "community_pwid_log_sd": 0.2453,
+  "community_pwid_year": 2017
+}

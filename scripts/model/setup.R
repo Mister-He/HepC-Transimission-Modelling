@@ -166,7 +166,7 @@ params <- list(
 
   # ── Population entry rates (per year, age-varying) ────────────────────────
   # SingStat/CNB 2015 new-drug-abuser counts by age times the age-specific share of people who use
-  # drugs who inject (Cambodia 2012-13 national survey, BMC Infect Dis 2018, doi:10.1186/s12879-018-3472-3,
+  # drugs who inject (Cambodia 2012-13 national survey, Sopheab et al., BMC Infect Dis 2018;18:562, doi:10.1186/s12879-018-3472-3,
   # Table 1: PWID / all respondents 13/410 at 15-20, 56/788 at 21-29, 46/369 at 30+; user decision
   # 2026-12-21, replacing the heroin/methamphetamine main-drug share 0.861), as a proxy for people
   # who start injecting. Must equal data/calibration_targets.json pwid_share_by_age

@@ -1,12 +1,14 @@
 {
   "target_year": 2015,
   "age_groups": ["<20", "20-29", "30-39", "40-49", "50-59", "60+"],
-  "seroprevalence": [0.185433586257512, 0.954732740989916, 0.990180287677089, 0.943719741918094, 0.883051701730521, 0.95114582822274],
+  "seroprevalence": [0.18484777178464, 0.976706376196727, 0.998133563354083, 0.941945260319887, 0.918042178855453, 0.891724056416458],
   "beta_precision": 100,
   "equilibrium_horizon_years": 150,
-  "first_arrests": [428, 1754, 1409, 676, 137, 40],
-  "first_arrests_nb_size": 50,
-  "community_pwid": 29284.1281684541,
+  "pwid_share_by_age": [0.0317073170731707, 0.0710659898477157, 0.124661246612466, 0.124661246612466, 0.124661246612466, 0.124661246612466],
+  "pwid_share_source": "Cambodia 2012-13 survey of people who used drugs (BMC Infect Dis 2018, doi:10.1186/s12879-018-3472-3, Table 1): PWID/all 13/410 (15-20), 56/788 (21-29), 46/369 (30+)",
+  "first_arrests": [4, 37, 31, 21, 10, 2],
+  "first_arrests_likelihood": "multinomial age composition conditional on the total; total not fitted",
+  "community_pwid": 22739.0777913547,
   "community_pwid_log_sd": 0.2453,
   "community_pwid_year": 2017
 }

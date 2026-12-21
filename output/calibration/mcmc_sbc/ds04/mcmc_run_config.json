@@ -18,22 +18,22 @@
   "regularisation": "1e-6 * diag(prior variance)",
   "prior": "independent Normal(prior_mean, prior_sd) on theta, truncated to the bounds (likelihood.R)",
   "prior_mean": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  "prior_sd": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1, 1, 1, 1, 1, 1, 0.5],
+  "prior_sd": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 0.5],
   "theta_lo": [-4.60517018598809, -4.60517018598809, -4.60517018598809, -4.60517018598809, -4.60517018598809, -4.60517018598809, 0, 0, 0, 0, 0, 0, -0.693147180559945],
   "theta_hi": [6.90775527898214, 6.90775527898214, 6.90775527898214, 6.90775527898214, 6.90775527898214, 6.90775527898214, 4.60517018598809, 4.60517018598809, 4.60517018598809, 4.60517018598809, 4.60517018598809, 4.60517018598809, 4.60517018598809],
-  "target": "Beta seroprevalence + negative binomial first arrests + log-normal community PWID; equilibrium failure = -Inf",
+  "target": "Beta seroprevalence + multinomial first-arrest age composition + log-normal community PWID; equilibrium failure = -Inf",
   "integration_dt": 0.00273972602739726,
   "seed": 20261205,
   "seeds": {
     "prior_variance": 20264205,
     "chain": "SEED+1000+i (initial prior draws and sampling)"
   },
-  "startup_sec": 5.077,
-  "pre_chain_sec": 0.00699999999999967,
-  "method_sec": 6860.641,
-  "cpu_sec_total": 6839.112,
+  "startup_sec": 3.52,
+  "pre_chain_sec": 0.00700000000000012,
+  "method_sec": 6200.692,
+  "cpu_sec_total": 6199.31,
   "r_version": "R version 4.5.1 (2025-06-13)",
-  "git_sha": "5fc2b95d64e23cb364251d3b7356db0f429db3a0",
-  "setup_md5": "726bad56f0773bd82e71e908d3f312e1",
-  "sim_cpp_md5": "fa4fc845bfb57ef173972a3b30182460"
+  "git_sha": "001ec081f2f07b8a417e9924876f7e8dba91c502",
+  "setup_md5": "fc7c004574992a660badbb350a95bf3b",
+  "sim_cpp_md5": "6ef7b87122d1b28e53c4b474fe25abf3"
 }
