@@ -33,6 +33,7 @@ idx <- function(s, k, h, i) s * 4 * 5 * 6 + (k - 1) * 5 * 6 + h * 6 + i + 2L
 #   pi_recid  — fitted to SPS data (0.724; scripts/model/update_rate_params.R)
 #   lambda2/3 — fitted to SPS data (scripts/model/update_rate_params.R)
 #   c_first   — CALIBRATED first-arrest multiplier (lambda1 = c_first * lambda3)
+#   relapse_rate — X -> F relapse; 0 in the main model (sensitivities 0.032 and 0.1 per year)
 #   smr_*     — van Santen et al. (2014); Lee et al. (2012) extrahepatic HR
 #   mu        — SingStat 2015 resident death rates (fixed)
 #   C_contact — base 6 x 6 matrix; row scales calibrated (theta1-6)
@@ -150,6 +151,10 @@ params <- list(
   lambda2 = c(0.462, 0.636, 0.454, 0.337, 0.325, 0.394),  # release rate lambda_i^(2) (SPS fit)
   lambda3 = c(0.548, 0.478, 0.469, 0.471, 0.384, 0.265),  # re-arrest rate lambda_i^(3) (SPS fit)
   pi_recid = 0.724,          # share of released who return to injecting (SPS fit)
+  # X -> F relapse (people who stopped injecting resume; HCV state and liver stage kept), per year.
+  # Main analysis 0 (no relapse, as before). Sensitivities, each recalibrated with the relapse in
+  # place: 0.032 (SPS pilot MLE, logs/review_20261222/q1-structure/sps_relapse.R) and 0.1.
+  relapse_rate = 0,
 
   # ── Needle-sharing contact rate ────────────────────────────────────────────
   # Base 6 x 6 contact matrix; build_params() multiplies row i by exp(theta_i).

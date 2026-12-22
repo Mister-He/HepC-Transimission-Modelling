@@ -81,9 +81,10 @@ write.csv(ranges, file.path(OUT, "ranges.csv"), row.names = FALSE)
 run_one <- function(nm) {
   dir <- file.path(OUT, "runs", nm); dir.create(dir, showWarnings = FALSE)
   # Only 2030 is read, so stop there; --out-dir is relative to --root, the same folder as dir.
+  # --families legacy: the tornado covers the 17 original strategies only.
   a <- c(file.path(ROOT, "scripts/scenarios_2026.R"), "--root", ROOT, "--fit", file.path(ROOT, FIT),
          "--posterior-files", theta_file, "--end-year", "2030", "--draws-per-seed", "1", "--cores", "1",
-         "--min-valid-share", "1", "--out-dir", file.path(OUT_REL, "runs", nm))
+         "--min-valid-share", "1", "--families", "legacy", "--out-dir", file.path(OUT_REL, "runs", nm))
   if (length(runs[[nm]])) { f <- file.path(dir, "override.rds"); saveRDS(runs[[nm]], f); a <- c(a, "--param-file", f) }
   status <- system2("Rscript", a, stdout = file.path(dir, "log.txt"), stderr = file.path(dir, "log.txt"))
   if (status != 0) return(NULL)

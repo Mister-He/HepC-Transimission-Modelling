@@ -22,12 +22,25 @@ Workflow, in order:
    - `predict_2015_posterior.R`: 2015 predictions by stratum.
    - `check_calibration.R`: target-interval overlap check and the prediction cache for the calibration figure.
 5. **Scenarios:** `scenarios_2026.R` runs every policy for each posterior draw, to the config's
-   `end_year` (2050), with the WHO check in 2030.
+   `end_year` (2050; `--end-year 2100` for the truncation check), with the WHO check in 2030.
+   - Policy families (`family` column): the 17 original strategies (`control`, `static`, `ideal`)
+     always; with `--families` (default all) static shares with spillover, sequenced two-phase
+     rules with X-first reversals and equal-F-slot static comparators, and the greedy cell rule
+     GL(λ). `--budget-mode money` turns each test capacity into an annual S$ cap.
+   - `cell_values.R`: the greedy rule's out-of-sample cell values (pulse experiment on training
+     draws, `--training-seed`, disjoint from the evaluation draws of the run with the same
+     `--sample-seed`/`--draws-per-seed`; stated base path static F50 with spillover). Writes
+     `cell_values.csv`, read with `--cell-values`; `scenarios_2026.R` refuses values trained for
+     another variant, posterior or evaluation sample. Greedy ranks by discounted values per test
+     (main) or, with `--greedy-value yield`, per-course values x the courses per test the rule
+     observed in the cell the year before (non-oracle; no evaluation-draw state is read).
+   - The default posterior is the variant's (`output/calibration/mcmc_reference[_<variant>]`).
    - Sensitivity: `tornado.R` (one-way, fixed inputs) and `gt3_params.R` (writes the genotype 3
      share inputs for `scenarios_2026.R --param-file`).
-   - `decision_analysis.R`: multi-criteria strategy selection (Pareto set, efficiency frontier,
-     budget rule, cost per outcome averted, TOPSIS with weight sensitivity) over the 17 main
-     scenarios and the 68 J-coverage combinations, from each run's `scenario_cumulative_draws.csv`.
+   - `decision_analysis.R`: strategy selection from each run's `scenario_cumulative_draws.csv`
+     (all families): WHO 2030 chance constraints then minimum cost, λ* flip table by capacity ×
+     horizon × prison history, budget rule and efficiency frontier, all discounted 3% to 2026,
+     per test and per course / S$; TOPSIS as an exploratory SI output only.
 6. **Manuscript:**
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
      outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. It is the only figure code;

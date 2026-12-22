@@ -15,6 +15,16 @@ parallel results are requested.
 - `scenarios_2026/`: policy scenarios from 2026 and manuscript figures, run from the reference MCMC
   posterior: 2030 WHO results, plus cumulative outcomes, cost per outcome averted and trajectories to
   2050 (`scenario_cumulative_*.csv`, `scenario_trajectories_long.csv`). See `scenarios_2026/README.md`.
+  Since the 22 Dec 2026 redesign each history folder (main, `_j2019`, `_jcov/j0xx`) also holds the
+  greedy rule's `cell_values.csv` / `cell_values_draws.csv` (`scripts/cell_values.R`) and
+  `greedy_cell_allocation.csv`.
+- `scenarios_2026_money/`: all policy families with each test capacity turned into an annual S$ cap
+  (`--budget-mode money`; main cell values). Written by `logs/redesign_20261223.sh`.
+- `scenarios_2026_end2100/`: main run to 2100 (`--end-year 2100 --greedy-horizon 2100`), the
+  truncation check for liver deaths; read by `decision_analysis.R` as `main@2100`.
+- `scenarios_2026_<variant>/` (`comm11000`, `total_unfitted`, `burden`, `relapse032`,
+  `relapse10`): all families on each recalibrated posterior (500 draws), each with its own cell
+  values. Written by `logs/redesign_20261223.sh`.
 - `scenarios_2026_jcov/`: the same scenarios at prison (J) treatment coverage 0%, 50% and 90% (main
   analysis has 99.995%), with the coverage heatmap.
 - `scenarios_2026_linkage/`: sensitivity analysis in which only 60% (`l060/`) or 80% (`l080/`) of the
@@ -23,9 +33,9 @@ parallel results are requested.
   (`early/`, `--stages early`; main analysis treats every stage). See its README.
 - `scenarios_2026_regimen/`: sensitivity analysis of the treatment regimen in DC and HCC: SOF/VEL alone, the status quo
   (`norbv/`, SVR 0.549 in both), or SOF/VEL + RBV (`rbv/`, SVR 0.882 in both, plus a ribavirin course cost). See its README.
-- `decision_analysis/`: Pareto set, efficiency frontier, budget rule, cost per outcome averted and
-  TOPSIS ranking over the 17 scenarios and the 68 J-coverage combinations (`scripts/decision_analysis.R`).
-  See `decision_analysis/README.md`.
+- `decision_analysis/`: chance-constrained minimum cost, λ* flip table, budget rule, efficiency
+  frontier and per-test / per-course / per-S$ metrics by prison history and horizon; TOPSIS only as
+  an exploratory SI output (`scripts/decision_analysis.R`). See `decision_analysis/README.md`.
 - `scenarios_2026_j2019/`: sensitivity analysis with prison treatment from 2019.
 - The j2019, inflow, gt3 and tornado runs below were run to 2030 before the horizon was extended (2026-11-12)
   and were not rerun; their 2030 results are unaffected.

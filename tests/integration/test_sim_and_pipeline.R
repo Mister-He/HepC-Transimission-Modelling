@@ -181,6 +181,48 @@ early_end <- run_sim(adv_pm,adv_data); early_end <- early_end[nrow(early_end),]
 check_true(all(early_end[483:485]>0) && all(abs(early_end[495:497])<1e-12),
            "no DC/HCC starts when only NC/CC are treated")
 
+# Per-cell quotas (data$cell_capacity, 24 = stratum x age, index s*6+age): cells stop
+# independently, starts per cell are appended (columns 498-521) and sum to the stratum starts,
+# and a tiny positive quota against a fast start rate closes instead of failing (the scratch
+# version stopped with "did not advance").
+cell_data <- cap_data; cell_data$t_start <- 160; cell_data$t_end <- 161; cell_data$y0 <- rep(0,480)
+for (a in 0:5) for (s in 2:3) cell_data$y0[idx(s,1,2,a)-1L] <- 100
+cell_data$treatment_capacity <- NULL
+cc <- rep(Inf,24); cc[2*6+1:6] <- c(5,10,0,Inf,1e3,2); cc[3*6+1:6] <- c(0,0,7,0,0,0)
+cell_data$cell_capacity <- cc
+cell_out <- run_sim(cap_pm,cell_data); cell_end <- cell_out[nrow(cell_out),]
+check_true(ncol(cell_out) == 521, "cell-capped runs append 16 + 24 event columns")
+check_true(max(abs(cell_end[498+12:17]-c(5,10,0,NA,NA,2))[-(4:5)])<1e-6 && cell_end[498+15]>10 &&
+             cell_end[498+16]<1e3 && abs(cell_end[498+20]-7)<1e-6 && all(abs(cell_end[498+c(18,19,21:23)])<1e-8),
+           "cell quotas stop exactly and independently; uncapped and unbinding cells continue")
+check_true(max(abs(sapply(0:3,function(s) sum(cell_end[498+s*6+0:5]))-cell_end[482:485]))<1e-8,
+           "cell starts sum to the stratum starts")
+fast_pm <- cap_pm; fast_pm$tau_by_stratum <- c(rep(0,8),rep(100,8))
+fast_data <- cell_data; fast_data$y0 <- rep(0,480); fast_data$y0[idx(2,1,2,1)-1L] <- 1000
+fast_data$cell_capacity <- rep(Inf,24); fast_data$cell_capacity[2*6+2] <- 5e-9
+fast_out <- tryCatch(run_sim(fast_pm,fast_data),error=function(err) err)
+check_true(!inherits(fast_out,"error") && fast_out[nrow(fast_out),498+13] <= 5e-9+1e-12,
+           "a tiny positive cell quota against a fast start rate closes without error")
+fast_data$cell_capacity <- NULL; fast_data$treatment_capacity <- c(Inf,Inf,5e-9,Inf)
+fast_s <- tryCatch(run_sim(fast_pm,fast_data),error=function(err) err)
+check_true(!inherits(fast_s,"error") && fast_s[nrow(fast_s),484] <= 5e-9+1e-12,
+           "the same holds for a per-stratum quota")
+same_data <- cap_data; same_data$t_start <- 160; same_data$t_end <- 161
+cell_same <- same_data; cell_same$cell_capacity <- rep(Inf,24)
+check_identical(run_sim(cap_pm,cell_same)[,1:497],run_sim(cap_pm,same_data),
+                "uncapped cells leave the per-stratum quota path unchanged")
+
+# Relapse X -> F: with no other X exits, deaths or ageing out of the top band, X falls at
+# relapse_rate and F gains the same people in the same HCV state and stage.
+rel_pm <- balance_pm; rel_pm$relapse_rate <- 0.2; rel_pm$tau_by_stratum <- rep(0,16)
+rel_pm$smr_viraemic <- rel_pm$smr_nonviraemic <- 1
+rel_data <- e$data; rel_data$t_start <- 160; rel_data$t_end <- 161; rel_data$y0 <- rep(0,480)
+rel_data$y0[idx(3,2,2,5)-1L] <- 100
+rel_end <- run_sim(rel_pm,rel_data); rel_end <- rel_end[nrow(rel_end),]
+check_equal(rel_end[idx(3,2,2,5)], 100*exp(-0.2), tol = 1e-6, "X falls at the relapse rate")
+check_equal(rel_end[idx(2,2,2,5)], 100*(1-exp(-0.2)), tol = 1e-6, "relapsed people enter F in the same state and stage")
+check_error(run_sim(modifyList(rel_pm,list(relapse_rate=-0.1)),rel_data), "a negative relapse rate is rejected")
+
 # The equilibrium gate compares the final state with T-10
 # (scripts/calibration/equilibrium.R), so a horizon shorter than 10 years
 # compares against the t = 0 seed, where the DC/HCC compartments are still zero
@@ -216,7 +258,8 @@ check_identical(log_posterior_exact(rep(0, N_THETA), e$params, short_data)$lp, -
 pm_x2 <- build_params(c(rep(0, 6), rep(log(2), 6), 0), e$params)
 cs_x2 <- calib_summary(run_sim(pm_x2, cal_data), pm_x2)
 check_equal(cs_x2$first_arrests, 2 * cs0$first_arrests, tol = 1e-6, "doubling entry doubles first arrests")
-check_equal(cs_x2$community_pwid, 2 * cs0$community_pwid, tol = 1e-6, "doubling entry doubles community PWID")
+# Community PWID is D + F + X: a few of the (undoubled) year-0 seed still survive in X at year 150.
+check_equal(cs_x2$community_pwid, 2 * cs0$community_pwid, tol = 1e-3, "doubling entry doubles community PWID (up to seed survivors in X)")
 check_equal(cs_x2$p_sero, cs0$p_sero, tol = 1e-6, "doubling entry leaves seroprevalence unchanged")
 
 # The stored fit matches the current model, and a model change is detected.
@@ -231,6 +274,98 @@ if (file.exists(fit_path)) {
   fit_sim <- fit; fit_sim$base_params <- changed  # same parameters as the 'model', different simulation
   check_error(check_fit_current(fit_sim, changed, e$data), "a changed simulation result is detected")
 } else cat("SKIP: no stored fit\n")
+
+# Policy machinery of scenarios_2026.R (library mode: tables and functions, no draw loop) on one
+# posterior draw's 2026 state: spillover, the cell representation of a stratum rule, two-phase
+# shares, greedy allocation, money budgets and the unchanged path of the 17 original strategies.
+post_path <- file.path(root, "output/calibration/mcmc_reference/mcmc_draws.csv")
+if (file.exists(fit_path) && file.exists(post_path)) {
+  sc <- new.env(parent = globalenv())
+  sc$commandArgs <- function(trailingOnly = FALSE) c("--root", root, "--families", "static_spill,two_phase",
+                                                     "--out-dir", file.path(tempdir(), "scen"))
+  suppressWarnings(sys.source(file.path(root, "scripts/scenarios_2026.R"), envir = sc))
+  tab <- sc$scenario_table
+  check_identical(tab$scenario_id[1:17], c("J_only", sprintf("S%d_F%02d", rep(c(600,1000,2000,5000,8000), 3),
+                                                     rep(c(25,50,75), each = 5)), "SInf"),
+                  "the 17 original scenario ids and their order are unchanged")
+  check_true(all(table(tab$family)[c("static_spill","two_phase","two_phase_rev")] == c(15, 80, 80)) &&
+               !anyDuplicated(tab$scenario_id), "static spillover, two-phase and reversed rules are added once")
+  check_equal(sc$stratum_tests(c(100,100), c(1,1), c(30,500), TRUE), c(30,170), "spillover moves unusable F slots to X")
+  check_equal(sc$stratum_tests(c(100,100), c(1,1), c(30,500), FALSE), c(30,100), "without spillover unusable slots are lost")
+  check_equal(sc$stratum_tests(c(100,100), c(2,1), c(500,30), TRUE), c(85,30), "spillover in money converts at the receiving unit cost")
+  tp <- tab[tab$scenario_id == "S2000_TP100_3y_010", ]
+  check_equal(c(sc$f_share_in(tp, 2026), sc$f_share_in(tp, 2028), sc$f_share_in(tp, 2029)), c(1, 1, 0.1),
+              "two-phase: F share s1 for T years from 2026, then s2")
+  eq <- tab[tab$family == "static_equal_slot" & grepl("S2000_TP100_3y_010", tab$equal_slot_of), ]
+  check_equal(eq$f_share, (3 * 1 + 22 * 0.1) / 25, "equal-F-slot comparator has the two-phase rule's 2026-2050 F slots")
+  env <- sc$evaluate_draw(as.numeric(sc$draw_table[1, sc$theta_cols]), setup_only = TRUE)
+  y26 <- env$common_2026_state
+  leg <- tab[tab$scenario_id == "S2000_F25", ]; a_leg <- sc$allocate(leg, 2026, y26)
+  check_identical(a_leg$f, sc$screen_plan(y26, 2, 500), "original strategies keep the original allocation path")
+  cellrow <- leg; cellrow$cell_mode <- TRUE; cellrow$family <- "pulse_base"
+  a_cell <- sc$allocate(cellrow, 2026, y26)
+  check_true(abs(a_cell$f$treatment_capacity - a_leg$f$treatment_capacity) < 1e-8 &&
+               abs(a_cell$x$rna_tests - a_leg$x$rna_tests) < 1e-8,
+             "a stratum rule spread over ages by eligible stock equals the per-stratum plan")
+  sc$VALUES <- setNames(list(data.frame(d = c(rep(0, 6), 6:1), i = c(1:6, rep(0, 6)), d_late = 0, i_late = 0,
+                                        d_pc = 0, i_pc = 0)), "2000 2026")
+  g <- tab[tab$scenario_id == "S2000_F25", ]; g$family <- "greedy"; g$cell_mode <- TRUE
+  g$lambda <- Inf; a_g <- sc$allocate(g, 2026, y26)
+  n12 <- c(sc$cell_stats(y26, 2)$n, sc$cell_stats(y26, 3)$n)
+  check_true(abs(sum(a_g$tests) - 2000) < 1e-8 && abs(a_g$tests[7] - min(n12[7], 2000)) < 1e-8 &&
+               all(a_g$tests[1:6] == 0), "greedy GL(Inf) fills the highest-value cells first, within stock")
+  g$lambda <- 1e-6; a_g1 <- sc$allocate(g, 2026, y26)
+  check_true(a_g1$tests[6] == min(n12[6], 2000), "greedy with small lambda ranks by acquisitions")
+  r_g <- env$run_policy(g, years = 2026)
+  check_true(all(r_g$cells$treatment_starts <= a_g1$cell_cap[13:24] + 1e-6) &&
+               abs(sum(r_g$cells$tests) - 2000) < 1e-8, "a greedy year respects every cell quota")
+  # Cell values file: read in F-then-X age order whatever the row order; years after the last valued
+  # year take its 2100-horizon values; values trained for another run are refused.
+  cv <- expand.grid(age_group = 1:6, stratum = c("F", "X"), year = 2026:2027, capacity = sc$K, stringsAsFactors = FALSE)
+  key <- (cv$stratum == "X") * 6 + cv$age_group + 100 * (cv$year - 2026) + 1000 * match(cv$capacity, sc$K)
+  for (h in c(2050, 2100)) for (u in c("per_test", "per_course")) {
+    cv[[sprintf("value_deaths_%d_discounted_%s", h, u)]] <- key + (h == 2100) * 0.5
+    cv[[sprintf("value_infections_%d_discounted_%s", h, u)]] <- 0
+  }
+  cv$variant <- sc$VARIANT; cv$exclude_seed <- sc$SAMPLE_SEED; cv$exclude_draws <- sc$DRAWS_PER_SEED
+  cv$posterior_files <- paste(sub(paste0(sc$ROOT, "/"), "", sc$posterior_files, fixed = TRUE), collapse = ";")
+  cv$j_start_year <- sc$J_START; cv$j_probability <- sc$J_PROB
+  cvf <- file.path(tempdir(), "cell_values.csv"); write.csv(cv[sample(nrow(cv)), ], cvf, row.names = FALSE)
+  sc$check_cell_values(cvf)
+  sc$VALUES <- sc$read_cell_values(cvf); g$lambda <- Inf
+  check_equal(sc$cell_value(g, 2027), 3000 + 100 + 1:12, "cell values are read in F ages 1-6 then X order")
+  check_equal(sc$cell_value(g, 2060), 3000 + 100 + 1:12 + 0.5, "after the last valued year the 2100-horizon values apply")
+  cv$exclude_seed <- 1L; write.csv(cv, cvf, row.names = FALSE)
+  check_error(sc$check_cell_values(cvf), "cell values trained with another evaluation sample are refused")
+  cv$exclude_seed <- sc$SAMPLE_SEED; cv$j_start_year <- 2019L; write.csv(cv, cvf, row.names = FALSE)
+  check_error(sc$check_cell_values(cvf), "cell values trained under another J history are refused")
+  sc$GREEDY_VALUE <- "yield"
+  yv <- sc$cell_value(g, 2027, list(tests = c(100, rep(0, 11)), starts = c(50, rep(0, 11))))
+  check_equal(yv, c((3101) * 0.5, 3100 + 2:12), "yield: per-course value x last year's observed courses per test, else per test")
+  sc$GREEDY_VALUE <- "per_test"
+  # Training rows never include an evaluation row, and the evaluation draws are those rows.
+  post <- list(data.frame(a = 1:50), data.frame(a = 1:40))
+  ev <- sc$sample_rows(post, 7, 20); tr <- sc$training_rows(post, 15, 1, 7, 20)
+  check_true(all(mapply(function(a, b) !length(intersect(a, b)), ev, tr)) && all(lengths(tr) == 15),
+             "training rows are disjoint from the evaluation sample")
+  check_identical(as.matrix(sc$draw_table[sc$draw_table$seed == 1, sc$theta_cols]),
+                  as.matrix(sc$posterior_all[[1]][sc$sample_rows(sc$posterior_all, sc$SAMPLE_SEED, sc$DRAWS_PER_SEED)[[1]], sc$theta_cols]),
+                  "the evaluation draws are the rows sample_rows excludes")
+  sc$BUDGET_MODE <- "money"; m <- leg; m$annual_budget_sgd <- 2e7
+  # Money-mode greedy ranks by value per S$: equal value per test, the cheaper cell first.
+  sc$VALUES <- setNames(list(data.frame(d = rep(1, 12), i = 0, d_late = 0, i_late = 0, d_pc = 0, i_pc = 0)), "2000 2026")
+  gm <- g; gm$annual_budget_sgd <- 1e3
+  st <- lapply(2:3, sc$cell_stats, y = y26); n <- c(st[[1]]$n, st[[2]]$n)
+  u <- sc$unit_cost(n, c(st[[1]]$ab, st[[2]]$ab), c(st[[1]]$t, st[[2]]$t), c(st[[1]]$adv, st[[2]]$adv))
+  a_gm <- sc$allocate(gm, 2026, y26)
+  o <- order(u); o <- o[n[o] > 0]; filled <- a_gm$tests[o] > 0
+  check_true(filled[1] && !is.unsorted(rev(filled)) && abs(sum(a_gm$tests * u) - 1e3) < 1e-6,
+             "money-mode greedy fills cells cheapest first when value per test is equal")
+  a_m <- sc$allocate(m, 2026, y26)
+  spent <- sum(sapply(list(a_m$f, a_m$x), function(p) p$antibody_tests * sc$price["antibody"] + p$rna_tests * sc$price["rna"] +
+                        p$treatment_capacity * sc$course_sgd()))
+  check_equal(spent, 2e7, tol = 1e-8, "money mode buys tests whose expected cost is the annual cap")
+}
 
 n_fail <- test_report("tests/integration/test_sim_and_pipeline.R")
 if (n_fail > 0) quit(status = 1)

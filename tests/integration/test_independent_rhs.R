@@ -1,7 +1,7 @@
 # =============================================================================
 # tests/integration/test_independent_rhs.R — checks sim.cpp against an independent R derivation of the
-# full right-hand side (written from the model contract, not from sim.cpp), the liver/excess split of
-# HCV deaths, and the whole-step count of run_sim.
+# full right-hand side (written from the model contract, not from sim.cpp), with and without X -> F
+# relapse, the liver/excess split of HCV deaths, and the whole-step count of run_sim.
 # =============================================================================
 
 args0 <- commandArgs(FALSE)
@@ -41,6 +41,9 @@ indep_rhs <- function(y, P) {
     }
   }
   dY[, U, 1, Ds] <- dY[, U, 1, Ds] + P$beta
+  # Relapse X -> F at relapse_rate, keeping every HCV state and liver stage.
+  rr <- if (is.null(P$relapse_rate)) 0 else P$relapse_rate
+  dY[, , , Fs] <- dY[, , , Fs] + rr * Y[, , , Xs]; dY[, , , Xs] <- dY[, , , Xs] - rr * Y[, , , Xs]
   tau_ok <- seq_len(6) >= P$tau_min_age & seq_len(6) <= P$tau_max_age
   for (s in 1:4) for (k in 1:4) {
     if (s %in% c(Ds, Fs)) {
@@ -80,6 +83,20 @@ moved <- 0.1 * h * Y[1:5, , , , drop = FALSE]
 Y[1:5, , , ] <- Y[1:5, , , ] - moved; Y[2:6, , , ] <- Y[2:6, , , ] + moved
 check_true(max(abs(cpp - as.vector(Y)) / pmax(abs(cpp), 1e-8)) < 1e-12,
            "sim.cpp one-day step equals an independently derived RHS (RK4 + split ageing)")
+one_day <- function(P) {
+  cpp <- run_sim(P, d)[2, -1]; f <- function(x) indep_rhs(x, P)
+  k1 <- f(y); k2 <- f(y + h / 2 * k1); k3 <- f(y + h / 2 * k2); k4 <- f(y + h * k3)
+  Y <- array(pmax(y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), 0), c(6, 5, 4, 4))
+  moved <- 0.1 * h * Y[1:5, , , , drop = FALSE]
+  Y[1:5, , , ] <- Y[1:5, , , ] - moved; Y[2:6, , , ] <- Y[2:6, , , ] + moved
+  max(abs(cpp - as.vector(Y)) / pmax(abs(cpp), 1e-8))
+}
+check_true(one_day(modifyList(P, list(relapse_rate = 0.1))) < 1e-12,
+           "with X -> F relapse (0.1/yr) the one-day step equals the independent RHS")
+check_identical(run_sim(modifyList(P, list(relapse_rate = 0)), d), run_sim(P[setdiff(names(P), "relapse_rate")], d),
+                "relapse_rate 0 is bit-identical to a parameter list without relapse_rate")
+check_equal(sum(indep_rhs(y, modifyList(P, list(relapse_rate = 0.1)))), sum(indep_rhs(y, P)), tol = 1e-10,
+            "relapse moves people between strata without changing the total")
 no_entry <- modifyList(P, list(beta = rep(0, 6)))
 check_equal(sum(f(y)), sum(P$beta) + sum(indep_rhs(y, no_entry)), tol = 1e-10,
             "independent RHS: total change = entry - deaths (mass balance)")

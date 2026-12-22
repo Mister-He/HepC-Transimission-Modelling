@@ -74,6 +74,13 @@ F/X：实际筛查一次计一次抗体检测，抗体阳性期望数计 RNA 检
 - 主要结果（2026–2050，中位数）：J-only 相对无治疗避免新感染 11,751、肝病死亡 1,974（其中 93% 发生在 2030 年后）。相对 J-only，8000/年 F75% 多避免肝病死亡 596，增量预算 S$54.8 百万，每避免一例肝病死亡约 S$134,000；8000/年 F25% 多避免 1,034，约 S$229,000/例；无上限筛查多避免 1,593，约 S$267,000/例。600–2000/年 F75% 的增量预算 95% UI 跨 0（预防的感染减少了以后的疗程）。
 - 肝病死亡中位数降到 2015 年 35% 的年份：无上限 2028、8000/年 F25% 2035、8000/年 F75% 2040、J-only 2047。
 
+## 政策族与新增输出（2026-12-22 改版；`logs/redesign_20261223.sh` 重跑前本目录仍是旧结果）
+
+- **政策族**（`family` 列，`scenario_definitions.csv` 新增 `family`、`phase1_f_share`、`phase2_f_share`、`phase_years`、`spillover`、`cell_mode`、`lambda`、`equal_slot_of`、`budget_mode`、`annual_budget_sgd`）：`control`、`static`（原 15 个，未用名额不互转；`relapse_rate` 0 时逐抽样结果与旧版完全相同）、`ideal`、`static_spill`（`S{K}_F{pp}_sp`）、`two_phase`（`S{K}_TP…`）、`two_phase_rev`（`S{K}_TR…`，X 优先对照）、`static_equal_slot`（`S{K}_EQ…`，与正向两阶段规则名义 F 名额相同）、`greedy`（`S{K}_GL{λ}`）。容量 600、1000、2000、5000、8000 及无上限。
+- `cell_values.csv`、`cell_values_draws.csv`：贪心规则的样本外细胞价值（`scripts/cell_values.R`；训练抽样不含评估抽样；基准路径为同容量 F50 + 溢出），记录 `variant`、`exclude_seed`、`exclude_draws`、`posterior_files`、`j_start_year`、`j_probability`，与本次运行不符时 `scenarios_2026.R` 拒绝使用。`greedy_cell_allocation.csv`：贪心规则逐年逐细胞的检测与启动。
+- `scenario_cumulative_draws.csv` 在原列之后按时间范围 `<h>` 追加：`fx_antibody_tests`、`fx_treatment_courses`、`discounted_fx_antibody_tests`、`discounted_fx_treatment_courses`、`discounted_{infections,liver_deaths}_averted_vs_{no_treatment,j_only}`、每 1,000 次检测及每疗程避免数、`f_test_share`（实际 F/X 抗体检测中 F 的比例）；`family` 为最后一列。
+- `draw_validity.txt` 每行一个“键 值”：另含 `variant`、`fit_relapse_rate`、`budget_mode`、`families`、`cell_values`（相对仓库路径，空格写作 %20）、`greedy_horizon`、`greedy_value`、`greedy_discounted`。
+
 ## 文件与限制
 
 - `scenario_cumulative_draws.csv`：逐抽样累计结局（2026–2030/2040/2050，相对无治疗及 J-only 的避免数、项目预算、增量预算、疗程数、每避免一例成本）；`scenario_cumulative_summary.csv`：其中位数、`_lo`、`_hi`；`scenario_trajectories_long.csv`：2015–2050 年度发病/死亡及相对 2015 比值（含无治疗）；`long_horizon_trajectories.png/.svg`：论文图 6。

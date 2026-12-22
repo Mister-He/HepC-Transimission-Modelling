@@ -1,7 +1,10 @@
 // =============================================================================
 // sim.cpp — daily RK4 solver for the HCV transmission model (D/J/F/X x
 // NC/CC/DC/HCC x u/a/c/t/r x six ages); r is antibody-reactive, reinfectable
-// and non-infectious.
+// and non-infectious. Optional: X -> F relapse at params$relapse_rate (default
+// 0 = no relapse, the main model) and annual treatment quotas per stratum
+// (data$treatment_capacity, length 4) and/or per stratum x age cell
+// (data$cell_capacity, length 24, index s * 6 + age; Inf = uncapped).
 // =============================================================================
 
 // [[Rcpp::depends(RcppArmadillo)]]
@@ -38,6 +41,8 @@ struct Params {
   double c_first; // first-arrest multiplier: lambda1 = c_first * lambda3
   std::vector<double> lambda2, lambda3;
   double pi_recid;
+  double relapse_rate; // X -> F (former injectors resume injecting), per year
+  std::vector<double> cell_mask; // stratum x age switch on treatment starts (24); 0 once a cell's quota is used
   arma::mat C_contact;
   std::vector<double> beta; // entry into D per year, held at the 2015 counts
 };
@@ -117,7 +122,8 @@ std::vector<double> rhs(double time, const std::vector<double> &y,
     auto treatment_rate = [&](int s, int k) {
       if (age + 1 < p.tau_min_age || age + 1 > p.tau_max_age)
         return 0.0;
-      return p.tau_by_stratum[s * N_STAGES + k - 1];
+      // cell_mask is 1 unless the cell's annual quota is used (x 1.0 is exact).
+      return p.tau_by_stratum[s * N_STAGES + k - 1] * p.cell_mask[s * N_AGES + age];
     };
 
     // Active strata.  r can be reinfected; it remains antibody-reactive.
@@ -248,6 +254,14 @@ std::vector<double> rhs(double time, const std::vector<double> &y,
       dydt[idx(3, k, 3, age)] += treatment_rate(3, k) * c - t / p.iota2;
       dydt[idx(3, k, 4, age)] +=
           p.kappa / p.iota1 * a + alpha / p.iota2 * t + r_in - r_out * r;
+      // Relapse X -> F: people keep their HCV state and liver stage (t keeps
+      // treating, now in F). Skipped at 0 so the main model is bit-identical.
+      if (p.relapse_rate > 0.0)
+        for (int h = 0; h < N_STATES; ++h) {
+          const double m = p.relapse_rate * y[idx(3, k, h, age)];
+          dydt[idx(3, k, h, age)] -= m;
+          dydt[idx(2, k, h, age)] += m;
+        }
     }
   }
   return dydt;
@@ -273,9 +287,12 @@ std::vector<double> rk4_step(double time, double dt,
 }
 
 // Integrate treatment events with the same RK4 stages as the disease states.
-// Event order per stratum: starts, completions, cures, then starts in DC/HCC (stages 3-4).
-// Counts are courses. N_EVENTS is the number of event columns run_sim appends when capped.
-const int N_EVENTS = 16;
+// Event order per stratum: starts, completions, cures, then starts in DC/HCC (stages 3-4),
+// then starts per stratum x age cell (16 + s * 6 + age). Counts are courses. run_sim appends
+// the first N_STRATUM_EVENTS columns when capped by stratum only, all N_EVENTS with cell_capacity.
+const int N_STRATUM_EVENTS = 16;
+const int N_CELLS = N_STRATA * N_AGES;
+const int N_EVENTS = N_STRATUM_EVENTS + N_CELLS;
 
 struct PolicyStep {
   std::vector<double> y;
@@ -289,10 +306,12 @@ std::vector<double> treatment_events(const std::vector<double> &y,
     for (int k = 1; k <= N_STAGES; ++k)
       for (int age = 0; age < N_AGES; ++age) {
         if (age + 1 >= p.tau_min_age && age + 1 <= p.tau_max_age) {
-          const double starts = p.tau_by_stratum[s * N_STAGES + k - 1] * y[idx(s, k, 2, age)];
+          const double starts = p.tau_by_stratum[s * N_STAGES + k - 1] *
+                                p.cell_mask[s * N_AGES + age] * y[idx(s, k, 2, age)];
           e[s] += starts;
           if (k >= 3)
             e[12 + s] += starts;
+          e[N_STRATUM_EVENTS + s * N_AGES + age] += starts;
         }
         const double finishing = y[idx(s, k, 3, age)] / p.iota2;
         e[4 + s] += finishing;
@@ -403,6 +422,13 @@ NumericMatrix run_sim(List params_r, List data_r) {
       !std::isfinite(p.smr_nonviraemic) || p.smr_nonviraemic <= 0.0)
     stop("smr_viraemic and smr_nonviraemic must be positive");
   p.pi_recid = as<double>(params_r["pi_recid"]);
+  // Absent in fits made before the relapse option: 0 is the main model.
+  p.relapse_rate = params_r.containsElementNamed("relapse_rate")
+                       ? as<double>(params_r["relapse_rate"])
+                       : 0.0;
+  if (!std::isfinite(p.relapse_rate) || p.relapse_rate < 0.0)
+    stop("relapse_rate must be finite and non-negative");
+  p.cell_mask.assign(N_CELLS, 1.0);
   NumericMatrix C = as<NumericMatrix>(params_r["C_contact"]);
   if (C.nrow() != N_AGES || C.ncol() != N_AGES)
     stop("C_contact must be 6 x 6");
@@ -427,9 +453,12 @@ NumericMatrix run_sim(List params_r, List data_r) {
   NumericVector y0 = as<NumericVector>(data_r["y0"]);
   if (y0.size() != N_COMP)
     stop("y0 must have length 480 (five HCV states)");
-  bool capped = data_r.containsElementNamed("treatment_capacity");
+  const bool cell_capped = data_r.containsElementNamed("cell_capacity");
+  const bool capped = cell_capped || data_r.containsElementNamed("treatment_capacity");
+  const int n_event_cols = cell_capped ? N_EVENTS : (capped ? N_STRATUM_EVENTS : 0);
   std::vector<double> capacity(N_STRATA, R_PosInf), cumulative(N_EVENTS, 0.0);
-  if (capped) {
+  std::vector<double> cellcap(N_CELLS, R_PosInf);
+  if (data_r.containsElementNamed("treatment_capacity")) {
     NumericVector v = as<NumericVector>(data_r["treatment_capacity"]);
     if (v.size() != N_STRATA)
       stop("treatment_capacity must have length 4");
@@ -439,8 +468,23 @@ NumericMatrix run_sim(List params_r, List data_r) {
       capacity[s] = v[s];
     }
   }
+  if (cell_capped) {
+    NumericVector v = as<NumericVector>(data_r["cell_capacity"]);
+    if (v.size() != N_CELLS)
+      stop("cell_capacity must have length 24");
+    for (int c = 0; c < N_CELLS; ++c) {
+      if (NumericVector::is_na(v[c]) || v[c] < 0)
+        stop("Invalid cell capacity");
+      cellcap[c] = v[c];
+    }
+  }
+  // Quotas whose remainder a 1e-12-year step cannot resolve are closed rather
+  // than stepped to (the scratch per-cell version stopped with "did not
+  // advance" when a tiny positive quota met a fast start rate). One run is one
+  // quota period, so closures last to t_end.
+  std::vector<char> closed(N_STRATA + N_CELLS, 0);
   std::vector<double> y(y0.begin(), y0.end());
-  NumericMatrix out(n_out, N_COMP + 1 + (capped ? N_EVENTS : 0));
+  NumericMatrix out(n_out, N_COMP + 1 + n_event_cols);
   int row = 0;
   out(0, 0) = t_start;
   for (int c = 0; c < N_COMP; ++c)
@@ -454,29 +498,44 @@ NumericMatrix run_sim(List params_r, List data_r) {
         // stratum exhausts its own remaining annual quota.
         Params active = p;
         for (int s = 0; s < N_STRATA; ++s)
-          if (cumulative[s] >= capacity[s] - 1e-9)
+          if (closed[s] || cumulative[s] >= capacity[s] - 1e-9)
             for (int k = 0; k < N_STAGES; ++k)
               active.tau_by_stratum[s * N_STAGES + k] = 0.0;
+        for (int c = 0; c < N_CELLS; ++c)
+          if (closed[N_STRATA + c] ||
+              cumulative[N_STRATUM_EVENTS + c] >= cellcap[c] - 1e-9)
+            active.cell_mask[c] = 0.0;
         PolicyStep full = rk4_policy_step(time, left, y, active);
         double duration = left;
-        bool event = false;
-        for (int s = 0; s < N_STRATA; ++s) {
-          if (!std::isfinite(capacity[s]) ||
-              cumulative[s] + full.events[s] <= capacity[s] + 1e-9)
-            continue;
+        bool event = false, reclosed = false;
+        // Quota q of event column col with running total cumulative[col]; the
+        // event time is located by bisection on the RK4 step length.
+        auto locate = [&](int col, double q, int slot) {
+          if (!std::isfinite(q) || cumulative[col] + full.events[col] <= q + 1e-9)
+            return;
           double lo = 0.0, hi = left;
           for (int j = 0; j < 42; ++j) {
             const double mid = (lo + hi) / 2.0;
-            if (cumulative[s] +
-                    rk4_policy_step(time, mid, y, active).events[s] <
-                capacity[s])
+            if (cumulative[col] + rk4_policy_step(time, mid, y, active).events[col] < q)
               lo = mid;
             else
               hi = mid;
           }
+          if (lo < 1e-12) {
+            closed[slot] = 1;
+            reclosed = true;
+            return;
+          }
           duration = std::min(duration, lo);
           event = true;
-        }
+        };
+        for (int s = 0; s < N_STRATA; ++s)
+          locate(s, capacity[s], s);
+        for (int c = 0; c < N_CELLS; ++c)
+          if (active.cell_mask[c] > 0.0)
+            locate(N_STRATUM_EVENTS + c, cellcap[c], N_STRATA + c);
+        if (reclosed)
+          continue; // redo the step with the exhausted quota switched off
         if (event && duration < left)
           full = rk4_policy_step(time, duration, y, active);
         for (int i = 0; i < N_EVENTS; ++i)
@@ -484,8 +543,6 @@ NumericMatrix run_sim(List params_r, List data_r) {
         y.swap(full.y);
         time += duration;
         left -= duration;
-        if (event && duration < 1e-12)
-          stop("Treatment capacity event did not advance");
       }
     } else {
       y = rk4_step(time, dt, y, p);
@@ -510,9 +567,8 @@ NumericMatrix run_sim(List params_r, List data_r) {
     out(row, 0) = time;
     for (int c = 0; c < N_COMP; ++c)
       out(row, c + 1) = y[c];
-    if (capped)
-      for (int c = 0; c < N_EVENTS; ++c)
-        out(row, N_COMP + 1 + c) = cumulative[c];
+    for (int c = 0; c < n_event_cols; ++c)
+      out(row, N_COMP + 1 + c) = cumulative[c];
   }
   return out;
 }

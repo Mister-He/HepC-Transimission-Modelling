@@ -16,5 +16,13 @@
   "usd_to_sgd": 1.3066,
   "ribavirin_course_sgd": 2209.2,
   "consultations_per_start": 1,
-  "cost_sensitivity_multiplier": [0.5, 1, 1.5]
+  "cost_sensitivity_multiplier": [0.5, 1, 1.5],
+  "policy_families": {
+    "spillover": true,
+    "two_phase": {"s1": [0.75, 1.0], "years": [1, 2, 3, 5], "s2": [0.1, 0.25], "slot_window_end": 2050},
+    "greedy": {"lambda": [1, 2, 5, 10, "Inf"], "horizon": 2050, "value": "per_test", "discounted": true, "value_note": "per_test (main): trained posterior-mean value per test; yield (sensitivity): trained value per course x the courses per test the rule observed in the cell the previous year. Both non-oracle. Events discounted 3% to 2026 when discounted is true"}
+  },
+  "money_budget_sgd": {"600": 6010660, "1000": 10017766, "2000": 20035532, "5000": 50088830, "8000": 80121500},
+  "money_budget_basis": "Annual S$ cap per test capacity for --budget-mode money: F + X cost_total_sgd of S{K}_F50 in 2026 (sum of the two per-stratum posterior medians), output/scenarios_2026/scenario_annual_services_costs.csv of 22 Dec 2026 (fit before the 22 Dec target revision; recompute after recalibration)",
+  "cell_values": {"training_draws": 100, "training_seed": 1, "pulse_tests": 100, "pulse_years": [2026, 2028, 2030, 2035, 2040, 2045, 2050], "base_f_share": 0.5, "end_year": 2100}
 }
