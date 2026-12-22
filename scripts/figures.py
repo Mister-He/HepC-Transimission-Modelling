@@ -237,7 +237,7 @@ if want("calibration_agepop"):
             "Reference MCMC": (CAL / "mcmc_reference/model_prediction_2015_age_draws.csv", "#0072B2", "s")}
     panels = [("seroprevalence", [f"p{i}" for i in range(1, 7)], "HCV seroprevalence in prison, 2015", pct),
               ("first_arrest_share", [f"fs{i}" for i in range(1, 7)], "Age share of first arrests, 2015\n(CNB new drug abusers × share injecting)", pct),
-              ("community_pwid", ["community"], "Community PWID (D + F)", comma)]
+              ("community_pwid", ["community"], "Community PWID (D + F + X)", comma)]
     with style_context("default", palette_name="okabe_ito_on_white"):
         fig = plt.figure(figsize=(FULL * MM, 150 * MM), layout="constrained")
         gs = fig.add_gridspec(2, 2, width_ratios=[4, 1])

@@ -4,8 +4,10 @@ The population-entry term is constant in model time. The state at model year
 $t=150$ is the equilibrium snapshot mapped to calendar year 2015. In every
 year, before and after that snapshot (2016--2030 projection),
 $\beta_i(t)=b_i\,s_i$, where $b_i$ is the 2015 SingStat/CNB age-specific
-new-drug-abuser count times the heroin/methamphetamine share and $s_i$ is the
-calibrated age-specific scale (main analysis). In a sensitivity analysis,
+new-drug-abuser count times the age-specific share of people who use drugs who
+inject (Cambodia 2012--13: 13/410, 56/788, 46/369 at 30+; the 0.861
+heroin/methamphetamine share is retired) and $s_i$ is the calibrated
+age-specific scale (main analysis). In a sensitivity analysis,
 calendar years 2016--2025 use $\beta_i(t)=b_i\,s_i\,n_i(y)/n_i(2015)$, where
 $n_i(y)$ is the observed SingStat/CNB count, and $n_i(y)=n_i(2025)$ through
 2030. Entry goes into $D_{u,1,i}$ only.
@@ -44,6 +46,16 @@ r &\xrightarrow{\gamma_{i,j}(t)} a.
 For the active injecting strata $D$ and $F$, recovered individuals are exposed
 to reinfection. In accordance with the existing model, $J$ and $X$ do not have
 a transmission term because they are not active injectors.
+
+\noindent\textbf{Relapse after cessation.} People in $X$ resume injecting and
+move to $F$ at annual rate $\eta$ (\texttt{relapse\_rate}). The flow applies to
+every age $i$, HCV state $h\in\{u,a,c,t,r\}$ and liver stage $k$: the $X$
+equations below carry $-\eta X_{h,k,i}$ and the $F$ equations $+\eta X_{h,k,i}$.
+People keep their infection and liver state, and people on treatment ($t$) keep
+treating in $F$. Main analysis: $\eta=0$, which is the model without relapse;
+sensitivity analyses $\eta=0.032$ (SPS re-arrest pilot maximum likelihood) and
+$\eta=0.1$, each recalibrated with the relapse in place. ($\eta$ is used
+because $\rho$ already denotes the genotype-3 share.)
 
 \noindent The effective SVR12 rate at each stage accounts for the genotype 
 mix:
@@ -319,27 +331,32 @@ SVR benefit are:
 %--- Stage 1 ---
 \frac{dF_{u,1,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{u,1,i}
+     + \eta\,X_{u,1,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i\bigr)\,F_{u,1,i}
 \\[0.8em]
 \frac{dF_{a,1,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{a,1,i}
+     + \eta\,X_{a,1,i}
      + \gamma_{i,j}(t)\,F_{u,1,i}
      + \gamma_{i,j}(t)\,F_{r,1,i}
      - \left(\frac{1}{\iota_1} + \lambda_i^{(3)} + \omega\mu_i\right)F_{a,1,i}
 \\[0.8em]
 \frac{dF_{c,1,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{c,1,i}
+     + \eta\,X_{c,1,i}
      + \frac{1-\kappa}{\iota_1}\,F_{a,1,i}
      + \frac{1-\bar{\alpha}_1}{\iota_2}\,F_{t,1,i}
      - \bigl(\tau_1 + \lambda_i^{(3)} + \omega\mu_i + \tilde{p}_{c,1\to2}\bigr)\,F_{c,1,i}
 \\[0.8em]
 \frac{dF_{t,1,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{t,1,i}
+     + \eta\,X_{t,1,i}
      + \tau_1\,F_{c,1,i}
      - \left(\frac{1}{\iota_2} + \lambda_i^{(3)} + \omega\mu_i\right)F_{t,1,i}
 \\[0.8em]
 \frac{dF_{r,1,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{r,1,i}
+     + \eta\,X_{r,1,i}
      + \frac{\kappa}{\iota_1}\,F_{a,1,i}
      + \frac{\bar{\alpha}_1}{\iota_2}\,F_{t,1,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i\bigr)\,F_{r,1,i}
@@ -347,16 +364,19 @@ SVR benefit are:
 %--- Stage 2 ---
 \frac{dF_{u,2,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{u,2,i}
+     + \eta\,X_{u,2,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i\bigr)\,F_{u,2,i}
 \\[0.8em]
 \frac{dF_{a,2,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{a,2,i}
+     + \eta\,X_{a,2,i}
      + \gamma_{i,j}(t)\,F_{u,2,i}
      + \gamma_{i,j}(t)\,F_{r,2,i}
      - \left(\frac{1}{\iota_1} + \lambda_i^{(3)} + \omega\mu_i\right)F_{a,2,i}
 \\[0.8em]
 \frac{dF_{c,2,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{c,2,i}
+     + \eta\,X_{c,2,i}
      + \frac{1-\kappa}{\iota_1}\,F_{a,2,i}
      + \frac{1-\bar{\alpha}_1}{\iota_2}\,F_{t,2,i}
      + \tilde{p}_{c,1\to2}\,F_{c,1,i}
@@ -365,11 +385,13 @@ SVR benefit are:
 \\[0.8em]
 \frac{dF_{t,2,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{t,2,i}
+     + \eta\,X_{t,2,i}
      + \tau_2\,F_{c,2,i}
      - \left(\frac{1}{\iota_2} + \lambda_i^{(3)} + \omega\mu_i\right)F_{t,2,i}
 \\[0.8em]
 \frac{dF_{r,2,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{r,2,i}
+     + \eta\,X_{r,2,i}
      + \frac{\kappa}{\iota_1}\,F_{a,2,i}
      + \frac{\bar{\alpha}_1}{\iota_2}\,F_{t,2,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i
@@ -378,11 +400,13 @@ SVR benefit are:
 %--- Stage 3 ---
 \frac{dF_{u,3,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{u,3,i}
+     + \eta\,X_{u,3,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i
              + \omega\mu^{\mathrm{DC}}\bigr)\,F_{u,3,i}
 \\[0.8em]
 \frac{dF_{a,3,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{a,3,i}
+     + \eta\,X_{a,3,i}
      + \gamma_{i,j}(t)\,F_{u,3,i}
      + \gamma_{i,j}(t)\,F_{r,3,i}
      - \left(\frac{1}{\iota_1} + \lambda_i^{(3)} 
@@ -390,6 +414,7 @@ SVR benefit are:
 \\[0.8em]
 \frac{dF_{c,3,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{c,3,i}
+     + \eta\,X_{c,3,i}
      + \frac{1-\kappa}{\iota_1}\,F_{a,3,i}
      + \frac{1-\bar{\alpha}_3^{\pm}}{\iota_2}\,F_{t,3,i}
      + \tilde{p}_{c,2\to3}\,F_{c,2,i}
@@ -398,12 +423,14 @@ SVR benefit are:
 \\[0.8em]
 \frac{dF_{t,3,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{t,3,i}
+     + \eta\,X_{t,3,i}
      + \tau_3\,F_{c,3,i}
      - \left(\frac{1}{\iota_2} + \lambda_i^{(3)} 
              + \omega\mu_i + \omega\mu^{\mathrm{DC}}_{\mathrm{SVR}}\right)F_{t,3,i}
 \\[0.8em]
 \frac{dF_{r,3,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{r,3,i}
+     + \eta\,X_{r,3,i}
      + \frac{\kappa}{\iota_1}\,F_{a,3,i}
      + \frac{\bar{\alpha}_3^{\pm}}{\iota_2}\,F_{t,3,i}
      + \tilde{p}_{r,2\to3}\,F_{r,2,i}
@@ -414,10 +441,12 @@ SVR benefit are:
 %--- Stage 4 ---
 \frac{dF_{u,4,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{u,4,i}
+     + \eta\,X_{u,4,i}
      - \bigl(\gamma_{i,j}(t) + \lambda_i^{(3)} + \omega\mu_i + \omega\mu^{\mathrm{HCC}}\bigr)\,F_{u,4,i}
 \\[0.8em]
 \frac{dF_{a,4,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{a,4,i}
+     + \eta\,X_{a,4,i}
      + \gamma_{i,j}(t)\,F_{u,4,i}
      + \gamma_{i,j}(t)\,F_{r,4,i}
      - \left(\frac{1}{\iota_1} + \lambda_i^{(3)} 
@@ -425,6 +454,7 @@ SVR benefit are:
 \\[0.8em]
 \frac{dF_{c,4,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{c,4,i}
+     + \eta\,X_{c,4,i}
      + \frac{1-\kappa}{\iota_1}\,F_{a,4,i}
      + \frac{1-\bar{\alpha}_3^{\pm}}{\iota_2}\,F_{t,4,i}
      + \tilde{p}_{c,2\to4}\,F_{c,2,i}
@@ -433,12 +463,14 @@ SVR benefit are:
 \\[0.8em]
 \frac{dF_{t,4,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{t,4,i}
+     + \eta\,X_{t,4,i}
      + \tau_4\,F_{c,4,i}
      - \left(\frac{1}{\iota_2} + \lambda_i^{(3)} 
              + \omega\mu_i + \omega\mu^{\mathrm{HCC}}_{\mathrm{SVR}}\right)F_{t,4,i}
 \\[0.8em]
 \frac{dF_{r,4,i}}{dt}
   &= \pi\,\lambda_i^{(2)}\,J_{r,4,i}
+     + \eta\,X_{r,4,i}
      + \frac{\kappa}{\iota_1}\,F_{a,4,i}
      + \frac{\bar{\alpha}_3^{\pm}}{\iota_2}\,F_{t,4,i}
      + \tilde{p}_{r,2\to4}\,F_{r,2,i}
@@ -455,25 +487,30 @@ SVR benefit are:
 %--- Stage 1 ---
 \frac{dX_{u,1,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{u,1,i}
+     - \eta\,X_{u,1,i}
      - \omega\mu_i\,X_{u,1,i}
 \\[0.8em]
 \frac{dX_{a,1,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{a,1,i}
+     - \eta\,X_{a,1,i}
      - \left(\frac{1}{\iota_1} + \omega\mu_i\right)X_{a,1,i}
 \\[0.8em]
 \frac{dX_{c,1,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{c,1,i}
+     - \eta\,X_{c,1,i}
      + \frac{1-\kappa}{\iota_1}\,X_{a,1,i}
      + \frac{1-\bar{\alpha}_1}{\iota_2}\,X_{t,1,i}
      - \bigl(\tau_1 + \omega\mu_i + \tilde{p}_{c,1\to2}\bigr)\,X_{c,1,i}
 \\[0.8em]
 \frac{dX_{t,1,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{t,1,i}
+     - \eta\,X_{t,1,i}
      + \tau_1\,X_{c,1,i}
      - \left(\frac{1}{\iota_2} + \omega\mu_i\right)X_{t,1,i}
 \\[0.8em]
 \frac{dX_{r,1,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{r,1,i}
+     - \eta\,X_{r,1,i}
      + \frac{\kappa}{\iota_1}\,X_{a,1,i}
      + \frac{\bar{\alpha}_1}{\iota_2}\,X_{t,1,i}
      - \omega\mu_i\,X_{r,1,i}
@@ -481,14 +518,17 @@ SVR benefit are:
 %--- Stage 2 ---
 \frac{dX_{u,2,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{u,2,i}
+     - \eta\,X_{u,2,i}
      - \omega\mu_i\,X_{u,2,i}
 \\[0.8em]
 \frac{dX_{a,2,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{a,2,i}
+     - \eta\,X_{a,2,i}
      - \left(\frac{1}{\iota_1} + \omega\mu_i\right)X_{a,2,i}
 \\[0.8em]
 \frac{dX_{c,2,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{c,2,i}
+     - \eta\,X_{c,2,i}
      + \frac{1-\kappa}{\iota_1}\,X_{a,2,i}
      + \frac{1-\bar{\alpha}_1}{\iota_2}\,X_{t,2,i}
      + \tilde{p}_{c,1\to2}\,X_{c,1,i}
@@ -496,11 +536,13 @@ SVR benefit are:
 \\[0.8em]
 \frac{dX_{t,2,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{t,2,i}
+     - \eta\,X_{t,2,i}
      + \tau_2\,X_{c,2,i}
      - \left(\frac{1}{\iota_2} + \omega\mu_i\right)X_{t,2,i}
 \\[0.8em]
 \frac{dX_{r,2,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{r,2,i}
+     - \eta\,X_{r,2,i}
      + \frac{\kappa}{\iota_1}\,X_{a,2,i}
      + \frac{\bar{\alpha}_1}{\iota_2}\,X_{t,2,i}
      - \bigl(\omega\mu_i + \tilde{p}_{r,2\to3}
@@ -509,14 +551,17 @@ SVR benefit are:
 %--- Stage 3 ---
 \frac{dX_{u,3,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{u,3,i}
+     - \eta\,X_{u,3,i}
      - \bigl(\omega\mu_i + \omega\mu^{\mathrm{DC}}\bigr)\,X_{u,3,i}
 \\[0.8em]
 \frac{dX_{a,3,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{a,3,i}
+     - \eta\,X_{a,3,i}
      - \left(\frac{1}{\iota_1} + \omega\mu_i + \omega\mu^{\mathrm{DC}}\right)X_{a,3,i}
 \\[0.8em]
 \frac{dX_{c,3,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{c,3,i}
+     - \eta\,X_{c,3,i}
      + \frac{1-\kappa}{\iota_1}\,X_{a,3,i}
      + \frac{1-\bar{\alpha}_3^{\pm}}{\iota_2}\,X_{t,3,i}
      + \tilde{p}_{c,2\to3}\,X_{c,2,i}
@@ -524,11 +569,13 @@ SVR benefit are:
 \\[0.8em]
 \frac{dX_{t,3,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{t,3,i}
+     - \eta\,X_{t,3,i}
      + \tau_3\,X_{c,3,i}
      - \left(\frac{1}{\iota_2} + \omega\mu_i + \omega\mu^{\mathrm{DC}}_{\mathrm{SVR}}\right)X_{t,3,i}
 \\[0.8em]
 \frac{dX_{r,3,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{r,3,i}
+     - \eta\,X_{r,3,i}
      + \frac{\kappa}{\iota_1}\,X_{a,3,i}
      + \frac{\bar{\alpha}_3^{\pm}}{\iota_2}\,X_{t,3,i}
      + \tilde{p}_{r,2\to3}\,X_{r,2,i}
@@ -538,14 +585,17 @@ SVR benefit are:
 %--- Stage 4 ---
 \frac{dX_{u,4,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{u,4,i}
+     - \eta\,X_{u,4,i}
      - \bigl(\omega\mu_i + \omega\mu^{\mathrm{HCC}}\bigr)\,X_{u,4,i}
 \\[0.8em]
 \frac{dX_{a,4,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{a,4,i}
+     - \eta\,X_{a,4,i}
      - \left(\frac{1}{\iota_1} + \omega\mu_i + \omega\mu^{\mathrm{HCC}}\right)X_{a,4,i}
 \\[0.8em]
 \frac{dX_{c,4,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{c,4,i}
+     - \eta\,X_{c,4,i}
      + \frac{1-\kappa}{\iota_1}\,X_{a,4,i}
      + \frac{1-\bar{\alpha}_3^{\pm}}{\iota_2}\,X_{t,4,i}
      + \tilde{p}_{c,2\to4}\,X_{c,2,i}
@@ -554,14 +604,108 @@ SVR benefit are:
 \\[0.8em]
 \frac{dX_{t,4,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{t,4,i}
+     - \eta\,X_{t,4,i}
      + \tau_4\,X_{c,4,i}
      - \left(\frac{1}{\iota_2} + \omega\mu_i + \omega\mu^{\mathrm{HCC}}_{\mathrm{SVR}}\right)X_{t,4,i}
 \\[0.8em]
 \frac{dX_{r,4,i}}{dt}
   &= (1-\pi)\,\lambda_i^{(2)}\,J_{r,4,i}
+     - \eta\,X_{r,4,i}
      + \frac{\kappa}{\iota_1}\,X_{a,4,i}
      + \frac{\bar{\alpha}_3^{\pm}}{\iota_2}\,X_{t,4,i}
      + \tilde{p}_{r,2\to4}\,X_{r,2,i}
      + \tilde{p}_{r,3\to4}\,X_{r,3,i}
      - \bigl(\omega\mu_i + \omega\mu^{\mathrm{HCC}}_{\mathrm{SVR}}\bigr)\,X_{r,4,i}
 \end{align*}
+
+%-------------------------------------------------------------------
+\subsection{Calibration Likelihood}
+%-------------------------------------------------------------------
+
+The 13 parameters $\theta$ (six log contact scales, six log entry scales
+$\log s_i$, $\log c$) are fitted to the 2015 equilibrium. With model
+seroprevalence $p_i(\theta)$, first-arrest flow
+$A_i(\theta)=c\,\lambda_i^{(3)}\sum_{h,k}D_{h,k,i}$, $A=\sum_i A_i$ and stratum
+totals $D,F,X$ summed over $h,k,i$, the negative log-likelihood is
+\begin{align*}
+-\log L(\theta) &=
+  -\sum_{i=1}^{6}\log \mathrm{Beta}\bigl(\hat p_i;\,p_i\phi,\,(1-p_i)\phi\bigr)
+  \;-\;\log \mathrm{Mult}\bigl(n_1,\dots,n_6;\,n,\,A_1/A,\dots,A_6/A\bigr) \\
+ &\quad -\log \mathrm{NB}\bigl(n;\,\mathrm{mean}=A,\ \mathrm{size}=5\bigr)
+  \;+\;\frac{\bigl(\log P_{\mathrm{obs}}-\log(D+F+X)\bigr)^2}{2\sigma_P^2},
+\end{align*}
+with $\phi=100$, $n_i$ the proxy first arrests by age (8, 46, 36, 12, 3, 0) and
+$n=\sum_i n_i=105$, and constants omitted. The negative-binomial size 5 is an
+assumption: it lets the total inform scale while tolerating the known
+definitional gap between injectors and all drug detainees.
+\begin{itemize}
+  \item Main: $P_{\mathrm{obs}}=3{,}470$ (Quaye et al.\ 2023, NSUM 2019,
+        95\% CI 1,540--7,830), $\sigma_P=(\ln 7830-\ln 1540)/(2\times1.959964)
+        =0.41485$, compared with $D+F+X$. The previous target, $D+F=11{,}000$, is
+        retired.
+  \item \texttt{comm11000}: $P_{\mathrm{obs}}=11{,}000$ on $D+F+X$,
+        $\sigma_P=0.2453$ (Teo 2019).
+  \item \texttt{total\_unfitted}: the negative-binomial term is dropped
+        (composition only).
+  \item \texttt{burden}: adds
+        $\bigl(\log 3855-\log V\bigr)^2/(2\cdot0.5^2)$, where
+        $V=\sum_{S\in\{D,J,F,X\}}\sum_{k,i}(S_{c,k,i}+S_{t,k,i})$ is the 2015
+        chronic viraemic count (Chaillon 2021, 2019, model-derived, all
+        ever-PWID; unverified). In the main analysis $V$ and the yearly HCC
+        deaths among PWID (against a derived, unverified 35--60 a year) are
+        posterior predictive checks only.
+  \item \texttt{relapse032}, \texttt{relapse10}: the main likelihood with
+        $\eta=0.032$ or $0.1$.
+\end{itemize}
+
+%-------------------------------------------------------------------
+\subsection{Screening Allocation}
+%-------------------------------------------------------------------
+
+Community screening acts on cells $(S,i)$, $S\in\{F,X\}$, $i=1,\dots,6$. At the
+start of each year $y\ge 2026$ let $N_{S,i}$ be the cell's screenable stock (HCV
+states $u,a,c,r$, i.e.\ not on treatment) and $T_{S,i}$ its treatable chronic
+infections (all chronic, or NC/CC only under \texttt{--stages early});
+$N_S=\sum_i N_{S,i}$ and $T_S=\sum_i T_{S,i}$. The annual quota is $K$ tests.
+Tests find treatable infections in proportion to the stock tested; the linkage
+share multiplies every treatment cap in that sensitivity analysis.
+\begin{itemize}
+  \item \textbf{Stratum rules} (static, static with spillover, two-phase and
+        equal-slot) give $F$ the share $s(y)$ and test
+        $n_F=\min(Ks(y),N_F)$ and $n_X=\min(K(1-s(y)),N_X)$ people. Each
+        stratum gets one pooled treatment cap $n_S\,T_S/N_S$, which the ODE
+        uses across ages at the stage rates $\tau_k$ (a fast-treating age can
+        use another age's share). \textbf{Static} ($s$ constant): slots above a
+        stratum's stock are lost; this is the original rule, unchanged.
+        \textbf{With spillover} (all other stratum rules): they go to the other
+        stratum.
+  \item \textbf{Two-phase} $(s_1,T,s_2)$: $s(y)=s_1$ for $y<2026+T$, then
+        $s_2$, with spillover; the reversed order ($s_2$ first) is a
+        comparator. Its \textbf{equal-slot} comparator is the static share with
+        the same nominal $F$ slots over $Y=25$ years (2026--2050),
+        $\bar s=(Ts_1+(Y-T)s_2)/Y$, the same for every draw.
+  \item \textbf{Greedy GL($\Lambda$)} is the only per-cell rule: it assigns
+        $q_{S,i}(y)$ with $0\le q_{S,i}\le N_{S,i}$ and
+        $\sum_{S,i}q_{S,i}\le K$, filling cells in descending order of
+        $v_{S,i}(y)=\bar d_{S,i}(y)+\bar a_{S,i}(y)/\Lambda$ until $K$ is spent
+        or every cell is at capacity ($\Lambda=\infty$ ranks by deaths only).
+        Each cell has its own treatment cap $q_{S,i}T_{S,i}/N_{S,i}$. Here
+        $\bar d$ and $\bar a$ are liver deaths and acquisitions averted per
+        test from a pulse of 100 extra tests in cell $(S,i)$ in year $y$,
+        counted from $y$ to the greedy horizon (2050; 2100 in the truncation
+        run), discounted at 3\% a year to 2026, taken as pulse minus base path
+        within each draw and averaged over training draws. The base path is
+        the stratum rule with $s=0.5$ and spillover at the same $K$, on the
+        run's own posterior, J history and $\eta$. Training draws exclude the
+        evaluation draws (the evaluation sample is reproduced and removed
+        before sampling), so the values are out of sample and not per-draw
+        (non-oracle).
+\end{itemize}
+In the \texttt{money} budget mode $K$ is replaced by an annual S\$ cap $B$ on
+antibody and RNA tests, consultations and DAA courses. With year-start stock,
+the expected cost of one test in a stratum (or cell) is
+$u=c_{\mathrm{ab}}+c_{\mathrm{rna}}A/N+\ell\,(c_{\mathrm{course}}+c_{\mathrm{cons}})\,T/N$
+($A$ antibody-positive, $\ell$ linkage); a stratum with budget $b$ tests
+$\min(b/u,N)$ people, and the greedy rule spends $B$ cell by cell at each cell's
+$u$. The rules are otherwise unchanged.
+

@@ -26,6 +26,11 @@ unless explicitly requested.
 - `r -> a` uses the same infection force as `u -> a` in active strata D and F.
   Recovered people remain antibody-reactive and are not infectious.
 - J and X have no infection force because they are not active injectors.
+- X -> F relapse at annual rate `relapse_rate` (eta; rho is the genotype-3
+  share) for every age, HCV state
+  and liver stage (people keep their state; `t` keeps treating). Main analysis
+  `relapse_rate = 0` (permanent cessation, identical to the pre-relapse model);
+  sensitivities 0.032 and 0.1, each recalibrated. X survival is unchanged.
 - Seroprevalence is always
   `(r + a + c + t) / (u + r + a + c + t)` within the relevant population.
   Viremic prevalence remains `(a + c + t) / N` and is a separate diagnostic.
@@ -42,7 +47,11 @@ All executable model and calibration code is under `scripts/`:
   sampler, and LHS prior sampling for the MCMC SBC.
 - `scripts/run_calibration.R`: deterministic multi-start fit (prior centre).
 - `scripts/run_mcmc_reference.R`: reference MCMC, the production posterior.
-- `scripts/scenarios_2026.R`: the post-calibration policy analysis.
+- `scripts/scenarios_2026.R`: the post-calibration policy analysis (families
+  `static`, `static_spill`, `two_phase`, `two_phase_rev`, `static_equal_slot`,
+  `greedy`; `--budget-mode tests|money`).
+- `scripts/cell_values.R`: out-of-sample posterior-mean cell values for the
+  greedy rule (training draws with the evaluation sample removed).
 - `tests/`: unit tests for targets, indexing, likelihood, and equilibrium;
   integration tests for compilation, flows, reinfection, and pipeline wiring.
 
@@ -51,15 +60,46 @@ All executable model and calibration code is under `scripts/`:
 - Age-specific targets are used unchanged. The supplied values are the
   seroprevalence targets for this calibration round; no `0.74` multiplier is
   applied.
-- The calibration observations are the six age-specific prison seroprevalence
-  targets (Beta), the age composition of the proxy first arrests (CNB 2015 x
-  injecting share, rounded; multinomial conditional on the total, total not
-  fitted) and the community PWID estimate against D + F (log-normal), all in
-  `data/calibration_targets.json`. The 0.861 heroin/methamphetamine share is
-  retired (user decision 2026-12-21); Kajang 7.34% is the share sensitivity.
-  No halfway-house/release-cohort target is used.
-- Population targets use the existing log-normal observation model with
-  `sigma_pop = 0.10`.
+- The calibration observations (`data/calibration_targets.json`) are:
+  - the six age-specific prison seroprevalence targets (Beta, phi = 100);
+  - first arrests (CNB 2015 x age-specific injecting share, rounded; total
+    105): multinomial age composition **and** the total as negative binomial
+    with mean = model total and size 5 (an assumption);
+  - the community PWID estimate against **D + F + X**: 3,470 (Quaye 2023, NSUM
+    2019, 95% CI 1,540-7,830), log-normal, log SD 0.41485.
+- The previous community target, D + F = 11,000, is retired. The 0.861
+  heroin/methamphetamine share is retired; Kajang 7.34% is the share
+  sensitivity. No halfway-house/release-cohort target is used.
+- Calibration variants (`--variant`): `main`; `comm11000` (D + F + X = 11,000,
+  log SD 0.2453, Teo 2019); `total_unfitted` (composition only);
+  `burden` (adds log-normal total chronic viraemic D + J + F + X vs 3,855, log
+  SD 0.5); `relapse032`, `relapse10`. In the main analysis the external burden
+  numbers (Chaillon 3,855; 35-60 HCV-attributable HCC deaths a year) are
+  posterior predictive checks only; both are derived and unverified.
+- The population target uses the log SD stated above (the old
+  `sigma_pop = 0.10` is not used).
+
+## Policy contract
+
+- Main policy families: sequenced two-phase rules (`two_phase`) and the greedy
+  cell rule GL(lambda) (`greedy`); static F shares 25/50/75% (`static`,
+  `static_spill`) and the nominal equal-F-slot static shares
+  (`static_equal_slot`) are comparators. Call allocation rules "sequenced" or
+  "phase-dependent", never "adaptive" (the sampler name is exempt).
+- Every family except `static` spills unused slots to the other stratum.
+  Stratum rules keep one pooled treatment cap per stratum; only `greedy` has
+  per-cell tests and caps.
+- Greedy cell values must be out of sample and non-oracle: posterior means over
+  training draws that exclude the evaluation sample (a different seed alone is
+  not enough), computed once by `scripts/cell_values.R`, never per-draw; paired
+  pulse-minus-base per draw, outcomes to the greedy horizon discounted 3% to
+  2026, base path the F 0.5 stratum rule with spillover. Each prison history
+  and recalibrated variant gets its own values.
+- Static policies with `relapse_rate = 0` must reproduce the previous per-draw
+  scenario numbers exactly for the same theta.
+- Decision analysis: events and costs discounted at 3% (base 2026) in every
+  rule; WHO 2030 targets are chance constraints (P >= 0.9, also 0.8); no
+  `treatment_courses` criterion; no w = 0.28 weight; TOPSIS exploratory only.
 
 ## Calibration and uncertainty
 

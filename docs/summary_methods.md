@@ -1,6 +1,12 @@
-# Methods summary (state of 2026-11-12)
+# Methods summary (design of 2026-12-22)
 
-Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.md` §10.
+Short version of the Methods and S1 Text after the critical review (`docs/critical_review_plan.md`;
+specification `docs/structured_prompt.md`). Commands and run times are in `MANUAL.md` §10. Result
+numbers are not given here; they follow the rerun.
+
+**Question.** Given a fixed post-release screening capacity, when should case-finding move from
+people still injecting (F) to people who stopped (X), and how do prison-treatment history,
+resource denominator and population scale change that?
 
 ## 1. Model
 - Deterministic age-structured compartmental model of PWID in Singapore (`scripts/model/sim.cpp`,
@@ -11,64 +17,96 @@ Short version of the Methods and S1 Text. Commands and run times are in `MANUAL.
   last 10 years are stable (equilibrium check).
 - Force of infection from an age contact matrix with a calibrated multiplier per age group, acting only
   in D and F.
+- **Relapse X → F** at annual rate `relapse_rate` (η; ρ is the genotype-3 share), for every age,
+  HCV state and liver stage; people keep their infection and liver state, and those on treatment
+  keep treating. Main analysis η = 0 (the previous model, permanent cessation); sensitivity analyses 0.032 and 0.1 a year.
+  X survival is unchanged.
 
 ## 2. Inputs
 - **Prison rates** (release, re-arrest, π) from Singapore Prison Service records of 20,720 people,
-  Bayesian survival models in Stan (cure-type model for re-arrest).
-- **Entry** from CNB 2015 new drug abusers × age-specific share who inject (Cambodia 2012–13 survey: 3.2%, 7.1%, 12.5% at 30+; Kajang Prison 7.34% as sensitivity).
+  Bayesian survival models in Stan (cure-type model for re-arrest). The records cover all drug
+  detainees; they have no injecting field.
+- **Entry** from CNB 2015 new drug abusers × age-specific share who inject (Cambodia 2012–13 survey:
+  3.2%, 7.1%, 12.5% at 30+; Kajang Prison 7.34% as sensitivity).
 - Natural history, treatment efficacy, mortality from the literature (S1 Text Table A).
 
 ## 3. Calibration and validation
 - 13 parameters (6 contact multipliers, 6 entry scales, first-arrest factor c), fixed priors.
-- Likelihood: beta for prison seroprevalence by age (2015), multinomial for the age composition of first arrests (total not fitted),
-  log-normal for the community PWID estimate (Teo 2019, 11,000).
-- Multistart Nelder–Mead for the posterior mode, then adaptive random-walk Metropolis (8 chains;
-  R-hat ≤ 1.004, bulk ESS ≥ 2,700). Simulation-based calibration on simulated data sets.
-- Validation: all 13 posterior predictive intervals overlap their targets; the unfitted 2015 prison
-  population (8,768) matches the number held (8,725); unit and integration tests, including an
-  independent R implementation of the model equations. No observed series of infections or deaths
-  among PWID in Singapore exists for external validation.
+- Likelihood (main):
+  - beta for prison seroprevalence by age (2015);
+  - first arrests: multinomial for the age composition **and** negative binomial for the total
+    (105 a year; mean = model total, size 5, an assumption);
+  - log-normal for the community PWID estimate, 3,470 (Quaye 2023, NSUM 2019, 95% CI 1,540–7,830;
+    log SD 0.41485) against **D + F + X**. The previous target (11,000 against D + F) is retired.
+- Variants, recalibrated in one batch (`--variant`): `comm11000` (11,000 on D + F + X, log SD
+  0.2453); `total_unfitted` (composition only); `burden` (adds total chronic viraemic D + J + F + X
+  vs 3,855, log SD 0.5); `relapse032`; `relapse10`.
+- Multistart Nelder–Mead for the posterior mode, then adaptive random-walk Metropolis (8 chains);
+  acceptance R-hat ≤ 1.01 and bulk ESS ≥ 400. Simulation-based calibration on the main variant.
+- Validation: posterior predictive intervals against each target; unfitted 2015 prison population
+  against the number held; external burden as a posterior predictive check (2015 chronic viraemic vs
+  Chaillon 2021, 3,855; HCC deaths a year among PWID vs a national HCV-attributable 35–60 a year;
+  both derived and unverified); unit and integration tests, including an independent R
+  implementation of the model equations.
 
 ## 4. Policy scenarios
-- Main analysis: no treatment before 2026; from 2026 prison treatment (annual start probability
-  99.995%) plus 17 policies: J only (status quo), 15 finite community screening policies (600, 1,000,
-  2,000, 5,000, 8,000 tests a year × 25/50/75% to F, rest to X), and uncapped screening of all F and X.
-- Each year's tests find chronic infections in proportion to HCV states; those found set the year's
-  treatment capacity in F or X (× linkage share in the linkage sensitivity analysis).
-- Comparators: no treatment (counterfactual for outcomes averted) and J only (status quo for
-  incremental costs and outcomes).
-- Prison coverage grid: 0%, 50%, 90%, 99.995% (68 combinations).
-- Sensitivity analyses: prison treatment from 2019; observed 2016–2025 inflow; genotype 3 share 10% /
-  50%; one-way variation of 27 fixed inputs at the posterior mode (tornado); linkage 80% / 60%;
-  treatment of early liver stages only (NC + CC; `--stages early`); DC/HCC regimen SOF/VEL (status quo)
-  or SOF/VEL + RBV (`--regimen norbv|rbv`). The first four run to 2030; the others run to 2050.
+- No treatment before 2026 in the main analysis; from 2026 prison treatment (annual start
+  probability 99.995%). Prison history bounds: J from 2019; J coverage 0 / 0.5 / 0.9.
+- Community screening of F and X at 600, 1,000, 2,000, 5,000 or 8,000 tests a year, or uncapped.
+  Each year's tests find chronic infections in proportion to the HCV states of the stock tested;
+  those found set the year's treatment capacity (× linkage share in the linkage sensitivity
+  analysis). Stratum rules (static, two-phase) test at most a stratum's untested stock and set one
+  pooled treatment cap per stratum, used across ages; the greedy rule tests at most each
+  (stratum × age) cell's untested stock and caps treatment per cell. Every rule except the original
+  static shares moves slots one stratum cannot use to the other (spillover).
+- **Main policy classes:**
+  - *Sequenced two-phase rules*: F share s1 ∈ {0.75, 1.0} for T ∈ {1, 2, 3, 5} years from 2026,
+    then s2 ∈ {0.1, 0.25}. Comparators: the reverse order (X first) and, for each rule, a static
+    share with the same nominal F slots over 2026–2050, (T·s1 + (25 − T)·s2)/25, the same for
+    every draw.
+  - *Greedy cell rule GL(λ)*, λ ∈ {1, 2, 5, 10, ∞}: each year tests go to (F/X × age) cells in
+    descending order of expected liver deaths averted + acquisitions averted/λ per test. The cell
+    values come from a pulse experiment (+100 tests in one cell in one year, 2026–2050): outcomes
+    from the pulse year to 2050, discounted 3% a year to 2026, pulse minus base within each draw,
+    averaged as posterior means over training draws that exclude the evaluation sample
+    (`scripts/cell_values.R` → `cell_values.csv`). Base path: the F 50% stratum rule with
+    spillover at the same capacity, on the run's own posterior and J history; each prison history
+    and recalibrated variant has its own values. They are out of sample and do not use the
+    evaluated draw's parameters.
+- **Comparators:** static F shares 25/50/75% (unused slots lost, and with spillover to the other
+  stratum); J only (status quo); no treatment (counterfactual for outcomes averted).
+- **Budget unit:** tests a year (main); an annual S$ cap on tests, RNA, consultations and DAA
+  (`--budget-mode money`) as a sensitivity.
+- **Horizons:** WHO targets in 2030; allocation compared through 2050; liver deaths through 2100
+  as a truncation check.
+- Other sensitivity analyses: observed 2016–2025 inflow; genotype 3 share 10% / 50%; one-way
+  variation of fixed inputs (tornado); linkage 80% / 60%; early liver stages only; DC/HCC regimen;
+  Kajang injecting share; the recalibrated variant posteriors.
 - Every scenario run for each of 2,000 posterior draws (`scripts/scenarios_2026.R`), summarised as
   median and 95% UI (2.5th–97.5th percentiles).
 
 ## 5. Outcomes
 - Primary (WHO 2030 elimination targets): reduction in 2030 vs 2015 of yearly new infections (target
-  80%) and yearly liver (DC/HCC) deaths (target 65%); yearly counts by trapezoid rule on daily output.
-  Share of draws meeting both targets.
+  80%) and yearly liver (DC/HCC) deaths (target 65%); probability of meeting each target across draws.
 - Secondary: HCV deaths including the extrahepatic excess of viraemic people.
-- Long horizon: projection to 2050 (`end_year`); cumulative new infections and liver deaths over
-  2026–2030 and 2026–2050, averted vs no treatment and vs J only, per draw (not discounted).
-- Programme budget (testing, consultations, DAA; discounted 3% to 2026), treatment courses, incremental
-  budget vs J only, and cost per infection / liver death averted vs J only (NA if < 1 averted).
+- Cumulative new infections and liver deaths over 2026–2030 and 2026–2050 (2026–2100 in the
+  truncation check), averted vs no treatment and vs J only, per draw.
+- Programme budget (testing, consultations, DAA), treatment courses; every result per test and per
+  treatment course / S$ where relevant.
+- Events and costs discounted at 3% a year to 2026 in every decision rule.
 
 ## 6. Strategy selection (`scripts/decision_analysis.R`)
-- Strategy sets: the 17 policies (s17) and the 68 policy × prison-coverage combinations (s68).
-- Criteria per horizon: infections averted, liver deaths averted (vs no treatment), P(both 2030
-  targets) — benefits; programme budget, treatment courses — costs. Min–max normalised to 0–1 within the
-  set, costs reverse-coded.
-- Rules: (a) most benefit within a budget cap; (b) lowest cost per outcome averted vs no treatment;
-  (c) TOPSIS among Pareto-efficient strategies (equal weights). Cost-effectiveness frontier per benefit
-  with strong and extended dominance.
-- Uncertainty: Pareto, TOPSIS and the budget rule repeated within each posterior draw → P(Pareto),
-  P(ranked first), P(best within cap). Weight sensitivity: each weight doubled or zeroed, benefits only,
-  costs only, 1,000 random weight vectors from the simplex.
-- Main decision horizon 2026–2050.
+- **Primary rule:** WHO 2030 targets as chance constraints, P(meet) ≥ 0.9 (0.8 also reported); among
+  strategies that satisfy them, minimum discounted cost.
+- **λ\* flip table:** the acquisitions-per-death exchange rate at which the preferred strategy
+  changes, by capacity × horizon × prison history.
+- `treatment_courses` is not a criterion (it double counts cost); the w = 0.28 weight is removed.
+- TOPSIS is kept only as an exploratory SI output.
 
-## 7. Reporting
-- Manuscript built from outputs by `scripts/build_paper.py` (PLOS Medicine, CHEERS 2022); every number
-  is read from `output/` and `checks()` stops the build if a stated result changes.
+## 7. Framing and reporting
+- Allocation rules are "sequenced" or "phase-dependent", never "adaptive" (the sampler name is
+  exempt). The incidence direction (X tests avert no
+  acquisitions) is structural in the main model, because X neither transmits nor relapses; the
+  relapse sensitivity analyses test it.
+- Manuscript built from outputs (`docs/result/build.py`); every number is read from `output/`.
 - Figures by `scripts/figures.py` (matplotlib).

@@ -105,7 +105,7 @@ def build(reg, f):
     d.p("| People screened in prison, end of 2015 (seroprevalence denominator) | " + " | ".join(x["screened"] for x in f.prison) + " |", ("prison",))
     d.p("| New drug abusers (Central Narcotics Bureau) | " + " | ".join(str(x) for x in f.cnb_counts) + " |", ("cnb",))
     d.p(f"| First arrests (new drug abusers × {f.pwid_share:.4f}, rounded) | " + " | ".join(str(x) for x in f.tg["first_arrests"]) + " |", ("cnb", "drug", "targets"))
-    d.p(f"Community injectors (D + F, all ages): {f.tg['community_pwid']:,} (95% confidence interval 6,500–17,000) [@teo2019].", ("targets",))
+    d.p(f"Community PWID (D + F + X, all ages): {f.tg['community_pwid']:,} (95% interval 1,540–7,830), network scale-up, 2019 [@quaye2023]; sensitivity analysis 11,000 (6,500–17,000) [@teo2019].", ("targets",))
     d.p(f"The share {f.pwid_share:.4f} = ({f.new_heroin} + {f.new_meth:,}) / {f.new_total:,} is the share of the 2015 new drug abusers whose main drug was heroin or methamphetamine [@singstat_m891521]. The drug table has no age breakdown, so the same share was used at every age. It scales both the entry into D (unrounded) and the first-arrest target (rounded).",
         ("drug", "setup", "targets"), kind="method")
     d.p(f"The seroprevalence targets are stored in the targets file. Recomputing them from the current processing of the prison records (positive divided by screened, Table C) gives values that differ by up to {100 * f.sero_max_diff:.1f} percentage points; the reason is not recorded and should be resolved by the authors.",
@@ -121,8 +121,8 @@ def build(reg, f):
     d.p("The prior was fixed before fitting and did not use the data. The same prior was used for the mode search and the MCMC.", ("likelihood",), kind="method")
     d.h(2, "4.3 Likelihood")
     d.p(f"Seroprevalence: each observed value $y_i$ follows Beta($p_i\\phi$, $(1-p_i)\\phi$) around the modelled value $p_i$, with $\\phi$ = {f.tg['beta_precision']}. "
-        f"First arrests: each count follows a negative binomial distribution with mean equal to the modelled flow $c\\,\\lambda^{{(3)}}_i D_i$ and size {f.tg['first_arrests_nb_size']}. "
-        f"Community injectors: the log estimate follows Normal(log($D + F$), {f.tg['community_pwid_log_sd']}).", ("likelihood", "targets", "sim"), kind="method")
+        f"First arrests: the age composition follows a multinomial distribution, conditional on the observed total, with the age shares of the modelled flow $c\\,\\lambda^{{(3)}}_i D_i$; the total ({sum(f.tg['first_arrests'])}) follows a negative binomial distribution with mean equal to the modelled total and size {f.tg['first_arrests_nb_size']} (an assumption). "
+        f"Community PWID: the log estimate follows Normal(log($D + F + X$), {f.tg['community_pwid_log_sd']}).", ("likelihood", "targets", "sim"), kind="method")
     d.h(2, "4.4 Posterior mode")
     best = f.nm_best; same = f.nm_same
     d.p(f"A Nelder–Mead search started from $\\theta$ = 0 and {len(f.nm) - 1} random perturbations of it (standard deviation {f.nm_cfg['sd_perturb']} on the log scale), each with up to {f.nm_cfg['maxit']:,} iterations and up to {f.nm_cfg['nm_restarts']} restarts. "
@@ -161,10 +161,13 @@ def build(reg, f):
     d.p("| Target | Age group | Target (95% range) | Model, 95% posterior interval |", ("overlap",), kind="result")
     d.raw("|---|---|---|---|")
     for o in f.ovl:
-        sc = 100 if o["measure"] == "seroprevalence" else 1
+        sc = 100 if o["measure"] in ("seroprevalence", "first_arrest_share") else 1
         dd = 1 if sc == 100 else 0
         u = "%" if sc == 100 else ""
-        meas = {"seroprevalence": "Seroprevalence", "first_arrests": "First arrests", "community_pwid": "Community injectors"}[o["measure"]]
+        # chronic_viraemic and hcc_deaths are external checks (UNVERIFIED), not likelihood targets
+        meas = {"seroprevalence": "Seroprevalence", "first_arrests": "First arrests", "first_arrest_share": "Age share of first arrests",
+                "first_arrests_total": "First arrests, total", "community_pwid": "Community PWID (D + F + X)",
+                "chronic_viraemic": "Chronic viraemic, D + J + F + X (check)", "hcc_deaths": "HCC deaths a year (check)"}[o["measure"]]
         d.p(f"| {meas} | {o['age_group'].replace('-', '–')} | {F(o['target']) * sc:,.{dd}f}{u} ({F(o['target_lower']) * sc:,.{dd}f}–{F(o['target_upper']) * sc:,.{dd}f}) | {F(o['MCMC_lower']) * sc:,.{dd}f}–{F(o['MCMC_upper']) * sc:,.{dd}f} |", ("overlap",), unc="moderate")
     d.h(2, "4.7 Checks of the posterior")
     m = f.msbc["all"]
