@@ -1,7 +1,9 @@
 # =============================================================================
 # model_metrics.R — J-stratum summaries (model prison size, seroprevalence, viraemic
-# prevalence) at the 2015 snapshot, the two count targets (first arrests by age, community
-# PWID) and fit metrics against all calibration targets.
+# prevalence) at the 2015 snapshot, the count targets (first arrests by age, community PWID =
+# D + F + X), the burden summaries (chronic viraemic D + J + F + X, HCC and liver deaths per year;
+# posterior predictive checks, or a likelihood term in the "burden" variant) and fit metrics
+# against all calibration targets.
 # =============================================================================
 
 idx <- function(s, k, h, i)
@@ -41,15 +43,25 @@ J_summary_final <- function(out) J_summary_at(out, summary_row(out))
 # Calibration summaries at a row (default: the final, 2015, row):
 # - p_sero: J seroprevalence by age;
 # - first_arrests: D -> J flow per year by age, c_first * lambda3_i * D_i (pm = the run's params);
-# - community_pwid: D + F, all ages (injecting, not in prison). Entry is constant and nobody is
-#   treated before 2019 in any analysis, so the 2015 equilibrium value also stands for the 2017 survey year.
+# - community_pwid: D + F + X, all ages (everyone not in prison who has injected; the 2019 NSUM
+#   estimate counts people who injected, not only those injecting now; 22 Dec 2026). Entry is
+#   constant and nobody in the community is treated before 2019 in any analysis, so the 2015
+#   equilibrium value also stands for the 2017/2019 survey years (J from 2019 is a prison-only
+#   sensitivity);
+# - chronic_viraemic: c + t in D + J + F + X (acute a excluded), for the Chaillon 2021 comparison;
+# - hcc_deaths, liver_deaths: HCC (and DC + HCC) deaths per year, as event_rates() counts them; NA
+#   when pm lacks the liver mortality rates (unit tests).
 calib_summary <- function(out, pm, row = summary_row(out)) {
   age <- seq_along(targets$age_groups)
   D <- vapply(age, function(i) sum(out[row, state_cols(0, i = i - 1L)]), numeric(1))
-  F <- vapply(age, function(i) sum(out[row, state_cols(2, i = i - 1L)]), numeric(1))
+  y <- out[row, comp$pos + 1L]
+  hcc <- if (is.null(pm$mu_HCC)) NA_real_ else sum(y * liver_death_rates(pm) * (comp$k == 4))
   list(p_sero = J_summary_at(out, row)$p_sero,
        first_arrests = pm$c_first * pm$lambda3 * D,
-       community_pwid = sum(D) + sum(F))
+       community_pwid = sum(out[row, state_cols(c(0, 2, 3))]),
+       chronic_viraemic = sum(out[row, state_cols(0:3, 2:3)]),
+       hcc_deaths = hcc,
+       liver_deaths = if (is.null(pm$mu_HCC)) NA_real_ else sum(y * liver_death_rates(pm)))
 }
 
 fit_metrics <- function(cs) {
@@ -60,10 +72,17 @@ fit_metrics <- function(cs) {
     first_arrest_share_max_abs_err = max(abs(cs$first_arrests / sum(cs$first_arrests) -
                                                targets$first_arrests / sum(targets$first_arrests))),
     first_arrests_total = sum(cs$first_arrests),
+    first_arrests_total_target = sum(targets$first_arrests),
     community_pwid = cs$community_pwid,
+    chronic_viraemic = cs$chronic_viraemic,
+    hcc_deaths = cs$hcc_deaths,
+    liver_deaths = cs$liver_deaths,
     nll_prev = nll_prev(p),
     nll_first_arrests = nll_first_arrests(cs$first_arrests),
-    nll_community = nll_community(cs$community_pwid)
+    nll_first_arrests_composition = nll_fa_composition(cs$first_arrests),
+    nll_first_arrests_total = nll_fa_total(cs$first_arrests),
+    nll_community = nll_community(cs$community_pwid),
+    nll_burden = nll_burden(cs$chronic_viraemic)
   )
 }
 
@@ -88,13 +107,19 @@ event_rates <- function(Y, pm) {
   # deaths from HCV-related cirrhosis and liver cancer that the WHO indicator counts.
   # hcv_mortality (secondary) adds the extrahepatic excess of viraemic people (a, c, t),
   # mu * (smr_viraemic - smr_nonviraemic).
-  cured <- comp$h == 4  # psi applies after SVR only (r), not during treatment (t)
-  liver <- ifelse(comp$k == 3, pm$mu_DC * ifelse(cured, pm$psi_DC, 1),
-                  ifelse(comp$k == 4, pm$mu_HCC * ifelse(cured, pm$psi_HCC, 1), 0))
+  liver <- liver_death_rates(pm)
   excess <- ifelse(comp$h %in% 1:3, pm$mu[comp$age + 1] * (pm$smr_viraemic - pm$smr_nonviraemic), 0)
   cbind(incidence = rowSums(inc), mortality = as.vector(Y %*% liver),
         fx_incidence = rowSums(inc[, comp$s == 2, drop = FALSE]), fx_mortality = as.vector(Y %*% (liver * (comp$s >= 2))),
         hcv_mortality = as.vector(Y %*% (liver + excess)))
+}
+
+# Per-compartment liver death rate (comp order): DC and HCC only; psi applies after SVR only (r),
+# not during treatment (t).
+liver_death_rates <- function(pm) {
+  cured <- comp$h == 4
+  ifelse(comp$k == 3, pm$mu_DC * ifelse(cured, pm$psi_DC, 1),
+         ifelse(comp$k == 4, pm$mu_HCC * ifelse(cured, pm$psi_HCC, 1), 0))
 }
 
 # Instantaneous rates at one state.

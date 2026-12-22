@@ -6,10 +6,14 @@
 #
 # True parameters are the first K random prior draws (prior_sampling.R) whose simulation passes
 # the equilibrium check; they and their noise-free outputs are saved as theta_true.csv and
-# x_true.csv. Observations follow the MCMC likelihood: seroprevalence
-# ~ Beta(p * phi, (1 - p) * phi), first arrests ~ multinomial(target total, model age shares), community PWID
-# ~ log-normal, with the settings of the targets file. Each dataset gets one chain with the
-# production sampler settings, --n-warmup warmup proposals and --max-evals evaluations.
+# x_true.csv. Observations follow the MCMC likelihood of the variant: seroprevalence
+# ~ Beta(p * phi, (1 - p) * phi); first arrests: total ~ negative binomial(mu = model total, size)
+# in mode composition_and_total (else the target total), then multinomial(total, model age shares);
+# community PWID (D + F + X) ~ log-normal; chronic viraemic ~ log-normal when the burden term is on.
+# Each dataset gets one chain with the production sampler settings, --n-warmup warmup proposals and
+# --max-evals evaluations. --variant (default: the --fit's variant) selects targets and relapse_rate;
+# the generator is synthetic_targets() (likelihood.R). Default --out-dir: mcmc_sbc, or
+# mcmc_sbc_<variant> outside main so a variant never overwrites the main SBC.
 # Usage: Rscript scripts/sbc_mcmc.R [--root .] [--n-datasets 8] [--max-evals 45000] [--cores 8]
 # =============================================================================
 
@@ -20,23 +24,25 @@ K <- as.integer(arg("--n-datasets", "8")); MAX_EVALS <- as.integer(arg("--max-ev
 N_WARMUP <- as.integer(arg("--n-warmup", "15000"))
 CORES <- as.integer(arg("--cores", "8")); SEED <- as.integer(arg("--seed", "20261201"))
 FIT <- arg("--fit", "output/calibration/r_20261103_agepop/fit.rds")
-OUT <- "output/calibration/mcmc_sbc"
 old <- setwd("scripts/model"); setup_env <- new.env(parent = globalenv())
 sys.source("setup.R", setup_env); setwd(old)
 Rcpp::sourceCpp("scripts/model/sim.cpp")
 for (f in c("targets.R", "model_metrics.R", "equilibrium.R", "likelihood.R", "prior_sampling.R"))
   source(file.path("scripts/calibration", f))
 TH <- paste0("theta", 1:N_THETA)
+fit <- readRDS(FIT); VARIANT <- arg("--variant", fit_variant(fit))
+OUT <- arg("--out-dir", variant_dir("output/calibration/mcmc_sbc", VARIANT))  # mcmc_sbc_<variant> outside main
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-base <- targets <- read_targets("data/calibration_targets.json")  # equilibrium_data() reads targets
-check_fit_current(readRDS(FIT), setup_env$params, equilibrium_data(setup_env$data))
+base <- targets <- read_targets("data/calibration_targets.json", VARIANT)  # equilibrium_data() reads targets
+check_fit_current(fit, setup_env$params, equilibrium_data(setup_env$data))
+base_params <- variant_params(setup_env$params, base)
 
-# Noise-free 2015 summaries (6 seroprevalences, 6 first arrests, community PWID), or NULL when the
+# Noise-free 2015 summaries (6 seroprevalences, 6 first arrests, community PWID, chronic viraemic), or NULL when the
 # draw fails the equilibrium check (outside the MCMC target's support).
 simulate <- function(theta) {
-  r <- simulate_theta(theta, setup_env$params, equilibrium_data(setup_env$data))
+  r <- simulate_theta(theta, base_params, equilibrium_data(setup_env$data))
   if (is.null(r) || is.null(r$eq) || !r$eq$pass) return(NULL)
-  c(r$cs$p_sero, r$cs$first_arrests, r$cs$community_pwid)
+  c(r$cs$p_sero, r$cs$first_arrests, r$cs$community_pwid, r$cs$chronic_viraemic)
 }
 ps <- prior_spec()
 cand <- sample_prior_random(4L * K, ps$mean, ps$sd, SEED, ps$lo, ps$hi)
@@ -50,10 +56,7 @@ write.csv(x, file.path(OUT, "x_true.csv"), row.names = FALSE)
 cat(length(ok), "of", max(ok), "candidate prior draws pass the equilibrium check\n")
 set.seed(SEED)
 for (k in seq_len(K)) {
-  phi <- base$beta_precision
-  tg <- base; tg$seroprevalence <- rbeta(6, x[k, 1:6] * phi, (1 - x[k, 1:6]) * phi)
-  tg$first_arrests <- as.vector(rmultinom(1, sum(base$first_arrests), x[k, 7:12] / sum(x[k, 7:12])))
-  tg$community_pwid <- x[k, 13] * exp(rnorm(1, 0, base$community_pwid_log_sd))
+  tg <- synthetic_targets(base, x[k, ])
   jsonlite::write_json(tg, file.path(OUT, sprintf("targets_ds%02d.json", k)), auto_unbox = TRUE, digits = NA,
                        pretty = TRUE)
 }
@@ -63,7 +66,7 @@ run_one <- function(k) {
   st <- system2("Rscript", c("scripts/run_mcmc_reference.R", "--root", ".", "--fit", FIT,
                              "--targets", file.path(OUT, sprintf("targets_ds%02d.json", k)), "--out-dir", d,
                              "--n-chains", 1, "--cores", 1, "--n-warmup", N_WARMUP, "--max-evals", MAX_EVALS,
-                             "--seed", SEED + k),
+                             "--seed", SEED + k, "--variant", VARIANT),
                 stdout = paste0(d, ".log"), stderr = paste0(d, ".log"))
   unlink(file.path(d, setdiff(list.files(d), c("mcmc_draws.csv", "mcmc_diagnostics.csv", "mcmc_run_config.json",
                                                "MCMC_STATUS.txt"))))

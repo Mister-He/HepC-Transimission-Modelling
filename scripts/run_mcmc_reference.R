@@ -4,9 +4,12 @@
 # on the exact posterior, with convergence, adaptation and proposal diagnostics.
 #
 # Target: the fixed truncated Normal prior of likelihood.R
-# (prior_spec()) on the 13 log-scale parameters, the seroprevalence, first-arrest and
-# community-PWID likelihood (nll_targets), and the 2015 equilibrium check as a hard
-# restriction. Defaults: 8 prior-started chains, 20,000 warmup proposals with adaptation from
+# (prior_spec()) on the 13 log-scale parameters, the seroprevalence, first-arrest (composition
+# and, in main, total) and community-PWID (D + F + X) likelihood, plus the burden term in the
+# "burden" variant (nll_targets), and the 2015 equilibrium check as a hard restriction.
+# --variant (default: the --fit's variant; a pre-variant fit is read as main with a warning) selects
+# the targets and relapse_rate (data/calibration_targets.json); the run config records both. Default
+# --out-dir: mcmc_reference, or mcmc_reference_<variant> outside main. Defaults: 8 prior-started chains, 20,000 warmup proposals with adaptation from
 # proposal 5,000, 60,000 evaluations per chain, draws stored every 10th iteration (--thin; all
 # diagnostics use every retained draw). The stored production run
 # (output/calibration/mcmc_reference) used these defaults.
@@ -22,7 +25,6 @@ T_SCRIPT0 <- proc.time()[["elapsed"]]
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
 FIT <- normalizePath(arg("--fit", file.path(ROOT,
   "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
-OUT <- file.path(ROOT, arg("--out-dir", "output/calibration/mcmc_reference"))
 N_CHAINS <- as.integer(arg("--n-chains", "8"))
 CORES <- as.integer(arg("--cores", "8"))
 N_WARMUP <- as.integer(arg("--n-warmup", "20000"))
@@ -35,12 +37,21 @@ INIT_SCALE <- as.numeric(arg("--init-scale", "0.1"))
 N_PRIOR_VAR <- as.integer(arg("--n-prior-var", "2048"))
 DT <- as.numeric(arg("--dt", as.character(1 / 365)))
 if (ADAPT_START >= N_WARMUP) warning("--adapt-start >= --n-warmup: the proposal never adapts")
-dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1")
 
 source(file.path(ROOT, "scripts/calibration/targets.R"))
+fit <- readRDS(FIT)
+FIT_VARIANT <- fit_variant(fit)
+VARIANT <- arg("--variant", FIT_VARIANT)
+if (!identical(VARIANT, FIT_VARIANT))
+  warning("--variant ", VARIANT, " differs from the fit's (", FIT_VARIANT,
+          "); the fit is used only to check the model")
 TARGETS <- normalizePath(arg("--targets", file.path(ROOT, "data/calibration_targets.json")), mustWork = TRUE)
-targets <- read_targets(TARGETS)  # --targets: synthetic data for the MCMC-based SBC
+targets <- read_targets(TARGETS, VARIANT)  # --targets: synthetic data for the MCMC-based SBC
+# Default folder is per variant (mcmc_reference_<variant> outside main); relative to --root unless absolute.
+OUT <- arg("--out-dir", variant_dir("output/calibration/mcmc_reference", VARIANT))
+if (!grepl("^/", OUT)) OUT <- file.path(ROOT, OUT)
+dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 old <- setwd(file.path(ROOT, "scripts/model"))
 setup_env <- new.env(parent = globalenv())
 sys.source("setup.R", setup_env)
@@ -48,10 +59,9 @@ setwd(old)
 Rcpp::sourceCpp(file.path(ROOT, "scripts/model/sim.cpp"))
 for (f in c("model_metrics.R", "equilibrium.R", "likelihood.R", "mcmc.R", "prior_sampling.R"))
   sys.source(file.path(ROOT, "scripts/calibration", f), envir = environment())
-fit <- readRDS(FIT)
-base_params <- setup_env$params
+base_params <- variant_params(setup_env$params, targets)  # relapse_rate of the variant
 data <- setup_env$data
-check_fit_current(fit, base_params, data)
+check_fit_current(fit, setup_env$params, data)
 data$dt <- DT; data <- equilibrium_data(data)
 startup_sec <- proc.time()[["elapsed"]] - T_SCRIPT0
 TH <- paste0("theta", 1:N_THETA)
@@ -132,7 +142,8 @@ diagnostics <- do.call(rbind, lapply(1:N_THETA, function(j) {
              iat = n_min * N_CHAINS / posterior::ess_basic(x))
 }))
 write.csv(diagnostics, file.path(OUT, "mcmc_diagnostics.csv"), row.names = FALSE)
-write.csv(posterior_summaries(as.matrix(draws[, TH])), file.path(OUT, "mcmc_parameter_summary.csv"), row.names = FALSE)
+write.csv(posterior_summaries(as.matrix(draws[, TH]), TH, THETA_LO, THETA_HI),
+          file.path(OUT, "mcmc_parameter_summary.csv"), row.names = FALSE)
 per_chain <- do.call(rbind, lapply(seq_len(N_CHAINS), function(k) {
   x <- as.matrix(draws[draws$chain == k, TH])
   data.frame(chain = k, parameter = TH, median = apply(x, 2, median), sd = apply(x, 2, sd),
@@ -175,7 +186,9 @@ write.csv(jumps, file.path(OUT, "mcmc_jumps.csv"), row.names = FALSE)
 # Trace plots are drawn by scripts/figures.py from mcmc_draws.csv.
 
 jsonlite::write_json(list(
-  fit = FIT, targets = TARGETS, sampler = "adaptive random-walk Metropolis (arwm_budget, scripts/calibration/mcmc.R)",
+  fit = FIT, targets = TARGETS, variant = VARIANT, relapse_rate = base_params$relapse_rate,
+  first_arrests_mode = targets$first_arrests_mode, burden_term = targets$burden_term,
+  targets_resolved = targets, sampler = "adaptive random-walk Metropolis (arwm_budget, scripts/calibration/mcmc.R)",
   n_chains = N_CHAINS, cores = CORES, n_warmup = N_WARMUP, max_evals_per_chain = MAX_EVALS,
   adapt_start = ADAPT_START, adapt_every = ADAPT_EVERY, safety_p = 0.05, adaptive_scale = "2.38^2/d",
   thin_storage = THIN, init_scale = INIT_SCALE, n_prior_var_draws = N_PRIOR_VAR,
@@ -183,7 +196,11 @@ jsonlite::write_json(list(
   regularisation = "1e-6 * diag(prior variance)",
   prior = "independent Normal(prior_mean, prior_sd) on theta, truncated to the bounds (likelihood.R)",
   prior_mean = prior_mean, prior_sd = prior_sd, theta_lo = THETA_LO, theta_hi = THETA_HI,
-  target = "Beta seroprevalence + multinomial first-arrest age composition + log-normal community PWID; equilibrium failure = -Inf",
+  target = paste0("Beta seroprevalence + multinomial first-arrest age composition",
+                  if (targets$first_arrests_mode == "composition_and_total") " + negative binomial first-arrest total" else "",
+                  " + log-normal community PWID (D + F + X)",
+                  if (targets$burden_term) " + log-normal chronic viraemic (burden)" else "",
+                  "; equilibrium failure = -Inf"),
   integration_dt = DT, seed = SEED,
   seeds = list(prior_variance = SEED + 3000, chain = "SEED+1000+i (initial prior draws and sampling)"),
   startup_sec = startup_sec, pre_chain_sec = pre_chain_sec, method_sec = method_sec,

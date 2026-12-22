@@ -35,8 +35,42 @@
     3,
     0
   ],
-  "first_arrests_likelihood": "multinomial age composition conditional on the total; total not fitted",
-  "community_pwid": 11000,
-  "community_pwid_log_sd": 0.2453,
-  "community_pwid_year": 2017
+  "first_arrests_mode": "composition_and_total",
+  "first_arrests_nb_size": 5,
+  "first_arrests_note": "multinomial age composition (conditional on the total) + negative binomial total (sum = 105; mean = model total c*lambda3*D, size 5: an assumption, 22 Dec 2026). Mode \"composition\" fits the composition only",
+  "community_pwid": 3470,
+  "community_pwid_log_sd": 0.414849,
+  "community_pwid_year": 2019,
+  "community_pwid_definition": "model D + F + X (all ages, not in prison)",
+  "community_pwid_source": "Quaye et al. J Int AIDS Soc 2023;26:e25973, network scale-up 2019: 3,470 (95% CI 1,540-7,830)",
+  "relapse_rate": 0,
+  "burden_term": false,
+  "burden_chronic_viraemic": 3855,
+  "burden_chronic_viraemic_log_sd": 0.5,
+  "burden_hcc_deaths_range": [
+    35,
+    60
+  ],
+  "burden_note": "UNVERIFIED. chronic viraemic (c + t in D + J + F + X at the 2015 snapshot) vs Chaillon et al. 2021 3,855 (2019, model-derived, all ever-PWID); HCC deaths/yr among PWID vs a derived national HCV-attributable HCC-death range 35-60/yr. Posterior predictive checks only unless burden_term is true",
+  "variants": {
+    "main": {},
+    "comm11000": {
+      "community_pwid": 11000,
+      "community_pwid_log_sd": 0.2453,
+      "community_pwid_year": 2017,
+      "community_pwid_source": "Teo et al. 2019 network scale-up: 11,000 (95% CI 6,500-17,000), applied to D + F + X"
+    },
+    "total_unfitted": {
+      "first_arrests_mode": "composition"
+    },
+    "burden": {
+      "burden_term": true
+    },
+    "relapse032": {
+      "relapse_rate": 0.032
+    },
+    "relapse10": {
+      "relapse_rate": 0.1
+    }
+  }
 }

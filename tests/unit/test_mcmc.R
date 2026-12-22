@@ -34,5 +34,11 @@ check_true(all(y >= 0), "no retained draw leaves the support")
 check_true(abs(mean(y) - sqrt(2 / pi)) < 0.03 && abs(sd(y) - sqrt(1 - 2 / pi)) < 0.03,
            "truncated (half-normal) target recovered")
 
+# near_lo / near_hi: share of draws within 0.01 of a bound (flags a binding entry-scale bound).
+sm <- posterior_summaries(cbind(rep(0, 4), c(0, 0.5, 1, 2), rep(0.995, 4)), lo = c(0, 0, 0), hi = c(1, 3, 1))
+check_equal(sm$near_lo, c(1, 0.25, 0), "near_lo counts draws at the lower bound")
+check_equal(sm$near_hi, c(0, 0, 1), "near_hi counts draws at the upper bound")
+check_true(is.null(posterior_summaries(matrix(1:4, 2))$near_lo), "no bound columns without bounds")
+
 n_fail <- test_report("tests/unit/test_mcmc.R")
 if (n_fail > 0) quit(status = 1)

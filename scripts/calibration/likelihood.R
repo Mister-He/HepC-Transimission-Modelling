@@ -1,7 +1,8 @@
 # =============================================================================
 # likelihood.R — likelihood, prior, parameter bounds and parameterisation for the six
 # contact scales, the six entry scales and the first-arrest multiplier c used by every
-# calibration method.
+# calibration method. The likelihood terms follow the targets' variant (targets.R); the
+# model-side variant setting (relapse_rate) is already in base_params (variant_params()).
 # =============================================================================
 
 N_THETA <- 13L
@@ -12,7 +13,9 @@ BOUND_PENALTY_FACTOR <- 1e6
 CONTACT_LO <- rep(0.01, 6); CONTACT_HI <- rep(1000, 6)
 # theta7-12 = log entry scales: entry into D_i = s_i * setup.R beta_i (CNB 2015 new drug abusers_i x
 # the age-specific share who inject). s_i >= 1 (user decision: these counts are a lower bound on
-# entry into injecting).
+# entry into injecting). Kept with the D + F + X = 3,470 target and the fitted first-arrest total
+# (22 Dec 2026), which pull entry down so the lower bound may bind: active_bounds() reports it in
+# the calibration outputs.
 ENTRY_LO <- rep(1, 6); ENTRY_HI <- rep(100, 6)
 # theta13 = log c: first arrest lambda1_i = c * lambda3_i. c >= 0.5 (user decision: first arrest
 # at least half the re-arrest rate).
@@ -35,6 +38,14 @@ nlp <- function(theta) 0.5 * sum(((theta - PRIOR_MEAN) / PRIOR_SD)^2)  # -log pr
 
 within_bounds <- function(theta) all(theta >= THETA_LO & theta <= THETA_HI)
 
+# Names of the parameters within 1e-3 (log scale) of a bound; "" when none. The lower
+# entry-scale bound (s_i >= 1, user decision) can bind now that the community target is smaller.
+active_bounds <- function(theta, tol = 1e-3) {
+  nm <- c(paste0("contact", 1:6), paste0("entry", 1:6), "c")
+  paste(c(sprintf("%s_lo", nm[theta - THETA_LO < tol]), sprintf("%s_hi", nm[THETA_HI - theta < tol])),
+        collapse = ";")
+}
+
 bound_barrier <- function(theta) sum(pmax(THETA_LO - theta, 0)^2 + pmax(theta - THETA_HI, 0)^2)
 
 build_params <- function(theta, base_params) {
@@ -46,33 +57,68 @@ build_params <- function(theta, base_params) {
   pm
 }
 
-# Three independent likelihood terms (targets in data/calibration_targets.json):
+# Likelihood terms (targets in data/calibration_targets.json, resolved for the variant by
+# read_targets()):
 # - seroprevalence: each age group's observed value y_i is Beta(p_i * phi, (1 - p_i) * phi)
 #   around the model value p_i, with fixed precision phi (variance p(1 - p) / (phi + 1));
 # - first arrests: the AGE COMPOSITION of the proxy first-arrest counts (CNB 2015 new drug abusers
 #   x the age-specific share who inject, rounded) is multinomial, conditional on their total, with
-#   probabilities equal to the model's D -> J flow shares c * lambda3_i * D_i / sum. The absolute
-#   total is not fitted (user decision 2026-12-21): at equilibrium about 105 first arrests a year
-#   cannot coexist with D + F near the community estimate, so the total is reported separately;
-# - community PWID: log(estimate) is Normal around log(model D + F), SD from the 95% interval.
+#   probabilities equal to the model's D -> J flow shares c * lambda3_i * D_i / sum. In mode
+#   "composition_and_total" (main, 22 Dec 2026) the total (105) is also fitted: negative binomial,
+#   mean = model total, size first_arrests_nb_size = 5 (an assumption: CV >= 0.45 allows for the
+#   proxy's injecting share and arrest under-ascertainment). Mode "composition" (sensitivity
+#   total_unfitted) is the former likelihood;
+# - community PWID: log(estimate) is Normal around log(model D + F + X), SD from the 95% interval
+#   (main: Quaye 2023 NSUM 2019, 3,470; comm11000: Teo 2019, 11,000);
+# - burden (variant "burden" only; UNVERIFIED target): log(3,855) is Normal around log(model chronic
+#   viraemic D + J + F + X), SD burden_chronic_viraemic_log_sd = 0.5. Otherwise 0 and the number is
+#   a posterior predictive check only.
 nll_prev <- function(p_hat) {
   p <- pmin(pmax(p_hat, EPS), 1 - EPS); phi <- targets$beta_precision
   -sum(dbeta(targets$seroprevalence, p * phi, (1 - p) * phi, log = TRUE))
 }
-nll_first_arrests <- function(m) {
+nll_fa_composition <- function(m) {
   m <- pmax(m, EPS)
   -dmultinom(targets$first_arrests, prob = m / sum(m), log = TRUE)
 }
+nll_fa_total <- function(m) {
+  if (targets$first_arrests_mode != "composition_and_total") return(0)
+  -dnbinom(sum(targets$first_arrests), size = targets$first_arrests_nb_size, mu = max(sum(m), EPS), log = TRUE)
+}
+nll_first_arrests <- function(m) nll_fa_composition(m) + nll_fa_total(m)
 nll_community <- function(m)
   -dnorm(log(targets$community_pwid), log(max(m, EPS)), targets$community_pwid_log_sd, log = TRUE)
+nll_burden <- function(v) {
+  if (!isTRUE(targets$burden_term)) return(0)
+  -dnorm(log(targets$burden_chronic_viraemic), log(max(v, EPS)), targets$burden_chronic_viraemic_log_sd, log = TRUE)
+}
 nll_targets <- function(cs)
-  nll_prev(cs$p_sero) + nll_first_arrests(cs$first_arrests) + nll_community(cs$community_pwid)
+  nll_prev(cs$p_sero) + nll_first_arrests(cs$first_arrests) + nll_community(cs$community_pwid) +
+    nll_burden(cs$chronic_viraemic)
+
+# One synthetic dataset for the MCMC SBC, drawn from the same likelihood as nll_targets():
+# x = noise-free summaries (6 seroprevalences, 6 first arrests, community, chronic viraemic).
+# The NB total is redrawn while 0 because read_targets() needs a positive total (negligible
+# truncation at model totals near 100). Draw order is fixed so a seed reproduces old datasets.
+synthetic_targets <- function(base, x) {
+  phi <- base$beta_precision; fa <- x[7:12]
+  tg <- base; tg$seroprevalence <- rbeta(6, x[1:6] * phi, (1 - x[1:6]) * phi)
+  n <- sum(base$first_arrests)
+  if (base$first_arrests_mode == "composition_and_total")
+    repeat { n <- rnbinom(1, size = base$first_arrests_nb_size, mu = sum(fa)); if (n > 0) break }
+  tg$first_arrests <- as.vector(rmultinom(1, n, fa / sum(fa)))
+  tg$community_pwid <- x[[13]] * exp(rnorm(1, 0, base$community_pwid_log_sd))
+  if (base$burden_term)
+    tg$burden_chronic_viraemic <- x[[14]] * exp(rnorm(1, 0, base$burden_chronic_viraemic_log_sd))
+  tg
+}
 
 # Finite, positive model summaries (otherwise the parameter set is outside the support).
 summary_ok <- function(out, cs) {
   s <- J_summary_final(out)
   all(is.finite(s$N_hat)) && all(s$N_hat > 0) && all(is.finite(cs$p_sero)) &&
-    all(is.finite(cs$first_arrests)) && is.finite(cs$community_pwid) && cs$community_pwid > 0
+    all(is.finite(cs$first_arrests)) && is.finite(cs$community_pwid) && cs$community_pwid > 0 &&
+    (!isTRUE(targets$burden_term) || is.finite(cs$chronic_viraemic) && cs$chronic_viraemic > 0)
 }
 
 # One 2015 snapshot for theta, shared by Nelder-Mead, the MCMC and the MCMC SBC: list(cs = target
@@ -99,12 +145,16 @@ make_objective <- function(base_params, data) {
 }
 
 # Stop if a stored Nelder-Mead fit no longer matches the current model: the parameters must equal
-# setup.R's and re-simulating the best fit must reproduce its stored seroprevalence, which catches
-# changes to sim.cpp as well as to setup.R.
+# setup.R's (with the fit's own variant applied: relapse_rate, 0 for fits made before it existed)
+# and re-simulating the best fit must reproduce its stored seroprevalence, which catches changes
+# to sim.cpp as well as to setup.R.
 check_fit_current <- function(fit, base_params, data) {
-  stopifnot("fit made with different setup.R parameters" = isTRUE(all.equal(fit$base_params, base_params)))
+  expected <- variant_params(base_params, fit$targets %||% list())
+  stored <- fit$base_params; stored$relapse_rate <- stored$relapse_rate %||% 0
+  stopifnot("fit made with different setup.R parameters" =
+              isTRUE(all.equal(stored[sort(names(stored))], expected[sort(names(expected))])))
   d <- data; d$dt <- fit$data$dt; d <- equilibrium_data(d)  # the fit's own step, whatever the caller uses
-  p <- J_summary_final(run_sim(build_params(fit$best$theta, base_params), d))$p_sero
+  p <- J_summary_final(run_sim(build_params(fit$best$theta, expected), d))$p_sero
   stopifnot("fit made with a different model (sim.cpp)" =
               isTRUE(all.equal(p, fit$predictions$seroprevalence_hat, tolerance = 1e-8)))
   invisible(TRUE)

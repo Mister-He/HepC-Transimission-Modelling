@@ -72,25 +72,96 @@ check_equal(nll_prev(rep(0.3, 6)), -sum(dbeta(y, 0.3 * phi, 0.7 * phi, log = TRU
 check_true(!exists("nll_pop") && !exists("pattern_penalty") && !exists("prior_centre"),
            "no population likelihood, pattern penalty or fit-centred prior")
 
-# First arrests: multinomial on the age composition (total not fitted); community PWID: log-normal.
-fa <- targets$first_arrests
-check_equal(nll_first_arrests(fa * 1.2 + 1), -dmultinom(fa, prob = (fa * 1.2 + 1) / sum(fa * 1.2 + 1), log = TRUE),
-            "nll_first_arrests is the multinomial negative log density of the age composition")
-check_equal(nll_first_arrests(fa * 7), nll_first_arrests(fa), tol = 1e-10,
-            "scaling the model first arrests leaves the NLL unchanged (total not fitted)")
+# First arrests (main): multinomial on the age composition + negative binomial total (size 5,
+# mean = model total); community PWID (D + F + X): log-normal; burden term off in main.
+fa <- targets$first_arrests; n <- sum(fa)
+m6 <- fa * 1.2 + 1
+check_equal(nll_fa_composition(m6), -dmultinom(fa, prob = m6 / sum(m6), log = TRUE),
+            "the composition term is the multinomial negative log density")
+check_equal(nll_fa_total(m6), -dnbinom(n, size = 5, mu = sum(m6), log = TRUE),
+            "the total term is the negative binomial (size 5, mean = model total) negative log density")
+check_equal(nll_first_arrests(m6), nll_fa_composition(m6) + nll_fa_total(m6),
+            "main first-arrest NLL = composition + total")
+check_equal(nll_fa_composition(fa * 7), nll_fa_composition(fa), tol = 1e-10,
+            "scaling the model first arrests leaves the composition term unchanged")
+check_true(nll_first_arrests(fa * 7) > nll_first_arrests(fa) + 1,
+           "main: a model total 7 times the target is penalised")
+check_true(nll_fa_total(fa) < nll_fa_total(fa * 0.8) && nll_fa_total(fa) < nll_fa_total(fa * 1.25),
+           "the total term is lowest near the target total")
 check_true(nll_first_arrests(fa + 1e-6) < nll_first_arrests(fa + c(5, 0, 0, 0, 0, 0)) &&
              nll_first_arrests(fa + 1e-6) < nll_first_arrests(rev(fa) + 1),
            "the first-arrest NLL is lowest at the observed age composition")
 m <- targets$community_pwid; sdl <- targets$community_pwid_log_sd
 check_equal(nll_community(m), -dnorm(0, 0, sdl, log = TRUE), "nll_community is the log-normal density at the estimate")
 check_equal(nll_community(m * exp(sdl)) - nll_community(m), 0.5, "one log SD away adds 0.5")
-check_equal(nll_targets(list(p_sero = targets$seroprevalence, first_arrests = fa, community_pwid = m)),
-            nll_prev(targets$seroprevalence) + nll_first_arrests(fa) + nll_community(m),
-            "nll_targets sums the three terms")
+check_equal(nll_burden(1000), 0, "main: no burden term")
+cs_t <- list(p_sero = targets$seroprevalence, first_arrests = fa, community_pwid = m, chronic_viraemic = 1000)
+check_equal(nll_targets(cs_t), nll_prev(targets$seroprevalence) + nll_first_arrests(fa) + nll_community(m),
+            "main nll_targets sums seroprevalence, first arrests and community")
+
+# Variants: total_unfitted drops the total term; burden adds log-normal(log 3,855, 0.5).
+main_targets <- targets
+targets <- read_targets(file.path(root, "data", "calibration_targets.json"), "total_unfitted")
+check_equal(nll_fa_total(fa * 7), 0, "total_unfitted: no total term")
+check_equal(nll_first_arrests(fa * 7), nll_first_arrests(fa), tol = 1e-10,
+            "total_unfitted: scaling the model first arrests leaves the NLL unchanged")
+targets <- read_targets(file.path(root, "data", "calibration_targets.json"), "burden")
+check_equal(nll_burden(3855), -dnorm(0, 0, 0.5, log = TRUE), "burden: log-normal density at 3,855, SD 0.5")
+check_equal(nll_burden(3855 * exp(0.5)) - nll_burden(3855), 0.5, "burden: one log SD away adds 0.5")
+check_equal(nll_targets(cs_t) - nll_burden(1000), nll_targets(within(cs_t, chronic_viraemic <- 3855)) - nll_burden(3855),
+            "burden: nll_targets adds the burden term")
+targets <- main_targets
+
+# Bound reporting: active_bounds names parameters at a bound.
+check_identical(active_bounds(rep(0, N_THETA)), "entry1_lo;entry2_lo;entry3_lo;entry4_lo;entry5_lo;entry6_lo",
+                "theta = 0 puts every entry scale at its lower bound s_i = 1")
+check_identical(active_bounds(c(rep(0, 6), rep(1, 6), 0)), "", "no active bound in the interior")
+check_identical(active_bounds(c(rep(0, 6), rep(1, 6), log(C_LO))), "c_lo", "c at its lower bound")
 
 # build_params rejects the wrong number of parameters
 check_error(build_params(rep(0, 7), base_params),
             "build_params rejects length-7 theta")
+
+# SBC generator: NB total with mean = model total, multinomial composition, log-normal community.
+x_sbc <- c(rep(0.4, 6), c(10, 20, 30, 20, 15, 5), 3000, 4000)
+set.seed(1); syn <- replicate(2000, synthetic_targets(targets, x_sbc), simplify = FALSE)
+tot <- vapply(syn, function(t) sum(t$first_arrests), numeric(1))
+check_true(abs(mean(tot) - 100) < 3 && abs(var(tot) - (100 + 100^2 / targets$first_arrests_nb_size)) / 2100 < 0.15 &&
+             all(tot > 0), "SBC total ~ NB(mu = model total, size), never 0")
+check_true(abs(mean(vapply(syn, function(t) t$first_arrests[3], numeric(1))) / mean(tot) - 0.3) < 0.01,
+           "SBC first arrests follow the model age shares")
+check_true(abs(mean(log(vapply(syn, `[[`, numeric(1), "community_pwid"))) - log(3000)) < 0.03,
+           "SBC community PWID is log-normal around the model value")
+tg_c <- targets; tg_c$first_arrests_mode <- "composition"
+check_true(all(vapply(1:20, function(i) sum(synthetic_targets(tg_c, x_sbc)$first_arrests), numeric(1)) ==
+                 sum(targets$first_arrests)), "composition mode keeps the observed total")
+tg_b <- targets; tg_b$burden_term <- TRUE
+check_true(is.finite(synthetic_targets(tg_b, x_sbc)$burden_chronic_viraemic) &&
+             identical(synthetic_targets(targets, x_sbc)$burden_chronic_viraemic, targets$burden_chronic_viraemic),
+           "burden value is redrawn only when the burden term is on")
+
+# check_fit_current applies the fit's own variant: a relapse fit (stored relapse_rate 0.032)
+# passes against raw setup params; a fit whose stored relapse_rate disagrees with its targets fails.
+# Stubs replace the simulation: only the parameter comparison is under test here.
+cfc <- check_fit_current; environment(cfc) <- list2env(list(
+  equilibrium_data = function(d) d, run_sim = function(pm, d) pm,
+  J_summary_final = function(out) list(p_sero = rep(0.5, 6)), build_params = function(th, b) b),
+  parent = environment(check_fit_current))
+raw <- base_params; tr <- list(relapse_rate = 0.032)
+fit_ok <- list(targets = tr, base_params = variant_params(raw, tr), data = list(dt = 1),
+               best = list(theta = rep(0, N_THETA)), predictions = list(seroprevalence_hat = rep(0.5, 6)))
+check_true(isTRUE(cfc(fit_ok, raw, list())), "relapse-variant fit passes against raw setup params")
+fit_bad <- fit_ok; fit_bad$base_params$relapse_rate <- 0
+check_error(cfc(fit_bad, raw, list()), "fit whose stored relapse_rate disagrees with its targets is rejected")
+fit_old <- fit_ok; fit_old$targets <- NULL; fit_old$base_params <- raw
+check_true(isTRUE(cfc(fit_old, raw, list())), "pre-variant fit (no relapse_rate stored) reads as relapse 0")
+
+# summary_ok: a non-finite chronic viraemic is outside the support only when the burden term is fitted.
+sok <- function(tg) { f <- summary_ok; environment(f) <- list2env(list(targets = tg,
+  J_summary_final = function(out) list(N_hat = rep(1, 6))), parent = environment(summary_ok)); f }
+cs_na <- list(p_sero = rep(0.5, 6), first_arrests = rep(1, 6), community_pwid = 1, chronic_viraemic = NA)
+check_true(sok(targets)(NULL, cs_na) && !sok(tg_b)(NULL, cs_na),
+           "summary_ok rejects a non-finite chronic viraemic only in the burden variant")
 
 # Nelder-Mead restarts never end worse and count every evaluation in the history.
 source(file.path(root, "scripts", "calibration", "calibrate_nm.R"))

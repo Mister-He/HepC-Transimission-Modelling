@@ -1,7 +1,14 @@
 #!/usr/bin/env Rscript
 # =============================================================================
 # predict_2015_posterior.R — posterior predictions of 2015 population and active HCV by
-# stratum (D, J, F, X), from the reference MCMC draws unless --posterior-files is given.
+# stratum (D, J, F, X), from the reference MCMC draws unless --posterior-files is given, and the
+# posterior predictive checks of spec item 5 (22 Dec 2026): community PWID D + F + X, first-arrest
+# total vs 105, chronic viraemic (c + t, D + J + F + X) vs Chaillon 2021 3,855 and HCC deaths/yr
+# among PWID vs 35-60/yr. Both burden numbers are UNVERIFIED (3,855 is a 2019 model-derived
+# estimate for all ever-PWID; 35-60 is a derived national HCV-attributable range), so they are
+# checks only, except that the "burden" variant also fits the 3,855 (likelihood.R).
+# --variant (default: the --fit's variant) selects the targets and relapse_rate. Default --out-dir:
+# mcmc_reference, or mcmc_reference_<variant> outside main (where run_mcmc_reference.R writes it).
 # =============================================================================
 # Active HCV cases are a+c+t (viremic states); recovered r is not active.
 
@@ -10,7 +17,6 @@ arg <- function(name, default = NULL) {
   i <- match(name, args); if (is.na(i)) default else args[i + 1]
 }
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
-OUT <- file.path(ROOT, arg("--out-dir", "output/calibration/mcmc_reference"))
 FIT <- normalizePath(arg("--fit", file.path(ROOT,
   "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
 CORES <- as.integer(arg("--cores", "4"))
@@ -19,20 +25,26 @@ TARGET_YEAR <- as.integer(arg("--year", "2015"))
 if (!TARGET_YEAR %in% c(2015L, 2016L, 2017L))
   stop("--year must be 2015, 2016, or 2017")
 FILE_TAG <- as.character(TARGET_YEAR)
-dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 source(file.path(ROOT, "scripts/calibration/targets.R"))
-targets <- read_targets(file.path(ROOT, "data/calibration_targets.json"))
+fit <- readRDS(FIT)
+VARIANT <- arg("--variant", fit_variant(fit))
+targets <- read_targets(file.path(ROOT, "data/calibration_targets.json"), VARIANT)
+# Default folder is the variant's MCMC folder (mcmc_reference_<variant> outside main).
+OUT <- arg("--out-dir", variant_dir("output/calibration/mcmc_reference", VARIANT))
+if (!grepl("^/", OUT)) OUT <- file.path(ROOT, OUT)
+dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 MODEL_YEAR <- targets$equilibrium_horizon_years + TARGET_YEAR - 2015L  # model year of the 2015 snapshot = horizon
 old <- setwd(file.path(ROOT, "scripts/model")); setup_env <- new.env(parent = globalenv())
 sys.source("setup.R", setup_env); setwd(old)
 Rcpp::sourceCpp(file.path(ROOT, "scripts/model/sim.cpp"))
 for (f in c("model_metrics.R", "equilibrium.R", "likelihood.R"))
   sys.source(file.path(ROOT, "scripts/calibration", f), envir = environment())
-fit <- readRDS(FIT)
 check_fit_current(fit, setup_env$params, setup_env$data)
+base_params <- variant_params(setup_env$params, targets)
 
-sample_files <- strsplit(arg("--posterior-files", "output/calibration/mcmc_reference/mcmc_draws.csv"), ",")[[1]]
+sample_files <- strsplit(arg("--posterior-files", file.path(variant_dir("output/calibration/mcmc_reference", VARIANT),
+  "mcmc_draws.csv")), ",")[[1]]
 sample_files <- ifelse(grepl("^/", sample_files), sample_files, file.path(ROOT, sample_files))
 if (length(sample_files) == 0) stop("No posterior samples found")
 # One file at a time: two files in the same folder must not collapse into one name.
@@ -44,24 +56,30 @@ if (MAX_DRAWS > 0 && nrow(draws) > MAX_DRAWS) {
   set.seed(20261011); draws <- draws[sample.int(nrow(draws), MAX_DRAWS), , drop = FALSE]
 }
 
+PPC_NAMES <- c("community_pwid_DFX", "first_arrests_total", "chronic_viraemic_ever_PWID",
+               "hcc_deaths_per_year", "liver_deaths_per_year")
+N_VALUES <- 12L + length(PPC_NAMES)
 population_idx <- lapply(0:3, function(s) state_cols(s) - 1L)  # state = output row without time
 active_idx <- lapply(0:3, function(s) state_cols(s, 1:3) - 1L)
 
 one_prediction <- function(theta) {
   tryCatch({
-    pm <- build_params(theta, fit$base_params)
+    pm <- build_params(theta, base_params)
     data <- equilibrium_data(setup_env$data, MODEL_YEAR)
     out <- run_sim(pm, data)
     eq_out <- out[out[, 1] <= targets$equilibrium_horizon_years + 1e-8, , drop = FALSE]
     eq <- check_equilibrium(eq_out)
-    state <- out[which.min(abs(out[, 1] - MODEL_YEAR)), -1]
+    row <- which.min(abs(out[, 1] - MODEL_YEAR)); state <- out[row, -1]
+    cs <- calib_summary(out, pm, row)
     total <- vapply(population_idx, function(ii) sum(state[ii]), numeric(1))
     active <- vapply(active_idx, function(ii) sum(state[ii]), numeric(1))
     values <- c(total[1:4], total[1] + total[3], sum(total),
-                active[1:4], active[1] + active[3], sum(active))
+                active[1:4], active[1] + active[3], sum(active),
+                cs$community_pwid, sum(cs$first_arrests), cs$chronic_viraemic, cs$hcc_deaths, cs$liver_deaths)
     if (any(!is.finite(values))) return(NULL)
     names(values) <- c(paste0("population_", c("D", "J", "F", "X", "current_PWID", "ever_PWID")),
-                       paste0("active_hcv_", c("D", "J", "F", "X", "current_PWID", "ever_PWID")))
+                       paste0("active_hcv_", c("D", "J", "F", "X", "current_PWID", "ever_PWID")),
+                       PPC_NAMES)
     list(values = values, equilibrium_pass = isTRUE(eq$pass))
   }, error = function(e) NULL)
 }
@@ -75,7 +93,7 @@ if (CORES > 1 && .Platform$OS.type != "windows") {
   res <- lapply(seq_len(nrow(theta)), function(i) one_prediction(theta[i, ]))
 }
 keep <- vapply(res, function(x) is.list(x) && is.numeric(x$values) &&
-  length(x$values) == 12, logical(1))
+  length(x$values) == N_VALUES, logical(1))
 if (!any(keep)) stop("No finite posterior draws available")
 valid_res <- res[keep]
 all_mat <- do.call(rbind, lapply(valid_res, `[[`, "values"))
@@ -98,7 +116,35 @@ point <- one_prediction(fit$best$theta)$values
 summary$point_estimate <- unname(point[match(summary$measure, names(point))])
 summary$definition <- ifelse(grepl("active_hcv", summary$measure),
   "a+c+t; viremic/active HCV states", "u+a+c+t+r; all model states")
+summary$definition[match(PPC_NAMES, summary$measure)] <- c("D+F+X, all states", "c * lambda3 * D per year",
+  "c+t in D+J+F+X", "HCC deaths per year, D+J+F+X", "DC + HCC deaths per year, D+J+F+X")
 write.csv(summary, file.path(OUT, paste0("model_prediction_", FILE_TAG, "_strata.csv")), row.names = FALSE)
+
+# Posterior predictive checks (model values, no observation noise) against the external numbers.
+# share_in_range = posterior probability that the model value lies in the target's 95% range.
+ppc_row <- function(measure, target, lo, hi, note) {
+  x <- mat[, measure]
+  data.frame(measure = measure, target = target, target_lower = lo, target_upper = hi,
+             model_median = median(x), model_lower_95 = unname(quantile(x, .025)),
+             model_upper_95 = unname(quantile(x, .975)), share_in_range = mean(x >= lo & x <= hi),
+             note = note)
+}
+fa_n <- sum(targets$first_arrests); fa_k <- targets$first_arrests_nb_size %||% NA
+cw <- targets$community_pwid; cw_sd <- targets$community_pwid_log_sd
+bv <- targets$burden_chronic_viraemic %||% 3855; bv_sd <- targets$burden_chronic_viraemic_log_sd %||% 0.5
+hcc_r <- targets$burden_hcc_deaths_range %||% c(35, 60)
+ppc <- rbind(
+  ppc_row("community_pwid_DFX", cw, cw * exp(-1.959964 * cw_sd), cw * exp(1.959964 * cw_sd),
+          paste("fitted; variant", VARIANT)),
+  # NB range around 105 with the model mean set to 105: the spread the likelihood allows.
+  ppc_row("first_arrests_total", fa_n, qnbinom(.025, fa_k, mu = fa_n), qnbinom(.975, fa_k, mu = fa_n),
+          if (targets$first_arrests_mode == "composition_and_total") "fitted (negative binomial, size 5)" else "not fitted"),
+  ppc_row("chronic_viraemic_ever_PWID", bv, bv * exp(-1.959964 * bv_sd), bv * exp(1.959964 * bv_sd),
+          paste("UNVERIFIED Chaillon 2021 (2019, model-derived, all ever-PWID);",
+                if (targets$burden_term) "fitted (burden variant)" else "check only")),
+  ppc_row("hcc_deaths_per_year", mean(hcc_r), hcc_r[1], hcc_r[2],
+          "UNVERIFIED derived national HCV-attributable HCC deaths/yr; check only"))
+write.csv(ppc, file.path(OUT, paste0("model_prediction_", FILE_TAG, "_ppc.csv")), row.names = FALSE)
 
 pretty <- data.frame(
   group = c("D", "J", "F", "X", "Current PWID (D+F)", "Ever-PWID (D+J+F+X)"),

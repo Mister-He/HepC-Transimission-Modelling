@@ -4,7 +4,7 @@
 # =============================================================================
 
 # Exact target shared with Nelder-Mead: the truncated Normal prior of likelihood.R
-# (-nlp, up to a constant), the three likelihood terms (nll_targets), and the 2015 equilibrium check
+# (-nlp, up to a constant), the variant's likelihood terms (nll_targets), and the 2015 equilibrium check
 # as a hard support restriction (failure -> -Inf, no penalty).
 # Returns list(lp, ode) so that ODE calls can be counted separately.
 log_posterior_exact <- function(theta, base_params, data) {
@@ -94,8 +94,11 @@ arwm_budget <- function(logpost, draw_prior, Sigma_init, reg, n_warmup = 4999L,
        cpu_sec = sum(proc.time()[c("user.self", "sys.self")]) - cpu0)
 }
 
-posterior_summaries <- function(samples, theta_names = paste0("theta", seq_len(ncol(samples)))) {
-  data.frame(
+# lo/hi (optional): the parameter bounds; near_lo/near_hi are the shares of draws within 0.01 (log
+# scale) of each bound, so a binding bound (e.g. an entry scale at s_i = 1) shows in the summary.
+posterior_summaries <- function(samples, theta_names = paste0("theta", seq_len(ncol(samples))),
+                                lo = NULL, hi = NULL) {
+  out <- data.frame(
     parameter = theta_names,
     median = apply(samples, 2, median),
     mean   = apply(samples, 2, mean),
@@ -103,4 +106,7 @@ posterior_summaries <- function(samples, theta_names = paste0("theta", seq_len(n
     q025   = apply(samples, 2, quantile, probs = 0.025),
     q975   = apply(samples, 2, quantile, probs = 0.975)
   )
+  if (!is.null(lo)) out$near_lo <- colMeans(sweep(samples, 2, lo) < 0.01)
+  if (!is.null(hi)) out$near_hi <- colMeans(sweep(-samples, 2, -hi) < 0.01)
+  out
 }

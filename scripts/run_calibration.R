@@ -2,8 +2,11 @@
 # =============================================================================
 # run_calibration.R — deterministic multi-start Nelder-Mead calibration of the 13
 # log-scale parameters (six contact scales, six entry scales, first-arrest multiplier c); the
-# best fit is the posterior mode (seroprevalence, first-arrest and community-PWID likelihood
-# + fixed prior, likelihood.R).
+# best fit is the posterior mode (seroprevalence, first-arrest composition and total, community
+# PWID = D + F + X, and in the "burden" variant chronic viraemic; + fixed prior, likelihood.R).
+# --variant (default main) picks the calibration variant in data/calibration_targets.json
+# (comm11000, total_unfitted, burden, relapse032, relapse10); fit.rds stores it ($variant,
+# resolved $targets, and $base_params with its relapse_rate) for the downstream scripts.
 #
 # Each objective evaluation runs model years 0–150; the final row is the equilibrium-checked
 # 2015 snapshot. Starts: uninformative (theta = 0: contact scales 1, entry = CNB counts, c = 1)
@@ -19,23 +22,25 @@ arg  <- function(name, default = NULL) {
 }
 ROOT       <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
 RUN_ID     <- arg("--run-id", format(Sys.time(), "%Y%m%dT%H%M%S"))
-OUT        <- file.path(ROOT, arg("--out-dir", "output/calibration"), RUN_ID)
+OUT_DIR    <- arg("--out-dir", "output/calibration")   # relative to --root unless absolute
+OUT        <- file.path(if (grepl("^/", OUT_DIR)) OUT_DIR else file.path(ROOT, OUT_DIR), RUN_ID)
 SEED       <- as.integer(arg("--seed", "20260929"))
 MAXIT      <- as.integer(arg("--maxit", "1000"))
 RESTARTS   <- as.integer(arg("--nm-restarts", "0"))     # Nelder-Mead restarts per start
 N_STARTS   <- as.integer(arg("--n-starts", "8"))
 PERTURB_SD <- as.numeric(arg("--sd-perturb", "0.9"))   # log-scale SD of perturbed starts (was 0.7)
 N_CORES    <- as.integer(arg("--cores", "1"))         # starts run in parallel when > 1
+VARIANT    <- arg("--variant", "main")
 
 # Read from repo path
 source(file.path(ROOT, "scripts", "calibration", "targets.R"))
-targets    <- read_targets(file.path(ROOT, "data", "calibration_targets.json"))
+targets    <- read_targets(file.path(ROOT, "data", "calibration_targets.json"), VARIANT)
 old        <- setwd(file.path(ROOT, "scripts", "model"))
 setup_env  <- new.env(parent = globalenv()); sys.source("setup.R", setup_env); setwd(old)
 
 # Read simulation logic from cpp
 Rcpp::sourceCpp(file.path(ROOT, "scripts", "model", "sim.cpp"))
-base_params  <- setup_env$params
+base_params  <- variant_params(setup_env$params, targets)  # relapse_rate (X -> F) of the variant
 for (nm in c("smr_viraemic", "smr_nonviraemic")) {  # sensitivity only: override setup.R
   v <- arg(paste0("--", gsub("_", "-", nm)))
   if (!is.null(v)) base_params[[nm]] <- as.numeric(v)
@@ -49,13 +54,13 @@ data         <- equilibrium_data(setup_env$data)
 
 # Save calibration results insdie output/
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-file.copy(file.path(ROOT, "data", "calibration_targets.json"),
-          file.path(OUT, "targets.json"), overwrite = TRUE)
+# The resolved targets of this variant (no variants object), so re-reading it cannot re-apply one.
+jsonlite::write_json(targets, file.path(OUT, "targets.json"), pretty = TRUE, auto_unbox = TRUE, digits = NA)
 
 starts <- make_start_set(max(0, N_STARTS - 1), PERTURB_SD, SEED)
 objective <- make_objective(base_params, data)
 
-cat("== calibration", RUN_ID, "==\n")
+cat("== calibration", RUN_ID, "| variant", VARIANT, "==\n")
 cat("snapshot: model year", targets$equilibrium_horizon_years,
     "| maxit:", MAXIT, "| starts:", length(starts), "\n")
 # Starts are independent, so they can run in parallel (forked workers; not on Windows).
@@ -84,7 +89,8 @@ summarise_run <- function(r) {
   cs <- calib_summary(out, pm); eq <- check_equilibrium(out); m <- fit_metrics(cs)
   data.frame(start_id = r$start_id, seed = r$seed, objective = r$objective,
              convergence = r$convergence, fn_evaluations = r$fn_evaluations,
-             equilibrium_pass = eq$pass, equilibrium_violation = eq$violation, m,
+             equilibrium_pass = eq$pass, equilibrium_violation = eq$violation,
+             bounds_active = active_bounds(r$theta), m,
              setNames(as.list(r$theta), paste0("theta", 1:N_THETA)),
              setNames(as.list(exp(r$theta[IDX_CONTACT])), paste0("contact_scale", 1:6)),
              setNames(as.list(exp(r$theta[IDX_ENTRY])), paste0("entry_scale", 1:6)),
@@ -113,7 +119,7 @@ predictions <- data.frame(
   first_arrests_target   = targets$first_arrests,
   first_arrests_hat      = cs_best$first_arrests,
   entry_hat              = pm_best$beta,
-  community_pwid_target  = targets$community_pwid,
+  community_pwid_target  = targets$community_pwid,   # against model D + F + X
   community_pwid_hat     = cs_best$community_pwid
 )
 write.csv(predictions, file.path(OUT, "predictions.csv"), row.names = FALSE)
@@ -121,7 +127,11 @@ write.csv(eq_best$by_age, file.path(OUT, "equilibrium.csv"), row.names = FALSE)
 
 # config: Config used in current calibration run 
 config <- list(
-  run_id = RUN_ID, 
+  run_id = RUN_ID,
+  variant = VARIANT,
+  first_arrests_mode = targets$first_arrests_mode,
+  relapse_rate = base_params$relapse_rate,
+  burden_term = targets$burden_term,
   seed = SEED, 
   maxit = MAXIT, 
   nm_restarts = RESTARTS,
@@ -142,7 +152,13 @@ config <- list(
   smr_nonviraemic = base_params$smr_nonviraemic,
   c_first = exp(best$theta[IDX_C]),
   entry_scales = exp(best$theta[IDX_ENTRY]),
-  community_pwid = cs_best$community_pwid,
+  community_pwid = cs_best$community_pwid,  # D + F + X
+  first_arrests_total = sum(cs_best$first_arrests),
+  chronic_viraemic_2015 = cs_best$chronic_viraemic,  # vs 3,855 (unverified; likelihood only in "burden")
+  hcc_deaths_2015 = cs_best$hcc_deaths,               # vs 35-60/yr (unverified; check only)
+  liver_deaths_2015 = cs_best$liver_deaths,
+  objective_components = as.list(fit_metrics(cs_best)[grep("^nll_", names(fit_metrics(cs_best)))]),
+  bounds_active = active_bounds(best$theta),  # e.g. entry6_lo: an entry scale at s_i = 1
   git_sha = system("git rev-parse HEAD", intern = TRUE),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
   sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp")))
@@ -151,7 +167,8 @@ jsonlite::write_json(config, file.path(OUT, "run_config.json"), pretty = TRUE,
                      auto_unbox = TRUE)
 
 # fit: Overall summary of solutions, predictions and etc in fit.rds
-fit <- list(run_id = RUN_ID, 
+fit <- list(run_id = RUN_ID,
+            variant = VARIANT,
 	    best = within(best, rm(history)), 
 	    runs = lapply(runs, function(r) { r$history <- NULL; r }),  # history: optimization_history.csv
 	    solutions = solutions,
@@ -162,4 +179,5 @@ fit <- list(run_id = RUN_ID,
             data = data)
 saveRDS(fit, file.path(OUT, "fit.rds"))
 cat("best objective:", best$objective, "| equilibrium:", eq_best$pass,
-    "| c:", round(exp(best$theta[IDX_C]), 4), "| D+F:", round(cs_best$community_pwid), "| viraemic share 2015:", round(viraemic_share(out_best), 4), "\n")
+    "| c:", round(exp(best$theta[IDX_C]), 4), "| D+F+X:", round(cs_best$community_pwid),
+    "| first arrests:", round(sum(cs_best$first_arrests)), "| bounds:", active_bounds(best$theta), "| viraemic share 2015:", round(viraemic_share(out_best), 4), "\n")
