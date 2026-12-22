@@ -77,9 +77,9 @@ F/X：实际筛查一次计一次抗体检测，抗体阳性期望数计 RNA 检
 ## 政策族与新增输出（2026-12-22 改版；`logs/redesign_20261223.sh` 重跑前本目录仍是旧结果）
 
 - **政策族**（`family` 列，`scenario_definitions.csv` 新增 `family`、`phase1_f_share`、`phase2_f_share`、`phase_years`、`spillover`、`cell_mode`、`lambda`、`equal_slot_of`、`budget_mode`、`annual_budget_sgd`）：`control`、`static`（原 15 个，未用名额不互转；`relapse_rate` 0 时逐抽样结果与旧版完全相同）、`ideal`、`static_spill`（`S{K}_F{pp}_sp`）、`two_phase`（`S{K}_TP…`）、`two_phase_rev`（`S{K}_TR…`，X 优先对照）、`static_equal_slot`（`S{K}_EQ…`，与正向两阶段规则名义 F 名额相同）、`greedy`（`S{K}_GL{λ}`）。容量 600、1000、2000、5000、8000 及无上限。
-- `cell_values.csv`、`cell_values_draws.csv`：贪心规则的样本外细胞价值（`scripts/cell_values.R`；训练抽样不含评估抽样；基准路径为同容量 F50 + 溢出），记录 `variant`、`exclude_seed`、`exclude_draws`、`posterior_files`、`j_start_year`、`j_probability`，与本次运行不符时 `scenarios_2026.R` 拒绝使用。`greedy_cell_allocation.csv`：贪心规则逐年逐细胞的检测与启动。
+- `cell_values.csv`、`cell_values_draws.csv`：贪心规则的样本外输入（`scripts/cell_values.R`；训练抽样不含评估抽样）：每疗程价值（仅 J 治疗路径上的脉冲实验，与容量无关）和规则自身路径上的预期每次检测疗程数 `yield_<视野>_L<λ>`（同一规则在全部训练抽样上同步运行的后验均值）；贪心排序 = 每疗程价值 × 该产出，记录 `variant`、`exclude_seed`、`exclude_draws`、`posterior_files`、`j_start_year`、`j_probability`，与本次运行不符时 `scenarios_2026.R` 拒绝使用。`greedy_cell_allocation.csv`：贪心规则逐年逐细胞的检测与启动。
 - `scenario_cumulative_draws.csv` 在原列之后按时间范围 `<h>` 追加：`fx_antibody_tests`、`fx_treatment_courses`、`discounted_fx_antibody_tests`、`discounted_fx_treatment_courses`、`discounted_{infections,liver_deaths}_averted_vs_{no_treatment,j_only}`、每 1,000 次检测及每疗程避免数、`f_test_share`（实际 F/X 抗体检测中 F 的比例）；`family` 为最后一列。
-- `draw_validity.txt` 每行一个“键 值”：另含 `variant`、`fit_relapse_rate`、`budget_mode`、`families`、`cell_values`（相对仓库路径，空格写作 %20）、`greedy_horizon`、`greedy_value`、`greedy_discounted`。
+- `draw_validity.txt` 每行一个“键 值”：另含 `variant`、`fit_relapse_rate`、`budget_mode`、`families`、`cell_values`（相对仓库路径，空格写作 %20）、`greedy_horizon`、`greedy_value`（`plan` 主分析；`lagged` 敏感性：上一年观察到的每次检测疗程数）、`greedy_discounted`。
 
 ## 文件与限制
 

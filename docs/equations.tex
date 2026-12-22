@@ -687,19 +687,26 @@ share multiplies every treatment cap in that sensitivity analysis.
   \item \textbf{Greedy GL($\Lambda$)} is the only per-cell rule: it assigns
         $q_{S,i}(y)$ with $0\le q_{S,i}\le N_{S,i}$ and
         $\sum_{S,i}q_{S,i}\le K$, filling cells in descending order of
-        $v_{S,i}(y)=\bar d_{S,i}(y)+\bar a_{S,i}(y)/\Lambda$ until $K$ is spent
-        or every cell is at capacity ($\Lambda=\infty$ ranks by deaths only).
-        Each cell has its own treatment cap $q_{S,i}T_{S,i}/N_{S,i}$. Here
-        $\bar d$ and $\bar a$ are liver deaths and acquisitions averted per
-        test from a pulse of 100 extra tests in cell $(S,i)$ in year $y$,
+        $v_{S,i}(y)=\bigl(\bar d_{S,i}(y)+\bar a_{S,i}(y)/\Lambda\bigr)\,
+        \bar\pi_{S,i}(y)$ until $K$ is spent or every cell is at capacity
+        ($\Lambda=\infty$ ranks by deaths only). Each cell has its own
+        treatment cap $q_{S,i}T_{S,i}/N_{S,i}$. Here $\bar d$ and $\bar a$
+        are liver deaths and acquisitions averted per treatment course, from a
+        pulse of 100 extra tests in cell $(S,i)$ in year $y$ on the J-only
+        path (no $F$/$X$ screening, so no later test finds the same case),
         counted from $y$ to the greedy horizon (2050; 2100 in the truncation
-        run), discounted at 3\% a year to 2026, taken as pulse minus base path
-        within each draw and averaged over training draws. The base path is
-        the stratum rule with $s=0.5$ and spillover at the same $K$, on the
-        run's own posterior, J history and $\eta$. Training draws exclude the
-        evaluation draws (the evaluation sample is reproduced and removed
-        before sampling), so the values are out of sample and not per-draw
-        (non-oracle).
+        run), discounted at 3\% a year to 2026, pulse minus base within each
+        draw, divided by the extra courses and averaged over training draws.
+        $\bar\pi_{S,i}(y)$ is the posterior-mean expected courses per test,
+        $\ell\,T_{S,i}/N_{S,i}$ ($\ell$ the linkage share) at the start of year $y$, on the rule's own
+        path: the same rule run on all training draws in lockstep, each year
+        ranking by $(\bar d+\bar a/\Lambda)\bar\pi$ and allocating the same way
+        in every draw (sensitivity: $\bar\pi$ replaced by the courses per test
+        the rule observed in the cell in year $y-1$). All of it is computed
+        on the run's own posterior, J history and $\eta$. Training draws
+        exclude the evaluation draws (the evaluation sample is reproduced and
+        removed before sampling), so the rule is out of sample and not
+        per-draw (non-oracle).
 \end{itemize}
 In the \texttt{money} budget mode $K$ is replaced by an annual S\$ cap $B$ on
 antibody and RNA tests, consultations and DAA courses. With year-start stock,

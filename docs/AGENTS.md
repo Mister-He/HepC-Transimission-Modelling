@@ -93,8 +93,10 @@ All executable model and calibration code is under `scripts/`:
   training draws that exclude the evaluation sample (a different seed alone is
   not enough), computed once by `scripts/cell_values.R`, never per-draw; paired
   pulse-minus-base per draw, outcomes to the greedy horizon discounted 3% to
-  2026, base path the F 0.5 stratum rule with spillover. Each prison history
-  and recalibrated variant gets its own values.
+  2026. The rule ranks value per course (pulse on the J-only path) x expected
+  courses per test on the rule's own path (the rule run on all training draws
+  in lockstep), never per-test values from a fixed base path. Each prison
+  history and recalibrated variant gets its own values.
 - Static policies with `relapse_rate = 0` must reproduce the previous per-draw
   scenario numbers exactly for the same theta.
 - Decision analysis: events and costs discounted at 3% (base 2026) in every

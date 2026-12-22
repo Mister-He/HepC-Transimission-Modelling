@@ -65,14 +65,18 @@ resource denominator and population scale change that?
     share with the same nominal F slots over 2026–2050, (T·s1 + (25 − T)·s2)/25, the same for
     every draw.
   - *Greedy cell rule GL(λ)*, λ ∈ {1, 2, 5, 10, ∞}: each year tests go to (F/X × age) cells in
-    descending order of expected liver deaths averted + acquisitions averted/λ per test. The cell
-    values come from a pulse experiment (+100 tests in one cell in one year, 2026–2050): outcomes
-    from the pulse year to 2050, discounted 3% a year to 2026, pulse minus base within each draw,
-    averaged as posterior means over training draws that exclude the evaluation sample
-    (`scripts/cell_values.R` → `cell_values.csv`). Base path: the F 50% stratum rule with
-    spillover at the same capacity, on the run's own posterior and J history; each prison history
-    and recalibrated variant has its own values. They are out of sample and do not use the
-    evaluated draw's parameters.
+    descending order of expected value per test = (liver deaths averted + acquisitions averted/λ)
+    per treatment course × expected courses per test. Both factors come from training draws that
+    exclude the evaluation sample (`scripts/cell_values.R` → `cell_values.csv`), so they are
+    posterior means that do not use the evaluated draw's parameters or state:
+    - value per course: a pulse experiment (+100 tests in one cell in one year, 2026–2050) on the
+      J-only path, outcomes from the pulse year to 2050 discounted 3% a year to 2026, pulse minus
+      base within each draw, per extra course;
+    - expected courses per test: the posterior-mean yield of each cell on the rule's own path, from
+      the same rule run on all training draws in lockstep. It follows the depletion of the cells
+      the rule tests (the model keeps no record of who was tested, so a cell can be re-tested).
+    Each prison history and recalibrated variant has its own values. Sensitivity: last year's
+    observed courses per test in the cell instead of the projected yield.
 - **Comparators:** static F shares 25/50/75% (unused slots lost, and with spillover to the other
   stratum); J only (status quo); no treatment (counterfactual for outcomes averted).
 - **Budget unit:** tests a year (main); an annual S$ cap on tests, RNA, consultations and DAA

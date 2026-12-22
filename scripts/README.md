@@ -27,13 +27,15 @@ Workflow, in order:
      always; with `--families` (default all) static shares with spillover, sequenced two-phase
      rules with X-first reversals and equal-F-slot static comparators, and the greedy cell rule
      GL(λ). `--budget-mode money` turns each test capacity into an annual S$ cap.
-   - `cell_values.R`: the greedy rule's out-of-sample cell values (pulse experiment on training
-     draws, `--training-seed`, disjoint from the evaluation draws of the run with the same
-     `--sample-seed`/`--draws-per-seed`; stated base path static F50 with spillover). Writes
-     `cell_values.csv`, read with `--cell-values`; `scenarios_2026.R` refuses values trained for
-     another variant, posterior or evaluation sample. Greedy ranks by discounted values per test
-     (main) or, with `--greedy-value yield`, per-course values x the courses per test the rule
-     observed in the cell the year before (non-oracle; no evaluation-draw state is read).
+   - `cell_values.R`: the greedy rule's out-of-sample inputs, on training draws (`--training-seed`)
+     disjoint from the evaluation draws of the run with the same `--sample-seed`/`--draws-per-seed`:
+     the value per course (pulse experiment on the J-only path) and each cell's expected courses
+     per test on the rule's own path (the rule run on all training draws in lockstep, per capacity,
+     λ and horizon). Writes `cell_values.csv`, read with `--cell-values`; `scenarios_2026.R`
+     refuses values trained for another variant, posterior, evaluation sample or J history. Greedy
+     ranks value per course × that plan yield (`--greedy-value plan`, main) or, with
+     `--greedy-value lagged`, × the courses per test the rule observed in the cell the year before
+     (non-oracle; no evaluation-draw state is read).
    - The default posterior is the variant's (`output/calibration/mcmc_reference[_<variant>]`).
    - Sensitivity: `tornado.R` (one-way, fixed inputs) and `gt3_params.R` (writes the genotype 3
      share inputs for `scenarios_2026.R --param-file`).

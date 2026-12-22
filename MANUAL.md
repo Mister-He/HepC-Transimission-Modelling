@@ -86,7 +86,8 @@ in Word and PDF. Both use the archived aggregate results.
   - **sequenced two-phase rules** (main): F share s1 ∈ {0.75, 1.0} for T ∈ {1, 2, 3, 5} years,
     then s2 ∈ {0.1, 0.25}; reversed order (X first) and equal-F-slot static rules as comparators;
   - **greedy cell rule GL(λ)** (main): each year tests go to the (F/X × age) cells with the
-    highest out-of-sample value per test, λ ∈ {1, 2, 5, 10, ∞};
+    highest out-of-sample value per test (value per course × the cell's expected yield on the
+    rule's own path), λ ∈ {1, 2, 5, 10, ∞};
   - **static F shares** 25/50/75% (comparators), with and without spillover of unused slots.
 - Each policy is run for each of 2,000 posterior draws, from 2026 to 2050 (WHO targets in 2030;
   a 2100 run checks truncation of liver deaths).
@@ -290,8 +291,8 @@ target and static policies, to be updated after the rerun):**
 | Pareto-efficient | No other strategy is at least as good on every criterion and better on one |
 | TOPSIS | Ranks strategies by closeness to an ideal point across criteria (exploratory, SI only) |
 | Two-phase rule | F share s1 for the first T years from 2026, then s2 (sequenced allocation) |
-| GL(λ) | Greedy cell rule: tests go to the cells with the highest liver deaths + acquisitions/λ averted per test |
-| Cell values | Posterior-mean deaths and acquisitions averted per test by cell and year (`cell_values.csv`), from training draws |
+| GL(λ) | Greedy cell rule: tests go to the cells with the highest liver deaths + acquisitions/λ averted per test (per course × expected courses per test) |
+| Cell values | Posterior-mean deaths and acquisitions averted per course by cell and year, and the rule's own-path yields (`cell_values.csv`), from training draws |
 | λ* | Acquisitions-per-death exchange rate at which the preferred strategy changes |
 | η (`relapse_rate`) | Annual X → F relapse rate; 0 in the main analysis (ρ is the genotype-3 share) |
 | Extended dominance | A strategy beaten by a mix of two neighbours on the cost–benefit frontier |
@@ -570,29 +571,56 @@ Rscript scripts/decision_analysis.R --root .                            # after 
   - `static_equal_slot`: for each two-phase rule, the static share with the same nominal F slots
     over 2026–2050, (T·s1 + (25 − T)·s2)/25, identical for every draw;
   - `greedy`: GL(λ), λ ∈ {1, 2, 5, 10, Inf}. Each year the quota fills (F/X × age) cells in
-    descending order of deaths averted + acquisitions averted / λ per test, up to each cell's
-    untested stock.
+    descending order of value per test = (deaths averted + acquisitions averted / λ) per course ×
+    expected courses per test, up to each cell's eligible stock.
   - Spillover: every family except `static` moves slots one stratum cannot use to the other
     (`policy_families.spillover` in `data/scenario_policy_config.json`).
   - Treatment caps: stratum rules (all but `greedy`) set one pooled cap per stratum (people tested ×
     treatable share), used across ages; only `greedy` has per-cell tests and caps.
-- **Cell values (`scripts/cell_values.R`):** a pulse of 100 extra tests in one cell in one pulse
-  year (`cell_values.pulse_years`, 2026–2050) on a stated base path: the stratum rule with F share
-  0.5 and spillover at the same capacity, on the run's own posterior, fit and J history. Liver
-  deaths and acquisitions averted (pulse minus base, same draw) are counted from the pulse year to
-  the greedy horizon (2050; `--greedy-horizon 2100` in the truncation run), discounted 3% a year
-  to 2026, per test, and averaged over training draws. Training draws exclude the evaluation
-  sample (a different seed alone would share about 125 of 2,000 rows): posterior means, not
-  per-draw "oracle" values. Values are interpolated linearly between pulse years; after 2050 the
-  greedy uses the 2050 pulse's 2100-horizon values. The greedy ranks discounted values per test
-  (money mode: per S$, with the cost per test from the year-start stock); `--greedy-value yield`
-  (sensitivity) uses the per-course value × the courses per test the rule observed in that cell
-  the year before. The CSV records variant, posterior files, excluded sample (`--sample-seed`,
-  `--draws-per-seed`) and J history; `scenarios_2026.R` refuses a file that differs from the run
-  in any of them, so run `cell_values.R` with exactly the scenario run's flags (training seed:
-  `--training-seed`, default config `cell_values.training_seed`). Each prison history and each recalibrated variant has its own file
-  (with relapse, X acquisitions averted are no longer 0); linkage, stages, regimen, inflow,
-  genotype 3 and money runs reuse the main file as their declared base path.
+- **Cell values (`scripts/cell_values.R`), all on training draws that exclude the evaluation
+  sample** (a different seed alone would share about 125 of 2,000 rows), so they are posterior
+  means, not per-draw "oracle" values:
+  - *Value per course* (capacity-free): a pulse of 100 extra tests in one cell in one pulse year
+    (`cell_values.pulse_years`, 2026–2050) on the J-only path (no F/X screening), on the run's own
+    posterior, fit and J history. Liver deaths and acquisitions averted (pulse minus base, same
+    draw), from the pulse year to the greedy horizon (2050; `--greedy-horizon 2100` in the
+    truncation run), discounted 3% a year to 2026, divided by the extra courses. On this path no
+    later screening finds the same case, so a course gets the full benefit of treating it.
+    Interpolated linearly between pulse years; after 2050 the 2050 pulse's 2100-horizon values.
+  - *Yield on the rule's own path*: for each capacity, λ and horizon, the greedy rule is run on all
+    training draws in lockstep (2026–2100). Each year it takes the posterior-mean expected courses
+    per test of every cell (treatable chronic / eligible × linkage), ranks the cells by value per
+    course × that yield, and applies the same allocation in every training draw. These mean yields
+    track the depletion of the cells the rule tests.
+  - The greedy ranks value per course × plan yield (`--greedy-value plan`, main; money mode: per
+    S$, with the cost per test from the year-start stock). `--greedy-value lagged` (sensitivity)
+    replaces the plan yield by the courses per test the rule observed in the cell the year before.
+  - Why not values per test on a fixed base path (the first implementation): the model keeps no
+    record of who was tested, so a cell's capacity is its whole eligible stock and the greedy
+    re-tests the cells it has just swept. Per-test values from a fixed path (static F50) carry that
+    path's yields and kept the greedy on emptied cells; on a screened base path a course is also
+    credited only with bringing treatment forward. Under GL(∞) at 8,000 tests it put every test
+    into X aged 40–49 every year while the realised courses per test fell from 0.18 (2026) to 0.02
+    (2030); the F50 path it ranked by still showed 0.12.
+  - *Check (2026-12-22; previous posterior `r_20261103_agepop`, 30 evaluation draws, 30 disjoint
+    training draws; liver deaths / acquisitions averted vs J only to 2050, medians, paired):*
+    at 8,000 tests the old per-test rule GL(1) averted 612 / 3,105 against 1,006 / 1,930 for F25;
+    the plan rule GL(1) 1,125 / 3,118 (vs F25 +105 / +1,080, better on both in 93% of draws),
+    GL(5) 1,190 / 2,791 (+176 / +770, 100%). At 2,000 tests GL(5) 498 / 1,938 against F25
+    418 / 711 (+77 / +1,216, 100%) and GL(10) +108 / +952 (100%); GL(1) and GL(2) trade deaths for
+    acquisitions (−152 and −51 deaths vs F25). To 2030 at 2,000 tests GL(5) and GL(10) avert 2
+    fewer deaths than F25 (more acquisitions). GL(5) and GL(10) also beat the best two-phase rule
+    (F 75% for 1 year, then 10%) on both outcomes to 2050 at 2,000 tests. `--greedy-value lagged`
+    was worse than `plan` everywhere (8,000 tests GL(1): 837 deaths averted); ranking by each
+    evaluation draw's own state yield (oracle, not allowed) differed from `plan` by about 1% for
+    λ ≥ 5 (at 2,000 tests GL(1): 311 against 265 deaths averted).
+  - The CSV records variant, posterior files, excluded sample (`--sample-seed`, `--draws-per-seed`),
+    J history and discounting; `scenarios_2026.R` refuses a file that differs from the run in any
+    of them, so run `cell_values.R` with exactly the scenario run's flags (training seed:
+    `--training-seed`, default config `cell_values.training_seed`). Each prison history and each
+    recalibrated variant has its own file (with relapse, X acquisitions averted are no longer 0);
+    linkage, stages, regimen, inflow, genotype 3 and money runs reuse the main file as their
+    declared inputs (the plan yields are those of the main tests-mode run).
 - **Budget mode (`--budget-mode tests|money`):** `tests` (main) caps tests a year; `money` caps
   annual S$ spending on antibody and RNA tests, consultations and DAA courses at
   `money_budget_sgd` (the 2026 F + X spend of S{K}_F50 in tests mode). Tests bought = budget /

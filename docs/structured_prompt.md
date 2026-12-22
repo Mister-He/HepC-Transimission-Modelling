@@ -60,9 +60,10 @@ wherever X is compared with F.
     per-draw realised share, which would use outcome information). Forward and reversed rules
     with the same grid point share one comparator.
   - `greedy`: GL(λ), λ ∈ {1, 2, 5, 10, Inf (deaths only)}. Each year the quota goes to cells
-    (stratum F/X × age group) in descending order of value per test, value = expected (liver
-    deaths averted + acquisitions averted / λ) per test. Per-cell capacity = the cell's untested
-    (screenable) stock. Unused quota moves to the next cell.
+    (stratum F/X × age group) in descending order of value per test = (liver deaths averted +
+    acquisitions averted / λ) per treatment course × expected courses per test (yield) on the
+    rule's own path. Per-cell capacity = the cell's eligible stock (the model keeps no record of
+    who was tested). Unused quota moves to the next cell.
 - **Spillover:** every new family (`static_spill`, `two_phase`, `two_phase_rev`,
   `static_equal_slot`) moves slots one stratum cannot use to the other (`policy_families.spillover`
   = true), so each two-phase rule and its equal-slot comparator are treated alike; `greedy` moves
@@ -77,27 +78,36 @@ wherever X is compared with F.
   expected cost from the year-start stock (antibody + RNA × antibody-positive share + course and
   consultation × treatable share × linkage), capped at the stock.
 - **Cell values are out of sample and non-oracle.** `scripts/cell_values.R` computes them once
-  by a pulse experiment (+100 tests in one cell in one pulse year), paired within each draw
-  (pulse path minus base path, same θ), then averaged: posterior **means** over a training set of
-  draws, written to `cell_values.csv` under the run's output folder and read by
-  `scenarios_2026.R --cell-values <csv>`.
+  on a training set of draws (`cell_values.training_draws`), written to `cell_values.csv` under the
+  run's output folder and read by `scenarios_2026.R --cell-values <csv>`.
   - *Training draws are disjoint from the evaluation draws.* A different seed alone does not do
     this (two samples of 2,000 from the 32,000-row posterior share about 125 rows), so
     `cell_values.R` reproduces the evaluation sample (same posterior files, `--sample-seed`
     20261005 and `--draws-per-seed`), removes those rows, and samples the training draws
     (`cell_values.training_draws`, `training_seed` in the config) from the rest. The training row
     indices are saved with the CSV and a test asserts an empty intersection.
-  - *Outcome window and discounting:* averted liver deaths and acquisitions are counted from the
-    pulse year to the greedy horizon (`policy_families.greedy.horizon`, 2050; 2100 for the
-    `--end-year 2100` run via `--greedy-horizon 2100`) and discounted at 3% a year to 2026, the
-    same rule as `decision_analysis.R`.
-  - *Base path (stated, not the strategy's own path):* the stratum rule with F share
-    `cell_values.base_f_share` = 0.5 and spillover at the same capacity, tests spread over ages in
-    proportion to the stock, on the run's own posterior, J history and `relapse_rate`. Values are
-    computed for the pulse years in `cell_values.pulse_years` (2026–2050), linearly interpolated
-    to every year in between; after 2050 the greedy uses the 2050 pulse's 2100-horizon values.
-    The CSV records variant, posterior files, excluded evaluation sample and J history (start
-    year, coverage); `scenarios_2026.R` refuses a file that differs from the run in any of them.
+  - *Value per course:* a pulse experiment (+100 tests in one cell in one pulse year), paired within
+    each draw (pulse path minus base path, same θ), on the **J-only path** (no F/X screening, so no
+    later test finds the same case and a course gets the whole benefit of treating it); averted
+    liver deaths and acquisitions from the pulse year to the greedy horizon
+    (`policy_families.greedy.horizon`, 2050; 2100 for the `--end-year 2100` run via
+    `--greedy-horizon 2100`), discounted at 3% a year to 2026 (the rule of `decision_analysis.R`),
+    divided by the extra courses, then posterior **means**. Pulse years `cell_values.pulse_years`
+    (2026–2050), linearly interpolated; after 2050 the 2050 pulse's 2100-horizon values.
+  - *Yield on the rule's own path:* for each capacity, λ and horizon, the greedy rule is run on all
+    training draws in lockstep (2026–2100): each year the posterior-mean expected courses per test
+    of every cell (treatable chronic / eligible × linkage, year-start stock), ranking by value per
+    course × that mean yield, the same allocation in every training draw. The evaluation run ranks
+    by these plan yields (`policy_families.greedy.value` = `plan`); `--greedy-value lagged`
+    (sensitivity) uses the courses per test the rule observed in the cell the year before.
+  - *Why not values per test on a fixed base path* (the first implementation, static F50 with
+    spillover): per-test values carry the base path's yields, so the greedy kept testing the cells
+    it had already swept, and on a screened path a course is credited only with bringing treatment
+    forward. It averted fewer deaths than static F25; the plan rule beats F25 on both outcomes to
+    2050 for λ ≥ 5 (check in `MANUAL.md` §10.5).
+  - The CSV records variant, posterior files, excluded evaluation sample, J history (start year,
+    coverage) and discounting; `scenarios_2026.R` refuses a file that differs from the run in any
+    of them.
   - *Which runs get their own values:* every run whose posterior, fit or J history differs:
     j2026, j2019, J coverage 0/0.5/0.9, and each recalibrated variant (`comm11000`,
     `total_unfitted`, `burden`, `relapse032`, `relapse10`; with relapse, X acquisitions averted
@@ -115,7 +125,7 @@ wherever X is compared with F.
 - Cell values: `scripts/cell_values.R` (sources `scenarios_2026.R` in library mode, so it takes
   the same `--fit`, `--posterior-files`, `--j-start-year`, `--j-probability`, `--sample-seed`
   and `--out-dir` flags) → `<out-dir>/cell_values.csv`, columns `capacity`, `year`, `stratum`,
-  `age_group`, `value_deaths_<H>_per_test`, `value_infections_<H>_per_test`.
+  `age_group`, `value_{deaths,infections}_<H>[_discounted]_per_course`, `yield_<H>_L<λ>`.
 - Scenarios: `scenarios_2026.R --cell-values <csv> [--greedy-horizon H] --budget-mode tests|money
   --end-year 2100 --families all|legacy|<list>`; per-draw and summary outputs carry `family` ∈
   {`control`, `static`, `ideal`, `static_spill`, `two_phase`, `two_phase_rev`,

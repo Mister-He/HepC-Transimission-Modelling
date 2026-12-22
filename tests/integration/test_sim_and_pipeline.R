@@ -307,8 +307,9 @@ if (file.exists(fit_path) && file.exists(post_path)) {
   check_true(abs(a_cell$f$treatment_capacity - a_leg$f$treatment_capacity) < 1e-8 &&
                abs(a_cell$x$rna_tests - a_leg$x$rna_tests) < 1e-8,
              "a stratum rule spread over ages by eligible stock equals the per-stratum plan")
-  sc$VALUES <- setNames(list(data.frame(d = c(rep(0, 6), 6:1), i = c(1:6, rep(0, 6)), d_late = 0, i_late = 0,
-                                        d_pc = 0, i_pc = 0)), "2000 2026")
+  # VALUES: per-course values d, i and the plan yield y by format(lambda), here 1 everywhere.
+  sc$VALUES <- setNames(list(list(d = c(rep(0, 6), 6:1), i = c(1:6, rep(0, 6)),
+                                  y = list(`Inf` = rep(1, 12), `1e-06` = rep(1, 12)))), "2000 2026")
   g <- tab[tab$scenario_id == "S2000_F25", ]; g$family <- "greedy"; g$cell_mode <- TRUE
   g$lambda <- Inf; a_g <- sc$allocate(g, 2026, y26)
   n12 <- c(sc$cell_stats(y26, 2)$n, sc$cell_stats(y26, 3)$n)
@@ -316,33 +317,39 @@ if (file.exists(fit_path) && file.exists(post_path)) {
                all(a_g$tests[1:6] == 0), "greedy GL(Inf) fills the highest-value cells first, within stock")
   g$lambda <- 1e-6; a_g1 <- sc$allocate(g, 2026, y26)
   check_true(a_g1$tests[6] == min(n12[6], 2000), "greedy with small lambda ranks by acquisitions")
+  sc$VALUES[["2000 2026"]]$y[["Inf"]] <- c(rep(1, 6), 1:6); g$lambda <- Inf; a_gy <- sc$allocate(g, 2026, y26)
+  check_true(a_gy$tests[9] == min(n12[9], 2000) && a_gy$tests[7] <= a_gy$tests[9],
+             "greedy ranks by value per course x yield, not by value per course alone")
+  sc$VALUES[["2000 2026"]]$y[["Inf"]] <- rep(1, 12); g$lambda <- 1e-6
   r_g <- env$run_policy(g, years = 2026)
   check_true(all(r_g$cells$treatment_starts <= a_g1$cell_cap[13:24] + 1e-6) &&
                abs(sum(r_g$cells$tests) - 2000) < 1e-8, "a greedy year respects every cell quota")
-  # Cell values file: read in F-then-X age order whatever the row order; years after the last valued
-  # year take its 2100-horizon values; values trained for another run are refused.
-  cv <- expand.grid(age_group = 1:6, stratum = c("F", "X"), year = 2026:2027, capacity = sc$K, stringsAsFactors = FALSE)
-  key <- (cv$stratum == "X") * 6 + cv$age_group + 100 * (cv$year - 2026) + 1000 * match(cv$capacity, sc$K)
-  for (h in c(2050, 2100)) for (u in c("per_test", "per_course")) {
-    cv[[sprintf("value_deaths_%d_discounted_%s", h, u)]] <- key + (h == 2100) * 0.5
-    cv[[sprintf("value_infections_%d_discounted_%s", h, u)]] <- 0
+  # Cell values file: read in F-then-X age order whatever the row order; years after the last pulse
+  # year (2050) take the 2100-horizon values; value per test = value per course x the plan yield;
+  # values trained for another run are refused.
+  cv <- expand.grid(age_group = 1:6, stratum = c("F", "X"), year = 2026:2060, capacity = sc$K, stringsAsFactors = FALSE)
+  key <- (cv$stratum == "X") * 6 + cv$age_group + 100 * (cv$year == 2027) + 1000 * match(cv$capacity, sc$K)
+  for (h in c(2050, 2100)) {
+    cv[[sprintf("value_deaths_%d_discounted_per_course", h)]] <- key + (h == 2100) * 0.5
+    cv[[sprintf("value_infections_%d_discounted_per_course", h)]] <- 0
+    for (l in vapply(as.numeric(sc$pf$greedy$lambda), format, "")) cv[[sprintf("yield_%d_L%s", h, l)]] <- if (l == "Inf") 2 else 1
   }
   cv$variant <- sc$VARIANT; cv$exclude_seed <- sc$SAMPLE_SEED; cv$exclude_draws <- sc$DRAWS_PER_SEED
   cv$posterior_files <- paste(sub(paste0(sc$ROOT, "/"), "", sc$posterior_files, fixed = TRUE), collapse = ";")
-  cv$j_start_year <- sc$J_START; cv$j_probability <- sc$J_PROB
+  cv$j_start_year <- sc$J_START; cv$j_probability <- sc$J_PROB; cv$greedy_discounted <- sc$GREEDY_DISC
   cvf <- file.path(tempdir(), "cell_values.csv"); write.csv(cv[sample(nrow(cv)), ], cvf, row.names = FALSE)
   sc$check_cell_values(cvf)
   sc$VALUES <- sc$read_cell_values(cvf); g$lambda <- Inf
-  check_equal(sc$cell_value(g, 2027), 3000 + 100 + 1:12, "cell values are read in F ages 1-6 then X order")
-  check_equal(sc$cell_value(g, 2060), 3000 + 100 + 1:12 + 0.5, "after the last valued year the 2100-horizon values apply")
+  check_equal(sc$cell_value(g, 2027), 2 * (3000 + 100 + 1:12), "cell values are read in F ages 1-6 then X order, x the plan yield")
+  check_equal(sc$cell_value(g, 2060), 2 * (3000 + 1:12 + 0.5), "after 2050 the 2100-horizon values per course apply")
   cv$exclude_seed <- 1L; write.csv(cv, cvf, row.names = FALSE)
   check_error(sc$check_cell_values(cvf), "cell values trained with another evaluation sample are refused")
   cv$exclude_seed <- sc$SAMPLE_SEED; cv$j_start_year <- 2019L; write.csv(cv, cvf, row.names = FALSE)
   check_error(sc$check_cell_values(cvf), "cell values trained under another J history are refused")
-  sc$GREEDY_VALUE <- "yield"
+  sc$GREEDY_VALUE <- "lagged"
   yv <- sc$cell_value(g, 2027, list(tests = c(100, rep(0, 11)), starts = c(50, rep(0, 11))))
-  check_equal(yv, c((3101) * 0.5, 3100 + 2:12), "yield: per-course value x last year's observed courses per test, else per test")
-  sc$GREEDY_VALUE <- "per_test"
+  check_equal(yv, c(3101 * 0.5, 2 * (3100 + 2:12)), "lagged: last year's observed courses per test where tested, else the plan yield")
+  sc$GREEDY_VALUE <- "plan"
   # Training rows never include an evaluation row, and the evaluation draws are those rows.
   post <- list(data.frame(a = 1:50), data.frame(a = 1:40))
   ev <- sc$sample_rows(post, 7, 20); tr <- sc$training_rows(post, 15, 1, 7, 20)
@@ -353,7 +360,7 @@ if (file.exists(fit_path) && file.exists(post_path)) {
                   "the evaluation draws are the rows sample_rows excludes")
   sc$BUDGET_MODE <- "money"; m <- leg; m$annual_budget_sgd <- 2e7
   # Money-mode greedy ranks by value per S$: equal value per test, the cheaper cell first.
-  sc$VALUES <- setNames(list(data.frame(d = rep(1, 12), i = 0, d_late = 0, i_late = 0, d_pc = 0, i_pc = 0)), "2000 2026")
+  sc$VALUES <- setNames(list(list(d = rep(1, 12), i = rep(0, 12), y = list(`Inf` = rep(1, 12)))), "2000 2026")
   gm <- g; gm$annual_budget_sgd <- 1e3
   st <- lapply(2:3, sc$cell_stats, y = y26); n <- c(st[[1]]$n, st[[2]]$n)
   u <- sc$unit_cost(n, c(st[[1]]$ab, st[[2]]$ab), c(st[[1]]$t, st[[2]]$t), c(st[[1]]$adv, st[[2]]$adv))

@@ -314,7 +314,8 @@ if ("two_phase" %in% FAMILIES) {
   }
 }
 # Greedy GL(lambda): each year the capacity fills stratum x age cells in descending value per test,
-# deaths averted + acquisitions averted / lambda (lambda Inf: deaths only), from --cell-values.
+# (deaths averted + acquisitions averted / lambda) per course x expected courses per test (lambda
+# Inf: deaths only), from --cell-values (scripts/cell_values.R).
 CELL_VALUES <- arg("--cell-values", file.path(OUT, "cell_values.csv"))
 # Library mode (cell_values.R, which writes the values) never reads them.
 if (sys.nframe() > 0L) FAMILIES <- setdiff(FAMILIES, "greedy")
@@ -336,34 +337,39 @@ scenario_table$annual_budget_sgd <- if (BUDGET_MODE=="money")
 LEGACY_IDS <- scenario_table$scenario_id[scenario_table$family %in% c("control","static","ideal")]
 stopifnot(!anyDuplicated(scenario_table$scenario_id), length(LEGACY_IDS)==17,
           BUDGET_MODE=="tests" || all(is.finite(scenario_table$annual_budget_sgd[scenario_table$scenario_type=="finite"])))
-# --greedy-horizon: the cell values' horizon (2050 or 2100). Years after the last valued year (2050)
-# use that year's 2100-horizon values whatever the horizon: a 2050-horizon value of a 2050 test
+# --greedy-horizon: the cell values' horizon (2050 or 2100). Years after the last pulse year (2050)
+# use that pulse's 2100-horizon values whatever the horizon: a 2050-horizon value of a 2050 test
 # counts one year of deaths, near noise, and the allocation up to 2050 stays that of a 2050 run.
 # Events are discounted 3% to 2026 like the decision analysis (config greedy.discounted).
-# --greedy-value: "per_test" (main; the trained value per test) or "yield" (sensitivity; the trained
-# value per course times the courses per test the rule itself observed in that cell the year before,
-# so the ranking follows the depletion of the cells it tests; cells it did not test last year, and
-# 2026, use the trained value per test). Both are non-oracle: neither reads the evaluation draw's state.
+# Value per test of a cell = value per course x expected courses per test (yield). --greedy-value:
+# "plan" (main): the yield is the posterior-mean yield of the cell on the rule's own path, from the
+# training draws run in lockstep under the same rule (cell_values.R); "lagged" (sensitivity): the
+# courses per test the rule observed in the cell the year before (cells it did not test last year,
+# and 2026, use the plan yield). Both are non-oracle: neither reads the evaluation draw's state.
+# A yield taken from a fixed base path is not used: the greedy empties the cells it tests (it
+# keeps no record of who was tested), so base-path yields kept it testing swept cells.
 GREEDY_HORIZON <- as.integer(arg("--greedy-horizon", pf$greedy$horizon))
 GREEDY_VALUE <- arg("--greedy-value", pf$greedy$value)
 GREEDY_DISC <- isTRUE(pf$greedy$discounted)
-stopifnot(GREEDY_VALUE %in% c("per_test", "yield"), GREEDY_HORIZON %in% c(2050L, 2100L))
-# Cell values by "capacity year" (F ages 1-6, then X 1-6): d/i at GREEDY_HORIZON, d_late/i_late at
-# 2100, *_pc per course. The file must be trained for this run: same variant, posterior files and
-# J history (start year, coverage), and its excluded rows the evaluation sample of this run (so no
-# evaluation draw trained it).
+stopifnot(GREEDY_VALUE %in% c("plan", "lagged"), GREEDY_HORIZON %in% c(2050L, 2100L))
+# Cell values by "capacity year" (F ages 1-6, then X 1-6): d/i per course (GREEDY_HORIZON values to
+# 2050, 2100 after) and y, the plan yield by format(lambda). The file must be trained for this run:
+# same variant, posterior files, J history (start year, coverage) and discounting, and its excluded
+# rows the evaluation sample of this run (so no evaluation draw trained it).
 read_cell_values <- function(path) {
   v <- read.csv(path, stringsAsFactors = FALSE); sfx <- if (GREEDY_DISC) "_discounted" else ""
-  col <- function(what, h, unit) paste0("value_", what, "_", h, sfx, unit)
-  need <- c(col("deaths",GREEDY_HORIZON,"_per_test"), col("infections",GREEDY_HORIZON,"_per_test"),
-            col("deaths",2100,"_per_test"), col("infections",2100,"_per_test"),
-            col("deaths",GREEDY_HORIZON,"_per_course"), col("infections",GREEDY_HORIZON,"_per_course"))
-  stopifnot(all(c("capacity","year","stratum","age_group",need) %in% names(v)),
+  col <- function(what, h) paste0("value_", what, "_", h, sfx, "_per_course")
+  lam <- vapply(as.numeric(pf$greedy$lambda), format, "")  # one at a time: format() pads a vector
+  ycol <- sprintf("yield_%d_L%s", GREEDY_HORIZON, lam)
+  need <- c(col("deaths", GREEDY_HORIZON), col("infections", GREEDY_HORIZON), col("deaths", 2100), col("infections", 2100))
+  stopifnot(all(c("capacity","year","stratum","age_group",need,ycol) %in% names(v)),
             all(K %in% v$capacity), !anyDuplicated(v[c("capacity","year","stratum","age_group")]),
-            all(table(v$capacity, v$year) == 12))
+            all(table(v$capacity, v$year) == 12), all(Y0:END_YEAR %in% v$year))
   v <- v[order(v$capacity,v$year,match(v$stratum,c("F","X")),v$age_group),]
-  split(data.frame(d=v[[need[1]]], i=v[[need[2]]], d_late=v[[need[3]]], i_late=v[[need[4]]],
-                   d_pc=v[[need[5]]], i_pc=v[[need[6]]]), paste(v$capacity,v$year))
+  late <- v$year > 2050
+  v$d <- ifelse(late, v[[need[3]]], v[[need[1]]]); v$i <- ifelse(late, v[[need[4]]], v[[need[2]]])
+  lapply(split(v, paste(v$capacity,v$year)), function(x)
+    list(d = x$d, i = x$i, y = setNames(lapply(ycol, function(k) x[[k]]), lam)))
 }
 check_cell_values <- function(path) {
   v <- read.csv(path, stringsAsFactors = FALSE)
@@ -372,23 +378,23 @@ check_cell_values <- function(path) {
           posterior = identical(unique(v$posterior_files), paste(rel(posterior_files), collapse = ";")),
           eval_seed = identical(unique(v$exclude_seed), SAMPLE_SEED),
           eval_draws = length(unique(v$exclude_draws)) == 1 && unique(v$exclude_draws) >= DRAWS_PER_SEED,
-          j_history = identical(unique(v$j_start_year), J_START) && isTRUE(all.equal(unique(v$j_probability), J_PROB)))
+          j_history = identical(unique(v$j_start_year), J_START) && isTRUE(all.equal(unique(v$j_probability), J_PROB)),
+          discounting = identical(unique(v$greedy_discounted), GREEDY_DISC))
   if (!all(ok)) stop("cell values ", path, " not trained for this run (", paste(names(ok)[!ok], collapse = ", "),
                      "): rerun scripts/cell_values.R with this run's flags")
 }
 VALUES <- if ("greedy" %in% FAMILIES) { check_cell_values(CELL_VALUES); read_cell_values(CELL_VALUES) }
-# Value per test of the 12 F/X cells (F ages 1-6, then X) for a greedy rule. prev: last year's
-# list(tests, starts) by cell on the rule's own path (--greedy-value yield).
+# Value per test of the 12 F/X cells (F ages 1-6, then X) for a greedy rule: (deaths + acquisitions
+# / lambda) per course x yield. prev: last year's list(tests, starts) by cell on the rule's own path.
 cell_value <- function(row, year, prev=NULL) {
-  last <- max(as.integer(sub(".* ","",names(VALUES))))
-  v <- VALUES[[paste(row$screening_total,min(year,last))]]
-  stopifnot(!is.null(v), nrow(v)==12)
-  w <- function(d, i) d + if (is.finite(row$lambda)) i/row$lambda else 0
-  x <- if (year > last) w(v$d_late, v$i_late) else w(v$d, v$i)
-  if (GREEDY_VALUE=="yield" && !is.null(prev) && year <= last) {
+  v <- VALUES[[paste(row$screening_total, year)]]
+  y <- v$y[[format(row$lambda)]]
+  stopifnot(!is.null(v), length(v$d) == 12, length(y) == 12)
+  if (GREEDY_VALUE=="lagged" && !is.null(prev)) {
     seen <- prev$tests >= 1  # a cell tested last year: its observed courses per test
-    x[seen] <- (w(v$d_pc, v$i_pc)*prev$starts/prev$tests)[seen]
+    y[seen] <- (prev$starts/prev$tests)[seen]
   }
+  x <- (v$d + if (is.finite(row$lambda)) v$i/row$lambda else 0) * y
   ifelse(is.finite(x), x, -Inf)
 }
 # Expected programme cost of one test (S$; 1 in tests mode) from year-start stock: antibody test,
