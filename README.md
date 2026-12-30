@@ -12,3 +12,6 @@ each step (with every command in §10), and where the results are.
 - `tests/`: unit and integration tests (`Rscript scripts/run_tests.R --scope all`).
 
 Read `AGENTS.md` and the `README.md` in each folder before changing files.
+
+Progress tracking: [`GOAL.md`](GOAL.md) (the current goal), [`TODO.md`](TODO.md) (open work),
+[`DONE.md`](DONE.md) (finished work).

@@ -76,5 +76,5 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Syntax check scripts/*.py and scripts/paper/*.py
-        run: python -m py_compile scripts/*.py scripts/paper/*.py
+      - name: Syntax check scripts/*.py and docs/result/*.py
+        run: python -m py_compile scripts/*.py docs/result/*.py

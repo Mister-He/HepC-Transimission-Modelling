@@ -1,6 +1,6 @@
 # Task: redesign after the critical review (22 Dec 2026)
 
-Source: `docs/critical_review_plan.md` (six investigator reports and an adversarial challenge,
+Source: the 22 Dec 2026 critical review (`docs/critical_review_plan.md`, now in git history; six investigator reports and an adversarial challenge,
 pilots under `logs/review_20261222/`) and the user decisions of 22 Dec 2026 below. The previous
 specification (age-specific injecting share, 21 Dec 2026) is in git:
 `git show HEAD:docs/structured_prompt.md`. Its decisions D1, D2, D4–D7 still hold; D3 (community

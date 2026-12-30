@@ -1,25 +1,34 @@
-# Key assumptions (design of 2026-12-22)
+# Key assumptions (design of 2026-12-23)
 
 Summary of the assumptions behind the HCV model of people who inject drugs (PWID) in Singapore, the
 policy scenarios and the decision analysis. The full table with basis and likely effect is S1 Text,
 Section 14 (Table O); limitations are in the main text Discussion and `docs/limitations_assumptions.md`.
-The design follows `docs/structured_prompt.md`; posterior numbers below are from the outputs before
-the 22 Dec 2026 rerun and are to be updated after it.
+The design follows `docs/structured_prompt.md` with the author's changes of 23 Dec 2026 (community
+target, injecting share, CC/DC → HCC rate). Posterior numbers below are from the main fit of that design
+(`r_20261223_dfx11000`, reference MCMC; batch of 23–25 Dec 2026).
 
 ## Population and entry
 - **Who injects.** Singapore records the main drug of new drug abusers, not the route. The share who
-  inject comes from a 2012–13 national survey of people who used drugs in Cambodia (Sopheab 2018):
-  3.2% under 21, 7.1% at 21–29, 12.5% at 30+ (applied to ages <20, 20–29, 30+). Sensitivity: 7.34% at
-  every age (Kajang Prison, Malaysia). No regional systematic review reports this share by age.
-- **First arrests: composition and total.** The age composition is multinomial and the total (105 a
-  year) is negative binomial with mean = model total and size 5. The size is an assumption: it lets the
-  total inform population scale while tolerating the gap between injectors and the drug detainees whose
-  kinetics the model uses (the previous fit, total not fitted, implied about 1,443 a year).
+  inject is 8.22% at every age: Hong Kong Central Registry of Drug Abuse 2015 drug-specific shares of
+  reported users who injected (heroin 42.8%, methamphetamine 4.8%, cannabis 3.0%, ketamine 0.9%, cocaine
+  2.3%; triazolam/midazolam/zopiclone 46.7% for nimetazepam), weighted by Singapore's 2015 new abusers by
+  main drug (107.6/1,309). Sensitivities, recalibrated with their own entry and proxy: Cambodia 2012–13
+  (3.2% under 21, 7.1% at 21–29, 12.5% at 30+; `share_cambodia`) and Kajang Prison, Malaysia, 7.34%
+  (`share_kajang`).
+- **First arrests: composition and total.** Proxy = CNB 2015 new abusers by age × 8.22%, rounded (21, 53,
+  24, 8, 2, 0). The age composition is multinomial and the total (108 a year) is negative binomial with
+  mean = model total and size 5. The size is an assumption: it lets the total inform population scale
+  while tolerating the gap between injectors and the drug detainees whose kinetics the model uses (the
+  main posterior gives 262 (177–399) a year, 2.4 times the proxy).
   Sensitivity: composition only (`total_unfitted`).
-- **Community PWID = D + F + X.** Quaye 2023 (NSUM 2019) 3,470 (1,540–7,830), log SD 0.41485,
-  against everyone ever released or never arrested (D + F + X), because the source does not say
-  whether it counts current or past injectors. Sensitivity: 11,000 (Teo 2019) on D + F + X. The old
-  target, 11,000 on D + F, is retired.
+- **Community PWID = D + F + X.** Teo 2019 (NSUM 2017) 11,000 (6,500–17,000), log SD 0.2453, against
+  everyone in the community who has injected (D + F + X). Sensitivity: Quaye 2023 (NSUM 2019) 3,470
+  (1,540–7,830) on D + F + X (`quaye3470`). The old target, 11,000 on D + F, is retired.
+- **Feasibility tension.** With about 108 first arrests a year the constant-entry 2015 equilibrium cannot
+  match every count. The main posterior reaches D + F + X 10,272 (6,830–15,617) but overshoots the proxy
+  (262 first arrests a year), holds 1,733 (1,176–2,631) in prison (8,725 held) and gives 41 (27–65) liver
+  deaths a year. Likely cause: constant entry omits the heroin-era injecting cohort (1970s–1990s). Run as
+  specified and reported.
 - **Entry is constant.** Entry into D = calibrated scale (≥ 1) × injecting share × CNB 2015 new abusers by age,
   held at the 2015 level in every year, before 2015 and to 2050. The observed-inflow sensitivity
   (2016–2025 CNB series) holds the 2025 level afterwards (run to 2030 only).
@@ -29,7 +38,7 @@ the 22 Dec 2026 rerun and are to be updated after it.
 ## Prison and movement between groups
 - Groups: D (never imprisoned, injecting), J (prison), F (released, injecting), X (released, stopped).
 - **First arrest** = c × re-arrest rate, same age pattern (records only contain arrested people);
-  c is calibrated and weakly identified (posterior SD 72% of the prior's).
+  c is calibrated and weakly identified (posterior 1.34, 0.65–3.29; SD 83% of the prior's).
 - **Release.** People eventually re-arrested (π ≈ 72%) go to F; the others stop (X) and are never
   re-arrested. **Main analysis: no relapse from X** (permanent cessation). Sensitivity: X → F relapse at
   0.032 a year (SPS re-arrest pilot MLE) or 0.1 a year, recalibrated; people keep their HCV and liver
@@ -42,10 +51,12 @@ the 22 Dec 2026 rerun and are to be updated after it.
   separated.
 
 ## Transmission and natural history
-- Transmission only in D and F; none in prison or after stopping. Age-only mixing with a calibrated
-  multiplier per age group; reinfection at the same rate as first infection.
+- Transmission only in D and F; none in prison or after stopping. Age-only mixing (base contact matrix
+  from northern Vietnam, Smith 2018) with a calibrated multiplier per age group; reinfection at the same rate as first infection.
 - Progression, clearance and treatment efficacy from the literature with a fixed genotype 3 share
-  (varied 10% / 50% in a sensitivity analysis); not in the uncertainty intervals.
+  (varied 10% / 50% in a sensitivity analysis); not in the uncertainty intervals. CC/DC → HCC 0.069 a
+  year (other genotype; untreated Japanese HCV cirrhosis, 5-year incidence 30%; one-way range
+  0.045–0.094), replacing 0.014 (Lim 2018).
 - **Mortality.** Non-liver deaths = 2015 Singapore rate × SMR 4.73, × 1.47 more for viraemic people
   (extrahepatic HR, general-population cohort). Liver deaths only in DC and HCC; after cure (state r
   only) multiplied by ψ_DC 0.40 and ψ_HCC 0.34. Liver deaths are the WHO outcome.

@@ -11,7 +11,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i + 1] }
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
-FIT <- arg("--fit", "output/calibration/r_20261103_agepop/fit.rds")
+FIT <- arg("--fit", "output/calibration/r_20261223_dfx11000/fit.rds")
 OUT_REL <- arg("--out-dir", "output/tornado"); OUT <- file.path(ROOT, OUT_REL)
 N_CORES <- as.integer(arg("--cores", 8))
 dir.create(file.path(OUT, "runs"), recursive = TRUE, showWarnings = FALSE)
@@ -40,7 +40,7 @@ inputs <- list(
   list("rho", "GT3 share", 0.74, 0.82, "PDF Table 1 (Zhao 2019)", rho_set),
   list("p_NC_CC", "NC to CC", 0.027 - 1.96 * 0.0008, 0.027 + 1.96 * 0.0008, "PDF Table 2 (Thein 2008)", function(v) list(p_NC_CC = v)),
   list("p_CC_DC", "CC to DC", qbeta(.025, 14.6, 360.2), qbeta(.975, 14.6, 360.2), "PDF Table 2 (Lim 2018)", function(v) list(p_CC_DC = v)),
-  list("p_HCC", "CC/DC to HCC", qbeta(.025, 1.9, 136.1), qbeta(.975, 1.9, 136.1), "PDF Table 2 (Lim 2018, one parameter)",
+  list("p_HCC", "CC/DC to HCC", qbeta(.025, 28.3, 381.8), qbeta(.975, 28.3, 381.8), "Japanese cohorts (Fattovich 2004; Ikeda 1993; Yoshida 1999)",
        function(v) list(p_CC_HCC = v, p_DC_HCC = v)),
   list("r3_cirr", "GT3 RR, cirrhosis", 1.27, 1.46, "PDF Table 2 (derived from Kanwal 2014)",
        function(v) list(r3_NC_CC = v, r3_CC_DC = v)),

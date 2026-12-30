@@ -1,21 +1,19 @@
 ---
-title: "S1 Supplementary Information"
-subtitle: "How allocating hepatitis C screening after prison release affects infections and liver deaths in Singapore"
+title: "Supplementary Information"
+subtitle: "Allocation of hepatitis C screening after prison release in Singapore"
 ---
 
-**Draft for author review**
+The intervention experiment asks whether earlier access to hepatitis C virus (HCV) treatment in prison changes the effects of allocating community screening appointments. The population analysis asks how many people those services might need to reach. Both analyses use the same transmission and disease structure. The main calibration supplies the intervention projections. S3 specifies its likelihood and the alternative fits, and shows why a fixed appointment ceiling cannot be transferred directly from one population size to another.
 
-# S1. Data sources and population at risk
-
-The analysis follows people from the time they start injecting drugs through imprisonment and release. We use PWID for people who currently inject drugs. The full population also includes people in prison and those who stopped injecting after release. We distinguish the number of people who may transmit hepatitis C virus (HCV) from the number living with consequences of earlier infection.
+# S1. Estimating movement through prison and the population at risk
 
 ## S1.1. Prison stays and intervals after release
 
-Singapore Prison Service records included 33,557 stays among 20,720 people admitted in 2000–2017. A person qualified through any recorded stay for drug consumption. All their stays were then eligible. We merged overlapping and same-day episodes by individual, retaining observations through the first missing end date. Restricting movement estimation to people screened in December 2014–February 2016 would selectively retain earlier releases followed by re-arrest. We used the full cohort for movement.
+Singapore Prison Service records included 33,557 stays among 20,720 people admitted in 2000–2017. Eligibility required a recorded stay for drug consumption. All their stays were then eligible. We merged overlapping and same-day episodes by individual, retaining observations through the first missing end date. Restricting movement estimation to people screened in December 2014–February 2016 would selectively retain earlier releases followed by re-arrest. We used the full cohort to estimate both hazards.
 
-**Release risk set.** Each stay contributed one plus the number of days between admission and recorded release. For a missing end date, follow-up ran through 31 December 2017 with no event. The archived code counted every nonmissing release as an event. The aggregate audit reported 28,402 events, including 2,236 dates beyond that cutoff and about 779 person-years after it. Applying a strict cutoff to the same stays would leave 26,166 events. Whether late dates represent observed or scheduled release requires confirmation by the data custodian.
+**Release risk set.** Each stay contributed one plus the number of days between admission and recorded release. For a missing end date, follow-up ran through 31 December 2017 with no event. The release analysis counted every nonmissing release as an event. The aggregate audit reported 28,402 events, including 2,236 dates beyond that cutoff and about 779 person-years after it. Applying a strict cutoff to the same stays would leave 26,166 events. Whether late dates represent observed or scheduled release requires confirmation by the data custodian.
 
-**Post-release risk set.** Consecutive stays contributed a gap equal to the next admission date minus the preceding end date, divided by 365.25. A final censored interval required a known final release strictly before 31 December 2017. The release fit includes the release day while the gap calculation uses date differences. A common boundary convention and a verified observation window are needed to harmonise these risk sets. The archived estimates below retain the original definitions. Repeated stays share individual characteristics. Conditional independence of interval contributions can understate uncertainty.
+**Post-release risk set.** Consecutive stays contributed a gap equal to the next admission date minus the preceding end date, divided by 365.25. A final censored interval required a known final release strictly before 31 December 2017. The release fit includes the release day while the gap calculation uses date differences. A common boundary convention and a verified observation window are needed to harmonise these risk sets. Repeated stays share individual characteristics. Conditional independence of interval contributions can understate uncertainty.
 
 Let $i=1,\ldots,6$ refer to ages below 20, 20–29, 30–39, 40–49, 50–59 and 60 years or older. Split stay $n$ at age boundaries, with exposure $T_{ni}$ years and release indicator $d_{ni}$ in each age band. Only the band containing an observed release contributes an event. Under a piecewise constant release hazard $\lambda_{2i}$, the log likelihood is
 
@@ -34,7 +32,7 @@ In particular, after a censored interval the conditional probability of membersh
 
 For each process $b=2,3$, adjacent log hazards follow a Gaussian random walk with increment standard deviation $\sigma_b\sim\mathrm{Exponential}(1)$. The first log hazards have zero-mean normal priors with standard deviations 10 and 2, respectively. We used $\mathrm{logit}(\pi)\sim N(0,1)$. Each Stan fit used four chains, 1,000 warm-up iterations and 4,000 sampling iterations per chain. The largest reported $\widehat R$ was 1.001.
 
-**Table A. Annual hazards from the two survival models.**
+**Table S1. Annual hazards from the two survival models.**
 
 | Age (years) | Release | Re-arrest conditional on membership |
 |:---|:---|:---|
@@ -49,7 +47,7 @@ Entries are posterior means and 95% credible intervals. We assumed that the frac
 
 ## S1.2. Calibration observations
 
-**Table B. Prison snapshot and calibration inputs by age in 2015.**
+**Table S2. Prison snapshot and calibration inputs by age in 2015.**
 
 | Measure | Under 20 | 20–29 | 30–39 | 40–49 | 50–59 | 60+ |
 |:---|---:|---:|---:|---:|---:|---:|
@@ -62,24 +60,30 @@ Entries are posterior means and 95% credible intervals. We assumed that the frac
 | Positive, age at admission | 15 | 191 | 241 | 361 | 296 | 61 |
 | Antibody target (%) | 12.75 | 19.18 | 30.02 | 48.28 | 53.14 | 42.86 |
 | Newly recorded drug use | 257 | 644 | 292 | 94 | 21 | 1 |
-| Injecting share (%) | 3.17 | 7.11 | 12.47 | 12.47 | 12.47 | 12.47 |
-| First-arrest proxy | 8 | 46 | 36 | 12 | 3 | 0 |
+| Injecting share (%) | 8.22 | 8.22 | 8.22 | 8.22 | 8.22 | 8.22 |
+| First arrest proxy | 21 | 53 | 24 | 8 | 2 | 0 |
 
 The snapshot comprises people admitted by 31 December 2015 with recorded release on or after that date or no recorded release. Year-end age equals 2015 minus birth year. Admission age uses the admission year instead. Both definitions yield 3,367 people with known screening status. Coverage varied from 102/112 (91.1%) below 20 to 557/2,242 (24.8%) at 50–59. The 8,725 people in custody belong to the broader cohort defined in S1.1.
 
 The screen-only definition treats reactive and borderline-reactive results as positive. The composite indicator also counts pre-existing diagnoses, a positive database flag when the date is unavailable and diagnoses within 90 days either side of admission. This can incorporate information acquired after admission. Neither the recording window nor the assay necessarily measures antibody status on the snapshot date.
 
-**Aggregate audit.** Multiplying the stored targets by year-end denominators implies 1,170 positives. These are implied counts. The review's same-age composite and screen-only totals are 1,165 and 1,156. Regrouping ages cannot change the total. In the youngest group, $13/102-6/102=0.06863$. The historical target is traceable to an earlier calibration export, but the extraction date, assay, handling of later diagnoses and original denominators remain unconfirmed. We kept the stored targets for the archived comparisons. The alternative definitions in Table B have no corresponding refitted posterior.
+The six stored antibody proportions imply 1,170 positives when applied to year-end denominators. The corresponding totals were 1,165 under the composite definition and 1,156 from screening alone. Below age 20, the implied proportion was 13/102 compared with 6/102 under either reconstructed definition. Regrouping by age cannot explain a change in the total. Every calibration retained the original proportions. [VERIFY: Confirm the source extract, assay, denominator and diagnosis window. Check whether release dates after the administrative cutoff were observed or scheduled.]
 
-Let $b_i$ be the newly recorded counts in Table B. Singapore records the main drug of people newly recorded for drug use but not how they took it. The share whose main drug was heroin or methamphetamine [@singstat_drug; @singstat_m891521] measures drug type, not route of administration, so it cannot stand in for the share who inject.
+## S1.3. Entry and population surveys
 
-We instead used $w_i$, the proportion who injected among people who had used illicit drugs in the past year in a 2012–13 survey in nine Cambodian provinces (Table 1 of the source): 13/410 (3.17%) at ages 15–20, 56/788 (7.11%) at 21–29 and 46/369 (12.47%) at 30 or older [@cambodia_pwud2018]. We applied the first to ages under 20, the second to 20–29 and the third to each of the four older groups. These are unweighted proportions from a peer-referral sample; 59 respondents had no age band, the youngest band includes age 20, and the survey did not distinguish first arrests. We searched for a regional systematic review of the share of people who use drugs who inject, by age. The global reviews of injecting drug use report the age profile of people who inject [@degenhardt2023], not the share who inject among people who use drugs, and national reports from Hong Kong, Taiwan, Japan and South Korea do not tabulate route by age for a comparable population. The Cambodian survey was the only peer-reviewed regional source with age-specific counts.
+Let $b_i$ denote newly recorded drug use by age in Singapore in 2015 [@singstat_drug; @singstat_m891521]. The main drug recorded does not establish the route of administration. We therefore multiplied $b_i$ by the share $w_i$ of reported drug users who injected, taken from the Hong Kong Central Registry of Drug Abuse for 2015 [@crda2015]. For each drug the registry gives the number of reported users who injected it. The shares were 1,880/4,393 (42.8%) for heroin, 101/2,116 (4.8%) for methamphetamine, 10/331 (3.0%) for cannabis, 17/1,951 for ketamine, 13/576 for cocaine and 452/968 (46.7%) for triazolam, midazolam or zopiclone, which we applied to nimetazepam. We weighted these shares by Singapore's 1,309 new drug abusers in 2015 by main drug [@singstat_m891521]. Of these, 113 used heroin, 1,014 methamphetamine, 156 cannabis, 13 nimetazepam, 3 ketamine and 2 cocaine. We assumed that the remaining 8, who used ecstasy or new psychoactive substances, did not inject. The weighted count was 107.6 of 1,309, so $w_i=8.22\%$ at every age.
 
-The first-arrest proxy is $y_i=\mathrm{round}(w_ib_i)$, giving 8, 46, 36, 12, 3 and 0 (total 105), and entry into injecting is $\beta_i=w_ib_i\exp(\theta_{6+i})$ per year. As a sensitivity analysis we used 187/2,549 (7.34%) at every age, the proportion reporting injection in the 30 days before entry among people who had used drugs in that period at Kajang Prison, Malaysia [@aldarraji_kajang].
+We chose this source because the Hong Kong registry, like Singapore's records, counts reported drug users in a high-income Asian city, and it refers to the same year. Weighting by main drug standardises it to Singapore's methamphetamine-dominated mix. Users of a given drug in Hong Kong may still inject more or less often than users in Singapore.
+
+The first-arrest proxy is $y_i=\mathrm{round}(w_ib_i)$, giving 21, 53, 24, 8, 2 and 0 (total 108), and entry into injecting is $\beta_i=w_ib_i\exp(\theta_{6+i})$ per year. Two sensitivity analyses replaced $w_i$ in both entry and the proxy. The first used the share reporting injection among respondents who had used illicit drugs in the preceding year in a 2012–2013 Cambodian survey [@cambodia_pwud2018]. The shares were 13/410 at ages 15–20, 56/788 at ages 21–29 and 46/369 at ages 30 and above. We assigned the first two to ages below 20 and 20–29, respectively, and the last to all older bands, giving a proxy of 8, 46, 36, 12, 3 and 0 (total 105). Peer recruitment, the boundary at age 20 and differences between survey respondents and people entering prison limit comparability. The second used 187/2,549 (7.34%) at every age, the proportion reporting injection in the 30 days before entry among people who had used drugs in that period at Kajang Prison, Malaysia [@aldarraji_kajang]. This gave a proxy of 19, 47, 21, 7, 2 and 0 (total 96).
 
 The 2017 pilot asked respondents how many contacts belonged to each named population, including people who inject drugs. A contact had to be mutually known by name and sight, live in Singapore and have communicated with the respondent in the preceding year [@teo2019]. The later survey counted in-person or mobile contact within one year and used online recruitment and reweighting [@quaye2023]. This recall period refers to communication. We could not establish an equivalent twelve-month criterion for injecting. Neither design explicitly enumerated people in prison, whose contacts may be less visible.
 
-We assigned the pilot estimate of 11,000 (95% credible interval 6,500–17,000) to D plus F as a proxy for current community injecting. The untreated equilibrium stands for both 2015 and 2017. The 2019 estimate of 3,470 (1,540–7,830) provides an external comparison with a related instrument. It did not enter the archived likelihood.
+In the main fit, the pilot estimate of 11,000 (95% interval 6,500–17,000) represents all people with a history of injecting outside prison (D, F and X). A contact reported as someone who injects drugs may have stopped injecting. In a sensitivity fit, the later estimate of 3,470 (1,540–7,830) represents the same group. An earlier version of this analysis applied the pilot estimate to people currently injecting in the community (D and F). We treat each estimate as a noisy observation of a 2015 equilibrium. Changes in recruitment and weighting, calendar time and the visibility of past injecting preclude estimating a trend by subtracting the two values.
+
+## S1.4. Justification of inputs
+
+The repository file `docs/assumption_justification.md` lists each fixed input with its source, the alternatives considered and the reason for the choice. The pilot survey estimate became the main community target for everyone with an injecting history, and the later estimate became a sensitivity analysis (S1.3). The Hong Kong injecting share replaced the Cambodian age-specific shares for entry and the first-arrest proxy, because it comes from a registry of reported drug users like Singapore's, in a high-income Asian city in the same year, and can be standardised to Singapore's mix of drugs [@crda2015]. Progression from cirrhosis to cancer rose from 0.014 to 0.069 a year for genotypes other than 3 (S2.3). The earlier value traces to an Italian cohort [@lim2018; @fattovich1997] and is low against untreated cohorts elsewhere [@sangiovanni2006; @alazawi2010]. We kept the contact matrix from northern Viet Nam because the fitted multipliers rescale each row, so only its relative pattern matters, and age-assortative sharing has been reported wherever it was measured [@smith2018; @smith2018baltimore; @page2019]. We kept the non-liver mortality multiplier of 4.73 because it is the only estimate for people who use drugs without HCV or HIV [@vansanten2014]. Asian all-cause ratios, such as 7.8 in Taiwan [@chang2017], and pooled estimates [@larney2020] include liver and HIV deaths.
 
 # S2. Incarceration, HCV transmission and liver disease
 
@@ -92,7 +96,7 @@ Write $x_{skhi}(t)$ for the expected count in stratum $s$, stage $k$, infection 
 | Stratum $s$ | D, injecting before first imprisonment. J, in prison. F, injecting after release. X, stopped injecting after release. |
 | Liver stage $k$ | 1, no cirrhosis (NC). 2, compensated cirrhosis (CC). 3, decompensated cirrhosis (DC). 4, hepatocellular carcinoma (HCC). |
 | HCV state $h$ | $u$, antibody negative. $a$, acute. $c$, untreated chronic. $t$, on treatment. $r$, recovered after clearance or successful treatment. |
-| Age $i$ | Six ordered bands as in Table A, with an open final band. |
+| Age $i$ | Six ordered bands as in Table S1, with an open final band. |
 
 For any subset of age, stage and stratum cells let $U,A,B,T,R$ be the sums over those cells in infection-state order and $N=U+A+B+T+R$. Seroprevalence is $(A+B+T+R)/N$. Viraemic prevalence is $(A+B+T)/N$. The infectious proportion is $(A+B)/N$. Treatment therefore removes infectiousness at initiation and removes viraemia only at successful completion. Recovery preserves antibodies. We set the infectious fraction to zero in an empty partner group.
 
@@ -116,9 +120,9 @@ C=4\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Reconstruction of the contact matrix.** Smith et al. reported three months of equipment sharing by male participants in northern Vietnam, with partners in rows and participants in columns (Fig 2) [@smith2018]. A reconstruction consistent with the displayed matrix transposes that array $M$, sums adjacent five-year bands into decades, then partitions 50+ equally along both axes. If $G$ sums the nine age bands into five and $S$ retains the first four and gives each of the last two rows half of the fifth band, this gives $4SGM^\top G^\top S^\top$. The factor four annualises a quarter. The split quarters the oldest diagonal cell. Examples before annualisation are $0.94+0.07=1.01$, $15.26+8.27=23.53$ in the opposite direction and $90.58+45.29+31.34+73.38=240.59$ on the 30–39 diagonal. These numerical matches support a reconstruction, without establishing the original transformation history.
+Smith and colleagues reported contacts over three months in northern Viet Nam, with partners in rows and participants in columns [@smith2018]. The matrix used here has the opposite orientation. It is consistent with summing adjacent five-year groups, dividing the oldest group equally along both axes and multiplying by four. This reconstruction splits the oldest diagonal cell into quarters. Summing participant means differs from weighting them by numbers of respondents. We retained the directed matrix in the fitted model.
 
-Summing contacts over partner ages preserves totals. Combining participant means instead requires a matrix $W$ of within-band participant proportions in place of the left $G$. Replicating the oldest participant mean would also use a weight of one in both oldest rows. The archived matrix describes directed exposure and imposes no reciprocity constraint. The effective annual row intensities at the median parameters, $q e^{\theta_i}\sum_j C_{ij}$, are reported in Table E. Rescaling row $i$ by $b>0$ and shifting $\theta_i$ by $-\log b$ preserves the hazard. Preserving the prior additionally requires translating its centre and both log bounds. Relative partner weights can change the force of infection even after such a shift. The archived fits do not test alternative mixing patterns.
+Multiplying row $i$ by $b>0$ and subtracting $\log b$ from $\theta_i$ leaves $\gamma_i$ unchanged. Preserving the prior would require shifting its centre and bounds as well. This invariance concerns the row scale. Changing the relative weights of partner ages can change the force of infection even after refitting. No data on sharing partners exist for Singapore. Age-assortative sharing has been reported wherever it was measured [@smith2018baltimore; @page2019], so we retained the pattern from Viet Nam.
 
 ## S2.2. Movement, ageing and death
 
@@ -136,6 +140,14 @@ $$
 
 The ratio of first-arrest to re-arrest hazards is common to all ages. Each transition preserves HCV state and liver stage. Treatment can continue across a change of stratum. The separate ageing operator is $(\mathcal A x)_i=v_{i-1}x_{i-1}-v_ix_i$ with $v_1=\cdots=v_5=0.1$, $v_6=0$ and zero incoming flux at $i=1$. This represents exponentially distributed age-band residence, including for the youngest group.
 
+To represent a return to injecting after cessation, we replaced $M_i$ by
+
+$$
+M_i(\omega)=M_i+\omega(e_F-e_X)e_X^\top ,
+$$
+
+where the $e_s$ are unit columns in the order above. This operation transfers people from X to F at annual hazard $\omega$, preserving age, stage and infection state. Treatment continues during the transfer. The main fit sets $\omega=0$. We refitted all 13 parameters under each positive value in Table S7.
+
 Ignoring competing exits, each nonterminal age band has a mean residence time of ten years, regardless of age at entry. This can retain a late teenage entrant below age 20 for several years. The terminal band uses the same mortality schedule as the cohort ages beyond 74.
 
 The annual death hazard is $d_{khi}=m_{hi}+l_{kh}$. The background component is
@@ -144,9 +156,7 @@ $$
 m_{hi}=4.73\,\mu_i\left(1+0.47\,\mathbf{1}_{\{h\in\{a,c,t\}\}}\right),
 $$
 
-where $1000\mu=(0.20,0.25,0.45,1.20,3.35,10.1386)$. We used Singapore resident mortality for 2015, weighting ages 60–74 by population for the last band [@singstat_m810141; @singstat_m810011]. The multiplier 4.73 comes from people who use drugs without HCV or HIV. The additional factor 1.47 represents excess extrahepatic mortality during viraemia [@vansanten2014; @lee2012]. Extrapolating these multipliers to every stratum assumes the same relative mortality after cessation and in custody.
-
-The final value uses 2015 all-resident death rates per 1,000 for ages 60–64, 65–69 and 70–74, weighted by respective June populations, $(6.5\times240493+10.4\times182425+18.2\times102631)/525549$. The Amsterdam cohort all-cause standardised mortality ratio in people using drugs without HIV or HCV is a proxy for non-liver mortality [@vansanten2014]. The Taiwan extrahepatic mortality comparison concerns RNA-positive seropositive versus antibody-negative participants [@lee2012]. Combining the two Table 3 measures yields 6.9531 during viraemia. The all-cause proxy may already include some liver mortality. Neither study establishes the same excess after cessation in Singapore.
+where $1000\mu=(0.20,0.25,0.45,1.20,3.35,10.1386)$. We used Singapore resident mortality for 2015, weighting ages 60–74 by population for the last band [@singstat_m810141; @singstat_m810011]. The multiplier 4.73 comes from people who use drugs without HCV or HIV. It is the only such estimate. All-cause ratios from Asia, such as 7.8 in Taiwan [@chang2017], and pooled estimates [@larney2020] include liver and HIV deaths, so applying them would count liver deaths twice. The additional factor 1.47 represents excess extrahepatic mortality during viraemia [@vansanten2014; @lee2012]. Extrapolating these multipliers to every stratum assumes the same relative mortality after cessation and in custody.
 
 For liver mortality let $L=(0,0,0.130,0.430)$ per year and $\psi=(1,1,0.40,0.34)$. Then
 
@@ -162,22 +172,22 @@ $$
 X^*=\frac{(1-\pi)\sum_i\lambda_{2i}J_i^*}{\bar d_X}.
 $$
 
-Holding inflow and composition fixed, doubling the average hazard would halve the stock. In a refit, age and stage composition would also change. A comparison of prison totals cannot establish either survival or the distribution of advanced disease in X.
+For positive $\omega$ the denominator becomes $\bar d_X+\omega$. The prison population and the mortality mix can also change in a refit. Thus the direct shortening of time in X is only one contribution to the change in its equilibrium size.
 
 ## S2.3. Liver progression and response to treatment
 
-We represented genotype composition through weighted hazards with genotype 3 fraction $\rho=0.78$ [@zhao2019]. For each directed stage edge $k\to j$ define $p^c_{kj}=p_{kj}[1+\rho(r_{kj}-1)]$. After recovery use $p^r_{kj}=\phi_{kj}p^c_{kj}$. Table C lists every allowed edge.
+We represented genotype composition through weighted hazards with genotype 3 fraction $\rho=0.78$ [@zhao2019]. For each directed stage edge $k\to j$ define $p^c_{kj}=p_{kj}[1+\rho(r_{kj}-1)]$. After recovery use $p^r_{kj}=\phi_{kj}p^c_{kj}$. Table S3 lists every allowed edge.
 
-**Table C. Inputs for progression by liver stage.**
+**Table S3. Inputs for progression by liver stage.**
 
 | Transition | Base rate per year $p$ | Genotype 3 ratio $r$ | Recovery factor $\phi$ |
 |:---|---:|---:|---:|
 | NC to CC | 0.027 | 1.36 | 0 |
 | CC to DC | 0.039 | 1.36 | 0.07 |
-| CC to HCC | 0.014 | 1.93 | 0.23 |
-| DC to HCC | 0.014 | 1.93 | 1.00 |
+| CC to HCC | 0.069 | 1.93 | 0.23 |
+| DC to HCC | 0.069 | 1.93 | 1.00 |
 
-**Source scale and competing exits.** Lim et al. collapsed earlier fibrosis estimates into clinical stages and described conversion of annual probabilities to instantaneous rates (supplementary Table S2) [@thein2008; @lim2018]. The archived model uses those annual inputs directly. For one isolated event, $p=1-\exp(-h)$. The hazards corresponding to 0.027, 0.039, 0.014, 0.13 and 0.43 are respectively 0.02737, 0.03978, 0.01410, 0.13926 and 0.56212 per year. Entering 0.13 and 0.43 as hazards instead gives isolated annual probabilities of 0.1219 and 0.3495.
+**Source scale and competing exits.** Lim et al. collapsed earlier fibrosis estimates into clinical stages and described conversion of annual probabilities to instantaneous rates (supplementary Table S2) [@thein2008; @lim2018]. The model uses those annual inputs directly, except for progression to cancer. For one isolated event, $p=1-\exp(-h)$. The hazards corresponding to 0.027, 0.039, 0.069, 0.13 and 0.43 are respectively 0.02737, 0.03978, 0.07150, 0.13926 and 0.56212 per year. Entering 0.13 and 0.43 as hazards instead gives isolated annual probabilities of 0.1219 and 0.3495.
 
 If the source gives mutually exclusive first-exit probabilities $p_j$ over one year with constant hazards $h_j$ and total $H=\sum_j h_j$, integration gives
 
@@ -186,16 +196,11 @@ p_j=\int_0^1 h_j e^{-Ht}\,dt=\frac{h_j}{H}(1-e^{-H}),\qquad
 h_j=\frac{p_j}{P}[-\log(1-P)],\quad P=\sum_jp_j<1.
 $$
 
-All hazards are zero at $P=0$. For example, if the DC exits to HCC and death alone had cumulative incidences 0.014 and 0.13, $P=0.144$ and the death hazard would be approximately 0.1404. This calculation requires the complete set of competing exits and a consistent background mortality definition. End-of-year state occupancy after multiple transitions needs the full transition matrix. A corrected analysis must distinguish these estimands before applying hazard ratios, refitting and recalculating both the 2015 denominator and later outcomes. The comparisons in this paper retain the archived hazards.
+At $P=0$ all hazards vanish. The conversion requires mutually exclusive first exits. Annual occupancy after several possible transitions instead depends on the matrix exponential of the generator. We used the implemented hazards throughout. Lower effective mortality can alter both the 2015 reference count and the subsequent scope for preventing deaths.
 
-**Genotype adjustment.** Kanwal et al. reported genotype 3 versus genotype 1 hazard ratios of 1.31 for cirrhosis and 1.80 for cancer [@kanwal2014]. The technical appendix defines $b_g=\log HR_g$ with $b_1=0$ and weights $w_g$ proportional to prevalence conditional on genotype other than 3, for $g\in\{1,2,4\}$. Its geometric comparator gives
+**Progression to cancer.** For genotypes other than 3 we used 0.069 a year from either compensated or decompensated cirrhosis. This is the annual probability implied by a five-year incidence of 30% in untreated Japanese cohorts, $1-0.7^{1/5}$ [@fattovich2004]. Plausible values range from 0.045, from a five-year incidence of 21.5% [@ikeda1993], to 0.094, above the 7.9% a year reported in untreated cirrhosis [@yoshida1999]. The previous value of 0.014 [@lim2018] traces to an Italian cohort [@fattovich1997] and is low against untreated cohorts elsewhere [@sangiovanni2006; @alazawi2010]. Genotype 3 multiplies the rate by 1.93.
 
-$$
-\log r_3=b_3-\sum_{g\in\{1,2,4\}}w_g b_g,\qquad
-\mathrm{Var}(\log r_3)=a^\top\Sigma a,\quad a=(-w_2,1,-w_4)^\top,
-$$
-
-where $\Sigma$ is the covariance of $(b_2,b_3,b_4)$ conditional on fixed weights. Marginal standard errors can be approximated as $\log(U_g/L_g)/3.92$ from 95% limits. Setting off-diagonal terms to zero assumes independent log estimates despite a shared comparator. Numerical weights and covariances were unavailable. We treat 1.36 and 1.93 as adopted assumptions. A geometric mean of hazards need not equal a marginal hazard as genotype composition changes. Applying the same cirrhosis multiplier to decompensation and the same cancer multiplier to both origins extrapolates the reported endpoints. Lim et al. already account for genotype composition, raising the possibility of repeated adjustment.
+**Genotype and response.** Kanwal and colleagues estimated genotype 3 versus genotype 1 hazard ratios of 1.31 for cirrhosis and 1.80 for cancer [@kanwal2014]. The model uses ratios of 1.36 and 1.93 relative to other genotypes combined. We treated these as fixed assumptions. Applying the first ratio to decompensation and the second to cancer from either origin extrapolates beyond the original comparisons. If the underlying rates already average over genotype, further adjustment may count part of this effect twice. [VERIFY: Confirm the genotype weights and the original scales of the five annual progression and death inputs.]
 
 The post-cure factors approximate decompensation using liver failure and cancer using the advanced-disease association [@vandermeer2012; @morgan2013]. Applying observational associations immediately at cure assumes exchangeability between those achieving and failing treatment. Selection into response could exaggerate benefit. For $h=c,r$ the net stage flow is
 
@@ -205,7 +210,7 @@ $$
 
 All other edges have rate zero. Liver stage stays fixed during acute infection and treatment. The mean acute duration is $\iota_1=180/365$ years and the probability of spontaneous clearance on leaving acute infection is $\kappa=0.26$ [@micallef2006; @fasano2024]. Treatment duration has mean $\iota_2=84/365$ years. The model assigns sustained virological response at completion without an additional observation delay.
 
-**Table D. Probabilities assigned to treatment success.**
+**Table S4. Probabilities assigned to treatment success.**
 
 | Stage and regimen assumption | Genotype 3 | Other | Model value |
 |:---|---:|---:|---:|
@@ -214,9 +219,9 @@ All other edges have rate zero. Liver stage stays fixed during acute infection a
 | DC, with ribavirin | 0.87 | 0.92 | 0.8818 |
 | HCC, main assumption | 0.87 | 0.92 | 0.8818 |
 
-These are scenario assumptions informed by treatment literature [@pawlotsky2020; @xiao2025]. The main analysis assigns HCC the response assumed for DC with ribavirin while costing sofosbuvir–velpatasvir alone. The entries in the last column are the implemented constants. For example, the weighted DC value with ribavirin from the displayed rounded inputs is 0.8810, differing by 0.0008 from the stored constant. For other genotype fractions the analysis adds $(\rho-0.78)(\alpha_3-\alpha_o)$ to each stored value. Section S8 examines consistent regimen assumptions across both advanced stages.
+These are scenario assumptions informed by treatment literature [@pawlotsky2020; @xiao2025]. The main analysis assigns HCC the response assumed for DC with ribavirin while costing sofosbuvir–velpatasvir alone. The final column gives the implemented constants. For example, the weighted DC value with ribavirin from the displayed rounded inputs is 0.8810, differing by 0.0008 from the stored constant. For other genotype fractions the analysis adds $(\rho-0.78)(\alpha_3-\alpha_o)$ to each stored value. Section S6 examines consistent regimen assumptions across both advanced stages.
 
-Xiao et al. reported genotype 3 DC responses of 26/30 and 7/15 with and without ribavirin, with pooled estimates of 87% and 45% [@xiao2025]. These data do not identify an HCC-specific response. The weighted value $0.78(0.87)+0.22(0.92)=0.8810$ should replace 0.8818 in a corrected run unless higher-precision inputs establish otherwise. For DC, current guidance specifies 12 weeks with ribavirin for eligible patients and 24 weeks of sofosbuvir–velpatasvir alone for those ineligible [@guidancedc]. The 84-day mean and 12-week cost in both archived arms therefore describe stylised comparisons. Exact locators for the other response assumptions remain outstanding.
+For genotype 3 with decompensated cirrhosis, the pooled response estimates used for the two regimens were 87% and 45% [@xiao2025]. Applying these to cancer adds uncertainty. [VERIFY: Confirm the remaining stage-specific response sources, the unrounded weighting and the course duration used for costing.]
 
 A six-month acute definition does not imply an exponential sojourn of that mean. Likewise, an exponential course with mean 84 days gives $1-e^{-1}=0.632$ completion by day 84 in isolation. With independent attempts and no other exits, response 0.549 per completed course yields $1-(1-0.549)^3=0.908$ after three. The implementation permits immediate retreatment, ignores correlated failure and holds genotype mix fixed through retreatment and progression. A single recovered state loses prior cure protection at reinfection. Neither response ascertainment twelve weeks later nor time waiting for retreatment is represented.
 
@@ -268,7 +273,11 @@ $$
 
 For the initial conditions used here $N_i(0)>0$ at every age. Internal infection and liver transitions conserve $N_i$. Removing the nonnegative inflows gives $\dot N_i\ge -K_iN_i$ for a finite bound $K_i$ on arrest, ageing and death hazards. Hence $N_i(t)\ge N_i(0)e^{-K_it}>0$ on every finite horizon. The vector field is locally Lipschitz there between policy changes. The bound prevents finite-time divergence. Annual resets and at most one exhaustion per community group per year concatenate unique solutions. These arguments concern the continuous model. Section S4 describes the discrete approximation.
 
-**Scale of the population.** With no treatment let $f(x,\beta)$ be the vector field. For $b>0$, the proportion infectious is unchanged under $x\mapsto bx$, giving $f(bx,b\beta)=bf(x,\beta)$. Thus if $x^*$ is an equilibrium at $\beta$, $bx^*$ is an equilibrium at $b\beta$ with identical seroprevalence. Both first arrests and the community injecting population scale by $b$. The age composition of first arrests is unchanged, so the community count is the only calibration target that fixes the scale. A fixed annual screening quota breaks this symmetry because $\min(Q,bN)$ need not equal $b\min(Q,N)$.
+## S2.5. Why the absolute population size matters
+
+Write $f(x,\beta)$ for the untreated vector field. Since multiplying all states by $b>0$ preserves every infectious fraction, $f(bx,b\beta)=bf(x,\beta)$. Hence if $x^*$ is an equilibrium at $\beta$, then $bx^*$ is an equilibrium at $b\beta$. Prison antibody proportions and the age composition of first imprisonment are invariant to this change. The number of first imprisonments and the population in the community scale with $b$. Parameter bounds and priors can constrain this direction even when the proportions alone do not.
+
+At an annual reset, the fraction reached in a group of eligible size $E>0$ is $\min(1,Q/E)$. Scaling the group and its quota by the same factor preserves coverage. Holding $Q$ fixed while multiplying $E$ by $b$ gives $\min(1,Q/(bE))$. Even with unchanged prevalence this can change which quota is exhausted first. In addition, the fitted populations differ in composition, so proportional rescaling of the event counts would not recover the missing projections.
 
 # S3. Calibration and posterior uncertainty
 
@@ -280,26 +289,32 @@ For each parameter vector, we compared years 140 and 150. Write $\delta(z)=|\log
 
 ## S3.2. Observation model
 
-Let $s_i$ denote the stored antibody target, $p_i$ the modelled prison antibody proportion, $D_i$ the number in D and $F_i$ the number in F. Define $m_i=e^{\theta_{13}}\lambda_{3i}D_i$ and $V=\sum_i(D_i+F_i)$. For observed survey estimate $v=11000$ the likelihood is
+For each age $i$ let $s_i$ denote the antibody target, $p_i$ the modelled antibody proportion in J, $D_i$ the population before first imprisonment and $m_i=\lambda_{1i}D_i$ the annual first-imprisonment flow. Set $m=\sum_i m_i$, $q_i=m_i/m$, $n=\sum_i y_i$ and let $Y$ denote the survey estimate. The likelihood shared by all fits is
 
 $$
-\mathcal L(\theta)=f_{\mathrm{LN}}(v\mid\log V,\sigma^2)
-f_{\mathrm{M}}(y\mid n,q)
-\prod_{i=1}^6 f_{\mathrm{B}}(s_i\mid\phi p_i,\phi(1-p_i)).
+\mathcal L_0=
+\left\{\prod_i f_{\mathrm{Beta}}(s_i;100p_i,100(1-p_i))\right\}
+\frac{n!}{\prod_i y_i!}\prod_i q_i^{y_i}
+\,\varphi_\sigma(\log Y-\log P),
 $$
 
-Here $\phi=100$ and $\sigma=0.2453$. The first-arrest term uses only the age composition: $n=\sum_i y_i=105$ and $q_i=m_i/\sum_j m_j$, where $m_i$ is the modelled flow from D to J. The lognormal term has $\log v\sim N(\log V,\sigma^2)$. To specify both the precision and dispersion conventions, the other densities are
+where $\varphi_\sigma$ denotes the centred normal density with standard deviation $\sigma$. In the main fit $(Y,P,\sigma)=(11000,D+F+X,0.2453)$ and the likelihood becomes
 
 $$
-f_{\mathrm{B}}(s\mid a,b)=\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}
-s^{a-1}(1-s)^{b-1},
+\mathcal L_1=\mathcal L_0
+\frac{\Gamma(n+r)}{\Gamma(r)n!}
+\left(\frac{r}{r+m}\right)^r\left(\frac{m}{r+m}\right)^n,\qquad r=5.
 $$
 
+The fit using the later survey sets $(Y,\sigma)=(3470,0.414849)$. The fit retaining only age shares uses $\mathcal L_0$. The earlier version of this analysis used $\mathcal L_0$ with $(Y,P,\sigma)=(11000,D+F,0.2453)$. The negative binomial term gives $E(n)=m$ and $\mathrm{Var}(n)=m+m^2/r$. Size five is an assumed dispersion for an indirect count. Conditional on $n$, first imprisonments follow a multinomial distribution. This factorisation uses the total once. The beta variance $p_i(1-p_i)/101$ uses a common precision across age groups irrespective of the numbers screened. The observation model treats the inputs as conditionally independent. The first-imprisonment proxy and the scale for entry share administrative data.
+
+**A constraint on fitting absolute counts.** For permanent cessation let $L$ and $R$ denote annual releases and returns to prison at equilibrium. Summing the J and F balances gives $L\le m+R$ and $R\le\pi L$ because deaths remove people. With $\lambda_{\min}=\min_i\lambda_{3i}$ and $c=e^{\theta_{13}}$, this implies
+
 $$
-f_{\mathrm{M}}(y\mid n,q)=\frac{n!}{\prod_i y_i!}\prod_i q_i^{y_i}.
+D+F\le\frac{m}{\lambda_{\min}}\left(\frac1c+\frac{\pi}{1-\pi}\right).
 $$
 
-The conditional variances are $p_i(1-p_i)/101$ and $nq_i(1-q_i)$. We did not fit the absolute number of first arrests. At an untreated equilibrium, annual first arrests $A$, re-arrests $R$ and releases $L$ satisfy $L\le A+R$ and $R\le\pi L$, so $R\le\pi A/(1-\pi)$. With the smallest re-arrest rate (0.265 per year) and the lower bound on the first-arrest ratio (0.5), $D+F\le A\{1/0.5+\pi/(1-\pi)\}/0.265$. Matching $A=105$ would cap D plus F near 1,830, well below the survey interval of 6,500–17,000, so the two absolute counts cannot both be matched. We kept the survey for scale and the arrests for age pattern, and report the absolute discrepancy separately. Fixed precision gives each age band the same precision parameter regardless of its screening denominator. The product assumes conditional independence despite the shared administrative basis for entry and first arrests.
+For $m=108$, $\lambda_{\min}\simeq0.265$, $c\ge0.5$ and $\pi\simeq0.724$, the upper bound is approximately 1,880. Thus fitting the proxy total exactly would conflict with an interpretation of 11,000 people currently injecting. The bound does not constrain X in the same way. X is fed only by releases, however. The main fit reached 10,272 (6,830–15,617) people in D, F and X by predicting 262 (177–399) first imprisonments a year, about 2.4 times the proxy total, a departure the negative binomial term allows. It placed 1,733 (1,176–2,631) people in J, whereas 8,725 people were held for drug consumption on 31 December 2015, and 12,001 (8,020–18,217) people with an injecting history in all settings. Entry is held at its 2015 level, so the earlier heroin-era cohort of people who began injecting is not represented. Liver deaths, 41.1 (27.0–64.6) a year including 34.9 (22.9–54.9) from cancer, are therefore likely underestimated. A positive return flow adds $\omega X$ to the F balance.
 
 Let $\mathcal E$ denote the set passing the equilibrium check and $[a_j,b_j]$ the natural-scale bounds. The density with respect to the 13 log parameters is
 
@@ -312,9 +327,7 @@ $$
 
 The triples $(a_j,b_j,\sigma_j)$ are $(0.01,1000,1.5)$ for contact scales, $(1,100,2.5)$ for entry scales and $(0.5,100,0.5)$ for the first-arrest ratio. The priors are specified directly on log scales. Changing the density to natural scales would require the additional Jacobian $\prod_j e^{-\theta_j}$. Entry bounds impose the assumption that scaled administrative counts form a lower limit.
 
-## S3.3. Numerical fitting and sampling
-
-Eight Nelder–Mead searches from the origin and perturbed starts all converged, with negative log posterior objectives from 2.981 to 2.984. We used the lowest for one-way sensitivity analyses. The priors and Markov chain starts were independent of this fit.
+## S3.3. Posterior computation and checks
 
 We drew eight initial vectors from the truncated priors. Let $D_0$ be the diagonal of prior variances estimated from 2,048 samples. Proposals used covariance $0.1^2D_0$ for the first 5,000 warm-up proposals. Thereafter the sampler retained this component with probability 0.05 and otherwise proposed a Gaussian increment with covariance
 
@@ -326,73 +339,77 @@ $$
 
 Here $j$ indexes stored warm-up rows, with the initial state in row one. Before proposal $n$ we use rows through $n$, each containing all 13 coordinates. We refreshed the estimate every 50 proposals during warm-up and froze it after 20,000 proposals [@haario2001]. For a symmetric proposal the acceptance probability is $\min(1,\exp[\ell(\theta')-\ell(\theta)])$, where $\ell$ is the log posterior. Out-of-bounds or unstable proposals have zero acceptance. A budget of 60,000 evaluations per chain, including initialisation, left 39,999 retained iterations each. Diagnostics use the full retained chains. Storage at ten-iteration intervals yielded 32,000 draws.
 
-**Table E. Posterior multipliers on the natural scale and sampling diagnostics.**
+For the main fit the largest rank-normalised $\widehat R$ was 1.004, and the minimum bulk and tail effective sample sizes were 2,121 and 1,495 [@vehtari2021]. The seven shorter refits each used eight chains with 15,000 warm-up proposals and 14,999 retained iterations per chain. The largest $\widehat R$ across these refits was 1.015, and the smallest bulk and tail effective sample sizes were 804 and 603. Both occurred in the fit omitting the first-imprisonment total, which warrants more caution.
 
-<!-- parameters -->
+We checked parameter recovery in eight synthetic datasets generated from stable prior draws under the main observation model [@talts2018]. Simulation resampled a zero first-imprisonment total before drawing its age composition. Each dataset used one chain with 45,000 evaluations including 15,000 warm-up proposals. Of 104 parameter–dataset pairs, 100 fell inside the 95% intervals and 95 inside the 90% intervals. The 13 parameters within each dataset are dependent. These small simulations can reveal gross failures but provide little information on repeated-sampling coverage for any one parameter.
 
-| Multiplier | Median (95% UI) | R-hat | Bulk ESS | Tail ESS | Intensity |
-| :--------------------- | ---------------------------- | ------------- | ------------ | ------------ | -------------- |
-| Contact, under 20 | 4.754 (2.449–7.556) | 1.0022 | 4,058 | 3,150 | 0.281 |
-| Contact, 20–29 | 0.055 (0.033–0.084) | 1.0034 | 3,534 | 5,280 | 0.305 |
-| Contact, 30–39 | 0.040 (0.021–0.063) | 1.0027 | 2,700 | 3,029 | 0.361 |
-| Contact, 40–49 | 0.331 (0.128–0.577) | 1.0030 | 2,806 | 2,147 | 0.609 |
-| Contact, 50–59 | 0.572 (0.048–3.265) | 1.0013 | 3,723 | 6,355 | 0.072 |
-| Contact, 60+ | 0.291 (0.031–1.439) | 1.0020 | 4,306 | 6,558 | 0.037 |
-| Entry, under 20 | 14.732 (6.003–31.671) | 1.0024 | 4,006 | 7,032 | — |
-| Entry, 20–29 | 16.344 (9.810–27.226) | 1.0013 | 4,016 | 7,141 | — |
-| Entry, 30–39 | 12.940 (6.221–24.388) | 1.0033 | 3,449 | 5,252 | — |
-| Entry, 40–49 | 5.650 (1.137–21.364) | 1.0033 | 3,546 | 8,571 | — |
-| Entry, 50–59 | 4.041 (1.081–24.942) | 1.0031 | 3,849 | 8,902 | — |
-| Entry, 60+ | 4.403 (1.069–62.652) | 1.0024 | 3,408 | 8,163 | — |
-| First arrest ratio | 1.004 (0.552–2.387) | 1.0031 | 3,747 | 5,626 | — |
+**Table S5. Multipliers used in the transmission and population models.**
 
-<!-- /parameters -->
+<!-- S5 -->
 
-Intensity is the annual row coefficient at unit infectious prevalence. Intervals transform the log-scale quantiles by exponentiation. ESS denotes effective sample size. The maximum rank-normalised split $\widehat R$ was 1.0034. Minimum bulk and tail ESS were 2,700 and 2,147, respectively [@vehtari2021]. The Monte Carlo standard error of the mean was at most 0.024 posterior standard deviations. Acceptance ranged from 13.8% to 16.6%; two chains fell below the prespecified diagnostic flag of 15%. Relative Frobenius changes in the proposal covariance at the final updates ranged from 0.004 to 0.018.
+| Parameter | Age (years) | Main fit | Community 3,470 |
+| :---------------- | :------------- | :------------------------------ | :------------------------------ |
+| Contact | <20 | 5.104 (2.535–8.118) | 5.216 (2.711–8.311) |
+| Contact | 20–29 | 0.056 (0.031–0.089) | 0.058 (0.033–0.091) |
+| Contact | 30–39 | 0.037 (0.016–0.065) | 0.039 (0.017–0.065) |
+| Contact | 40–49 | 0.383 (0.154–0.689) | 0.403 (0.170–0.725) |
+| Contact | 50–59 | 0.727 (0.051–4.213) | 0.802 (0.059–4.462) |
+| Contact | 60+ | 0.326 (0.033–1.625) | 0.323 (0.033–1.535) |
+| Entry | <20 | 2.669 (1.508–4.730) | 1.619 (1.046–2.905) |
+| Entry | 20–29 | 2.624 (1.620–4.311) | 1.582 (1.054–2.716) |
+| Entry | 30–39 | 1.853 (1.059–3.601) | 1.318 (1.015–2.365) |
+| Entry | 40–49 | 1.694 (1.026–4.072) | 1.378 (1.015–2.834) |
+| Entry | 50–59 | 1.965 (1.032–6.397) | 1.663 (1.027–4.785) |
+| Entry | 60+ | 3.884 (1.064–42.069) | 3.340 (1.055–30.727) |
+| Hazard ratio | All | 1.344 (0.646–3.291) | 1.561 (0.764–3.559) |
 
-![Trace plots of the retained samples for 13 log parameters in eight chains.](output/calibration/mcmc_reference/mcmc_traceplots.png){width=77%}
+<!-- end S5 -->
 
-**Fig A. Sampling histories for the calibrated parameters.** Parameters 1–6 multiply contact rows, 7–12 multiply entry by age and 13 relates first arrest to re-arrest. The traces use log scales.
+Values are medians and central 95% credible intervals after exponentiating log-parameter quantiles. The second column is the refit using the later survey estimate. Contact multiplies the corresponding sharing row, entry multiplies the unrounded product $w_i b_i$ and the hazard ratio multiplies the re-imprisonment rate. The data sources are given in S1–S2. Movement estimates in Table S1 enter as fixed means. Clinical inputs in Tables S3–S4 and background mortality are fixed within each run. Their scenario ranges are distinct from posterior intervals.
 
-For a simulation-based check, we generated eight synthetic datasets from prior draws that passed the stability check and sampled the corresponding observation distributions [@talts2018]. Each refit used one chain with 45,000 evaluations and 15,000 warm-up proposals. The 95% intervals covered 102 of 104 parameter values and the 90% intervals covered 97. The largest split $\widehat R$ across the eight refits was 1.016. Parameters within a dataset are dependent. Eight datasets give limited information on the calibration of any single parameter.
+**Table S6. Age-specific calibration of the main model in 2015, in per cent.**
 
-## S3.4. Baseline estimates
+<!-- S6 -->
 
-**Table F. People in each stratum and viraemic infections in 2015.**
+| Age | Antibody input | Fitted antibody | Arrest share input | Fitted arrest share |
+| :---------- | :-------------- | :-------------------------- | :--------------- | :-------------------------- |
+| <20 | 12.7 | 11.7 (5.7–18.6) | 19.4 | 18.9 (12.3–26.9) |
+| 20–29 | 19.2 | 19.7 (13.0–27.3) | 49.1 | 47.9 (39.4–57.5) |
+| 30–39 | 30.0 | 31.0 (22.5–40.6) | 22.2 | 21.5 (16.1–29.2) |
+| 40–49 | 48.3 | 49.2 (40.7–56.3) | 7.4 | 7.6 (5.1–12.2) |
+| 50–59 | 53.1 | 49.7 (43.0–56.4) | 1.9 | 2.2 (1.2–4.3) |
+| 60+ | 42.9 | 46.1 (39.2–53.8) | 0.0 | 0.6 (0.2–1.6) |
 
-<!-- population -->
+<!-- end S6 -->
 
-| Population | People | Viraemic HCV |
-| :------------------------------- | ------------------------------------ | --------------------------------- |
-| D | 3,017 (1,393–5,834) | 403 (127–969) |
-| J | 9,824 (6,101–16,294) | 2,868 (1,739–4,886) |
-| F | 6,979 (4,323–11,477) | 2,513 (1,501–4,395) |
-| X | 44,337 (27,282–72,290) | 6,602 (3,978–11,326) |
-| Current PWID (D+F) | 10,034 (6,485–15,811) | 2,955 (1,845–4,862) |
-| Ever-PWID (D+J+F+X) | 64,139 (40,067–104,715) | 12,431 (7,594–20,986) |
+Model columns show medians and 95% intervals for fitted quantities across 2,000 draws. These intervals exclude replicate observation noise. The first-imprisonment shares divide each age-specific flow by the total. A zero proxy count at age 60 years or older arose from rounding and coexisted with a positive fitted share. The largest absolute antibody discrepancy occurred at ages 50–59, where the fitted median was below the input. Comparisons with calibration targets assess internal agreement.
 
-<!-- /population -->
+## S3.4. Alternative estimates of the population needing care
 
-Medians and 95% uncertainty intervals (UIs) use 4,000 stored draws. Marginal medians need not sum to the median of a total. The survey point estimate of 11,000 lies inside the interval for D plus F. The modelled flow from D to J was 1,443 (904–2,336) first imprisonments a year, about 14 times the proxy total of 105. The likelihood uses only the age composition of the proxy (S3.2), so this gap is not penalised; it shows that the proxy counts cannot be complete first imprisonments of people who inject if the community survey is right.
+**Table S7. Community population and distribution of viraemia after release at untreated equilibrium in 2015.**
 
-## S3.5. Predictive checks and alternative targets
+<!-- S7 -->
 
-For each of 2,000 saved age-specific fitted vectors, we drew one replicate independently from each observation distribution in S3.2 (seed 20261215). Write $x$ for the six proportions, the six counts out of $n=105$ and log community size, with conditional means $m_j$ and variances $v_j$ on these scales. For the counts $m_j=nq_j$ and we used the Pearson variance $v_j=m_j$. We used $T(x,\theta)=\sum_j(x_j-m_j)^2/v_j$. The share with $T(x^{rep},\theta)\ge T(x^{obs},\theta)$ was 0.5355. The check reuses the calibration observations.
+| Fit | Community total | Injecting after release | Stopped after release | Share (%) |
+| :---------------- | :---------------------- | :-------------------- | :---------------------- | :---------------- |
+| Main fit | 10,272 (6,830–15,617) | 1,246 (842–1,894) | 8,569 (5,741–13,108) | 69.9 (68.2–71.4) |
+| Community 3,470 | 6,373 (4,674–9,813) | 790 (586–1,207) | 5,348 (3,945–8,297) | 69.5 (67.8–71.1) |
+| Cambodian shares | 9,765 (6,596–15,211) | 1,287 (874–1,997) | 8,058 (5,496–12,470) | 69.1 (67.3–70.7) |
+| Malaysian share | 9,871 (6,378–15,031) | 1,195 (776–1,802) | 8,261 (5,363–12,535) | 69.9 (68.1–71.4) |
+| Age shares only | 11,771 (7,624–18,196) | 1,420 (930–2,195) | 9,815 (6,409–15,220) | 70.0 (68.2–71.6) |
+| Chronic burden | 11,377 (7,684–16,896) | 1,380 (937–2,037) | 9,464 (6,413–14,125) | 70.0 (68.3–71.6) |
+| Return 0.032 | 9,918 (6,687–15,421) | 2,768 (1,874–4,286) | 6,614 (4,457–10,198) | 55.3 (53.4–57.0) |
+| Return 0.10 | 9,509 (6,257–14,440) | 4,437 (2,952–6,757) | 4,459 (2,958–6,823) | 40.1 (38.6–41.4) |
 
-**Table F1. Signed discrepancies for the six age bands in the predictive cache.**
+<!-- end S7 -->
 
-| Age | Antibody difference (points) | First imprisonment proxy | Fitted minus proxy | Replicate at or below proxy (%) |
-|:----------------|--------------|--------------|--------------|----------------|
-| Under 20 | −1.11 | 8 | −0.70 | 62.30 |
-| 20–29 | +0.79 | 46 | +0.28 | 51.35 |
-| 30–39 | +1.25 | 36 | +0.38 | 52.25 |
-| 40–49 | +0.12 | 12 | −1.23 | 66.15 |
-| 50–59 | −3.32 | 3 | −0.41 | 70.15 |
-| 60+ | +4.05 | 0 | +0.63 | 54.55 |
+Community total includes people injecting before their first imprisonment. We calculated the share in the final column as $100V_X/(V_X+V_F)$, where $V_s=A_s+B_s+T_s$. We formed ratios within draws. Estimates are medians and central 95% intervals from 4,000 draws in the main fit and 2,000 per alternative. The age-specific summaries in Table S6 use a separate subsample. Marginal medians need not add.
 
-Differences use medians minus observations; fitted first imprisonments are the expected counts $nq_i$ out of 105. The fitted community median was 843 below the survey estimate. Precision 100 is an analyst choice governing the weight of the antibody targets; the half-normal scale of the entry prior is another, and S8.3 reports the fit under a tighter prior.
+Each alternative changed one component of the main fit. The later survey applied 3,470 to D, F and X with log standard deviation 0.4148. The Cambodian and Malaysian injecting shares replaced the Hong Kong share in both entry and the first-imprisonment proxy (S1.3). The fit retaining only age shares omitted the first-imprisonment total. The later survey estimate reduced the median community population from 10,272 to 6,373. Retaining only age shares for first imprisonments increased it to 11,771, with 298 (196–460) first imprisonments a year. The Cambodian and Malaysian shares gave 9,765 and 9,871. None of these changes moved the median share of viraemia in X outside 69–70%.
 
+To examine the discrepancy with an earlier model [@chaillon2021], we added a normal density for the log of 3,855 centred at the log of untreated chronic infections plus people on treatment in all settings, with assumed standard deviation 0.5. Fitted chronic infection increased from 1,858 (1,218–2,910) to 2,109 (1,405–3,189). The reference estimate is for 2019 and is itself model-derived. This comparison measures sensitivity to a further constraint. A separate proposed national range for liver cancer deaths lacked a comparable injecting-history denominator and was excluded from inference. The main fit gave 34.9 (22.9–54.9) liver cancer deaths a year.
 
+To examine how lasting cessation shapes the population, we allowed return to injecting at annual hazards of 0.032 and 0.10. The corresponding median shares in X were 55.3% and 40.1%. These are scenarios for the duration of cessation. [VERIFY: Document the source and estimand of the pilot return rate.] The higher rate changed which group accounted for most viraemia. Table S12 gives matched screening comparisons for both.
 
 # S4. Screening, treatment and numerical integration
 
@@ -407,11 +424,24 @@ $$
 
 All four quantities equal zero for $E_s=0$. Capacity multiplier $\eta$ is 1 in the main analysis. These expectations assume uniform sampling within a stratum and perfect test classification. People who recovered may test antibody positive again. The model does not carry a queue of named individuals. New chronic infections and people released during the year can compete for the same pool of treatment starts.
 
-For example, F had a median 7,051 eligible people, including 2,379 with chronic infection in 2026. Using these medians, 2,000 screens would identify approximately $2000(2379/7051)=675$ chronic infections. In X the corresponding calculation gives $2000(6688/44654)=300$. The reported median starts of 679 and 300 come from applying capacity and treatment dynamics within each draw.
+An unused appointment cannot be reassigned. With perfect test classification and uniform selection within each group, expected yield depends on the prevalence of untreated chronic infection in that group. In particular, while $Q_s<E_s$, $\partial K_s/\partial Q_s=\eta B_s^*/E_s$ for fixed stocks. Above saturation the derivative is zero. This derivative describes treatment capacity at the annual reset. The effect of the same additional appointment on future infections also depends on contact patterns and movement through prison.
 
-For the 8,000 programme allocating 75% to F, the first-year median reached 6,000 encounters in F but the 2.5th percentile was 4,329. Across both groups the five-year median was 40,000 and the lower limit 31,712. Unused appointments stay in their assigned group. The eligible stock is recalculated each year. Neither persistent non-attendance nor refusal to disclose injecting is a separate state.
+**Table S8. Screening populations and projected community treatment starts in 2026 with 8,000 annual appointments.**
 
-**What booking error would change.** Let $p$ and $q_b$ denote the proportions of booked appointments actually filled by F in the two lists labelled current and former. For full use and a fixed mix, moving $d$ appointments from the first list to the second changes the number reaching F by $-d(p-q_b)$. The intended contrast vanishes when the lists have the same composition and reverses if $p<q_b$. This accounting identity describes contact with the service, not changes in events. Similarly, a stock $L$ of diagnosed patients with identified arrivals $b$, eligible exits $e$ and starts $u$ would impose $\int u\le L(0)+\int b-\int e$ by conservation. The annual cap constrains only total starts and cannot impose this individual eligibility restriction.
+<!-- S8 -->
+
+| Prison start | Group | Eligible | Chronic | Starts at 75% | Starts at 25% |
+| :----------- | :-------- | :-------------------- | :-------------------- | :------------------ | :------------------ |
+| 2026 | F | 1,233 (839–1,900) | 388 (265–616) | 388 (265–616) | 388 (265–609) |
+| 2026 | X | 8,494 (5,699–13,215) | 970 (649–1,569) | 230 (191–275) | 687 (567–822) |
+| 2019 | F | 1,258 (858–1,940) | 73 (49–119) | 73 (49–119) | 73 (49–115) |
+| 2019 | X | 8,525 (5,721–13,262) | 665 (443–1,076) | 157 (130–189) | 469 (386–566) |
+
+<!-- end S8 -->
+
+The eligible and untreated chronic populations refer to 1 January before screening. Starts accumulate over the year. Both percentages refer to the share of appointments for F. The remaining appointments go to X. Medians and central 95% intervals are marginal summaries across 2,000 draws. The 75% allocation provided 6,000 slots for F, of which 1,233 (839–1,900) were used with simultaneous starts. Even the 25% allocation provided 2,000, above the upper 95% limit of the number eligible in F. Repeated attendance in later years is possible.
+
+The number of starts in a single year does not determine five-year spending. With simultaneous starts at 8,000 appointments, changing the F share from 75% to 25% left cumulative starts in F at 424 (287–672) during 2026–2030. Starts in X increased from 677 (530–856) to 987 (676–1,483), and prison starts stayed at 549 (364–886). At 1,000 appointments the same change decreased starts in F from 371 (281–489) to 194 (165–229), increased starts in X from 123 (102–148) to 332 (276–400) and increased prison starts from 633 (378–1,148) to 834 (527–1,414). These marginal medians cannot be added to obtain the median of the total.
 
 ## S4.2. Treatment clocks
 
@@ -438,9 +468,7 @@ $$
 
 Uniqueness gives the same $v$ until F capacity is exhausted. The two F counters reach the same limit at the same time, after which the same zero initiation rule applies. An X exhaustion leaves $G_y$ unchanged. Induction over annual resets gives identical $v$ at every later time. The incidence functional in S5 depends only on $v$, which proves the claim.
 
-In the saved results, 1,000 screens split equally and 2,000 screens with 25% for F both assign 500 screens to F. Both reduce new infections by 58.5% in 2030. The extra 1,000 tests in X increase the median mortality reduction from 25.8% to 29.4%. The proposition makes no claim about the sign of the change in annual deaths. Return from X to injecting, contact with X in the force of infection or a shared treatment budget would invalidate the argument.
-
-The equality is a structural check. It establishes neither monotonicity in the F quota nor a survival benefit from screening X. A return flow from X to F, cessation away from release, transmission in custody or treatment before first imprisonment would require a different model to quantify the effect of allocation. Only changes that feed X back into the transmitting subsystem necessarily challenge the separation argument.
+The proposition assumes permanent cessation. With $\omega>0$, $\dot x_F$ contains $\omega x_X$ and the triangular decomposition fails. A shared expenditure ceiling could also couple the two groups. The result establishes equality when the F quota is fixed. It does not establish monotonicity when appointments move between groups.
 
 ## S4.4. Time stepping and capacity events
 
@@ -476,16 +504,28 @@ $$
 
 The identity follows by summing acute derivatives. Movement cancels even when release occurs during acute infection. It excludes treatment failures. During a decline, depletion of the acute stock can sustain chronic onset after acquisitions fall. An acquisition rate per 100 susceptible person-years would be $100I_y/\int_{\mathcal T_y}\sum_i(U_i+R_i)\,dt$ in D and F. The saved annual summaries lack both acute person-time and susceptible person-time. Counts of viraemia combine acute infection, chronic infection and treatment. They cannot recover either missing denominator. All reported threshold comparisons therefore use acquisitions.
 
-For endpoint $Y$, strategy $a$ and posterior draw $m$, let $r^Y_{am}=1-Y_{2030,am}/Y_{2015,m}$. Using the acquisition proxy for the relative benchmarks [@who2021interim; @who2023validation], the estimated joint probability is
+## S5.2. Annual reductions and the effect of prior treatment
+
+For endpoint $Y\in\{I,D^L\}$, posterior draw $m$, prison start year $h$, ceiling $Q$ and fraction $f$ allocated to F, define
 
 $$
-\widehat P_a=\frac{1}{2000}\sum_{m=1}^{2000}
-\mathbf{1}_{\{r^I_{am}\ge0.80\}}\mathbf{1}_{\{r^{D^L}_{am}\ge0.65\}}.
+r^Y_m(h,Q,f)=100\left(1-\frac{Y_{2030,m}(h,Q,f)}{Y_{2015,m}}\right).
 $$
 
-Pairing the endpoints preserves their dependence. For comparator $b$ and horizon $H$, we calculated $\sum_{y=2026}^{H}(Y_{y,bm}-Y_{y,am})$ before taking posterior quantiles. We used no treatment to measure total benefit and prison treatment alone to isolate additional community benefit. A crossing year refers to the first year the median annual ratio reaches or falls below the threshold. It need not coincide with the median of draw-specific crossing years.
+We calculated the joint percentage as $100M^{-1}\sum_m \mathbf{1}\{r^I_m\ge80,\ r^{D^L}_m\ge65\}$, preserving the dependence between outcomes within a draw [@who2021interim; @who2023validation]. The annual reductions in Tables S9–S10 and the joint percentage answer different questions. The former describe marginal distributions. The latter counts projections reaching both thresholds.
 
-## S5.2. Programme costs
+For each ceiling the allocation contrast and its modification by prison treatment history are
+
+$$
+\begin{aligned}
+\Delta_m^Y(h,Q)&=r_m^Y(h,Q,0.25)-r_m^Y(h,Q,0.75),\\
+\Gamma_m^Y(Q)&=\Delta_m^Y(2019,Q)-\Delta_m^Y(2026,Q).
+\end{aligned}
+$$
+
+A negative acquisition contrast means that transferring appointments from F to X prevented fewer acquisitions. A positive acquisition interaction means this loss was smaller with earlier prison treatment. We summarised the distribution of each contrast directly. Subtracting marginal medians generally gives a different result.
+
+## S5.3. Programme spending
 
 Community antibody tests equal actual screens. For prison entries in infection states $\mathcal H$, define
 
@@ -496,7 +536,7 @@ $$
 
 We costed $J_y(\{u,a,c,r\})$ antibody tests and $J_y(\{a,c,r\})$ confirmatory RNA tests. Repeat admissions can generate new tests. People already in prison at programme launch can start treatment. The entry-based testing rule omits an extra round of testing for that initial stock.
 
-In 2026 the simultaneous-start prison-only scenario generated median counts of 1,146 RNA-positive entries and 3,820 starts. Prevalent cases and repeat treatment contribute to starts. The prison output field for chronic detections is assigned directly from starts. We excluded it as a diagnostic measure. If $n$ people in the prison stock needed new tests and $b$ were antibody positive, adding launch testing would increase the budget by $(25.31n+307b)$ Singapore dollars at 2026 prices. The number who already held usable results is unknown.
+Testing on admission estimates expenditure. It does not restrict treatment starts in J to those with a recorded test. Prison starts may include people in custody at launch and further courses after unsuccessful treatment. We therefore did not interpret the recorded prison starts as newly diagnosed cases.
 
 Let $A_y^*$ and $R_y^*$ denote total antibody and RNA tests, $T_y$ all starts and $T_y^+$ advanced-stage starts receiving ribavirin in the relevant sensitivity analysis. The discounted programme cost in Singapore dollars is
 
@@ -506,301 +546,130 @@ C_H=\sum_{y=2026}^{H}
 {1.03^{y-2026}}.
 $$
 
-The archived consultation price of S$25 is an assumption. The DSC schedule checked on 15 December 2026 lists S$27 and an antibody charge of S$25.31. Parkway item 783 lists S$307 for RNA testing [@nhg_dsc; @parkway_rna]. Using S$27 would add twice the discounted number of starts in Singapore dollars. We used US$2,577 per week for 12 weeks and S$1.3066 per US dollar, giving S$40,405.30 per course [@wong2019; @sgd_rate]. The published abstract reports US$32,325 per course versus US$30,924 from the weekly calculation. We retained the latter. Ribavirin assumes 420 tablets at an assumed S$5.26 each (retail listing and currency unconfirmed) [@sgmeds_ribavirin]. We carried the prices forward without inflation adjustment. A uniform price multiplier scales every budget and cost difference proportionally.
-
-Costs accrue at initiation even when treatment ends in a different setting. We excluded costs before 2026, follow-up, outreach, navigation and downstream liver care. Health totals in the tables are undiscounted. For cost per event averted only, we divided the discounted cost difference by the corresponding event difference discounted at 3%, suppressing ratios below one discounted event averted.
-
-# S6. Paired comparisons and service use
-
-The same 2,000 valid posterior draws were used for all strategies. The reference history holds entry at the 2015 level and starts both services in 2026. F denotes people injecting after release. The remaining appointments go to X. The row labelled Everyone covers all eligible people in F and X each year.
-
-We matched rows by seed and draw within each history. Let $Y_f$ denote the event count, $K_f$ spending and $r_f$ a 2030 percentage reduction at share $f$ for F. Table 1 of the article summarises $I_{25}-I_{75}$, $D^L_{75}-D^L_{25}$ and $K_{25}-K_{75}$ for the simultaneous start, using totals from 2026. Table 2 uses $r^I_{75}-r^I_{25}$ and $r^L_{25}-r^L_{75}$ in percentage points for each history. We used linear interpolation at empirical quantile index $1+(n-1)p$. For example, subtracting marginal medians in Table I gives 1,152 more acquisitions through 2050 at 8,000 appointments, while the median of paired differences is 1,132. The earlier-start archive lacks draw-level cumulative health outcomes.
-
-**Table F2. Resource use in the first year of community screening at 8,000 appointments.**
-
-<!-- services -->
-
-| Prison start | F share | Setting | Screens | RNA tests | Starts | Cost (S$ million) |
-| :--------------- | ------------ | ------------- | -------------- | -------------- | ------------ | -------------------- |
-| 2019 | 25% | F | 2,000 | 717 | 119 | 5.1 |
-| 2019 | 25% | J | 4,520 | 1,102 | 213 | 9.1 |
-| 2019 | 25% | X | 6,000 | 1,310 | 637 | 26.3 |
-| 2019 | 75% | F | 6,000 | 2,118 | 350 | 15.0 |
-| 2019 | 75% | J | 4,499 | 1,073 | 154 | 6.7 |
-| 2019 | 75% | X | 2,000 | 437 | 212 | 8.8 |
-| 2026 | 25% | F | 2,000 | 888 | 679 | 27.8 |
-| 2026 | 25% | J | 4,411 | 1,445 | 3,620 | 146.9 |
-| 2026 | 25% | X | 6,000 | 1,321 | 900 | 36.9 |
-| 2026 | 75% | F | 6,000 | 2,623 | 2,001 | 81.9 |
-| 2026 | 75% | J | 4,298 | 1,297 | 3,289 | 133.5 |
-| 2026 | 75% | X | 2,000 | 440 | 300 | 12.3 |
-
-<!-- /services -->
-
-J denotes care in prison. F and X denote community settings at the time of the event. Each entry is a marginal median. Figures in the final column are discounted programme spending during 2026 only. The first-year sums of setting medians for the simultaneous start are about S$228 million with 75% to F and S$212 million with 25% to F. The more expensive option over five years therefore required less spending in the first year.
-
-**Table G. Annual reductions in 2030 and cumulative programme cost through 2030.**
-
-<!-- endpoints -->
+The consultation price of S$25 is an assumption. The DSC schedule checked on 15 December 2026 lists S$27 and an antibody charge of S$25.31. Parkway item 783 lists S$307 for RNA testing [@nhg_dsc; @parkway_rna]. Using S$27 would add twice the discounted number of starts in Singapore dollars. We used US$2,577 per week for 12 weeks and S$1.3066 per US dollar, giving S$40,405.30 per course [@wong2019; @sgd_rate]. The published abstract reports US$32,325 per course versus US$30,924 from the weekly calculation. We retained the latter. Ribavirin assumes 420 tablets at an assumed S$5.26 each (retail listing and currency unconfirmed) [@sgmeds_ribavirin]. We carried the prices forward without inflation adjustment. A uniform price multiplier scales every budget and cost difference proportionally.
+
+We charged a course at initiation. Costs exclude outreach, follow-up, liver care and expenditure before 2026. Thus earlier prison treatment affects spending during the observation window through the population still requiring treatment at launch. Applying the formulas for $\Delta$ and $\Gamma$ to total discounted cost instead of percentage reduction gives monetary differences. [VERIFY: Confirm local procurement prices, consultation charge and ribavirin price before budget use.]
+
+## S5.4. Outcomes across the full set of screening programmes
+
+**Table S9. Prison and community treatment beginning in 2026.**
+
+<!-- S9 -->
+
+| Ceiling · F share | Acquisitions (%) | Liver deaths (%) | Cost (S$ m) | Both (%) |
+| :----------------- | :---------------------- | :---------------------- | :------------------------ | :---------- |
+| Prison only | 51.4 (39.8–58.1) | 29.1 (28.1–30.1) | 40.1 (27.1–63.9) | 0.00 |
+| 600 · 25% | 65.9 (52.2–74.1) | 38.9 (35.4–43.1) | 49.5 (35.4–74.6) | 0.00 |
+| 600 · 50% | 77.0 (61.1–86.7) | 37.4 (34.5–40.9) | 47.2 (33.3–72.2) | 0.00 |
+| 600 · 75% | 84.9 (67.8–94.1) | 35.4 (33.2–37.8) | 44.5 (30.7–69.1) | 0.00 |
+| 1,000 · 25% | 73.7 (58.4–83.2) | 44.3 (39.4–50.1) | 54.5 (39.4–80.8) | 0.00 |
+| 1,000 · 50% | 87.0 (69.6–95.5) | 41.7 (37.6–46.2) | 50.7 (36.1–76.6) | 0.00 |
+| 1,000 · 75% | 93.5 (75.4–99.1) | 38.0 (35.3–40.8) | 45.9 (31.9–71.1) | 0.00 |
+| 2,000 · 25% | 87.0 (69.6–95.5) | 54.7 (47.7–61.7) | 64.0 (46.2–92.9) | 0.05 |
+| 2,000 · 50% | 96.2 (79.3–99.7) | 49.7 (44.1–55.7) | 57.3 (41.5–85.1) | 0.00 |
+| 2,000 · 75% | 97.6 (81.1–99.8) | 42.6 (39.2–46.6) | 49.6 (35.4–74.9) | 0.00 |
+| 5,000 · 25% | 97.3 (80.9–99.8) | 69.3 (62.8–72.6) | 77.5 (54.3–115.3) | 90.20 |
+| 5,000 · 50% | 97.7 (82.0–99.8) | 63.7 (56.6–69.3) | 71.4 (51.1–103.7) | 34.75 |
+| 5,000 · 75% | 97.7 (82.0–99.8) | 52.9 (47.0–59.2) | 60.1 (43.9–87.2) | 0.00 |
+| 8,000 · 25% | 97.7 (82.0–99.8) | 72.7 (69.4–73.4) | 82.3 (56.7–125.2) | 98.20 |
+| 8,000 · 50% | 97.7 (82.0–99.8) | 70.0 (64.0–72.8) | 78.3 (54.7–116.1) | 94.50 |
+| 8,000 · 75% | 97.7 (82.0–99.8) | 60.1 (53.2–66.5) | 67.6 (48.9–97.9) | 6.90 |
+| All eligible | 97.7 (82.0–99.8) | 73.2 (71.9–73.4) | 84.8 (56.9–135.6) | 98.30 |
+
+<!-- end S9 -->
+
+**Table S10. Prison treatment from 2019 and community screening from 2026.**
+
+<!-- S10 -->
+
+| Ceiling · F share | Acquisitions (%) | Liver deaths (%) | Cost (S$ m) | Both (%) |
+| :----------------- | :---------------------- | :---------------------- | :------------------------ | :---------- |
+| Prison only | 84.4 (69.8–90.0) | 50.8 (49.5–52.0) | 5.9 (3.7–10.2) | 0.00 |
+| 600 · 25% | 89.5 (76.8–93.8) | 56.8 (54.4–59.7) | 11.7 (8.8–16.5) | 0.00 |
+| 600 · 50% | 93.1 (81.5–96.6) | 55.2 (53.2–57.6) | 9.9 (7.3–14.6) | 0.00 |
+| 600 · 75% | 95.5 (84.3–98.4) | 53.5 (51.9–55.2) | 8.0 (5.6–12.6) | 0.00 |
+| 1,000 · 25% | 92.0 (79.9–95.8) | 60.2 (56.9–64.0) | 14.9 (11.5–20.4) | 0.50 |
+| 1,000 · 50% | 96.0 (85.0–98.8) | 57.8 (55.1–60.9) | 12.2 (9.3–17.2) | 0.00 |
+| 1,000 · 75% | 98.0 (88.1–99.7) | 54.9 (53.0–57.0) | 9.2 (6.7–14.0) | 0.00 |
+| 2,000 · 25% | 96.0 (85.0–98.8) | 66.8 (62.1–71.5) | 21.3 (16.4–28.5) | 76.35 |
+| 2,000 · 50% | 98.8 (89.5–99.9) | 63.0 (59.1–67.2) | 17.1 (13.3–23.3) | 15.55 |
+| 2,000 · 75% | 99.2 (90.3–100.0) | 58.0 (55.4–61.0) | 12.1 (9.3–17.1) | 0.00 |
+| 5,000 · 25% | 99.1 (89.9–99.9) | 76.5 (71.9–78.8) | 31.4 (22.7–43.9) | 100.00 |
+| 5,000 · 50% | 99.2 (90.3–100.0) | 72.6 (67.6–76.6) | 27.1 (20.2–36.6) | 99.80 |
+| 5,000 · 75% | 99.2 (90.3–100.0) | 65.1 (60.8–69.5) | 19.3 (15.0–25.7) | 52.30 |
+| 8,000 · 25% | 99.2 (90.3–100.0) | 78.8 (76.6–79.4) | 35.1 (24.5–51.4) | 100.00 |
+| 8,000 · 50% | 99.2 (90.3–100.0) | 77.0 (72.7–79.0) | 32.0 (22.9–45.2) | 100.00 |
+| 8,000 · 75% | 99.2 (90.3–100.0) | 70.2 (65.2–74.6) | 24.5 (18.6–32.7) | 97.75 |
+| All eligible | 99.2 (90.3–100.0) | 79.1 (78.1–79.4) | 37.2 (24.7–59.8) | 100.00 |
+
+<!-- end S10 -->
+
+Tables S9 and S10 give median percentage reductions in annual events in 2030 relative to 2015 and discounted programme costs in millions of Singapore dollars during 2026–2030. Parentheses give central 95% intervals. The last column is the percentage of 2,000 draws reaching both thresholds. The annual ceiling and percentage assigned to F identify each programme. All eligible means annual screening of everyone in F and X who is off treatment. Prison only excludes community screening. Results in both tables use the main fit.
+
+**Table S11. Change in the allocation contrast with earlier prison treatment.**
+
+<!-- S11 -->
+
+| Ceiling | Acquisitions (pp) | Liver deaths (pp) | Cost (S$ m) |
+| :------------ | :------------------------ | :-------------------------- | :--------------------------- |
+| 600 | 12.98 (8.35–15.37) | −0.21 (−0.83 to 0.10) | −1.36 (−1.86 to −0.82) |
+| 1,000 | 13.30 (9.26–15.48) | −1.10 (−2.26 to −0.30) | −2.87 (−3.56 to −2.03) |
+| 2,000 | 6.65 (2.49–12.00) | −3.34 (−4.56 to −1.81) | −5.15 (−6.80 to −3.78) |
+| 5,000 | 0.00 (−0.01 to 1.76) | −4.98 (−5.12 to −4.12) | −5.21 (−9.02 to −2.94) |
+| 8,000 | 0.00 (0.00–0.00) | −3.87 (−4.99 to −2.13) | −4.06 (−8.22 to −1.72) |
+
+<!-- end S11 -->
+
+Entries are medians and central 95% intervals for $\Gamma$, in percentage points (pp) or millions of Singapore dollars. Earlier treatment narrowed the acquisition difference at 600, 1,000 and 2,000 appointments. At 5,000 and 8,000 appointments F was screened in full under both allocations in nearly every draw, so there was little acquisition difference to narrow. The mortality advantage of allocating more appointments to X changed little at 600 appointments and narrowed by 1 to 5 points at larger ceilings.
+
+We also summed events within draws before calculating the difference between the 25% and 75% allocations to F. Under simultaneous starts at 1,000 appointments, the additional acquisitions increased from 135 (95–183) through 2030 to 211 (128–362) through 2050. Liver deaths averted increased from 6 (4–7) to 66 (48–88). The additional discounted cost increased from S$8.5 million (6.9–10.3 million) to S$15.5 million (10.9–21.9 million). At 8,000 appointments the transfer caused no additional acquisitions in either period. Liver deaths averted increased from 32 (18–50) to 49 (22–105), and the additional discounted cost was S$14.7 million (7.2–27.5 million) through 2030 and S$13.3 million (9.1–21.4 million) through 2050. These cumulative counts give equal weight to events in each year. Extending a fixed allocation does not identify when to change it.
+
+# S6. What determined the trade-off between transmission and mortality?
+
+**Table S12. Effect of transferring 500 of 1,000 appointments from F to X under alternative assumptions.**
+
+<!-- S12 -->
+
+| Assumption | Acquisitions (pp) | Liver deaths (pp) | Cost (S$ m) | Both (%) |
+| :------------------ | :------------------------- | :------------------- | :---------------------- | :---------- |
+| Reference | −18.8 (−25.8 to −13.9) | 6.4 (3.8–9.4) | 8.5 (6.9–10.3) | 98.30 |
+| Prison 0% | −42.1 (−47.7 to −30.8) | −1.0 (−2.5 to 1.9) | −2.7 (−7.0 to 0.9) | 85.10 |
+| Prison 50% | −31.7 (−38.6 to −24.4) | 3.6 (1.3–6.8) | 4.8 (2.5–6.7) | 96.90 |
+| Prison 90% | −23.3 (−30.4 to −17.5) | 5.6 (3.1–8.8) | 7.5 (5.9–9.2) | 97.80 |
+| Capacity 60% | −18.6 (−25.2 to −13.1) | 3.5 (2.0–5.5) | 4.9 (3.9–6.0) | 96.00 |
+| Capacity 80% | −19.5 (−26.1 to −14.5) | 4.9 (2.9–7.6) | 6.7 (5.4–8.2) | 97.55 |
+| NC and CC only | −18.6 (−25.3 to −13.9) | 3.7 (1.9–6.1) | 7.7 (6.2–9.3) | 97.50 |
+| Neither with RBV | −18.8 (−25.8 to −13.9) | 5.7 (3.3–8.8) | 8.5 (6.9–10.3) | 98.25 |
+| Both with RBV | −18.8 (−25.8 to −13.9) | 6.7 (4.0–9.8) | 8.5 (6.9–10.3) | 98.35 |
+| Varying entry | −16.6 (−23.4 to −11.7) | 6.5 (3.9–9.7) | 8.5 (6.9–10.4) | 99.15 |
+| Genotype 3 at 10% | −19.2 (−26.3 to −14.2) | 7.6 (4.8–10.9) | 10.2 (8.4–12.2) | 98.00 |
+| Genotype 3 at 50% | −18.9 (−26.0 to −14.0) | 6.9 (4.2–10.0) | 9.1 (7.4–11.0) | 98.15 |
+| Community 3,470 | −14.5 (−22.9 to −8.3) | 10.2 (6.4–12.7) | 8.1 (6.6–10.1) | 99.60 |
+| Cambodian shares | −20.2 (−28.8 to −14.7) | 6.3 (4.0–9.6) | 9.6 (7.6–11.8) | 97.40 |
+| Malaysian share | −18.4 (−25.8 to −13.6) | 6.4 (4.2–9.6) | 8.4 (6.7–10.1) | 97.80 |
+| Age shares only | −18.9 (−26.3 to −14.4) | 5.3 (3.2–8.3) | 8.5 (6.9–10.0) | 98.20 |
+| Chronic burden | −19.1 (−26.1 to −14.7) | 5.5 (3.5–8.3) | 8.6 (6.9–10.4) | 98.80 |
+| Return 0.032 | −15.4 (−20.7 to −10.1) | 3.9 (2.7–5.6) | 7.6 (6.3–9.1) | 99.80 |
+| Return 0.10 | −9.2 (−13.0 to −6.5) | 2.2 (1.7–2.8) | 5.4 (4.3–6.7) | 100.00 |
 
-| Screens / F share | Reduction in new infections (%) | Reduction in liver deaths (%) | Draws meeting infection benchmark (%) | Cost (S$ million) |
-| :------------------ | ------------------------ | ----------------------- | --------------------- | -------------- |
-| Prison only | 50.5 (39.8–56.6) | 23.2 (22.1–24.3) | 0.00 | 254.7 |
-| 600 / 25% | 53.1 (42.0–59.6) | 25.1 (23.8–26.8) | 0.00 | 267.7 |
-| 600 / 50% | 55.5 (44.1–62.5) | 24.8 (23.5–26.4) | 0.00 | 265.1 |
-| 600 / 75% | 57.8 (46.0–65.4) | 24.4 (23.2–25.9) | 0.00 | 262.3 |
-| 1,000 / 25% | 54.7 (43.5–61.5) | 26.4 (24.7–28.7) | 0.00 | 276.1 |
-| 1,000 / 50% | 58.5 (46.6–66.3) | 25.8 (24.3–27.8) | 0.00 | 271.7 |
-| 1,000 / 75% | 62.1 (49.5–70.9) | 25.2 (23.8–26.9) | 0.00 | 266.8 |
-| 2,000 / 25% | 58.5 (46.6–66.3) | 29.4 (26.7–33.1) | 0.00 | 296.4 |
-| 2,000 / 50% | 65.5 (52.0–74.8) | 28.3 (26.0–31.4) | 0.20 | 287.3 |
-| 2,000 / 75% | 71.2 (56.5–81.7) | 26.9 (25.2–29.3) | 5.85 | 276.8 |
-| 5,000 / 25% | 68.5 (54.4–78.5) | 37.4 (32.2–44.4) | 1.25 | 349.2 |
-| 5,000 / 50% | 79.7 (63.5–91.0) | 34.5 (30.5–40.1) | 48.80 | 325.7 |
-| 5,000 / 75% | 86.5 (69.0–96.5) | 30.9 (28.3–34.4) | 79.15 | 296.1 |
-| 8,000 / 25% | 75.9 (60.4–87.2) | 44.0 (37.0–52.7) | 25.95 | 391.3 |
-| 8,000 / 50% | 87.5 (69.8–97.1) | 39.7 (34.3–46.7) | 81.65 | 355.8 |
-| 8,000 / 75% | 91.5 (73.2–99.1) | 33.9 (30.6–38.2) | 90.10 | 311.4 |
-| Everyone | 93.3 (73.8–99.7) | 71.3 (70.1–71.6) | 91.85 | 571.4 |
+<!-- end S12 -->
 
-<!-- /endpoints -->
+The first three numerical columns give paired differences between the 25% and 75% F allocations for 2030 reductions and discounted spending over 2026–2030. Values are medians and central 95% intervals. The final column concerns a separate programme offering annual screening to all eligible people. It gives the percentage reaching both thresholds. All comparisons use simultaneous starts. Rows from Community 3,470 to Return 0.10 use refitted posteriors with 500 draws each. The other rows use the main calibration with 2,000 draws. Differences were calculated within each run. At 8,000 appointments F was screened in full under both allocations in nearly every draw of every row except the two with a return to injecting, so the acquisition contrast there was close to zero.
 
-Values are percentage reductions from 2015 with 95% UIs. The fourth column reports the percentage of draws with at least an 80% reduction in acquisitions. Only screening everyone reached the mortality benchmark, in all 2,000 draws conditional on the archived assumptions. It reached both benchmarks jointly in 1,837 draws. Cost is total discounted spending in millions of Singapore dollars.
+**Access in prison and after release.** The reference assumes rapid initiation in prison. To represent lower uptake we replaced the annual initiation probability by 0%, 50% or 90%, leaving coverage in the community unchanged. The loss in acquisition prevention from reallocating 500 of 1,000 appointments rose from 18.8 points to 42.1 points without prison treatment. Without prison treatment, annual screening of everyone eligible reached both thresholds in 85.10% of draws. The separate capacity analyses reduced $\eta$ from one to 0.8 or 0.6 in both community groups to represent losses between diagnosis and treatment. At 60% capacity the mortality advantage fell from 6.4 to 3.5 points. Reducing prison access increased the importance of reaching people still injecting. Reducing treatment after community screening limited the benefit of detecting disease in X.
 
-Including excess extrahepatic deaths during viraemia changed the estimated mortality reduction to 27.1% (95% UI 25.5–28.8) for prison treatment alone. With 8,000 screens and 25% or 75% to F, the corresponding reductions were 51.7% (43.5–61.7) and 40.1% (36.2–45.2). Screening everyone reduced this broader measure by 80.7% (79.2–81.7). Table G uses liver deaths alone throughout.
+**Eligibility and response in advanced disease.** To assess the contribution of treatment after decompensation or cancer, we limited initiation in all settings to NC and CC and counted only these stages towards community capacity. Under this restriction the mortality advantage at 1,000 appointments fell to 3.7 points, but annual screening of everyone eligible still reached both benchmarks in 97.50% of draws. Given uncertainty in response to treatment in advanced disease, we also assigned DC and HCC the same response, either without ribavirin (RBV) or with RBV and its additional cost. The median mortality advantage ranged from 5.8 to 6.7 points across the two regimens, with little change in the acquisition difference.
 
-**Table H. Community encounters and treatment events by location during 2026–2030.**
+**Population entry and genotype.** The reference holds age-specific entry at its 2015 level. To allow for changes in recorded drug use, we multiplied each entry rate by the corresponding annual count relative to 2015 through 2025 and held the 2025 ratio constant thereafter [@singstat_m891521]. This reduced the median loss in acquisition prevention to 16.6 points. To assess the injecting share, we refitted with the Cambodian age-specific shares and with the constant Malaysian share in S1.3, each applied to entry and the first-imprisonment proxy. The loss was 20.2 points with the Cambodian shares and 18.4 points with the Malaysian share. To reflect uncertainty in genotype composition, we substituted genotype 3 shares of 10% and 50% in the progression and response equations. The mortality advantage increased to 7.6 and 6.9 points, respectively.
 
-<!-- cascade -->
+**Refitted populations.** The seven rows from Community 3,470 onwards refitted all 13 parameters and repeated the projections. With the later survey estimate the loss in prevention was 14.5 points (8.3–22.9) and the mortality advantage 10.2 points (6.4–12.7). In this smaller population, 5,000 appointments with 25% for F reached both thresholds in 99.60% of draws. A return to injecting lets treatment in X prevent transmission after injecting resumes. The loss in prevention fell to 15.4 points at 0.032 and 9.2 points at 0.10, and the mortality advantage to 3.9 and 2.2 points. At 0.10 F was larger than 2,000, and transferring 4,000 of 8,000 appointments reduced the decline in acquisitions by 5.3 points (1.0–12.3) while adding 0.3 points (0.0–1.1) to the decline in liver deaths. The proposition in S4.3 does not hold in these two fits.
 
-| Screens / F share | Screened | RNA tests | Chronic detections | Starts | Completions | Cures |
-| :------------------ | ------------- | ------------ | ---------------- | ----------- | ------------------ | ------------ |
-| 600 / 25% | 3,000 | 816 | 458 | 458 | 932 | 888 |
-| 600 / 50% | 3,000 | 969 | 503 | 503 | 957 | 914 |
-| 600 / 75% | 3,000 | 1,119 | 540 | 540 | 975 | 934 |
-| 1,000 / 25% | 5,000 | 1,359 | 752 | 752 | 1,212 | 1,153 |
-| 1,000 / 50% | 5,000 | 1,611 | 819 | 819 | 1,245 | 1,188 |
-| 1,000 / 75% | 5,000 | 1,858 | 863 | 863 | 1,261 | 1,207 |
-| 2,000 / 25% | 10,000 | 2,715 | 1,452 | 1,452 | 1,871 | 1,776 |
-| 2,000 / 50% | 10,000 | 3,203 | 1,547 | 1,547 | 1,910 | 1,820 |
-| 2,000 / 75% | 10,000 | 3,680 | 1,559 | 1,559 | 1,876 | 1,793 |
-| 5,000 / 25% | 25,000 | 6,760 | 3,269 | 3,269 | 3,589 | 3,397 |
-| 5,000 / 50% | 25,000 | 7,898 | 3,285 | 3,285 | 3,508 | 3,333 |
-| 5,000 / 75% | 25,000 | 8,977 | 2,977 | 2,977 | 3,125 | 2,978 |
-| 8,000 / 25% | 40,000 | 10,777 | 4,725 | 4,725 | 4,965 | 4,692 |
-| 8,000 / 50% | 40,000 | 12,485 | 4,563 | 4,563 | 4,674 | 4,430 |
-| 8,000 / 75% | 40,000 | 13,921 | 3,825 | 3,825 | 3,888 | 3,698 |
-| Everyone | 259,884 | 63,582 | 9,842 | 9,842 | 9,817 | 9,146 |
+# S7. Computational record and scope of inference
 
-<!-- /cascade -->
+We used R and a C++ solver [@rcpp2011]. The calibrations recorded R 4.5.1 and model revision `07c66bd`. An earlier version of this analysis used model revision `001ec08` and results snapshot `b56b76f`; none of its results are reported here. Calibration inputs are stored in `data/calibration_targets.json` at the corresponding revision. Movement and liver parameters are defined in the model setup and the likelihood, equilibrium test and sampler in the calibration scripts.
 
-Each column is a separate count of activity in F and X over five years. For instance, at 600 appointments with 25% to F, 457 starts and 933 completions occurred in the community at the median because treatment could begin in prison. Dividing completions by starts would not estimate retention. RNA tests include people with prior clearance. Chronic infections identified can include repeat diagnoses. Starts use annual capacity. Completions and cures are assigned to the stratum at the time of the event, allowing courses begun in prison to finish in the community.
+For both histories the scenario driver sampled 2,000 rows without replacement from the same main posterior with seed 20261005. Each refit used 500 rows from its own posterior with the same seed. We matched the seed and draw indices, then confirmed agreement of untreated cumulative events reconstructed separately as projected events plus events averted. The complete programme grid contains 17 strategies per history. The two folders are `scenarios_2026` and `scenarios_2026_j2019` in the output directory, and the refits are in `scenarios_2026_<variant>`. The driver also ran further programme families that this report does not use. The 2015 distribution uses `model_prediction_2015_draws.csv` in each calibration folder. Tables S9–S12 use the 2030 draw files, with first-year eligibility and service use from the annual services summaries. Percentiles use linear interpolation at fractional index $(M-1)p$ from zero. Intervals condition on the fitted parameter vector distribution and fixed inputs. They omit random variation in individual attendance, disease histories and prices.
 
-**Table I. Additional benefit and cost of community screening over prison treatment alone, 2026–2050.**
-
-<!-- long -->
-
-| Screens / F share | Infections averted | Deaths averted | Extra cost (S$ million) |
-| :------------------- | --------------------------- | ------------------------ | ------------------------------ |
-| 600 / 25% | 239 (182–394) | 144 (119–171) | 25.0 (20.3–29.9) |
-| 600 / 50% | 458 (346–755) | 108 (90–127) | 12.7 (8.2–16.1) |
-| 600 / 75% | 656 (492–1,082) | 69 (58–81) | 0.3 (−6.2 to 3.5) |
-| 1,000 / 25% | 387 (293–637) | 230 (189–276) | 39.6 (32.1–47.8) |
-| 1,000 / 50% | 718 (537–1,190) | 174 (143–206) | 20.6 (13.4–26.1) |
-| 1,000 / 75% | 1,002 (737–1,674) | 111 (93–131) | 1.4 (−8.9 to 6.4) |
-| 2,000 / 25% | 718 (537–1,190) | 416 (335–505) | 70.4 (56.3–86.0) |
-| 2,000 / 50% | 1,245 (903–2,079) | 321 (261–385) | 39.1 (26.0–48.8) |
-| 2,000 / 75% | 1,649 (1,161–2,750) | 205 (169–245) | 6.3 (−10.8 to 14.9) |
-| 5,000 / 25% | 1,459 (1,043–2,444) | 804 (598–1,029) | 130.3 (96.1–167.9) |
-| 5,000 / 50% | 2,214 (1,498–3,701) | 653 (502–814) | 83.5 (59.7–104.2) |
-| 5,000 / 75% | 2,662 (1,714–4,487) | 428 (338–524) | 29.5 (0.6–43.8) |
-| 8,000 / 25% | 1,961 (1,356–3,271) | 1,034 (726–1,396) | 164.5 (114.6–221.3) |
-| 8,000 / 50% | 2,729 (1,737–4,617) | 875 (640–1,137) | 115.8 (84.3–146.6) |
-| 8,000 / 75% | 3,113 (1,799–5,412) | 596 (456–746) | 54.8 (21.2–72.5) |
-| Everyone | 3,239 (1,799–6,181) | 1,593 (938–2,729) | 318.7 (188.1–529.1) |
-
-<!-- /long -->
-
-Each difference is paired within draws. Parentheses give 95% UIs. Costs are additional discounted programme spending in millions of Singapore dollars. A negative value indicates a saving within this budget. A UI including zero allows for both higher and lower spending.
-
-On the median trajectory, annual acquisitions first fell to or below 20% of baseline in 2036 with prison treatment alone. The corresponding year for deaths at 35% was 2047. At 8,000 screens the death threshold was reached in 2035 with 25% to F and 2040 with 75% to F. For screening everyone it was 2028.
-
-The two 8,000-screen strategies at the extremes of allocation illustrate the importance of the comparator. Allocating 75% to F averts almost as many additional infections through 2050 as screening everyone. It averts fewer than half as many additional liver deaths. In both comparisons prison treatment already accounts for a median 11,751 infections (6,899–19,930) and 1,974 liver deaths (1,188–3,292) averted relative to no treatment.
-
-# S7. Illustrative budgets and exploratory strategy rankings
-
-We considered two illustrative risk limits, allowing at most 10% of draws to miss the 2030 acquisition benchmark and at most 20% to exceed a cumulative 2026–2050 budget. These are post hoc examples of preferences. For each cap we retained the strategies meeting both constraints from the 17 considered, then minimised median cumulative liver deaths among them. We evaluated violations within the same 2,000 draws.
-
-<!-- budgets -->
-
-| Cap (S$ million) | Slots / F share | Above cap (%) | Below 80% (%) | Either (%) |
-| :-------------------- | ---------------------- | ------------------- | -------------------- | ------------------- |
-| 500 | 8,000 / 75% | 10.80 | 9.90 | 19.50 |
-| 550 | 8,000 / 75% | 4.80 | 9.90 | 14.05 |
-
-<!-- /budgets -->
-
-Either means at least one violation. The risk of exceeding each budget is distinct from the probability of selecting a strategy if the outcomes of every draw were known. No strategy met both limits with caps of S$400 or 450 million, so the illustrative caps are S$500 and 550 million. The separate budget-only analysis, which ignores the acquisition limit, chose 8,000 screens with 25% to F to maximise deaths averted within either cap; it was best in 37.5% and 43.5% of draws. A programme that cannot combine strategies may prefer a feasible point above a convex efficiency frontier. The spending limits omit the cost of locating people, which may differ by group. They measure service expenditure and cannot establish economic value.
-
-## S7.1. Exploratory rankings
-
-We compared 17 strategies over 2026–2030, 2026–2040 and 2026–2050. A separate comparison treated four prison initiation probabilities as choices, giving 68 combinations. For a fixed budget we maximised median benefit among strategies within that budget. For the efficiency frontier, after excluding more costly strategies with no greater benefit, we compared slopes $\Delta C/\Delta Y$ in order of increasing benefit. Removing intermediate points until slopes increase gives the lower convex envelope [@cantor1994]. Intermediate combinations on a line need not be attainable by one programme in a transmission model.
-
-The multicriteria analysis used three benefits (infections averted, deaths averted and joint target attainment) and two costs (programme budget and courses initiated). For criterion $j$ and strategy $a$, define $z_{aj}=(x_{aj}-\min_b x_{bj})/(\max_b x_{bj}-\min_b x_{bj})$ over the entire choice set. Replace $z$ by $1-z$ for costs. A constant column starts at one, so it ends at one for a benefit and zero for a cost after reversal. A strategy remains eligible if no other strategy is at least as good in all five criteria and strictly better in one.
-
-For nonnegative weights with $\sum_j w_j=1$, the TOPSIS distances and score are [@hwang1981; @thokala2016]
-
-$$
-d_a^+=\sqrt{\sum_j w_j^2(1-z_{aj})^2},\qquad
-d_a^-=\sqrt{\sum_j w_j^2z_{aj}^2},\qquad
-S_a=\frac{d_a^-}{d_a^++d_a^-}.
-$$
-
-Higher scores rank first. We used marginal medians and the joint pass proportion for the summary ranking. Repeating the calculation within draws uses the binary joint indicator. We also drew 1,000 weight vectors uniformly on the simplex using independent unit exponential variates divided by their sum.
-
-**Table J. Strategies on the five-criterion Pareto set through 2050.**
-
-<!-- ranking -->
-
-| Screens / F share | Rank | Score | Courses | Draws (%) | Weights (%) |
-| :----------------------- | ---------- | ------------- | ---------------- | ------------------ | -------------------- |
-| 8,000 / 75% | 1 | 0.560 | 9,644 | 78.35 | 18.5 |
-| 5,000 / 75% | 2 | 0.552 | 9,058 | 17.60 | 16.4 |
-| Everyone | 3 | 0.551 | 13,837 | 4.05 | 48.2 |
-| 2,000 / 75% | 4 | 0.514 | 8,570 | 0.00 | 13.2 |
-| 8,000 / 50% | 5 | 0.499 | 11,351 | 0.00 | 0.4 |
-| 5,000 / 50% | 6 | 0.488 | 10,684 | 0.00 | 0.0 |
-| 1,000 / 75% | 7 | 0.486 | 8,540 | 0.00 | 2.8 |
-| 600 / 75% | 8 | 0.472 | 8,561 | 0.00 | 0.3 |
-| Prison only | 9 | 0.447 | 8,663 | 0.00 | 0.2 |
-| 8,000 / 25% | 10 | 0.412 | 12,654 | 0.00 | 0.0 |
-
-<!-- /ranking -->
-
-Ranks and scores use equal weights. Draws and weights report percentages ranked first when varying posterior parameters and criterion weights, respectively. Weight changes use the summary outcomes. The percentages for weights therefore describe sensitivity to priorities, independently of posterior uncertainty.
-
-Allocating 75% of 8,000 screens to F ranked first in 1,567 of 2,000 posterior draws under equal weights. With varying weights it ranked first in about 19% of weight vectors. Screening everyone ranked first in about 48%. Doubling the weight on cost or treatment courses favoured 5,000 screens with 75% to F. In the 68-strategy set the highest prison initiation probability combined with screening everyone ranked first through 2050. Rankings depend on which alternatives define the ranges as well as the values assigned to the outcomes.
-
-The top three scores are 0.560, 0.552 and 0.551. Including both drug-dominated spending and courses gives treatment volume influence twice. The joint benchmark also reuses both health outcomes. Dropping courses ranked screening everyone first. The fractions ranking first quantify parameter or weight sensitivity under chosen rules. Neither measures stakeholder agreement.
-
-# S8. Sensitivity analyses
-
-**Table K. Changes in the 2030 projections under alternative assumptions.**
-
-<!-- sensitivity -->
-
-| Assumption | Prison only | F 25% | F 75% | Everyone | Capped strategies meeting infection benchmark |
-| :-------------------- | ---------------- | ---------------- | ---------------- | ---------------- | ---------------- |
-| Main | 50.5 / 23.2 | 75.9 / 44.0 | 91.5 / 33.9 | 93.3 / 71.3 | 3 |
-| Prison from 2019 | 83.8 / 42.3 | 92.1 / 56.7 | 96.9 / 48.3 | 97.5 / 76.5 | 15 |
-| Prison 0% | 0.0 / −0.2 | 34.9 / 28.0 | 74.7 / 23.6 | 81.6 / 64.5 | 0 |
-| Prison 50% | 24.5 / 14.7 | 59.1 / 39.0 | 86.8 / 30.9 | 90.6 / 69.9 | 1 |
-| Prison 90% | 41.4 / 20.7 | 70.8 / 42.7 | 90.4 / 33.1 | 92.7 / 71.0 | 3 |
-| Capacity 60% | 50.5 / 23.2 | 67.9 / 36.9 | 85.5 / 30.7 | 89.4 / 68.7 | 1 |
-| Capacity 80% | 50.5 / 23.2 | 72.2 / 40.6 | 89.4 / 32.4 | 92.1 / 70.8 | 3 |
-| NC and CC only | 49.3 / 19.1 | 74.0 / 34.4 | 89.4 / 28.3 | 91.2 / 59.3 | 3 |
-| No ribavirin | 50.5 / 23.2 | 75.8 / 43.5 | 91.5 / 33.7 | 93.3 / 71.8 | 3 |
-| With ribavirin | 50.6 / 23.3 | 76.0 / 46.0 | 91.7 / 34.7 | 93.4 / 70.9 | 3 |
-| Varying entry | 54.5 / 23.3 | 79.1 / 44.4 | 92.9 / 34.1 | 94.1 / 71.3 | 4 |
-| Genotype 3 at 10% | 50.2 / 20.8 | 75.8 / 44.2 | 91.6 / 32.2 | 93.3 / 71.0 | 3 |
-| Genotype 3 at 50% | 50.4 / 22.2 | 75.9 / 44.1 | 91.6 / 33.2 | 93.3 / 71.2 | 3 |
-
-<!-- /sensitivity -->
-
-Each pair gives the median percentage reduction in infections followed by the median percentage reduction in liver deaths. The two F columns use 8,000 screens per year. A negative reduction indicates a small increase relative to the approximate equilibrium. The last column counts capped strategies reaching the 80% acquisition benchmark at the median. No capped strategy reached the mortality benchmark at the median in these comparisons.
-
-**Table K1. Paired allocation contrasts under each saved assumption.**
-
-<!-- contrast_check -->
-
-| Assumption | Acquisition loss (points) | Mortality gain (points) | Extra spending (S$ million) | Both signs |
-| :---------------------- | ---------------------- | ---------------------- | ----------------------- | ----------- |
-| Main | 14.7 (7.3–22.9) | 10.2 (6.3–14.7) | 79.7 (60.6–99.3) | 2,000 |
-| Prison from 2019 | 4.3 (2.2–8.5) | 8.4 (5.6–11.4) | 54.2 (41.2–68.5) | 2,000 |
-| Prison 0% | 39.7 (25.0–47.3) | 4.4 (1.0–11.1) | 14.3 (-24.1–43.1) | 1,999 |
-| Prison 50% | 26.9 (14.4–36.5) | 8.0 (4.1–13.5) | 59.4 (44.6–73.7) | 2,000 |
-| Prison 90% | 18.5 (9.4–27.9) | 9.6 (5.6–14.4) | 74.7 (58.7–92.0) | 2,000 |
-| Capacity 60% | 17.3 (10.9–23.7) | 6.2 (3.6–10.1) | 49.9 (40.7–60.8) | 2,000 |
-| Capacity 80% | 16.6 (9.3–24.0) | 8.2 (5.0–12.6) | 65.9 (51.9–81.0) | 2,000 |
-| NC and CC only | 14.5 (7.3–22.4) | 6.2 (3.5–10.0) | 70.7 (53.1–88.1) | 2,000 |
-| No ribavirin | 14.7 (7.3–22.9) | 9.8 (6.0–14.4) | 79.7 (60.7–99.3) | 2,000 |
-| With ribavirin | 14.6 (7.2–22.8) | 11.3 (7.3–15.8) | 79.9 (60.4–99.8) | 2,000 |
-| Varying entry | 12.8 (5.9–21.2) | 10.3 (6.4–14.8) | 80.0 (60.8–99.8) | 2,000 |
-| Genotype 3 at 10% | 14.7 (7.3–23.1) | 12.0 (7.8–16.7) | 89.9 (68.5–111.2) | 1,998 |
-| Genotype 3 at 50% | 14.7 (7.3–23.0) | 10.9 (6.9–15.5) | 83.8 (63.7–104.0) | 2,000 |
-
-<!-- /contrast_check -->
-
-Moving 4,000 of 8,000 annual appointments to X changes acquisition and mortality reductions in 2030 as defined in article Table 2. Positive values indicate a smaller reduction in acquisitions and a larger reduction in liver deaths. The last column counts pairs showing both directions out of 2,000. Spending differences cover 2026–2030. Each scenario keeps the separation between injecting and permanent cessation.
-
-## S8.1. Timing and coverage in prison
-
-![The effects of alternative prison initiation probabilities on incidence and mortality for every screening strategy.](output/scenarios_2026_jcov/jcov_heatmap.png){width=98%}
-
-**Fig B. Projected reductions in 2030 by prison treatment probability.** Each column changes the annual initiation probability in prison before competing events. At zero, the first row represents no treatment. The two panels use the same community programmes.
-
-Moving the start of prison treatment back to 2019 changes the number entering community screening with chronic infection in 2026. With the earlier start, prison treatment alone reached the acquisition benchmark and screening everyone reduced mortality by 76.5%. With prison initiation set to zero, screening everyone reduced mortality by 64.5%, just below the benchmark. These are alternative treatment histories. Neither estimates the number actually treated in Singapore.
-
-## S8.2. Treatment capacity and clinical eligibility
-
-We multiplied available community starts by 0.8 or 0.6. With 8,000 screens and 25% to F, additional liver deaths averted through 2050 fell from 1,034 to 925 and 784, respectively. Everyone remains eligible for subsequent screening while off treatment. Persistent barriers affecting the same people each year would reduce the scope for repeat offers to recover missed diagnoses.
-
-Restricting initiation to NC and CC in J, F and X removed the mortality benchmark from reach even under annual screening for everyone. The acquisition benchmark still selected the same three capped strategies. Assigning a common response to DC and HCC, first without and then with ribavirin, changed the reduction in annual deaths at 8,000 screens and 25% to F from 43.5% to 46.0%. With screening for everyone the annual reductions were 71.8% and 70.9%. Over 2026–2050 the corresponding cumulative deaths averted relative to no treatment were 3,571 and 3,580. An intervention that extends survival can shift deaths into a later year, so a single year's ranking can differ from the cumulative ranking.
-
-## S8.3. Entry and genotype composition
-
-The varying-entry analysis multiplied each fitted $\beta_i$ by the ratio of the annual administrative count to its 2015 value from 2016 through 2025, then held the 2025 level constant. Four capped strategies reached the acquisition benchmark, adding 5,000 screens with 50% to F to the three in the main analysis. We separately replaced $\rho=0.78$ with 0.10 or 0.50 and updated progression and response as in Table D. The three capped strategies reaching the acquisition benchmark remained the same. At 10%, 2 of the 2,000 draws failed the equilibrium check and Table K1 uses the remaining 1,998. These scenarios keep the calibrated parameter draws fixed.
-
-**Injecting share and entry prior.** These analyses refit the model. Using the Kajang Prison share of 7.34% at every age (first-arrest proxy 19, 47, 21, 7, 2 and 0; total 96) [@aldarraji_kajang], the reference MCMC gave a maximum $\widehat R$ of 1.006 and minimum bulk ESS of 1,242. The posterior placed 9,554 (6,033–14,949) people in D plus F and 1,295 (1,181–1,488) first imprisonments a year in 2015. With 8,000 screens, reductions in acquisitions and liver deaths were 78.2% and 43.4% with 25% to F and 92.0% and 32.9% with 75%, against 75.9% and 44.0% and 91.5% and 33.9% in the main analysis. Moving 4,000 appointments to X reduced the 2030 acquisition decline by 13.0 points (5.8–21.0), increased the mortality decline by 10.5 points (6.6–14.9) and added S$69.7 million (52.1–88.5); both directions held in all 2,000 pairs. Four capped strategies reached the acquisition benchmark. Separately, refitting the main share with a half-normal entry prior of SD 1 instead of 2.5 moved the posterior mode from 9,937 to 7,252 people in D plus F, lowered the first-arrest ratio from 0.98 to 0.64 and lowered the entry multipliers from 15.0, 16.1, 13.0, 7.7, 1.5 and 1.0 to 8.4, 11.3, 8.1, 1.3, 1.0 and 1.0. The tighter prior therefore pulls the community population below the survey estimate; we did not run scenarios with it.
-
-## S8.4. Uncertainty in fixed inputs
-
-We attempted 54 perturbations of 27 inputs or linked groups at one approximate posterior mode. The low sharing probability ($q=0.0032$) and low background mortality multiplier (3.47) failed the 150-year equilibrium check. Neither has an estimated effect. Fifty-two successful perturbations plus the reference across 17 strategies give 901 rows. The available results cannot distinguish slow convergence from a different limiting state. We omitted the previous chart, which plotted missing values at the reference. Varying transmission without recalibrating the contact scales changes the effective exposure intensity.
-
-At the upper transmission probability of 0.0105 the incidence reduction fell from 78.2% to 34.0% with 8,000 screens and 25% for F. At this single fitted vector, increasing the residual liver mortality ratio after cure in DC from 0.40 to 0.96 reduced the mortality benefit of screening everyone from 71.2% to 59.2%. This is a separate mechanism from denying treatment in advanced disease, which gave a similar reduction of 59.3% in S8.2.
-
-**Table L. Ranges used for one-way sensitivity analysis.**
-
-<!-- ranges -->
-
-| Fixed input | Base | Low | High | Basis |
-| :------------------------------------ | -------------- | -------------------- | -------------- | ---------------- |
-| Transmission probability q | 0.0057 | 0.0032 (failed) | 0.0105 | [@boelen2014] |
-| Spontaneous clearance | 0.26 | 0.22 | 0.29 | [@micallef2006] |
-| Acute duration (years) | 0.4932 | 0.25 | 1 | [@grebely2014] |
-| GT3 share | 0.78 | 0.74 | 0.82 | [@zhao2019] |
-| NC to CC | 0.027 | 0.02543 | 0.02857 | [@lim2018] |
-| CC to DC | 0.039 | 0.02183 | 0.06072 | [@lim2018] |
-| CC/DC to HCC | 0.014 | 0.00155 | 0.03875 | [@lim2018] |
-| GT3 RR, cirrhosis | 1.36 | 1.27 | 1.46 | [@kanwal2014] / S2.3 |
-| GT3 RR, HCC | 1.93 | 1.71 | 2.17 | [@kanwal2014] / S2.3 |
-| Post-SVR RR, CC to DC | 0.07 | 0.03 | 0.2 | [@vandermeer2012] |
-| Post-SVR RR, CC to HCC | 0.23 | 0.16 | 0.35 | [@morgan2013] |
-| Post-SVR RR, DC to HCC | 1 | 0.52 | 1 | [@pageaux2022] |
-| Liver mortality, DC | 0.13 | 0.111 | 0.1502 | [@lim2018] |
-| Liver mortality, HCC | 0.43 | 0.3719 | 0.4892 | [@lim2018] |
-| Post-SVR mortality RR, DC | 0.4 | 0.17 | 0.96 | [@pageaux2022] |
-| Post-SVR mortality RR, HCC | 0.34 | 0.13 | 0.88 | [@dang2020] |
-| PWID SMR | 4.73 | 3.47 (failed) | 6.45 | [@vansanten2014] |
-| Combined multiplier, viraemia | 6.953 | 5.818 | 8.372 | [@lee2012] |
-| SVR GT3, NC/CC | 0.9787 | 0.9725 | 0.9834 | [@pawlotsky2020] / S2.3 |
-| SVR other GT, NC/CC | 0.9787 | 0.9778 | 0.9794 | [@pawlotsky2020] / S2.3 |
-| SVR GT3, DC (RBV-free) | 0.549 | 0.2994 | 0.8142 | [@xiao2025] / S2.3 |
-| SVR other GT, DC (RBV-free) | 0.549 | 0.5314 | 0.5622 | [@pawlotsky2020] / S2.3 |
-| SVR GT3, HCC (RBV+) | 0.8818 | 0.757 | 0.9676 | [@xiao2025] / S2.3 |
-| SVR other GT, HCC (RBV+) | 0.8818 | 0.8708 | 0.8884 | [@pawlotsky2020] / S2.3 |
-| Release rates | Table A | Table A | Table A | S1.1 |
-| Re-arrest rates | Table A | Table A | Table A | S1.1 |
-| Return to injecting after release | 0.724 | 0.7136 | 0.7344 | S1.1 |
-
-<!-- /ranges -->
-
-For release and re-arrest, Table A gives the mean, lower and upper vectors in age order. Each vector moves together. The genotype row shows the share before recalculating efficacy. The non-viraemic multiplier is multiplied by 1.47 for viraemia. Treatment rows show resulting composite responses. Sources identify the studies motivating the ranges. The three-to-twelve-month duration range is a modelling choice informed by clearance timing, not an estimated interval for an exponential mean [@grebely2014]. Table L labels unestimated endpoints as failed. The main UIs exclude these structural and fixed-input uncertainties.
-
-# S9. Computational record
-
-The archived reference fit used R 4.5.1 with C++ via Rcpp [@rcpp2011]. Both survival models used CmdStanR and Stan with seed 114514 [@stan2017; @cmdstanr]. Deterministic calibration used 20261001, posterior sampling 20261101, scenario selection 20261005 and exploratory weights 20261112. The posterior configuration records Git revision 001ec08, whose setup file differs from the archived one only in a source comment. The document revision used R 4.5.1 in an environment with Rcpp 1.1.0 and CmdStanR 0.8.0. Complete historical build, Stan and package versions remain unconfirmed.
-
-**Analysis history.** The November 2026 scenario archive compared an untreated population entering 2026 with a separate 2019 prison start. The simultaneous start isolates five years of programme exposure. The earlier start explores historical access. The December 2026 revision gives both histories equal prominence for 2030 because they change the acquisition conclusion. It adds paired summaries and predictive checks to the comparisons reviewed at 283dc6c. On 21 December 2026 every result was regenerated after the injecting share in entry and in the first-arrest proxy changed from the heroin or methamphetamine share of new drug users to the age-specific Cambodian share, the first-arrest likelihood changed to the age composition only and the entry prior was widened (S1.2, S3.2). The document guide maps archived sources, discrepancies and remaining checks. Draft preparation used the Scientific Agent Skills writing workflow [@kassis2026].
+Each refit has matched outcomes for the 17 programmes with 500 draws (Table S12). Dynamic changes in eligibility, comparisons at a fixed expenditure and the timing of any switch in allocation remain unresolved. [VERIFY: Supply the archived aggregate draw files and approved data access statement with the final submission.]
 
 # References

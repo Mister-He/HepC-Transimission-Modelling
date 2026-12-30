@@ -85,8 +85,13 @@ params <- list(
   # ── Baseline progression rates (per year, other genotype) ─────────────────
   p_NC_CC   = 0.027,   # NC  → CC  (Thein et al. 2008)
   p_CC_DC   = 0.039,   # CC  → DC  (Lim et al. 2018)
-  p_CC_HCC  = 0.014,   # CC  → HCC (Lim et al. 2018)
-  p_DC_HCC  = 0.014,   # DC  → HCC (Lim et al. 2018)
+  # CC/DC → HCC (other genotype; GT3 x r3_*_HCC in sim.cpp): Japanese untreated HCV cirrhosis,
+  # 5-year HCC incidence 30% (Fattovich et al., Gastroenterology 2004;127:S35, review of Japanese
+  # cohorts) -> 1 - 0.7^(1/5) = 0.069 a year; range 0.045 (Ikeda 1993, 21.5% at 5 years) to 0.094
+  # (above Yoshida 1999 IHIT, 7.9%/yr untreated F4). Author decision 2026-12-23, replacing 0.014
+  # (Fattovich 1997, Italy, via Lim 2018), which is low against untreated cohorts (3.4-4.8%/yr).
+  p_CC_HCC  = 0.069,
+  p_DC_HCC  = 0.069,
 
   # ── GT3 relative risks ────────────────────────────────────────────────────
   r3_NC_CC   = 1.36,   # r3^{NC→CC}  derived; CI: 1.27–1.46
@@ -170,13 +175,16 @@ params <- list(
   
 
   # ── Population entry rates (per year, age-varying) ────────────────────────
-  # SingStat/CNB 2015 new-drug-abuser counts by age times the age-specific share of people who use
-  # drugs who inject (Cambodia 2012-13 national survey, Sopheab et al., BMC Infect Dis 2018;18:562, doi:10.1186/s12879-018-3472-3,
-  # Table 1: PWID / all respondents 13/410 at 15-20, 56/788 at 21-29, 46/369 at 30+; user decision
-  # 2026-12-21, replacing the heroin/methamphetamine main-drug share 0.861), as a proxy for people
-  # who start injecting. Must equal data/calibration_targets.json pwid_share_by_age
-  # (tests/unit/test_targets.R). build_params() multiplies them by the calibrated entry scales
-  # (theta7-12). Held constant in every year (2015 equilibrium and 2016-2030 projection).
+  # SingStat/CNB 2015 new-drug-abuser counts by age times the share who inject, as a proxy for
+  # people who start injecting (author decision 2026-12-23, replacing the Cambodia 2012-13 shares,
+  # now variant share_cambodia). Share: Hong Kong Central Registry of Drug Abuse 2015 (65th report,
+  # Table 3d), share of reported users of each drug who injected it (heroin 1,880/4,393,
+  # methamphetamine 101/2,116, cannabis 10/331, ketamine 17/1,951, cocaine 13/576,
+  # triazolam/midazolam/zopiclone 452/968 for nimetazepam), weighted by Singapore's 2015 new drug
+  # abusers by main drug (SingStat M891521); ecstasy and NPS (8 people) not injected. Must equal
+  # pwid_share_by_age in data/calibration_targets.json (tests/unit/test_targets.R); variant_params()
+  # resets beta from the targets. build_params() multiplies it by the calibrated entry scales
+  # (theta7-12). Held constant in every year.
   beta = c(
     257, # age group 1
     644, # age group 2
@@ -184,7 +192,8 @@ params <- list(
     94,  # age group 4
     21,  # age group 5
     1    # age group 6
-  ) * c(13 / 410, 56 / 788, 46 / 369, 46 / 369, 46 / 369, 46 / 369)
+  ) * (113 * 1880 / 4393 + 1014 * 101 / 2116 + 156 * 10 / 331 + 3 * 17 / 1951 + 2 * 13 / 576 +
+         13 * 452 / 968) / 1309  # 8.22%, the same at every age (data/pwid_share_hk2015.csv)
 )
 
 # =============================================================================

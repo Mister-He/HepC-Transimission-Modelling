@@ -23,23 +23,27 @@ new <- dr[dr$year == 2015 & dr$abuser_group == "new", ]
 check_equal(new$count[new$main_drug == "Total"], sum(sg$new_drug_abusers[sg$year == 2015]),
             "drug-type total equals the age-split total of 2015 new drug abusers")
 pwid_share <- targets$pwid_share_by_age
-check_equal(pwid_share, c(13 / 410, 56 / 788, rep(46 / 369, 4)), tol = 1e-12,
-            "age-specific injecting share = Cambodia 2012-13 survey, Table 1 (30+ shared by four age groups)")
+hk <- read.csv(file.path(root, "data/pwid_share_hk2015.csv"))
+hk_share <- sum(hk$sg_new_2015 * ifelse(is.na(hk$hk_injecting_2015), 0, hk$hk_injecting_2015 / hk$hk_users_known_method_2015)) / 1309
+check_equal(hk_share, (113 * 1880 / 4393 + 1014 * 101 / 2116 + 156 * 10 / 331 + 3 * 17 / 1951 + 2 * 13 / 576 +
+                       13 * 452 / 968) / 1309, tol = 1e-6, "HK 2015 drug-specific shares x SG 2015 mix (derivation file)")
+check_equal(sum(hk$sg_new_2015), new$count[new$main_drug == "Total"], "the derivation covers all 1,309 new drug abusers")
+check_equal(pwid_share, rep(hk_share, 6), tol = 1e-6, "main injecting share = 8.22% at every age (HK 2015, SG drug mix)")
 check_identical(targets$variant, "main", "the default variant is main")
 check_true(is.null(targets$variants), "the resolved targets drop the variants object")
 check_identical(targets$first_arrests_mode, "composition_and_total",
                 "main fits the first-arrest composition and total")
 check_equal(targets$first_arrests_nb_size, 5, "first-arrest total: negative binomial size 5 (assumption)")
-check_equal(sum(targets$first_arrests), 105, "first-arrest total target is 105")
+check_equal(sum(targets$first_arrests), 108, "first-arrest total target is 108")
 check_equal(targets$first_arrests, round(sg$new_drug_abusers[sg$year == 2015] * pwid_share),
             "first-arrest target = CNB 2015 new drug abusers x injecting share, rounded")
 setup_env <- new.env(); old <- setwd(file.path(root, "scripts/model")); sys.source("setup.R", setup_env); setwd(old)
 check_equal(setup_env$params$beta, sg$new_drug_abusers[sg$year == 2015] * pwid_share, tol = 1e-12,
             "entry into D (setup.R beta) = CNB 2015 new drug abusers x PWID share, unrounded")
-check_equal(targets$community_pwid, 3470, "main community PWID target (D + F + X) = Quaye 2023 NSUM 2019")
-check_equal(targets$community_pwid_log_sd, (log(7830) - log(1540)) / (2 * 1.959964), tol = 1e-4,
-            "main community log SD = 0.41485, from the 1,540-7,830 interval")
-check_equal(targets$community_pwid_log_sd, 0.41485, tol = 1e-4, "main community log SD is 0.41485")
+check_equal(targets$community_pwid, 11000, "main community PWID target (D + F + X) = Teo 2019 NSUM 2017")
+check_equal(targets$community_pwid_log_sd, (log(17000) - log(6500)) / (2 * 1.959964), tol = 1e-3,
+            "main community log SD = 0.2453, from the 6,500-17,000 interval")
+check_true(grepl("D \\+ F \\+ X", targets$community_pwid_definition), "main community target is D + F + X")
 check_true(targets$relapse_rate == 0 && !targets$burden_term, "main: no relapse, no burden term")
 check_true(targets$burden_chronic_viraemic == 3855 && identical(as.numeric(targets$burden_hcc_deaths_range), c(35, 60)),
            "burden check numbers: 3,855 chronic viraemic, 35-60 HCC deaths/yr")
@@ -47,15 +51,28 @@ check_true(targets$burden_chronic_viraemic == 3855 && identical(as.numeric(targe
 # Every variant resolves and overrides only its own fields.
 path <- file.path(root, "data/calibration_targets.json")
 raw <- jsonlite::fromJSON(path)
-check_identical(sort(names(raw$variants)), sort(TARGET_VARIANTS), "the targets file lists exactly the six variants")
+check_identical(sort(names(raw$variants)), sort(TARGET_VARIANTS), "the targets file lists exactly the eight variants")
 tv <- lapply(setNames(TARGET_VARIANTS, TARGET_VARIANTS), function(v) read_targets(path, v))
 check_true(all(vapply(TARGET_VARIANTS, function(v) identical(tv[[v]]$variant, v), logical(1))),
            "every variant resolves and records its name")
 same <- function(a, b, skip) { k <- setdiff(union(names(a), names(b)), c("variant", skip)); identical(a[k], b[k]) }
-check_true(tv$comm11000$community_pwid == 11000 && abs(tv$comm11000$community_pwid_log_sd - 0.2453) < 1e-4 &&
-             same(tv$comm11000, targets, c("community_pwid", "community_pwid_log_sd", "community_pwid_year",
+check_true(tv$quaye3470$community_pwid == 3470 && abs(tv$quaye3470$community_pwid_log_sd - 0.414849) < 1e-5 &&
+             same(tv$quaye3470, targets, c("community_pwid", "community_pwid_log_sd", "community_pwid_year",
                                            "community_pwid_source")),
-           "comm11000: D + F + X = 11,000 (log SD 0.2453), nothing else changes")
+           "quaye3470: D + F + X = 3,470 (log SD 0.4148), nothing else changes")
+check_true(isTRUE(all.equal(tv$share_cambodia$pwid_share_by_age, c(13 / 410, 56 / 788, rep(46 / 369, 4)))) &&
+             identical(as.numeric(tv$share_cambodia$first_arrests), round(sg$new_drug_abusers[sg$year == 2015] *
+                                                                    tv$share_cambodia$pwid_share_by_age)) &&
+             same(tv$share_cambodia, targets, c("pwid_share_by_age", "first_arrests", "pwid_share_source")),
+           "share_cambodia: Cambodia 2012-13 age shares, first arrests 8, 46, 36, 12, 3, 0")
+check_true(isTRUE(all.equal(tv$share_kajang$pwid_share_by_age, rep(187 / 2549, 6))) &&
+             identical(as.numeric(tv$share_kajang$first_arrests), round(sg$new_drug_abusers[sg$year == 2015] * 187 / 2549)) &&
+             same(tv$share_kajang, targets, c("pwid_share_by_age", "first_arrests", "pwid_share_source")),
+           "share_kajang: Malaysia Kajang 7.34% at every age")
+check_equal(variant_params(list(a = 1), tv$share_cambodia)$beta, sg$new_drug_abusers[sg$year == 2015] *
+              tv$share_cambodia$pwid_share_by_age, tol = 1e-12, "variant_params sets entry from the variant's share")
+check_equal(variant_params(setup_env$params, targets)$beta, setup_env$params$beta, tol = 1e-12,
+            "main: variant_params leaves setup.R entry unchanged")
 check_true(tv$total_unfitted$first_arrests_mode == "composition" &&
              same(tv$total_unfitted, targets, "first_arrests_mode"), "total_unfitted: composition only")
 check_true(tv$burden$burden_term && same(tv$burden, targets, "burden_term"), "burden: burden term on")
@@ -66,9 +83,9 @@ check_equal(variant_params(list(a = 1), tv$relapse032)$relapse_rate, 0.032, "var
 check_equal(variant_params(list(a = 1), list())$relapse_rate, 0, "variant_params: relapse_rate 0 when absent")
 # A resolved copy (fit outputs, SBC synthetic targets) is not overridden a second time.
 tmp <- tempfile(fileext = ".json")
-x <- tv$comm11000; x$community_pwid <- 5000
+x <- tv$quaye3470; x$community_pwid <- 5000
 jsonlite::write_json(x, tmp, auto_unbox = TRUE, digits = NA)
-check_equal(read_targets(tmp, "comm11000")$community_pwid, 5000, "a resolved file keeps its own values")
+check_equal(read_targets(tmp, "quaye3470")$community_pwid, 5000, "a resolved file keeps its own values")
 check_error(read_targets(tmp, "main"), "a resolved file cannot be read as another variant")
 check_true(!"release_sero_2017_target" %in% names(targets),
            "the former 47 percent target is absent")

@@ -20,7 +20,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i+1] }
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
-FIT <- normalizePath(arg("--fit", file.path(ROOT, "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
+FIT <- normalizePath(arg("--fit", file.path(ROOT, "output/calibration/r_20261223_dfx11000/fit.rds")), mustWork = TRUE)
 config <- jsonlite::fromJSON(file.path(ROOT, "data/scenario_policy_config.json"))
 # Main analysis: J from 2026; sensitivity: --j-start-year 2019. --j-probability sets J coverage.
 J_START <- as.integer(arg("--j-start-year", config$j_start_year))

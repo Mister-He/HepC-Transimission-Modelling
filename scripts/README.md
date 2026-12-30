@@ -47,8 +47,6 @@ Workflow, in order:
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
      outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. It is the only figure code;
      the R scripts write data only.
-   - `build_paper.py` (with `paper/facts.py`, `paper/main_text.py`, `paper/si_text.py`,
-     `paper/registry.py`, `paper/fmt.py`): builds the PLOS Medicine manuscript, S1 Text, S1 Checklist,
-     TIFF figures and the evidence registries in `docs/paper/` from the saved outputs.
+   - The manuscript and supplement are built by `docs/result/build.py` (see `docs/result/README.md`).
 7. **Tests:** `run_tests.R` runs everything under `tests/`.
 

@@ -69,7 +69,7 @@ build_params <- function(theta, base_params) {
 #   proxy's injecting share and arrest under-ascertainment). Mode "composition" (sensitivity
 #   total_unfitted) is the former likelihood;
 # - community PWID: log(estimate) is Normal around log(model D + F + X), SD from the 95% interval
-#   (main: Quaye 2023 NSUM 2019, 3,470; comm11000: Teo 2019, 11,000);
+#   (main: Teo 2019 NSUM 2017, 11,000; quaye3470: Quaye 2023 NSUM 2019, 3,470);
 # - burden (variant "burden" only; UNVERIFIED target): log(3,855) is Normal around log(model chronic
 #   viraemic D + J + F + X), SD burden_chronic_viraemic_log_sd = 0.5. Otherwise 0 and the number is
 #   a posterior predictive check only.

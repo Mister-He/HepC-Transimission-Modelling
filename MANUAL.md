@@ -63,8 +63,8 @@ in Word and PDF. Both use the archived aggregate results.
 | Input | Source |
 |---|---|
 | Prison release and re-arrest rates | Singapore Prison Service records, fitted with Stan survival models |
-| Inflow of new injectors | CNB 2015 new drug abusers × age-specific injecting share (Cambodia 2012–13: 3.2%, 7.1%, 12.5% at 30+) |
-| Natural history, treatment efficacy, mortality | Published literature |
+| Inflow of new injectors | CNB 2015 new drug abusers × injecting share 8.22% at every age (Hong Kong CRDA 2015 drug-specific injecting shares weighted by Singapore's 2015 new abusers by main drug; `data/pwid_share_hk2015.csv`) |
+| Natural history, treatment efficacy, mortality | Published literature (CC/DC → HCC 0.069 a year from untreated Japanese HCV cirrhosis cohorts, since 23 Dec 2026) |
 
 **Calibration:**
 - 13 unknown parameters:
@@ -73,10 +73,13 @@ in Word and PDF. Both use the archived aggregate results.
   - a first-arrest multiplier `c`.
 - Fitted to:
   - 2015 prison HCV antibody prevalence by age;
-  - first arrests: their age composition (multinomial) and their total, 105 a year (negative
+  - first arrests: their age composition (multinomial) and their total, 108 a year (negative
     binomial, size 5);
-  - a community PWID estimate, 3,470 (Quaye 2023, NSUM 2019), compared with D + F + X
-    (sensitivity: 11,000, Teo 2019). The old target, D + F = 11,000, is retired.
+  - a community PWID estimate, 11,000 (Teo 2019, NSUM 2017), compared with D + F + X
+    (sensitivity: 3,470, Quaye 2023). Author decision 23 Dec 2026.
+- With about 108 first arrests a year the 2015 equilibrium cannot match every count (feasibility
+  tension, §10 shared target); the author chose to run as specified and report it. The fit reaches
+  D + F + X 10,272 but gives 262 first arrests a year (proxy 108) and 1,733 in prison (8,725 held).
 - Method: Nelder–Mead finds the best fit, then an adaptive MCMC gives the posterior, the
   **production posterior**.
 
@@ -105,14 +108,12 @@ results: `docs/summary_results.md`.
 | `scripts/model/` | Simulator (`sim.cpp`), parameters (`setup.R`), prison-record preprocessing and Stan rate models | source |
 | `scripts/calibration/` | Targets, likelihood, prior, Nelder–Mead, MCMC sampler, equilibrium check, outcome counting | source |
 | `scripts/` (top level) | Entry-point scripts for each pipeline step (table in §5) | source |
-| `scripts/paper/` | Previous manuscript generator and evidence helpers | source |
 | `data/` | Calibration targets, policy/cost config, SingStat tables | source (partly untracked, see §7) |
 | `tests/` | Unit and integration tests | source |
 | `output/` | All results: calibration, scenarios, sensitivity runs, decision analysis | generated |
 | `figures/` | Calibration figure and checks | generated |
 | `docs/` | Manuscript `.docx`, references, equations, model contract, summaries | mixed |
 | `docs/result/` | Current drafts, editable sources, document build and provenance | mixed |
-| `docs/paper/` | Legacy checklist and supporting records | mixed |
 | `logs/` | Run logs and frozen script copies from long runs | generated, not tracked |
 
 **Read first:**
@@ -176,7 +177,7 @@ after changing its inputs, then rerun everything after it.
 | 1. Best fit | `Rscript scripts/run_calibration.R --run-id <id> --maxit 5000 --nm-restarts 5 --n-starts 8 --sd-perturb 0.9 --seed 20261001 --cores 8` | ~2 h | `output/calibration/<id>/` |
 | 2. Posterior (MCMC) | `Rscript scripts/run_mcmc_reference.R` | ~2–5 h | `output/calibration/mcmc_reference/` |
 | 3. MCMC check (optional) | `Rscript scripts/sbc_mcmc.R --n-datasets 8 --cores 8` | ~2 h | `output/calibration/mcmc_sbc/` |
-| 1, 2, 4 variants | steps 1, 2 and 4 with `--variant comm11000` (or `total_unfitted`, `burden`, `relapse032`, `relapse10`) and a `sens_<variant>` output folder; step 4 also takes `--fit output/calibration/sens_<v>/nm/fit.rds --posterior-files output/calibration/sens_<v>/mcmc/mcmc_draws.csv --out-dir output/calibration/sens_<v>/mcmc`. SBC (step 3) on the main variant only | as above | `output/calibration/sens_<variant>/` |
+| 1, 2, 4 variants | steps 1, 2 and 4 with `--variant quaye3470` (or `share_cambodia`, `share_kajang`, `total_unfitted`, `burden`, `relapse032`, `relapse10`) and a `sens_<variant>` output folder; MCMC 30,000 evaluations, 15,000 warmup (`--max-evals 30000 --n-warmup 15000 --adapt-start 5000`); step 4 also takes `--fit output/calibration/sens_<v>/nm/fit.rds --posterior-files output/calibration/sens_<v>/mcmc/mcmc_draws.csv --out-dir output/calibration/sens_<v>/mcmc`. SBC (step 3) on the main variant only | as above | `output/calibration/sens_<variant>/` |
 | 4. 2015 fit checks | `Rscript scripts/predict_2015_posterior.R --max-draws 4000 --cores 14` and `Rscript scripts/check_calibration.R --cores 14 --max-draws 2000` | ~10 min | `mcmc_reference/`, `figures/` |
 | 4b. Cell values | `Rscript scripts/cell_values.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005` (reproduces the evaluation sample and draws training rows from the rest; one run per prison history and variant, §10.5) | see §10.5 | `output/scenarios_2026/cell_values.csv` |
 | 5. Scenarios | `Rscript scripts/scenarios_2026.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005 --cell-values output/scenarios_2026/cell_values.csv` | ~15–20 min per run | `output/scenarios_2026/` |
@@ -197,11 +198,12 @@ after changing its inputs, then rerun everything after it.
 | Genotype 3 share 10% / 50% | `Rscript scripts/gt3_params.R --root .` first, then `--param-file …` | `output/scenarios_2026_gt3/` |
 | Annual S$ budget instead of tests | `--budget-mode money` | `output/scenarios_2026_money` |
 | Truncation check, liver deaths to 2100 | `--end-year 2100` | `output/scenarios_2026_end2100` |
-| Recalibrated posteriors (relapse, community, total, burden) | `--posterior-files output/calibration/sens_<variant>/mcmc/mcmc_draws.csv` (and `--fit`) | `output/scenarios_2026_<variant>` |
+| Recalibrated posteriors (community target, injecting share, total, burden, relapse; 500 draws) | `--posterior-files output/calibration/sens_<variant>/mcmc/mcmc_draws.csv` (and `--fit`) | `output/scenarios_2026_<variant>` |
 | One-way (tornado) | `Rscript scripts/tornado.R --root . --fit <main fit> --cores 14` (the 17 original strategies, `--families legacy`) | `output/tornado/` |
 
 The decision analysis needs the main run, the three coverage runs and the J-from-2019 run. Full
-command list: §10.5.
+command list: §10.5. The authoritative command list of the 23 Dec 2026 rerun is the batch script
+`logs/dfx11000_20261223.sh` (frozen script copies in `logs/frozen_20261223_dfx11000/`).
 
 **Practical tips:**
 - **Shell:** in zsh, `$SC` does not split into words. Use `${=SC}` or run the command under `bash -c`.
@@ -229,16 +231,18 @@ command list: §10.5.
 - `*_prob` is the share of posterior draws for which a condition holds.
 - `*_text` is a formatted string, for example `"44.0 (95% UI: 41.4–45.9)"`.
 
-**Headline results (2026–2050, median; from the 22 Dec 2026 outputs with the retired D + F = 11,000
-target and static policies, to be updated after the rerun):**
-- **J only:** misses both 2030 targets (infections −51.5%, liver deaths −22.1%).
-- **Finite screening:** no capped policy meets the 2030 liver-death target. Uncapped screening is the
-  only policy that meets both targets.
-- **Decision analysis:**
-  - TOPSIS ranks 8,000 tests a year with 75% to F first (99.2% of draws).
-  - The efficiency frontier is the 75%-to-F policies, then 8,000 tests a year with 50% to F, then
-    uncapped screening.
-- **Timing:** about 93% of the liver deaths that prison treatment averts occur after 2030, which is
+**Headline results (2026-12-23 design, batch of 23–25 Dec 2026; medians, 95% UI):**
+- **Calibration (2015):** D + F + X 10,272 (6,830–15,617) against the target 11,000. The tension
+  moved to the unfitted or loosely fitted counts: first arrests 262 (177–399) a year against the
+  proxy 108, and prison 1,733 (1,176–2,631) against 8,725 held. Liver deaths 41 (27–65) a year.
+- **J only:** misses both 2030 targets (infections −51.4%, liver deaths −29.1%).
+- **Finite screening:** with about 9,700 people eligible in F + X each year, 8,000 tests a year is
+  close to uncapped screening. 8,000/yr 25% F: liver deaths −72.7% (uncapped −73.2%), both targets in
+  98.2% of draws (uncapped 98.3%). No policy below 5,000 tests a year meets the mortality target.
+- **Decision analysis (2026–2050):** the cheapest strategy meeting both targets in ≥ 90% of draws is
+  5,000/yr 25% F (P 0.902, S$87.8M discounted); at 8,000/yr, 50% F (P 0.945). The greedy GL(1) is
+  preferred at 8,000/yr for every λ.
+- **Timing:** about 92% of the liver deaths that prison treatment averts occur after 2030, which is
   why the horizon runs to 2050.
 
 ---
@@ -313,9 +317,11 @@ calibration (SBC) of the MCMC. The NPE cross-validation was removed on 2026-10-3
 
 Outputs are in `output/calibration/` (see its `README.md`). Run the steps in this order; each step
 reads the previous step's output. The redesign of 22 Dec 2026 (`docs/structured_prompt.md`)
-changes the likelihood, adds relapse and the new policy families. The **Result** bullets below
-still describe the 21–22 Dec 2026 outputs (community target D + F = 11,000, first-arrest total
-not fitted, static policies) and are to be updated after the rerun. Design history (first-arrest multiplier, entry scales, PWID inflow
+changes the likelihood, adds relapse and the new policy families; the author's changes of 23 Dec
+2026 set the main community target (Teo 11,000 on D + F + X), the injecting share (Hong Kong 2015 ×
+Singapore drug mix, 8.22%) and CC/DC → HCC 0.069 a year, and are run by `logs/dfx11000_20261223.sh`.
+The **Result** bullets below describe that batch (23–25 Dec 2026; `logs/dfx11000_20261223*.log`).
+Design history (first-arrest multiplier, entry scales, PWID inflow
 share) is in the git history of the removed `docs/*` change logs.
 
 ### 10.0 Rate fits (only after refitting the Stan rate models)
@@ -347,7 +353,8 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
 
 - **Parameters (13):** θ1–θ6 are log contact scales (relative to `C_contact` in `setup.R`);
   θ7–θ12 are log entry scales `s_i` (entry into D_i = `s_i` × `beta_i`, held constant in every
-  year; `beta` in `setup.R` = CNB 2015 new drug abusers × the age-specific injecting share, unrounded); θ13 is log `c`, the first-arrest multiplier (`build_params()` in
+  year; `beta` = CNB 2015 new drug abusers × the variant's injecting share `pwid_share_by_age`, unrounded,
+  set by `variant_params()` in `scripts/calibration/targets.R`, equal to `setup.R` in main); θ13 is log `c`, the first-arrest multiplier (`build_params()` in
   `scripts/calibration/likelihood.R`).
 - **Bounds:** contact scales 0.01–1,000; entry scales 1–100 (user decision: the CNB counts are a
   lower bound); `c` 0.5–100 (user decision: first arrest at least half the re-arrest rate).
@@ -359,29 +366,42 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
   - seroprevalence: each age group's observed 2015 prison seroprevalence is
     `Beta(p·φ, (1−p)·φ)` around the model value `p`, φ = 100 (`beta_precision`);
   - first arrests: CNB 2015 new drug abusers by age (257, 644, 292, 94, 21, 1) × the injecting
-    share, rounded (8, 46, 36, 12, 3, 0; total 105). Two terms: the **age composition**,
+    share, rounded (21, 53, 24, 8, 2, 0; total 108). Two terms: the **age composition**,
     multinomial conditional on the total, with probabilities equal to the model shares of the
     D → J flow `c·λ3_i·D_i`; and the **total**, negative binomial with mean = the model total and
     size 5 (user decision 2026-12-22; the size is an assumption that lets the total inform scale
-    while tolerating the gap between injectors and all drug detainees, `docs/critical_review_plan.md` Q3);
-  - injecting share (user decision 2026-12-21, replacing the heroin/methamphetamine main-drug
-    share 0.861, which measured drug mix, not route): Cambodia 2012–13 national survey of people
-    who used drugs (BMC Infect Dis 2018, doi:10.1186/s12879-018-3472-3, Table 1), PWID / all
-    respondents 13/410 (15–20 → <20), 56/788 (21–29 → 20–29), 46/369 (30+ → each of the four older
-    groups). No regional systematic review reports this quantity by age. Sensitivity: Kajang Prison,
-    Malaysia, 187/2,549 = 7.34% at every age (`output/calibration/sens_pwid_kajang/`);
-  - community PWID (user decision 2026-12-22): Quaye et al. 2023 (J Int AIDS Soc 26:e25973;
-    network scale-up, 2019) 3,470 (95% CI 1,540–7,830); log-normal around the model
-    **D + F + X**, log SD (ln 7830 − ln 1540)/(2 × 1.959964) = 0.41485. Quaye et al. do not say
-    whether PWID means current or ever injecting, so X is included. The model value is the 2015
-    equilibrium (constant entry, no treatment before 2019 in any analysis). The previous target,
-    Teo 2019 11,000 against D + F, is retired.
+    while tolerating the gap between injectors and all drug detainees, from the 22 Dec 2026 critical review, in git history);
+  - injecting share (author decision 2026-12-23, replacing the Cambodia 2012–13 age-specific
+    share of 21 Dec, now variant `share_cambodia`): Hong Kong Central Registry of Drug Abuse 2015
+    (65th report, Table 3d), share of reported users of each drug who injected it (heroin 42.8%,
+    methamphetamine 4.8%, cannabis 3.0%, ketamine 0.9%, cocaine 2.3%; triazolam/midazolam/zopiclone
+    46.7% used for nimetazepam; ecstasy and NPS not injected), weighted by Singapore's 2015 new
+    drug abusers by main drug (SingStat M891521): 107.6/1,309 = 8.22% at every age
+    (`data/pwid_share_hk2015.csv`). Variants `share_cambodia` (3.2%, 7.1%, 12.5% at 30+; proxy 8,
+    46, 36, 12, 3, 0) and `share_kajang` (Kajang Prison, Malaysia, 7.34%; proxy 19, 47, 21, 7, 2, 0)
+    change entry and the proxy together;
+  - community PWID (author decision 2026-12-23): Teo et al. 2019 (Sex Transm Infect 95:602–607;
+    network scale-up, 2017) 11,000 (95% CI 6,500–17,000); log-normal around the model
+    **D + F + X** (everyone in the community who has injected), log SD 0.2453. The model value is
+    the 2015 equilibrium (constant entry, no treatment before 2019 in any analysis). Quaye et al.
+    2023 (NSUM 2019) 3,470 (1,540–7,830; log SD 0.41485) on D + F + X is the variant `quaye3470`;
+    11,000 against D + F remains retired.
+  - **Feasibility tension (reported, not resolved):** with about 108 first arrests a year the
+    constant-entry 2015 equilibrium cannot reach 11,000 in D + F + X. A pre-batch test with the
+    Cambodian share reached about 9,850, overshot the first-arrest proxy about 2.5×, held about
+    1,800 people in prison (8,725 held for drug consumption at end 2015) and gave about 33 liver
+    deaths a year. The likely cause is that constant entry omits the heroin-era injecting cohort
+    (1970s–1990s). The author chose to run as specified and report the tension. Main posterior
+    (§10.4): D + F + X 10,272, first arrests 262 a year (2.4× the proxy), prison 1,733, liver deaths
+    41 a year.
 - **Calibration variants (`--variant`, one consolidated batch):**
 
   | Variant | Change from main |
   |---|---|
   | `main` | as above; `relapse_rate` 0 |
-  | `comm11000` | community target D + F + X = 11,000, log SD 0.2453 (Teo 2019) |
+  | `quaye3470` | community target D + F + X = 3,470, log SD 0.41485 (Quaye 2023, NSUM 2019) |
+  | `share_cambodia` | Cambodia 2012–13 age-specific injecting share; entry `beta` and proxy (8, 46, 36, 12, 3, 0) |
+  | `share_kajang` | Kajang 7.34% at every age; entry `beta` and proxy (19, 47, 21, 7, 2, 0) |
   | `total_unfitted` | first-arrest total not fitted (composition only; the 21 Dec likelihood) |
   | `burden` | adds log-normal total chronic viraemic (D + J + F + X, 2015) vs 3,855 (Chaillon 2021, 2019, all ever-PWID), log SD 0.5 |
   | `relapse032` | X → F relapse 0.032 a year (SPS re-arrest pilot MLE), recalibrated |
@@ -405,18 +425,26 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
   for cured people (r) only, not during treatment (2026-11-04): ψ_DC 0.40 (0.17–0.96, Pageaux 2022) and
   ψ_HCC 0.34 (0.13–0.88, Dang 2020), adjusted HRs of liver-related death. ψ cannot affect the 2015
   calibration (nobody is cured before treatment starts); the NM rerun reproduced the fit exactly.
+  The SMR 4.73 is kept on 23 Dec 2026 (justification in `docs/assumption_justification.md`).
+- **CC/DC → HCC (2026-12-23):** `p_CC_HCC` = `p_DC_HCC` = 0.069 a year (other genotype; untreated
+  Japanese HCV cirrhosis, 5-year HCC incidence 30%, Fattovich 2004 review), replacing 0.014 (Lim
+  2018). Tornado range 0.045 (Ikeda 1993) to 0.094, Beta(28.3, 381.8). The base contact matrix
+  (northern Vietnam, Smith 2018) is kept.
 - **WHO mortality outcome:** liver deaths (DC/HCC) only (`mortality`, `fx_mortality`). Liver plus the
   viraemic extrahepatic excess (`hcv_mortality`) is a secondary outcome.
 
 ### 10.1 Deterministic calibration (posterior mode)
 
 ```bash
-# next main fit (22 Dec 2026 targets): run id r_20261223_dfx3470 (logs/redesign_20261223.sh);
-# r_20261103_agepop is the pre-variant fit to the retired D + F = 11,000 target
-Rscript scripts/run_calibration.R --run-id r_20261223_dfx3470 \
-  --maxit 5000 --nm-restarts 5 --n-starts 8 --sd-perturb 0.9 --seed 20261001 --cores 8   # ~2 h
-# sensitivity variants (same settings), e.g.
-Rscript scripts/run_calibration.R --variant relapse032 --out-dir output/calibration/sens_relapse032 \
+# main fit (23 Dec 2026 design): run id r_20261223_dfx11000 (logs/dfx11000_20261223.sh).
+# r_20261223_dfx3470 (Quaye main, Cambodian share) is retired; r_20261103_agepop is the
+# pre-variant fit to the retired D + F = 11,000 target
+Rscript scripts/run_calibration.R --root . --variant main --run-id r_20261223_dfx11000 \
+  --out-dir output/calibration \
+  --maxit 5000 --nm-restarts 5 --n-starts 8 --sd-perturb 0.9 --seed 20261001 --cores 8   # ~1.4 h
+# sensitivity variants (same settings): quaye3470 share_cambodia share_kajang total_unfitted
+# burden relapse032 relapse10, e.g.
+Rscript scripts/run_calibration.R --root . --variant quaye3470 --out-dir output/calibration/sens_quaye3470 \
   --run-id nm --maxit 5000 --nm-restarts 5 --n-starts 8 --sd-perturb 0.9 --seed 20261001 --cores 8
 ```
 
@@ -426,23 +454,29 @@ Rscript scripts/run_calibration.R --variant relapse032 --out-dir output/calibrat
   (SD 0.9), clipped to the bounds, run in parallel.
 - **Restarts:** each start reruns Nelder–Mead from its own solution while the objective still
   falls by more than 0.001 (`--nm-restarts`, at most 5 restarts).
-- **Result (2026-12-21, age-specific injecting share):** all 8 starts converged, objective
-  2.980–2.984. Best (`perturb_4`, 2.9805): seroprevalence RMSE 0.023; largest first-arrest share
-  error 0.008; `c` 0.98; D + F 9,937 (Teo 11,000, 6,500–17,000). Entry scales 15.0, 16.1, 13.0, 7.7,
-  1.5, 1.0 (60+ at the lower bound). Model first arrests about 1,417 a year against the proxy total
-  105 (not fitted).
-  - Prior sensitivity (`output/calibration/sens_entry_prior_sd1/`, `--entry-prior-sd 1`): `c` 0.64,
-    D + F 7,252, entry scales 8.4, 11.3, 8.1, 1.3, 1.0, 1.0.
-  - Kajang share sensitivity (`output/calibration/sens_pwid_kajang/nm/`): objective 2.977, D + F 9,730.
+- **Result (`r_20261223_dfx11000`, 23 Dec 2026):** all 8 starts converged, objective 6.8605–6.9063
+  (7 of 8 within 0.011 of the best). Best (`perturb_5`, 6.8605): seroprevalence RMSE 0.021; largest
+  first-arrest share error 0.0035; `c` 1.15; D + F + X 9,190 (Teo 11,000); model first arrests 231 a
+  year against the fitted total 108; liver deaths 36 a year. Entry scales 2.47, 2.40, 1.71, 1.36,
+  1.00, 1.00 (50–59 and 60+ at the lower bound, `bounds_active`). Objective components: seroprevalence
+  −12.68, first-arrest composition 8.27 and total 5.95, community −0.22.
+  - Variants (`sens_<variant>/nm/`, best objective; `c`; D + F + X; first arrests): `quaye3470` 6.485;
+    1.38; 4,807; 124 (entry 30–39 and older at the bound) · `share_cambodia` 7.175; 1.18; 9,012; 249 ·
+    `share_kajang` 6.923; 1.12; 9,011; 226 · `total_unfitted` 0.718; 1.16; 10,691; 270 · `burden`
+    8.286; 1.16; 10,584; 268 · `relapse032` 7.146; 1.13; 9,003; 267 · `relapse10` 8.029; 1.08; 8,813; 303.
+  - Prior sensitivity (`output/calibration/sens_entry_prior_sd1/`, `--entry-prior-sd 1`) is from the
+    21 Dec design and was not rerun.
 - **SMR sensitivity** (`output/calibration/smr_sensitivity/`) is from the 2026-10-22 7-parameter
   design and was not rerun.
 
 ### 10.2 Reference MCMC (production)
 
 ```bash
-Rscript scripts/run_mcmc_reference.R   # about 5 hours on 8 cores
-Rscript scripts/run_mcmc_reference.R --variant relapse032 \
-  --fit output/calibration/sens_relapse032/nm/fit.rds --out-dir output/calibration/sens_relapse032/mcmc
+Rscript scripts/run_mcmc_reference.R --root . --fit output/calibration/r_20261223_dfx11000/fit.rds \
+  --out-dir output/calibration/mcmc_reference --cores 8          # ~2.6 hours on 8 cores
+# variants: shorter chains (30,000 evaluations, 15,000 warmup); the variant is read from the fit
+Rscript scripts/run_mcmc_reference.R --root . --fit output/calibration/sens_quaye3470/nm/fit.rds \
+  --out-dir output/calibration/sens_quaye3470/mcmc --cores 8 --max-evals 30000 --n-warmup 15000 --adapt-start 5000
 ```
 
 Acceptance for every variant: R-hat ≤ 1.01 and bulk ESS ≥ 400 for all 13 parameters.
@@ -453,19 +487,23 @@ Acceptance for every variant: R-hat ≤ 1.01 and bulk ESS ≥ 400 for all 13 par
   - 60,000 evaluations per chain;
   - draws stored every 10th iteration (`--thin`);
   - seed 20261101;
-  - fit `output/calibration/r_20261103_agepop/fit.rds` (used only to check that the model matches);
+  - fit `output/calibration/r_20261103_agepop/fit.rds` (script default, used only to check that
+    the model matches; the batch passes `--fit` the new main fit);
   - output to `output/calibration/mcmc_reference/`.
 - **Sampler:** adaptive random-walk Metropolis (`arwm_budget` in `scripts/calibration/mcmc.R`). The
   initial proposal is `0.1² × diag(prior variance)`; adaptation uses the recent half of warmup
   only. Starts are truncated-prior draws.
-- **Result (2026-12-21, 2.6 hours on 8 cores):**
+- **Result (main, 9,339 s = 2.6 hours on 8 cores):**
   - R-hat ≤ 1.004;
-  - bulk ESS 2,700–4,306 and tail ESS ≥ 2,147;
+  - bulk ESS 2,121–4,217 and tail ESS ≥ 1,495;
   - MCSE of the mean ≤ 0.024 posterior SD;
-  - acceptance 0.138–0.166 (two chains below the 0.15 flag; mixing is adequate by ESS).
-- **Posterior:** `c` median 1.00 (95% interval 0.55–2.39). Entry scales (natural scale) 14.7
-  (6.0–31.7), 16.3 (9.8–27.2), 12.9 (6.2–24.4), 5.7 (1.1–21.4), 4.0 (1.1–24.9), 4.4 (1.1–62.7).
-  Kajang posterior (`output/calibration/sens_pwid_kajang/mcmc/`): R-hat ≤ 1.006, bulk ESS ≥ 1,242.
+  - acceptance 0.150–0.173 (chain 7 at 0.1499 is flagged; mixing is adequate by ESS).
+- **Posterior:** `c` median 1.34 (95% interval 0.65–3.29); posterior SD of log `c` 0.41, 83% of the
+  prior's 0.5. Entry scales (natural scale) 2.67 (1.51–4.73), 2.62 (1.62–4.31), 1.85 (1.06–3.60),
+  1.69 (1.03–4.07), 1.96 (1.03–6.40), 3.88 (1.06–42.1).
+- **Variants (`sens_<variant>/mcmc/`, 30,000 evaluations):** bulk ESS 804–1,070 (≥ 400), but the
+  largest R-hat is 1.008 (`share_cambodia`) to 1.015 (`total_unfitted`): 6 of 7 variants miss the
+  R-hat ≤ 1.01 criterion. Read variant intervals as approximate.
 - **Prior-dominated parameters:** the 50–59 and 60+ contact scales and the 40+ entry scales have wide
   posteriors (see `mcmc_parameter_summary.csv`).
 - `--targets` swaps the target file. The MCMC SBC uses it.
@@ -480,49 +518,66 @@ Acceptance for every variant: R-hat ≤ 1.01 and bulk ESS ≥ 400 for all 13 par
 - **Burden summaries:** chronic viraemic = c + t (acute excluded) summed over D + J + F + X at the
   2015 snapshot; HCC deaths a year among PWID. Both external numbers (3,855; 35–60) are
   UNVERIFIED.
-- **Entry-scale boundary:** with the 3,470 target the entry scales may sit at their lower bound
-  s_i = 1 (at θ = 0 the model gives D + F + X ≈ 2,660 and a first-arrest total ≈ 104), so the
-  posterior can be truncated there. `posterior_summaries` flags this (`near_lo`, `near_hi`) and the
+- **Entry-scale boundary:** in `quaye3470` the entry scales may sit at their lower bound s_i = 1
+  (with the Cambodian share, θ = 0 gave D + F + X ≈ 2,660 and a first-arrest total ≈ 104), so the
+  posterior can be truncated there; in main the 11,000 target pushes entry up against the
+  first-arrest total (feasibility tension, shared target above). In the batch the best NM fits have
+  the 50–59 and 60+ entry scales at the bound in main and every scale from 30–39 up in `quaye3470`.
+  `posterior_summaries` flags this (`near_lo`, `near_hi`) and the
   NM fit reports `bounds_active`. SBC ranks of a truncated parameter pile up at the bound; read
   its coverage with that in mind.
 
 ### 10.3 Optional: direct MCMC SBC
 
 ```bash
-Rscript scripts/sbc_mcmc.R --n-datasets 8 --cores 8   # 15,000 warmup, 45,000 evaluations; about 1.8 hours
+Rscript scripts/sbc_mcmc.R --root . --fit output/calibration/r_20261223_dfx11000/fit.rds \
+  --out-dir output/calibration/mcmc_sbc --n-datasets 8 --cores 8   # 15,000 warmup, 45,000 evaluations; about 1.8 hours
 ```
 
 - The truths are the first 8 random prior draws (`prior_sampling.R`) that pass the equilibrium
   check (`theta_true.csv`), with synthetic targets drawn from the three likelihood terms. Each dataset gets one 45,000-evaluation chain.
-- **Result (2026-12-22):** pooled cov95 0.981 and cov90 0.933 over 104 ranks; mean rank 0.512; max split
-  R-hat 1.016 (one chain per dataset). Lowest per-parameter cov95: 7 of 8 (θ5, θ11).
+- **Result (main fit `r_20261223_dfx11000`):** pooled cov95 0.962 and cov90 0.913 over 104 ranks;
+  mean rank 0.500; max split R-hat 1.019 (one chain per dataset). Lowest per-parameter cov95: 6 of 8
+  (θ4), then 7 of 8 (θ1, θ5).
 - **Limitation:** 8 datasets are a check against gross miscalibration only, not a full SBC.
 
 ### 10.4 2015 predictions and calibration figure
 
 ```bash
-Rscript scripts/predict_2015_posterior.R --max-draws 4000 --cores 14
-Rscript scripts/check_calibration.R --cores 14 --max-draws 2000
+FIT=output/calibration/r_20261223_dfx11000/fit.rds; POST=output/calibration/mcmc_reference/mcmc_draws.csv
+Rscript scripts/predict_2015_posterior.R --root . --fit $FIT --posterior-files $POST \
+  --out-dir output/calibration/mcmc_reference --max-draws 4000 --cores 8
+Rscript scripts/check_calibration.R --root . --fit $FIT --mcmc-file $POST --out-dir figures --max-draws 2000 --cores 8
+# variants: --max-draws 2000 / 1000, output in output/calibration/sens_<variant>/mcmc
 python scripts/figures.py . --only calibration_agepop
 ```
 
 - **Prediction outputs:** `output/calibration/mcmc_reference/model_prediction_2015_strata.*`.
-  Ever-PWID 64,139 (95% interval: 40,067–104,715); D 3,017 (1,393–5,834); F 6,979 (4,323–11,477);
-  D + F 10,034 (6,485–15,811) against the Teo target 11,000; J 9,824 (6,101–16,294). The prison
-  size is not fitted; compare the 8,725 people held for drug consumption at the end of 2015
-  (`n_held` in `output/prison_2015_counts.csv`). 3,367 of them had a screening result (`n_in_prison`).
+  Main posterior, 4,000 draws (`model_prediction_2015_draws.csv`, `_ppc.csv`): ever-PWID 12,001
+  (95% interval: 8,020–18,217); D 412 (143–970); J 1,733 (1,176–2,631); F 1,246 (842–1,894); X 8,569
+  (5,741–13,108). **D + F + X 10,272 (6,830–15,617)** against the Teo target 11,000 (97% of draws
+  inside its 95% range). **First arrests 262 (177–399) a year** against the fitted proxy 108 (range
+  33–224; 22% of draws inside). Liver deaths 41 (27–65) and HCC deaths 35 (23–55) a year (unverified
+  check 35–60); chronic viraemic 1,858 (1,218–2,910) (unverified check 3,855). The prison size is not
+  fitted: the model J (1,733) is about a fifth of the 8,725 people held for drug consumption at the end
+  of 2015 (`n_held` in `output/prison_2015_counts.csv`); 3,367 of them had a screening result
+  (`n_in_prison`).
 - **Calibration figure** (drawn by `figures.py`): `figures/calibration_agepop.png` has three panels (seroprevalence,
   first arrests, community PWID). Each target is shown with the 95% range of its likelihood,
   against 95% posterior intervals of the model values (no observation noise) from the reference MCMC.
 - **Overlap check:** `figures/calibration_interval_overlap.csv` records whether each 95% interval
-  overlaps its target (MCMC: 12 of 13; the 60+ first-arrest share target is exactly 0, so its range
-  has zero width). The model first-arrest total, 1,443 (904–2,336), is reported in an unfitted row
-  against the proxy 105.
+  overlaps its target (MCMC, 2,000 draws: 13 of 14 fitted targets; the 60+ first-arrest share target
+  is exactly 0, so its range has zero width; model 0.006). The fitted first-arrest total, 259
+  (178–401), overlaps the wide negative-binomial range of the proxy 108 (33–224) only at its lower end.
 
 ### 10.5 2026 treatment scenarios
 
 ```bash
-SC="--root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005"  # zsh: use ${=SC} (zsh does not split $SC)
+# As run by logs/dfx11000_20261223.sh (8 cores per lane there; 16 in its final phase).
+SC="--root . --fit output/calibration/r_20261223_dfx11000/fit.rds \
+  --posterior-files output/calibration/mcmc_reference/mcmc_draws.csv \
+  --draws-per-seed 2000 --cores 14 --sample-seed 20261005"  # zsh: use ${=SC} (zsh does not split $SC)
+VARIANTS="quaye3470 share_cambodia share_kajang total_unfitted burden relapse032 relapse10"
 # 1. cell values for the greedy rule, one file per posterior / fit / J history. $SC is passed so
 #    cell_values.R can reproduce the evaluation sample and exclude it; training rows come from the
 #    rest (cell_values.training_draws, training_seed in data/scenario_policy_config.json).
@@ -530,9 +585,10 @@ Rscript scripts/cell_values.R $SC --out-dir output/scenarios_2026
 Rscript scripts/cell_values.R $SC --j-start-year 2019 --out-dir output/scenarios_2026_j2019
 for d in j000:0 j050:0.5 j090:0.9; do
   Rscript scripts/cell_values.R $SC --j-probability ${d##*:} --out-dir output/scenarios_2026_jcov/${d%%:*}; done
-for v in comm11000 total_unfitted burden relapse032 relapse10; do
-  Rscript scripts/cell_values.R $SC --fit output/calibration/sens_$v/nm/fit.rds \
-    --posterior-files output/calibration/sens_$v/mcmc/mcmc_draws.csv --out-dir output/scenarios_2026_$v; done
+for v in $VARIANTS; do   # 500 evaluation draws, 50 training draws per variant
+  Rscript scripts/cell_values.R --root . --fit output/calibration/sens_$v/nm/fit.rds \
+    --posterior-files output/calibration/sens_$v/mcmc/mcmc_draws.csv --sample-seed 20261005 \
+    --draws-per-seed 500 --cores 8 --training-draws 50 --out-dir output/scenarios_2026_$v; done
 CV="--cell-values output/scenarios_2026/cell_values.csv"   # declared base path for runs that reuse main values
 # 2. all families (static, static_spill, two_phase, two_phase_rev, static_equal_slot, greedy)
 Rscript scripts/scenarios_2026.R $SC $CV                                # main: J from 2026, coverage 99.995%, to 2050
@@ -540,8 +596,11 @@ for d in j000:0 j050:0.5 j090:0.9; do o=output/scenarios_2026_jcov/${d%%:*}
   Rscript scripts/scenarios_2026.R $SC --cell-values $o/cell_values.csv --j-probability ${d##*:} --out-dir $o; done
 Rscript scripts/scenarios_2026.R $SC --cell-values output/scenarios_2026_j2019/cell_values.csv \
   --j-start-year 2019 --out-dir output/scenarios_2026_j2019                                      # sensitivity
+# before the money run the batch rewrites money_budget_sgd in data/scenario_policy_config.json
+# from the new main run (2026 F + X cost of S{K}_F50)
 Rscript scripts/scenarios_2026.R $SC $CV --budget-mode money --out-dir output/scenarios_2026_money  # S$ cap
-Rscript scripts/scenarios_2026.R $SC $CV --greedy-horizon 2100 --end-year 2100 --out-dir output/scenarios_2026_end2100  # truncation check
+Rscript scripts/scenarios_2026.R $SC $CV --draws-per-seed 500 --greedy-horizon 2100 --end-year 2100 --out-dir output/scenarios_2026_end2100  # truncation check, 500 draws
+# inherited sensitivities below: the batch adds --families legacy (the 17 original strategies)
 Rscript scripts/scenarios_2026.R $SC $CV --linkage 0.6 --out-dir output/scenarios_2026_linkage/l060   # sensitivity
 Rscript scripts/scenarios_2026.R $SC $CV --linkage 0.8 --out-dir output/scenarios_2026_linkage/l080   # sensitivity
 Rscript scripts/scenarios_2026.R $SC $CV --stages early --out-dir output/scenarios_2026_stages/early   # treat NC/CC only
@@ -549,14 +608,21 @@ Rscript scripts/scenarios_2026.R $SC $CV --regimen norbv --out-dir output/scenar
 Rscript scripts/scenarios_2026.R $SC $CV --regimen rbv --out-dir output/scenarios_2026_regimen/rbv     # DC/HCC SOF/VEL + RBV
 Rscript scripts/scenarios_2026.R $SC $CV --inflow observed --out-dir output/scenarios_2026_inflow       # sensitivity
 # genotype 3 share 10% / 50%: write the --param-file inputs first (see output/scenarios_2026_gt3/README.md)
-Rscript scripts/gt3_params.R --root .
+Rscript scripts/gt3_params.R --root . --fit output/calibration/r_20261223_dfx11000/fit.rds
 Rscript scripts/scenarios_2026.R $SC $CV --param-file output/scenarios_2026_gt3/rho010/gt3_params.rds --out-dir output/scenarios_2026_gt3/rho010
 Rscript scripts/scenarios_2026.R $SC $CV --param-file output/scenarios_2026_gt3/rho050/gt3_params.rds --out-dir output/scenarios_2026_gt3/rho050
 # recalibrated posteriors, each with its own cell values
-for v in comm11000 total_unfitted burden relapse032 relapse10; do o=output/scenarios_2026_$v
-  Rscript scripts/scenarios_2026.R $SC --cell-values $o/cell_values.csv --fit output/calibration/sens_$v/nm/fit.rds \
-    --posterior-files output/calibration/sens_$v/mcmc/mcmc_draws.csv --out-dir $o; done
-Rscript scripts/decision_analysis.R --root .                            # after the main, coverage and j2019 runs
+for v in $VARIANTS; do o=output/scenarios_2026_$v
+  Rscript scripts/scenarios_2026.R --root . --fit output/calibration/sens_$v/nm/fit.rds \
+    --posterior-files output/calibration/sens_$v/mcmc/mcmc_draws.csv --sample-seed 20261005 \
+    --draws-per-seed 500 --cores 8 --cell-values $o/cell_values.csv --out-dir $o; done
+# decision analysis over main, histories, 2100, money and every variant run
+RUNS="main=output/scenarios_2026,j2019=output/scenarios_2026_j2019,jcov_j000=output/scenarios_2026_jcov/j000"
+RUNS="$RUNS,jcov_j050=output/scenarios_2026_jcov/j050,jcov_j090=output/scenarios_2026_jcov/j090"
+RUNS="$RUNS,main@2100=output/scenarios_2026_end2100,money=output/scenarios_2026_money"
+for v in $VARIANTS; do RUNS="$RUNS,$v=output/scenarios_2026_$v"; done
+Rscript scripts/decision_analysis.R --root . --out-dir output/decision_analysis --runs "$RUNS"
+Rscript scripts/tornado.R --root . --fit output/calibration/r_20261223_dfx11000/fit.rds --out-dir output/tornado --cores 16
 ```
 
 - **Families (scenario column `family`), capacities 600, 1,000, 2,000, 5,000, 8,000 tests a year
@@ -653,7 +719,7 @@ Rscript scripts/decision_analysis.R --root .                            # after 
   2025 is held to 2030. The main analysis keeps entry constant.
 - **Secondary death outcome:** every run also reports `hcv_mortality` (liver deaths plus the viraemic
   extrahepatic excess) and `hcv_mortality_reduction`. Pass/fail uses liver deaths.
-- **One-way sensitivity (tornado):** `Rscript scripts/tornado.R --root . --cores 14` holds the 13
+- **One-way sensitivity (tornado):** `Rscript scripts/tornado.R --root . --fit <main fit> --cores 16` holds the 13
   parameters at the Nelder–Mead best fit and sets each fixed input to its low and high value
   (`output/tornado/ranges.csv`), running the policy set each time (`scenarios_2026.R --param-file`). Tornado
   runs have no cell values, so `scenarios_2026.R` skips the greedy family with a message; the original,
@@ -668,21 +734,49 @@ Rscript scripts/decision_analysis.R --root .                            # after 
 - **Options:**
   - `--posterior-files` accepts any CSV with `theta1..theta13`;
   - `--min-valid-share` sets the share of draws that must pass equilibrium.
-- **Results (2026-12-22, age-specific injecting share; retired D + F target and static policies, to be
-  updated after the rerun):** main J only: incidence −50.5% (39.8–56.6),
-  liver deaths −23.2% (22.1–24.3). Three finite policies meet incidence at the median (8,000/yr F50% and
-  F75%; 5,000/yr F75%); none meets mortality (best 8,000/yr F25% 44.0%); only no cap meets mortality
-  (71.3%, 70.1–71.6; joint 1,837 of 2,000 draws). Coverage grid: no finite policy meets mortality at any
-  coverage; without J treatment no cap reaches 64.5%, just below the target. Sensitivity (J from 2019):
-  J only −83.8% / −42.3%; all 15 finite policies meet incidence, none meets mortality (best 8,000/yr F25%
-  56.7%); no cap 76.5%. Observed inflow: J only −54.5% / −23.3%; four finite policies meet incidence
-  (adds 5,000/yr F50%). Genotype 3 share 10% / 50%: same pass sets as the main analysis (J only liver
-  deaths −20.8% / −22.2%; 1,998 valid draws at 10%). Kajang share (`output/scenarios_2026_pwid_kajang/`):
-  four finite policies meet incidence; same allocation trade-off in all 2,000 pairs.
-- **Tornado (2026-12-22):** `q` low and `smr` low have no 2015 equilibrium (HCV dies out / not converged
-  at 150 years; `output/tornado/failed_runs.csv`). `q` high (0.0105) removes the incidence pass from every
-  passing policy; no cap loses the mortality target only with `psi_DC` high (0.96: 59.2%;
-  `pass_flips.csv`).
+- **Results (main, 287 policies × 2,000 draws, all valid; medians):**
+  - J only: incidence −51.4% (39.8–58.1), liver deaths −29.1% (28.1–30.1); fails both.
+  - Static (15): 12 meet incidence (not 600 or 1,000/yr F25%, 600/yr F50%); 3 meet mortality:
+    8,000/yr F25% −72.7% (69.4–73.4; joint 98.2% of draws), 8,000/yr F50% −70.0% (94.5%),
+    5,000/yr F25% −69.3% (90.2%). Uncapped −73.2% (71.9–73.4), joint 98.3%. About 9,700 people in
+    F + X are eligible a year, so 8,000 tests nearly match uncapped screening.
+  - All families (285 finite): 218 meet incidence, 111 mortality, 79 both with P ≥ 0.9 (all at
+    5,000 or 8,000/yr). None below 5,000/yr meets mortality; best at 2,000/yr GL(5) −64.1% (joint 42.5%)
+    vs F25% −54.7%. 8,000/yr GL(1)/GL(2) −73.2%.
+  - 2026–2050 vs J only: uncapped 305 (203–495) extra liver deaths averted for S$44.7M; 8,000/yr F25%
+    298 for S$39.5M (~S$173,000 per death averted); 600 and 1,000/yr F75% budget-neutral. J only averts
+    517 (347–826) liver deaths vs no treatment, about 92% after 2030.
+  - Coverage grid: J 0% — nothing meets both targets in 90% of draws (uncapped joint 85.1%, liver
+    deaths −66.0%; 8,000/yr F25% is the only static policy meeting mortality at the median, −65.1%);
+    J 50% / 90% — 3 static policies meet mortality, 9 / 12 incidence.
+  - J from 2019: J only −84.4% / −50.8%; all 15 static meet incidence, 7 meet mortality (from
+    2,000/yr F25%); uncapped −79.1%.
+  - Money mode (caps = 2026 spend of S{K}_F50, S$5.30M–34.77M a year): 14 static meet incidence and 8
+    mortality; 167 finite policies meet both with P ≥ 0.9. The batch's budget-rewrite step logged a
+    failure, but `money_budget_sgd` equals the new main 2026 spend, so the caps are current.
+  - Truncation run to 2100 (500 draws): same 2030 pass sets.
+  - Linkage 80% / 60%: 3 / 1 static meet mortality (8,000/yr F25% −71.5% / −68.5%); uncapped −73.1% /
+    −71.8%, still meets both. Early stages only: J only −26.6%; uncapped −70.4% still meets; only
+    8,000/yr F25% among static. Regimen SOF/VEL alone / + RBV: same pass sets; uncapped −74.2% / −73.0%,
+    budget 2026–2050 S$98.1M / S$95.8M. Observed inflow: J only −55.9% / −29.4%; 13 static meet
+    incidence, 3 mortality. Genotype 3 share 10% / 50%: J only liver deaths −25.5% / −27.7%; same pass
+    sets as main.
+  - Recalibrated variants (500 draws): uncapped and 8,000/yr F25% meet both targets in ≥ 97% of draws
+    in every variant; 5,000/yr F25% in 74% (`total_unfitted`) to 99.6% (`quaye3470`). Relapse 0.032 /
+    0.1 a year: J only liver deaths −39.2% / −48.9%.
+- **Tornado (main NM fit `r_20261223_dfx11000`; 54 of 55 runs):** `q` low has no 2015 equilibrium
+  (`output/tornado/failed_runs.csv`). 29 pass/fail changes (`pass_flips.csv`). Uncapped keeps both
+  targets in every run (lowest ψ_HCC high, 0.88: 65.0%); 8,000/yr F25% loses mortality only with ψ_HCC
+  high (64.3%). `q` high (0.0105) cuts J-only incidence to −9.3% and removes the incidence pass from
+  the 600–2,000/yr policies near the threshold.
+- **Decision analysis (`output/decision_analysis/`, 2026–2050, discounted means):** both targets at
+  P ≥ 0.9: 80 of 287 strategies feasible, cheapest 5,000/yr F25% (P 0.902, S$87.8M); none at 600–2,000/yr;
+  8,000/yr pool F50% (P 0.945, S$88.5M); uncapped P 0.983, S$99.8M. Incidence only: 1,000/yr X-first
+  one year then F25% (`S1000_TR100_1y_025`, S$49.9M); mortality only: `S5000_TP075_1y_025` (S$87.7M).
+  P ≥ 0.8: `S5000_F75_sp`. λ*: GL(1) best at 8,000/yr for all λ; at 2,000/yr GL(5) above λ 46, GL(2)
+  to 1.7, GL(1) below. Liver-death frontier ends 8,000/yr GL(2) → uncapped (~S$1.19M per extra discounted
+  death averted). J from 2019: `S2000_GL1` (P 0.918, S$30.1M); J 0%: nothing feasible. TOPSIS
+  (exploratory): `S5000_GL1` first.
 - **Figures:** after the runs, `python scripts/figures.py .` (main, includes `jcov_heatmap`), then
   `python scripts/figures.py . --scen-dir output/scenarios_2026_j2019 --only scenario_target_trajectories paper_fig2_trajectories`
   (same command with `--scen-dir output/scenarios_2026_inflow` for the observed-inflow run).
@@ -696,8 +790,7 @@ python3 docs/result/build.py
 
 This command refreshes marked tables from the saved CSV summaries, embeds existing figures
 and exports Word and PDF drafts. See [the document guide](docs/result/README.md) for
-dependencies, author queries and verification limits. The older `scripts/build_paper.py`
-recreates the retired drafts and checklist. Its checklist and registries refer to that version.
+dependencies, author queries and verification limits.
 
 `figures.py` redraws all figures from the saved outputs with the `scientific-visualization` skill
 (`~/.claude/skills/scientific-visualization`, or pass `--skill-dir`). It needs Python ≥ 3.11 with

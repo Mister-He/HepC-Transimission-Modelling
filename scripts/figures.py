@@ -79,6 +79,10 @@ def panel_label(ax, text):
 
 # ---------------------------------------------------------------- shared data
 defs = pd.read_csv(SC / "scenario_definitions.csv")
+# The redesign adds policy families (static_spill, two_phase, greedy, ...); the figures below show the
+# 17 original strategies (J only, the static family, uncapped). Family figures read their own files.
+if "family" in defs:
+    defs = defs[defs.family.isin(["control", "static", "ideal"]) | defs.scenario_id.isin(["J_only", "SInf"])]
 summ = pd.read_csv(SC / "scenario_2030_summary.csv")
 caps = sorted(defs.loc[defs.scenario_type == "finite", "screening_total"].astype(float).astype(int).unique())
 CAP_COL = dict(zip(caps, plt.get_cmap("plasma")(np.linspace(0.0, 0.7, len(caps)))))
@@ -630,7 +634,7 @@ if want("long_horizon_trajectories") and (SC / "scenario_trajectories_long.csv")
 DA = ROOT / "output/decision_analysis"
 FR_COL = {"frontier": "#0072B2", "extendedly dominated": "#E69F00", "dominated": "0.6"}
 FR_MARK = {"frontier": "o", "extendedly dominated": "s", "dominated": "x"}
-if want("decision_frontier") and (DA / "efficiency_frontier.csv").exists():
+if want("decision_frontier") and (DA / "efficiency_frontier.csv").exists() and "set" in pd.read_csv(DA / "efficiency_frontier.csv", nrows=1).columns:  # pre-redesign format only
     fr = pd.read_csv(DA / "efficiency_frontier.csv")
     hz = sorted(fr.horizon.unique())[-1]  # main horizon: 2026 to the end year
     fr = fr[(fr.set == "s17") & (fr.horizon == hz)]
@@ -656,7 +660,7 @@ if want("decision_frontier") and (DA / "efficiency_frontier.csv").exists():
                    loc="outside lower center", ncols=3)
         save(fig, DA / "decision_frontier", ["output/decision_analysis/efficiency_frontier.csv"])
 
-if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists():
+if want("decision_topsis") and (DA / "decision_criteria_summary.csv").exists() and "set" in pd.read_csv(DA / "decision_criteria_summary.csv", nrows=1).columns:  # pre-redesign format only
     cs = pd.read_csv(DA / "decision_criteria_summary.csv")
     hz = sorted(cs.horizon.unique())[-1]
     with style_context("default", palette_name="okabe_ito_on_white"):

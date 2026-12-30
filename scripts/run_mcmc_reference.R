@@ -24,7 +24,7 @@ arg <- function(name, default = NULL) {
 T_SCRIPT0 <- proc.time()[["elapsed"]]
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
 FIT <- normalizePath(arg("--fit", file.path(ROOT,
-  "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
+  "output/calibration/r_20261223_dfx11000/fit.rds")), mustWork = TRUE)
 N_CHAINS <- as.integer(arg("--n-chains", "8"))
 CORES <- as.integer(arg("--cores", "8"))
 N_WARMUP <- as.integer(arg("--n-warmup", "20000"))

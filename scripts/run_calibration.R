@@ -5,8 +5,9 @@
 # best fit is the posterior mode (seroprevalence, first-arrest composition and total, community
 # PWID = D + F + X, and in the "burden" variant chronic viraemic; + fixed prior, likelihood.R).
 # --variant (default main) picks the calibration variant in data/calibration_targets.json
-# (comm11000, total_unfitted, burden, relapse032, relapse10); fit.rds stores it ($variant,
-# resolved $targets, and $base_params with its relapse_rate) for the downstream scripts.
+# (quaye3470, share_cambodia, share_kajang, total_unfitted, burden, relapse032, relapse10); fit.rds
+# stores it ($variant, resolved $targets, and $base_params with its relapse_rate and entry) for the
+# downstream scripts.
 #
 # Each objective evaluation runs model years 0–150; the final row is the equilibrium-checked
 # 2015 snapshot. Starts: uninformative (theta = 0: contact scales 1, entry = CNB counts, c = 1)

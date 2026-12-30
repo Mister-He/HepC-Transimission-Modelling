@@ -9,10 +9,14 @@
 # only the fields it overrides (main = none). read_targets(path, variant) returns the resolved
 # targets with $variant set and $variants dropped, so a resolved copy written back to JSON (fit
 # outputs, the SBC's synthetic targets) is not overridden a second time when it is re-read.
-# variant_params() carries the model-side override (relapse_rate, X -> F) into the parameters.
+# variant_params() carries the model-side overrides (relapse_rate, X -> F; entry share) into the parameters.
 # =============================================================================
 
-TARGET_VARIANTS <- c("main", "comm11000", "total_unfitted", "burden", "relapse032", "relapse10")
+TARGET_VARIANTS <- c("main", "quaye3470", "share_cambodia", "share_kajang", "total_unfitted", "burden",
+                     "relapse032", "relapse10")
+# CNB/SingStat 2015 new drug abusers by age (data/singstat_new_drug_abusers.csv); entry into D is
+# these counts x pwid_share_by_age x the calibrated entry scales.
+CNB_NEW_2015 <- c(257, 644, 292, 94, 21, 1)
 FIRST_ARREST_MODES <- c("composition", "composition_and_total")
 
 read_targets <- function(path, variant = "main") {
@@ -47,9 +51,12 @@ read_targets <- function(path, variant = "main") {
 }
 
 # setup.R parameters for the targets' variant: relapse_rate (annual X -> F rate, read by sim.cpp;
-# 0 in main, so the main model is unchanged). Always set, so every fit's base_params records it.
+# 0 in main, so the main model is unchanged), always set so every fit's base_params records it; and
+# entry beta = CNB 2015 new drug abusers x the variant's pwid_share_by_age (main: equal to setup.R),
+# so a share variant moves entry and the first-arrest proxy together.
 variant_params <- function(base_params, targets) {
   base_params$relapse_rate <- targets$relapse_rate %||% 0
+  if (!is.null(targets$pwid_share_by_age)) base_params$beta <- CNB_NEW_2015 * targets$pwid_share_by_age
   base_params
 }
 

@@ -16,7 +16,7 @@ arg <- function(name, default = NULL) {
 }
 root <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
 fit_path <- normalizePath(arg("--fit", file.path(root,
-  "output/calibration/r_20261103_agepop/fit.rds")), mustWork = TRUE)
+  "output/calibration/r_20261223_dfx11000/fit.rds")), mustWork = TRUE)
 cores <- as.integer(arg("--cores", "4"))
 max_draws <- as.integer(arg("--max-draws", "2000"))
 

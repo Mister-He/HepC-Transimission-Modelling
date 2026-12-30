@@ -10,7 +10,7 @@
 args <- commandArgs(trailingOnly = TRUE)
 arg <- function(name, default = NULL) { i <- match(name, args); if (is.na(i)) default else args[i + 1] }
 ROOT <- normalizePath(arg("--root", getwd()), mustWork = TRUE)
-FIT <- arg("--fit", "output/calibration/r_20261103_agepop/fit.rds")
+FIT <- arg("--fit", "output/calibration/r_20261223_dfx11000/fit.rds")
 source(file.path(ROOT, "scripts/model/genotype.R"))
 
 bp <- readRDS(file.path(ROOT, FIT))$base_params

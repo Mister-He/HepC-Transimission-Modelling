@@ -1,8 +1,10 @@
-# Methods summary (design of 2026-12-22)
+# Methods summary (design of 2026-12-23)
 
-Short version of the Methods and S1 Text after the critical review (`docs/critical_review_plan.md`;
-specification `docs/structured_prompt.md`). Commands and run times are in `MANUAL.md` §10. Result
-numbers are not given here; they follow the rerun.
+Short version of the Methods and S1 Text after the 22 Dec 2026 critical review (in git history;
+specification `docs/structured_prompt.md`; author changes of 23 Dec 2026 to the community target,
+injecting share and CC/DC → HCC rate). Commands and run times are in `MANUAL.md` §10; the rerun is
+`logs/dfx11000_20261223.sh` (main fit `r_20261223_dfx11000`). Result numbers are not given here; they
+follow the rerun.
 
 **Question.** Given a fixed post-release screening capacity, when should case-finding move from
 people still injecting (F) to people who stopped (X), and how do prison-treatment history,
@@ -15,8 +17,8 @@ resource denominator and population scale change that?
   groups = 480 compartments.
 - RK4 with a daily step; 150-year run from a seed population to a 2015 steady state, accepted only if the
   last 10 years are stable (equilibrium check).
-- Force of infection from an age contact matrix with a calibrated multiplier per age group, acting only
-  in D and F.
+- Force of infection from an age contact matrix (northern Vietnam, Smith 2018) with a calibrated
+  multiplier per age group, acting only in D and F.
 - **Relapse X → F** at annual rate `relapse_rate` (η; ρ is the genotype-3 share), for every age,
   HCV state and liver stage; people keep their infection and liver state, and those on treatment
   keep treating. Main analysis η = 0 (the previous model, permanent cessation); sensitivity analyses 0.032 and 0.1 a year.
@@ -26,21 +28,29 @@ resource denominator and population scale change that?
 - **Prison rates** (release, re-arrest, π) from Singapore Prison Service records of 20,720 people,
   Bayesian survival models in Stan (cure-type model for re-arrest). The records cover all drug
   detainees; they have no injecting field.
-- **Entry** from CNB 2015 new drug abusers × age-specific share who inject (Cambodia 2012–13 survey:
-  3.2%, 7.1%, 12.5% at 30+; Kajang Prison 7.34% as sensitivity).
-- Natural history, treatment efficacy, mortality from the literature (S1 Text Table A).
+- **Entry** from CNB 2015 new drug abusers × share who inject, 8.22% at every age: Hong Kong Central
+  Registry of Drug Abuse 2015 drug-specific injecting shares weighted by Singapore's 2015 new abusers by
+  main drug (`data/pwid_share_hk2015.csv`). Sensitivities: Cambodia 2012–13 (3.2%, 7.1%, 12.5% at 30+)
+  and Kajang Prison 7.34%, recalibrated.
+- Natural history, treatment efficacy, mortality from the literature (S1 Text Table A); CC/DC → HCC
+  0.069 a year (untreated Japanese HCV cirrhosis, Fattovich 2004; one-way 0.045–0.094); non-liver
+  mortality × 4.73 (van Santen 2014).
 
 ## 3. Calibration and validation
 - 13 parameters (6 contact multipliers, 6 entry scales, first-arrest factor c), fixed priors.
 - Likelihood (main):
   - beta for prison seroprevalence by age (2015);
   - first arrests: multinomial for the age composition **and** negative binomial for the total
-    (105 a year; mean = model total, size 5, an assumption);
-  - log-normal for the community PWID estimate, 3,470 (Quaye 2023, NSUM 2019, 95% CI 1,540–7,830;
-    log SD 0.41485) against **D + F + X**. The previous target (11,000 against D + F) is retired.
-- Variants, recalibrated in one batch (`--variant`): `comm11000` (11,000 on D + F + X, log SD
-  0.2453); `total_unfitted` (composition only); `burden` (adds total chronic viraemic D + J + F + X
-  vs 3,855, log SD 0.5); `relapse032`; `relapse10`.
+    (proxy 21, 53, 24, 8, 2, 0 = 108 a year; mean = model total, size 5, an assumption);
+  - log-normal for the community PWID estimate, 11,000 (Teo 2019, NSUM 2017, 95% CI 6,500–17,000;
+    log SD 0.2453) against **D + F + X**. 11,000 against D + F is retired.
+- Variants, recalibrated in one batch (`--variant`): `quaye3470` (3,470 on D + F + X, log SD
+  0.41485); `share_cambodia` and `share_kajang` (entry and first-arrest proxy from the other share);
+  `total_unfitted` (composition only); `burden` (adds total chronic viraemic D + J + F + X vs 3,855,
+  log SD 0.5); `relapse032`; `relapse10`. Variant MCMC: 30,000 evaluations per chain.
+- Feasibility tension: with about 108 first arrests a year the constant-entry equilibrium is not
+  expected to reach 11,000 in D + F + X (likely missing the heroin-era injecting cohort); the fit is
+  run as specified and the misfit reported.
 - Multistart Nelder–Mead for the posterior mode, then adaptive random-walk Metropolis (8 chains);
   acceptance R-hat ≤ 1.01 and bulk ESS ≥ 400. Simulation-based calibration on the main variant.
 - Validation: posterior predictive intervals against each target; unfitted 2015 prison population
@@ -85,7 +95,8 @@ resource denominator and population scale change that?
   as a truncation check.
 - Other sensitivity analyses: observed 2016–2025 inflow; genotype 3 share 10% / 50%; one-way
   variation of fixed inputs (tornado); linkage 80% / 60%; early liver stages only; DC/HCC regimen;
-  Kajang injecting share; the recalibrated variant posteriors.
+  the recalibrated variant posteriors (community target, injecting share, total, burden, relapse;
+  500 draws each).
 - Every scenario run for each of 2,000 posterior draws (`scripts/scenarios_2026.R`), summarised as
   median and 95% UI (2.5th–97.5th percentiles).
 
