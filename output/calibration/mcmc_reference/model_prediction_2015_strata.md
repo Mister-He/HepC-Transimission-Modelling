@@ -5,12 +5,12 @@ Active HCV cases are a+c+t (viremic states); recovered r is antibody-reactive bu
 
 | Group | Total population | Active HCV cases |
 |---|---:|---:|
-| D | 3017 (1393–5834) | 403 (127–969) |
-| J | 9824 (6101–16294) | 2868 (1739–4886) |
-| F | 6979 (4323–11477) | 2513 (1501–4395) |
-| X | 44337 (27282–72290) | 6602 (3978–11326) |
-| Current PWID (D+F) | 10034 (6485–15811) | 2955 (1845–4862) |
-| Ever-PWID (D+J+F+X) | 64139 (40067–104715) | 12431 (7594–20986) |
+| D | 412 (143–970) | 42 (8–135) |
+| J | 1733 (1176–2631) | 459 (305–715) |
+| F | 1246 (842–1894) | 424 (285–659) |
+| X | 8569 (5741–13108) | 983 (643–1546) |
+| Current PWID (D+F) | 1675 (1059–2690) | 471 (308–741) |
+| Ever-PWID (D+J+F+X) | 12001 (8020–18217) | 1911 (1252–2993) |
 
 Finite posterior draws: 4000 / 4000; equilibrium-pass draws used: 4000.
 Posterior sources: mcmc_reference.

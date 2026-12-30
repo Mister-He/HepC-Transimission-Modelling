@@ -3,3 +3,8 @@ draws_valid 2000
 j_start_year 2026
 j_annual_start_probability 0.9
 end_year 2050
+families static_spill,two_phase,greedy
+cell_values output/scenarios_2026_jcov/j090/cell_values.csv
+greedy_horizon 2050
+greedy_value plan
+greedy_discounted TRUE

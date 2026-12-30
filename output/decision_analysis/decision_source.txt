@@ -1,6 +1,7 @@
-sources: output/scenarios_2026; output/scenarios_2026_jcov/j000; output/scenarios_2026_jcov/j050; output/scenarios_2026_jcov/j090
-posterior draws: 2000
-horizons: 2026-2030
-horizons: 2026-2040
-horizons: 2026-2050
-random weight draws: 1000
+sources: main=output/scenarios_2026; j2019=output/scenarios_2026_j2019; jcov_j000=output/scenarios_2026_jcov/j000; jcov_j050=output/scenarios_2026_jcov/j050; jcov_j090=output/scenarios_2026_jcov/j090; main@2100=output/scenarios_2026_end2100; money=output/scenarios_2026_money; quaye3470=output/scenarios_2026_quaye3470; share_cambodia=output/scenarios_2026_share_cambodia; share_kajang=output/scenarios_2026_share_kajang; total_unfitted=output/scenarios_2026_total_unfitted; burden=output/scenarios_2026_burden; relapse032=output/scenarios_2026_relapse032; relapse10=output/scenarios_2026_relapse10
+posterior draws (main): 2000
+horizons: main 2026-2030/2040/2050; j2019 2026-2030/2040/2050; jcov_j000 2026-2030/2040/2050; jcov_j050 2026-2030/2040/2050; jcov_j090 2026-2030/2040/2050; main@2100 2026-2100; money 2026-2030/2040/2050; quaye3470 2026-2030/2040/2050; share_cambodia 2026-2030/2040/2050; share_kajang 2026-2030/2040/2050; total_unfitted 2026-2030/2040/2050; burden 2026-2030/2040/2050; relapse032 2026-2030/2040/2050; relapse10 2026-2030/2040/2050
+discounting: 3%/yr to 2026 for events, tests and costs
+chance-constraint levels: 0.9, 0.8 (WHO targets in 2030 )
+lambda grid (infections per death): 1, 2, 5, 10, Inf
+random weight draws (exploratory TOPSIS): 1000

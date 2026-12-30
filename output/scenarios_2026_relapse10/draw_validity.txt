@@ -1,0 +1,12 @@
+draws_requested 500
+draws_valid 500
+j_start_year 2026
+j_annual_start_probability 0.99995
+end_year 2050
+variant relapse10
+fit_relapse_rate 0.1
+families static_spill,two_phase,greedy
+cell_values output/scenarios_2026_relapse10/cell_values.csv
+greedy_horizon 2050
+greedy_value plan
+greedy_discounted TRUE

@@ -1,0 +1,5 @@
+"measure","target","target_lower","target_upper","model_median","model_lower_95","model_upper_95","share_in_range","note"
+"community_pwid_DFX",11000,6801.31586893147,17790.6749711082,9765.40974189118,6595.50435121132,15210.589594859,0.961,"fitted; variant share_cambodia"
+"first_arrests_total",105,32,218,273.573611686201,186.616059619941,421.400202184746,0.124,"fitted (negative binomial, size 5)"
+"chronic_viraemic_ever_PWID",3855,1446.85032914368,10271.2939276832,2080.09025443402,1379.77076088772,3305.40492377228,0.956,"UNVERIFIED Chaillon 2021 (2019, model-derived, all ever-PWID); check only"
+"hcc_deaths_per_year",47.5,35,60,38.5778402231016,25.4510209244555,61.7893056932551,0.646,"UNVERIFIED derived national HCV-attributable HCC deaths/yr; check only"

@@ -1,6 +1,6 @@
 # 策略选择（决策分析；2026-12-22 改版）
 
-`scripts/decision_analysis.R` 的**生成结果**。输入是各监狱治疗史运行的逐抽样累计结局 `scenario_cumulative_draws.csv`（及同目录的 `scenario_definitions.csv`、`scenario_2030_draws.csv`、`scenario_annual_services_costs.csv`、`draw_validity.txt`）：主分析 `output/scenarios_2026/`（J 从 2026 年起），以及存在时的 `output/scenarios_2026_j2019/`、`output/scenarios_2026_jcov/{j000,j050,j090}/`。命令：`Rscript scripts/decision_analysis.R --root .`（约 25 秒）；`--out-dir` 改输出目录，`--runs label=dir,...` 指定其他运行（如新情景族的小规模试跑）；标签 `main@2100=<dir>` 把额外终止年份运行（截断检查）的新时间范围并入 `main`，不另成一个治疗史。`logs/redesign_20261223.sh` 用 `--runs` 列出全部治疗史、`main@2100=output/scenarios_2026_end2100` 及 `money=output/scenarios_2026_money`（金额预算模式作为单独一行“治疗史”报告）。脚本不删除本目录中的旧文件。
+`scripts/decision_analysis.R` 的**生成结果**。输入是各监狱治疗史运行的逐抽样累计结局 `scenario_cumulative_draws.csv`（及同目录的 `scenario_definitions.csv`、`scenario_2030_draws.csv`、`scenario_annual_services_costs.csv`、`draw_validity.txt`）：主分析 `output/scenarios_2026/`（J 从 2026 年起），以及存在时的 `output/scenarios_2026_j2019/`、`output/scenarios_2026_jcov/{j000,j050,j090}/`。命令：`Rscript scripts/decision_analysis.R --root .`（约 25 秒）；`--out-dir` 改输出目录，`--runs label=dir,...` 指定其他运行（如新情景族的小规模试跑）；标签 `main@2100=<dir>` 把额外终止年份运行（截断检查）的新时间范围并入 `main`，不另成一个治疗史。`logs/dfx11000_20261223.sh`（2026-12-25 运行）用 `--runs` 列出全部治疗史、`main@2100=output/scenarios_2026_end2100`、`money=output/scenarios_2026_money`（金额预算模式作为单独一行“治疗史”报告）及 7 个重新校准变体（`quaye3470` 等，各 500 抽样）。脚本不删除本目录中的旧文件。
 
 ## 方法（依 `docs/structured_prompt.md` 第 8 项）
 
@@ -27,6 +27,14 @@
 
 ## 主要结果
 
-本目录中的 CSV 仍是 2026-11-12 旧方法的结果（未折现事件、含疗程准则、TOPSIS 为主规则），须按上述命令重跑后更新本节。
+2026-12-23 设计（`r_20261223_dfx11000` 后验）、主分析 287 个策略 × 2,000 抽样、2026–2050、折现均值：
+
+- **双目标 P ≥ 0.9**：287 个策略中 80 个可行，最便宜为 **5000/年 F25%**（P 0.902，S$87.8M）；600–2000/年没有可行策略（2000/年最高 GL(5)，P 0.425）；8000/年池内为 F50%（P 0.945，S$88.5M）；无上限 P 0.983，S$99.8M。只看发病：`S1000_TR100_1y_025`（X 优先 1 年后 F25%，P 0.957，S$49.9M）；只看死亡：`S5000_TP075_1y_025`（P 0.905，S$87.7M）。P ≥ 0.8 时双目标为 `S5000_F75_sp`（P 0.836，S$87.4M）。2100 年时间范围选择相同。
+- **λ\* 翻转表**：8000/年时所有 λ 下最优都是 GL(1)；5000/年时 GL(1)、GL(2)、GL(5)、GL(10) 的折现肝病死亡避免相差不到 1 例；2000/年时 λ > 46 取 GL(5)，1.7–46 取 GL(2)，更低取 GL(1)。仅静态规则时，λ 越小越偏向 F。
+- **前沿（肝病死亡）**：600–1000/年的 X 优先两阶段规则 → 600、1000、2000/年 GL(1) → 5000/年（两阶段、GL(1)、GL(2)）→ 8000/年 GL(2) → 无上限；最后一步每多避免一例折现肝病死亡约 S$1.19M。
+- **其他治疗史**：J 从 2019 年起为 `S2000_GL1`（P 0.918，S$30.1M）；J 50% 为 `S5000_GL1`；J 90% 为 `S8000_F50`；J 0% 无可行策略（无上限 P 0.851）。金额模式（上限 = 各容量 2026 年 S{K}_F50 支出）：`S2000_GL1`（年上限 S$17.5M，P 0.973）。
+- **变体**：每个变体都有可行策略；双目标最便宜者为 GL 或两阶段规则（`quaye3470` `S2000_GL2`；`total_unfitted`、`burden`、`relapse10` `S5000_GL1`；`share_cambodia`、`share_kajang` 5000/年两阶段；`relapse032` `S5000_TP100_3y_010`）。
+- **探索性 TOPSIS**：等权时 `S5000_GL1` 第一（贴近度 0.684；随机权重下 39% 第一）。
+- 图 `decision_frontier.png`、`decision_topsis.png` 仍为 2026-12-22 旧版，尚未按新列名重画。
 
 局限：项目预算不含 DC/HCC 后续照护及其节省；不使用 QALY；机会约束的概率只反映后验参数不确定性。

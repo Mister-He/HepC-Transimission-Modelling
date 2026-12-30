@@ -1,0 +1,67 @@
+"set","horizon","weights","weight_vector","top_strategy","top_closeness"
+"main","2026-2030","equal","1/1/1/1","S8000_F50",0.648323602878236
+"main","2026-2030","double_infections_averted_disc","2/1/1/1","S8000_F50",0.731272484048281
+"main","2026-2030","double_liver_deaths_averted_disc","1/2/1/1","S8000_GL2",0.711164053232166
+"main","2026-2030","double_p_who_joint","1/1/2/1","S8000_F50",0.726544258186404
+"main","2026-2030","double_programme_cost_sgd","1/1/1/2","S1000_TP100_5y_010",0.617765214359471
+"main","2026-2030","zero_infections_averted_disc","0/1/1/1","S5000_GL2",0.592821965622354
+"main","2026-2030","zero_liver_deaths_averted_disc","1/0/1/1","S8000_F50",0.626152806209438
+"main","2026-2030","zero_p_who_joint","1/1/0/1","S2000_TP100_5y_010",0.630276049065872
+"main","2026-2030","zero_programme_cost_sgd","1/1/1/0","SInf",0.999999999999929
+"main","2026-2030","benefits_only","1/1/1/0","SInf",0.999999999999929
+"main","2026-2030","cost_only","0/0/0/1","J_only",1
+"main","2026-2040","equal","1/1/1/1","S5000_GL1",0.673564093999108
+"main","2026-2040","double_infections_averted_disc","2/1/1/1","S5000_GL1",0.746642839812048
+"main","2026-2040","double_liver_deaths_averted_disc","1/2/1/1","S5000_GL1",0.737207170785824
+"main","2026-2040","double_p_who_joint","1/1/2/1","S5000_GL1",0.746235865055665
+"main","2026-2040","double_programme_cost_sgd","1/1/1/2","S1000_TR100_1y_025",0.616285797145888
+"main","2026-2040","zero_infections_averted_disc","0/1/1/1","S5000_GL1",0.625169365330368
+"main","2026-2040","zero_liver_deaths_averted_disc","1/0/1/1","S8000_F50",0.634727874905208
+"main","2026-2040","zero_p_who_joint","1/1/0/1","S2000_GL1",0.667013888809598
+"main","2026-2040","zero_programme_cost_sgd","1/1/1/0","SInf",0.999999999999953
+"main","2026-2040","benefits_only","1/1/1/0","SInf",0.999999999999953
+"main","2026-2040","cost_only","0/0/0/1","S600_TR100_1y_025",1
+"main","2026-2050","equal","1/1/1/1","S5000_GL1",0.683500125650196
+"main","2026-2050","double_infections_averted_disc","2/1/1/1","S5000_TP075_1y_025",0.754653414873765
+"main","2026-2050","double_liver_deaths_averted_disc","1/2/1/1","S5000_GL1",0.747358863492254
+"main","2026-2050","double_p_who_joint","1/1/2/1","S5000_GL1",0.754139882413112
+"main","2026-2050","double_programme_cost_sgd","1/1/1/2","S1000_TR100_1y_025",0.617569181031804
+"main","2026-2050","zero_infections_averted_disc","0/1/1/1","S5000_GL1",0.636573920683151
+"main","2026-2050","zero_liver_deaths_averted_disc","1/0/1/1","S5000_GL1",0.643884851051638
+"main","2026-2050","zero_p_who_joint","1/1/0/1","S2000_GL1",0.69196093984889
+"main","2026-2050","zero_programme_cost_sgd","1/1/1/0","SInf",0.999999999999961
+"main","2026-2050","benefits_only","1/1/1/0","SInf",0.999999999999961
+"main","2026-2050","cost_only","0/0/0/1","S600_TR100_1y_025",1
+"jgrid","2026-2030","equal","1/1/1/1","S5000_GL1 @ J 99.995%",0.638476186886703
+"jgrid","2026-2030","double_infections_averted_disc","2/1/1/1","S8000_F50 @ J 99.995%",0.71956087042542
+"jgrid","2026-2030","double_liver_deaths_averted_disc","1/2/1/1","SInf @ J 99.995%",0.710102051443362
+"jgrid","2026-2030","double_p_who_joint","1/1/2/1","S5000_GL1 @ J 99.995%",0.71744516629207
+"jgrid","2026-2030","double_programme_cost_sgd","1/1/1/2","S600_GL1 @ J 0%",0.546566679964639
+"jgrid","2026-2030","zero_infections_averted_disc","0/1/1/1","S8000_GL2 @ J 99.995%",0.587054451885855
+"jgrid","2026-2030","zero_liver_deaths_averted_disc","1/0/1/1","S8000_F50 @ J 99.995%",0.603658280779982
+"jgrid","2026-2030","zero_p_who_joint","1/1/0/1","S2000_F75 @ J 99.995%",0.606446392241729
+"jgrid","2026-2030","zero_programme_cost_sgd","1/1/1/0","SInf @ J 99.995%",0.999999999999954
+"jgrid","2026-2030","benefits_only","1/1/1/0","SInf @ J 99.995%",0.999999999999954
+"jgrid","2026-2030","cost_only","0/0/0/1","J_only @ J 0%",1
+"jgrid","2026-2040","equal","1/1/1/1","S5000_GL1 @ J 99.995%",0.652373224071157
+"jgrid","2026-2040","double_infections_averted_disc","2/1/1/1","S5000_GL1 @ J 99.995%",0.727610487959891
+"jgrid","2026-2040","double_liver_deaths_averted_disc","1/2/1/1","S5000_GL1 @ J 99.995%",0.723293363362156
+"jgrid","2026-2040","double_p_who_joint","1/1/2/1","S5000_GL1 @ J 99.995%",0.727061411014805
+"jgrid","2026-2040","double_programme_cost_sgd","1/1/1/2","S600_GL1 @ J 0%",0.546902274559123
+"jgrid","2026-2040","zero_infections_averted_disc","0/1/1/1","S5000_GL1 @ J 99.995%",0.60353049555069
+"jgrid","2026-2040","zero_liver_deaths_averted_disc","1/0/1/1","S5000_GL1 @ J 99.995%",0.608232374796789
+"jgrid","2026-2040","zero_p_who_joint","1/1/0/1","S2000_F75 @ J 99.995%",0.642344918636543
+"jgrid","2026-2040","zero_programme_cost_sgd","1/1/1/0","SInf @ J 99.995%",0.999999999999982
+"jgrid","2026-2040","benefits_only","1/1/1/0","SInf @ J 99.995%",0.999999999999982
+"jgrid","2026-2040","cost_only","0/0/0/1","J_only @ J 0%",1
+"jgrid","2026-2050","equal","1/1/1/1","S5000_GL1 @ J 99.995%",0.658561022577823
+"jgrid","2026-2050","double_infections_averted_disc","2/1/1/1","S5000_GL1 @ J 99.995%",0.732514083620673
+"jgrid","2026-2050","double_liver_deaths_averted_disc","1/2/1/1","S5000_GL1 @ J 99.995%",0.729889321735411
+"jgrid","2026-2050","double_p_who_joint","1/1/2/1","S5000_GL1 @ J 99.995%",0.73194825331382
+"jgrid","2026-2050","double_programme_cost_sgd","1/1/1/2","S600_GL1 @ J 0%",0.561948296918552
+"jgrid","2026-2050","zero_infections_averted_disc","0/1/1/1","S5000_GL1 @ J 99.995%",0.61067963964698
+"jgrid","2026-2050","zero_liver_deaths_averted_disc","1/0/1/1","S5000_GL1 @ J 99.995%",0.613643493063572
+"jgrid","2026-2050","zero_p_who_joint","1/1/0/1","S1000_TR100_1y_025 @ J 99.995%",0.677184810339086
+"jgrid","2026-2050","zero_programme_cost_sgd","1/1/1/0","SInf @ J 99.995%",0.999999999999989
+"jgrid","2026-2050","benefits_only","1/1/1/0","SInf @ J 99.995%",0.999999999999989
+"jgrid","2026-2050","cost_only","0/0/0/1","J_only @ J 0%",1

@@ -5,7 +5,7 @@
 "rho","GT3 share","0.78; 0.9787; 0.549; 0.8818; 0.8818","0.74; 0.9792; 0.567; 0.8838; 0.8838","0.82; 0.9782; 0.531; 0.8798; 0.8798","PDF Table 1 (Zhao 2019)"
 "p_NC_CC","NC to CC","0.027","0.02543","0.02857","PDF Table 2 (Thein 2008)"
 "p_CC_DC","CC to DC","0.039","0.02183","0.06072","PDF Table 2 (Lim 2018)"
-"p_HCC","CC/DC to HCC","0.014; 0.014","0.00155; 0.00155","0.03875; 0.03875","PDF Table 2 (Lim 2018, one parameter)"
+"p_HCC","CC/DC to HCC","0.069; 0.069","0.04657; 0.04657","0.09542; 0.09542","Japanese cohorts (Fattovich 2004; Ikeda 1993; Yoshida 1999)"
 "r3_cirr","GT3 RR, cirrhosis","1.36; 1.36","1.27; 1.27","1.46; 1.46","PDF Table 2 (derived from Kanwal 2014)"
 "r3_hcc","GT3 RR, HCC","1.93; 1.93","1.71; 1.71","2.17; 2.17","PDF Table 2 (derived from Kanwal 2014)"
 "phi_CC_DC","Post-SVR RR, CC to DC","0.07","0.03","0.2","PDF Table 2 (van der Meer 2012)"
