@@ -2,6 +2,22 @@
 
 Open work, most urgent first. Move items to `DONE.md` when finished. Last updated 2026-12-23.
 
+## Finished (2027-01-01): round 4 → 5, T-R5-RB2 (text/SI only)
+
+- Done: ISSUE-0174 bounds sent to RB1; SI S1.2/S7/S8 preamble/S8.4 fixed; data/README.md (year-end denominators);
+  sim.cpp guard comment (criterion kept at 2.5: the 2x Gershgorin bound breaks stable test cases); git_provenance()
+  helper; tests 320/0; bit identity 30/30. Letter `review/rounds/round_004/rebuttal_reviewer2.md` saved.
+- Closed: RB1's final build re-checked in both docx files; "T-R5-RB2 done" sent to the coordinator.
+
+## Finished (2027-01-01): round 3 → 4, T-R4-RB2
+
+- Done: `REF_CASE_DONE` 12:55, 26 runs, all draws valid; `audit_response.R` rerun → `reference_case_{summary,attainment}.csv`;
+  numbers + wording sent to rebuttal_reviewer1; SI S8.4 written; letter §1, STR-01, STR-02 filled.
+- Key result: 1,000-appointment trade-off direction and ratio of ratios hold in every posterior; 95% joint attainment
+  at 5,000 is main-fit only (36–100% across refits, 76% PSA); 8,000 gives ≥93.8% everywhere.
+- Closed: RB1 rebuild checked (Table S12 Return rows, S8.4 in docx, manuscript wording); tests 320/0;
+  "T-R4-RB2 done" sent to the coordinator. Not committed.
+
 ## Finished (2027-01-01): technical audit response
 
 - All audit batches finished (AUDIT_REFITS_DONE 1 Jan 01:14, AUDIT_REVISED_DONE 04:19, AUDIT_CESS10_DONE 07:06;

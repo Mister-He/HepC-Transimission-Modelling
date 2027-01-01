@@ -19,7 +19,7 @@ issue list; IDs are used across every file) and `17_technical_revision_roadmap.m
 | `15`, `16`, `17` | Required versus unnecessary analyses, defence questions, revision roadmap |
 | `review_coverage.md` | What was inspected, run and not verified |
 | `*.csv` | Issue register, parameter register, data feasibility matrix, mathematical and cross-artifact traceability |
-| `checks/` | Verification scripts and logs written by the reviewers (prefix `a1_`… `a7_` gives the review pass). Generated; rerun from the repository root |
+| `checks/` | Verification scripts and logs written by the reviewers (prefix `a1_`… `a7_` gives the round-1 review pass; `r3_` and `r4_` are the round-3 and round-4 re-reviews, whose feedback is in `review/rounds/round_003` and `round_004`). Generated; rerun from the repository root |
 
 **Issue IDs.** `issue_register.csv` is authoritative: one row per finding, with its root-cause group
 (G01–G15), the lead severity and, for duplicates raised by two passes, `Duplicate of`. It is built

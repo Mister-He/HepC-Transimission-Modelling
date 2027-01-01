@@ -1,12 +1,13 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-31T16:41:24+08:00",
+ "generated_at": "2027-01-01T09:54:52+08:00",
  "writer": "review_coordinator",
  "round_definitions": {
   "1": "30 Dec 2026 independent reviews at acb4c0c (+dirty tree): reviewer1 adversarial_review.md; reviewer2 technical_audit/. External docs/critical_review.md (M1-M8) answered alongside.",
-  "2": "31 Dec 2026 reviewer1-only re-review (second_round_review.md) of the revised working tree. Reviewer2 did not take part: round 2 is unsynchronised and is recorded as reviewer1-only."
+  "2": "31 Dec 2026 reviewer1-only re-review (second_round_review.md) of the revised working tree. Reviewer2 did not take part: round 2 is unsynchronised and is recorded as reviewer1-only.",
+  "3": "1 Jan 2027, synchronised independent reviews of fc9e8cf by reviewer1 and reviewer2."
  },
- "notes": "Recurrence counts only across completed independent review rounds. Cross-reviewer links in related_issues are provisional (coordinator mapping at root-cause level). Exact duplicates merged: P1-8/M6 = SCN-04; P2-9 = REP-01.",
+ "notes": "Recurrence counts only across completed independent review rounds. Cross-reviewer links in related_issues are provisional (coordinator mapping at root-cause level). Exact duplicates merged: P1-8/M6 = SCN-04; P2-9 = REP-01. Recurrence counts are reviewer-specific over that reviewer's completed independent reviews (reviewer2 skipped round 2, so its R1->R3 counts as one consecutive recurrence). Round 3: MS-05 merged into P2-13; R3-6 = V2-14.",
  "issues": [
   {
    "issue_id": "ISSUE-0001",
@@ -17,31 +18,45 @@
      "round": 1,
      "comment_id": "STR-02",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-02",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Structure",
-   "severity": "P0 (conditional)",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "sim.cpp:137-185"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -49,9 +64,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -64,31 +80,45 @@
      "round": 1,
      "comment_id": "STR-01",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-01",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Structure",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "sim.cpp:227-263; setup.R:158; Manuscript Methods"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -96,9 +126,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -136,12 +167,19 @@
    "affected_files": [
     "output/tornado/ranges.csv; Manuscript.md:85,117,123"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -170,31 +208,51 @@
      "round": 1,
      "comment_id": "CAL-01",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "DAT-01",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Definition compatibility",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "data/calibration_targets.json (seroprevalence); scripts/calibration/likelihood.R:78; output/calibration/mcmc_reference/model_prediction_2015_strata.csv"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -202,9 +260,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -217,41 +276,66 @@
      "round": 1,
      "comment_id": "DAT-02",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "DAT-02",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Data provenance",
-   "severity": "P1",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 4,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 3,
+   "consecutive_recurrences": 2,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "calibration_targets.json; data/README.md; SI Table S2"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
-   "related_issues": [],
+   "related_issues": [
+    "ISSUE-0164"
+   ],
    "notes": "",
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 2
     }
    }
   },
@@ -264,41 +348,72 @@
      "round": 1,
      "comment_id": "DAT-03",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "DAT-03",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Definition compatibility",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "calibration_targets.json community target; likelihood.R:72"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 5,
+     "agent": "investigator (edited by review_coordinator after termination)",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "detail": "Investigator position stated in Methods (Estimating the population at risk): pilot 11,000 taken to count everyone who had ever injected (D+F+X), not only current injectors; one-sentence limitation added to Discussion (if only current injectors: model understates those still injecting and overstates the share who stopped)."
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
    "current_status": "RESPONDED_PENDING_REREVIEW",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: BLOCKED (P2): Carried from round 4: D+F vs D+F+X mapping needs the survey authors. D+F and X share reported; Discussion says capacity thresholds scale with the estimand. The 5,000/8,000 thresholds in the Abstract a"
    },
    "remaining_blockers": [],
    "related_issues": [],
-   "notes": "",
+   "notes": "Investigator position stated 1 Jan 2027; not re-reviewed.",
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -333,9 +448,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -380,9 +495,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -411,41 +526,72 @@
      "round": 1,
      "comment_id": "CAL-02",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-03",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Calibration target mapping",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "data/calibration_targets.json:41-45; likelihood.R"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 5,
+     "agent": "investigator (edited by review_coordinator after termination)",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "detail": "Investigator position stated in Methods (Estimating the population at risk): pilot 11,000 taken to count everyone who had ever injected (D+F+X), not only current injectors; one-sentence limitation added to Discussion (if only current injectors: model understates those still injecting and overstates the share who stopped)."
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
    "current_status": "RESPONDED_PENDING_REREVIEW",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: BLOCKED (P2): Carried from round 4: as ISSUE-0006"
    },
    "remaining_blockers": [],
    "related_issues": [],
-   "notes": "",
+   "notes": "Investigator position stated 1 Jan 2027; not re-reviewed.",
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -518,31 +664,51 @@
      "round": 1,
      "comment_id": "DAT-11",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Baseline",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "setup.R:226-227; equilibrium.R; Manuscript Methods/Discussion"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -550,9 +716,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -571,31 +738,45 @@
      "round": 1,
      "comment_id": "PAR-01",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MAT-08",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Natural history",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:86-100; sim.cpp:415-418; SI S2.3 Table S3"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -603,9 +784,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -640,9 +822,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -693,9 +875,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -740,9 +922,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; marked fixed during review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -813,31 +995,51 @@
      "round": 1,
      "comment_id": "DAT-06",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "DAT-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Population compatibility",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "scripts/model/preprocess.R:44-55"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -845,9 +1047,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -882,9 +1085,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; marked fixed during review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -929,9 +1132,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -982,9 +1185,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1029,9 +1232,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1076,9 +1279,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1101,31 +1304,45 @@
      "round": 1,
      "comment_id": "DAT-05",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "DAT-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Proxy validity",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "data/pwid_share_hk2015.csv; setup.R:188-196"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1133,9 +1350,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -1154,31 +1372,45 @@
      "round": 1,
      "comment_id": "PAR-03",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MAT-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Rate conversion",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:86-94,142-143"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1186,9 +1418,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -1201,6 +1434,12 @@
      "round": 1,
      "comment_id": "MS-05",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MS-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -1209,12 +1448,13 @@
    "category": "Placeholders / source",
    "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 4,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 3,
+   "consecutive_recurrences": 2,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
@@ -1223,21 +1463,21 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
-   "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
-   },
+   "current_status": "MERGED",
+   "resolution_status_by_reviewer": {},
    "remaining_blockers": [],
    "related_issues": [],
-   "notes": "",
+   "notes": "Same underlying problem as ISSUE-0142 (merged round 3).",
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 2
     }
-   }
+   },
+   "merged_into": "ISSUE-0142"
   },
   {
    "issue_id": "ISSUE-0026",
@@ -1270,9 +1510,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1317,9 +1557,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1364,9 +1604,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1411,9 +1651,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1458,9 +1698,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1483,31 +1723,45 @@
      "round": 1,
      "comment_id": "UNC-04",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "UNC-04",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Sensitivity",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "tornado.R:2-7,98-104; output/tornado/failed_runs.csv"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1515,9 +1769,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -1558,9 +1813,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1605,9 +1860,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1658,9 +1913,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1689,31 +1944,45 @@
      "round": 1,
      "comment_id": "DAT-08",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "ECO-01",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Costs",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "data/scenario_policy_config.json; cost_evidence.csv"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1721,9 +1990,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -1758,9 +2028,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1805,9 +2075,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1836,31 +2106,45 @@
      "round": 1,
      "comment_id": "XA-10",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "ECO-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Intended vs delivered",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "docs/structured_prompt.md items 7-8; SI S7; lambda_flip_table.csv"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1868,9 +2152,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -1905,9 +2190,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -1952,9 +2237,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2005,9 +2290,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2052,9 +2337,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2099,9 +2384,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2124,31 +2409,53 @@
      "round": 1,
      "comment_id": "REP-02",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "REP-02",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "CI",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     ".github/workflows/ci.yml:47-52"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: BLOCKED (P3): Carried from round 4: CI fix unverifiable until pushed (investigator)."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2156,9 +2463,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -2171,31 +2481,53 @@
      "round": 1,
      "comment_id": "REP-03",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "REP-03",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Environment",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "MANUAL.md:132-137; ci.yml:37; requirements.txt"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: No lockfile."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2203,9 +2535,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -2240,9 +2575,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2287,9 +2622,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2334,9 +2669,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2381,9 +2716,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2428,9 +2763,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2453,31 +2788,45 @@
      "round": 1,
      "comment_id": "PAR-06",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "PAR-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Mortality",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:123,136-137"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2485,9 +2834,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2506,31 +2856,45 @@
      "round": 1,
      "comment_id": "COD-05",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-04",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Age structure",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "sim.cpp:26-27,585-594; setup.R:111-123"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2538,9 +2902,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2553,31 +2918,45 @@
      "round": 1,
      "comment_id": "STR-08",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-08",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
     "reviewer2"
    ],
    "category": "Mixing",
-   "severity": "P2",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "sim.cpp:57-72,118-123"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2585,9 +2964,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2600,6 +2980,12 @@
      "round": 1,
      "comment_id": "PAR-05",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "PAR-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -2608,23 +2994,31 @@
    "category": "Preprocessing",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "preprocess.R:116-124,239-249"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2632,9 +3026,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2647,6 +3042,12 @@
      "round": 1,
      "comment_id": "STR-12",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-12",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -2655,23 +3056,31 @@
    "category": "Movement",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "sim.cpp:170,231; setup.R:158"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2679,9 +3088,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2716,9 +3126,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2763,9 +3173,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2810,9 +3220,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2835,6 +3245,12 @@
      "round": 1,
      "comment_id": "MAT-12",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MAT-12",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -2843,23 +3259,31 @@
    "category": "Calibration numerics",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "equilibrium.R; setup.R:205-215"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2867,9 +3291,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -2910,9 +3335,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -2957,9 +3382,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3004,9 +3429,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3051,9 +3476,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3098,9 +3523,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3145,9 +3570,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3198,9 +3623,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3223,6 +3648,12 @@
      "round": 1,
      "comment_id": "SCN-07",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "SCN-07",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3231,23 +3662,31 @@
    "category": "Mechanism",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "scenarios_2026.R:170-183"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3255,9 +3694,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3270,6 +3710,12 @@
      "round": 1,
      "comment_id": "SCN-08",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "SCN-08",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3278,23 +3724,31 @@
    "category": "Costing",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "scenarios_2026.R:159-168; SI S5.3"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3302,9 +3756,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3339,9 +3794,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3364,6 +3819,12 @@
      "round": 1,
      "comment_id": "ECO-06",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "ECO-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3372,23 +3833,31 @@
    "category": "Discounting",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "Manuscript.md:75; decision_analysis.R"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3396,9 +3865,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3417,6 +3887,12 @@
      "round": 1,
      "comment_id": "COD-07",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "ECO-07",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3425,23 +3901,31 @@
    "category": "Greedy validity",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "cell_values.R:55-58"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3449,9 +3933,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3486,9 +3971,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3533,9 +4018,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3558,6 +4043,12 @@
      "round": 1,
      "comment_id": "MS-09",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MS-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3566,23 +4057,31 @@
    "category": "Fit vs validation",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "Results para 2"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3590,9 +4089,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3627,9 +4127,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3652,6 +4152,12 @@
      "round": 1,
      "comment_id": "MS-13",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MS-13",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3660,23 +4166,31 @@
    "category": "Source",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "Manuscript para 61"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3684,9 +4198,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -3721,9 +4236,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3768,9 +4283,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3793,6 +4308,12 @@
      "round": 1,
      "comment_id": "MS-16",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MS-16",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -3801,23 +4322,39 @@
    "category": "New v2 claim",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": "rebuttal_reviewer1",
    "affected_files": [
     "Discussion"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: BLOCKED (P3): Carried from round 4: ETT throughput [VERIFY] for the investigator."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3825,9 +4362,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -3862,9 +4402,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3909,9 +4449,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -3956,9 +4496,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4003,9 +4543,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4050,9 +4590,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; marked fixed during review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4097,9 +4637,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4122,6 +4662,12 @@
      "round": 1,
      "comment_id": "REP-06",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "REP-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4130,23 +4676,39 @@
    "category": "Provenance",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "docs/result/build.py:51,93; review.py:130-134"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: provenance.json still hashes outputs only."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4154,9 +4716,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -4191,9 +4756,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4216,6 +4781,12 @@
      "round": 1,
      "comment_id": "XA-08",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "XA-08",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4224,23 +4795,39 @@
    "category": "Version drift",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "sim.cpp, scenarios_2026.R, targets.R, calibration_targets.json (modified 30 Dec)"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: PARTIAL (P3): Carried from round 4: Calibration/MCMC configs fixed (V2-05); scenarios_2026.R still writes no code hash; batch manifests cover it."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4248,9 +4835,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -4285,9 +4875,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4327,14 +4917,14 @@
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
-    "docs/AGENTS.md:113,117-118; MANUAL.md §10"
+    "docs/AGENTS.md:113,117-118; MANUAL.md \u00a710"
    ],
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4379,9 +4969,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4426,9 +5016,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4457,6 +5047,12 @@
      "round": 1,
      "comment_id": "SI-13",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MAT-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4465,23 +5061,31 @@
    "category": "Notation",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "SI S2.2, S4.1, S4.4; equations.tex"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4489,9 +5093,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4504,6 +5109,12 @@
      "round": 1,
      "comment_id": "MAT-09",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MAT-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4512,23 +5123,31 @@
    "category": "Units",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:46; SI S2.1"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4536,9 +5155,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4573,9 +5193,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4598,6 +5218,12 @@
      "round": 1,
      "comment_id": "SCN-09",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "SCN-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4606,23 +5232,31 @@
    "category": "Documentation",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "output/scenarios_2026/README.md; docs/structured_prompt.md item 1; output/decision_analysis figures"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "JUSTIFIED_NO_CHANGE",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "ACCEPTED_LIMITATION",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4630,9 +5264,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4645,6 +5280,12 @@
      "round": 1,
      "comment_id": "SI-02",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "SI-02",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4653,23 +5294,31 @@
    "category": "Reconstructability",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "SI S3/S4"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4677,9 +5326,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4692,6 +5342,12 @@
      "round": 1,
      "comment_id": "SI-03",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "SI-03",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4700,23 +5356,39 @@
    "category": "Self-containment",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "SI S1.4, S7"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: Full sourced input table left for submission."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4724,9 +5396,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -4761,9 +5436,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4786,6 +5461,12 @@
      "round": 1,
      "comment_id": "XA-09",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "XA-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4794,23 +5475,31 @@
    "category": "Stale documentation",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "docs/structured_prompt.md, docs/AGENTS.md, docs/equations.tex, GOAL.md"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4818,9 +5507,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4855,9 +5545,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4902,9 +5592,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4927,6 +5617,12 @@
      "round": 1,
      "comment_id": "PAR-07",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "PAR-07",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4935,23 +5631,31 @@
    "category": "Prior",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:46,166-174; likelihood.R:27"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -4959,9 +5663,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -4974,6 +5679,12 @@
      "round": 1,
      "comment_id": "STR-09",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -4982,23 +5693,31 @@
    "category": "Mixing",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:166-174; likelihood.R:54"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5006,9 +5725,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -5043,9 +5763,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5068,6 +5788,12 @@
      "round": 1,
      "comment_id": "STR-11",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "STR-11",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5076,23 +5802,31 @@
    "category": "Simplification",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "sim.cpp:187-225"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5100,9 +5834,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -5137,9 +5872,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5168,6 +5903,12 @@
      "round": 1,
      "comment_id": "XA-11",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "CAL-09",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5176,23 +5917,31 @@
    "category": "Convergence",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 3,
    "rounds_seen": [
-    1
+    1,
+    3
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "output/calibration/sens_*/mcmc diagnostics"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5200,9 +5949,10 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 1
     }
    }
   },
@@ -5237,9 +5987,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5262,6 +6012,12 @@
      "round": 1,
      "comment_id": "COD-01",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "COD-01",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5270,23 +6026,39 @@
    "category": "Indexing",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "setup.R:17; model_metrics.R:9-10 vs sim.cpp:29-32"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: Refactor deferred."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5294,9 +6066,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -5331,9 +6106,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5378,9 +6153,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5403,6 +6178,12 @@
      "round": 1,
      "comment_id": "COD-04",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "COD-04",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5411,23 +6192,39 @@
    "category": "Magic numbers",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "scenarios_2026.R:148,558,583; sim.cpp:26"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: Hard-coded indices remain."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5435,9 +6232,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -5450,6 +6250,12 @@
      "round": 1,
      "comment_id": "COD-06",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "COD-06",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5458,23 +6264,39 @@
    "category": "Maintainability",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "scenarios_2026.R (842 lines)"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: Driver size unchanged."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5482,9 +6304,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -5519,9 +6344,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5566,9 +6391,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5613,9 +6438,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5660,9 +6485,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5707,9 +6532,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5754,9 +6579,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5779,6 +6604,12 @@
      "round": 1,
      "comment_id": "NUM-03",
      "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "NUM-03",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
@@ -5787,23 +6618,39 @@
    "category": "Numerics",
    "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer2",
    "collaborating_agent": null,
    "affected_files": [
     "checks/a5_dt_convergence.R"
    ],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "DEFERRED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer2": "R5: DEFERRED (P3): Carried from round 4: No tail-draw dt study; guard bound now about 50x below its limit on main and option-on draws (r4_bit_identity.log)."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5811,9 +6658,12 @@
    "recurrence_by_reviewer": {
     "reviewer2": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -5848,7 +6698,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Resolved (R2 table); absolute numbers missing -> R2-4"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -5907,9 +6757,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Resolved for Tables S9-S10; not applied to new sensitivity analyses (R2-1)"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -5972,9 +6822,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Largely resolved; pi refit consistency problem -> R2-5"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -6038,7 +6888,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6093,9 +6943,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Resolved as analysis; psi_DC source still [VERIFY]"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -6133,30 +6983,44 @@
      "round": 2,
      "comment_id": "R2-6",
      "source": ".claude/worktrees/adversarial-review/review/normal_audit/second_round_review.md"
+    },
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "P1-6",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
     }
    ],
    "reviewer_sources": [
     "reviewer1"
    ],
    "category": "reproducibility",
-   "severity": "P1",
+   "severity": "P3",
    "first_seen_round": 1,
-   "last_seen_round": 2,
+   "last_seen_round": 3,
    "rounds_seen": [
     1,
-    2
+    2,
+    3
    ],
-   "total_occurrences": 2,
-   "consecutive_recurrences": 1,
+   "total_occurrences": 3,
+   "consecutive_recurrences": 2,
    "primary_owner": "rebuttal_reviewer1",
    "collaborating_agent": "rebuttal_reviewer2",
    "affected_files": [],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Partly resolved; scenario runs carry same defect (R2-6)"
+    "reviewer1": "R4: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6165,9 +7029,10 @@
     "reviewer1": {
      "rounds": [
       1,
-      2
+      2,
+      3
      ],
-     "consecutive_recurrences": 1
+     "consecutive_recurrences": 2
     }
    }
   },
@@ -6180,29 +7045,51 @@
      "round": 1,
      "comment_id": "P1-7",
      "source": ".claude/worktrees/adversarial-review/review/adversarial_review.md"
+    },
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "P1-7",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
     }
    ],
    "reviewer_sources": [
     "reviewer1"
    ],
    "category": "literature/novelty",
-   "severity": "P1",
+   "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 1,
+   "last_seen_round": 5,
    "rounds_seen": [
-    1
+    1,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 1,
-   "consecutive_recurrences": 0,
+   "total_occurrences": 4,
+   "consecutive_recurrences": 3,
    "primary_owner": "rebuttal_reviewer1",
    "collaborating_agent": "rebuttal_reviewer2",
    "affected_files": [],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Resolved in text; Park 2025 overlap disclosure [VERIFY] (R2-8)"
+    "reviewer1": "R5: UNRESOLVED (author): Park 2025"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6210,9 +7097,12 @@
    "recurrence_by_reviewer": {
     "reviewer1": {
      "rounds": [
-      1
+      1,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -6258,10 +7148,10 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: Analysis well done; interpretation incomplete (R2-3)",
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer1": "R3: resolved/accepted (round-3 table)",
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6318,7 +7208,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6363,7 +7253,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6408,7 +7298,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6453,7 +7343,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6498,7 +7388,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6543,7 +7433,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6588,7 +7478,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6639,7 +7529,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6697,8 +7587,8 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved",
-    "reviewer2": "raised R1; awaiting re-review"
+    "reviewer1": "R3: resolved/accepted (round-3 table)",
+    "reviewer2": "R5: RESOLVED"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6749,7 +7639,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6794,7 +7684,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: resolved"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6817,6 +7707,12 @@
      "round": 1,
      "comment_id": "P2-12",
      "source": ".claude/worktrees/adversarial-review/review/adversarial_review.md"
+    },
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-4 (carried P2-12)",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
     }
    ],
    "reviewer_sources": [
@@ -6825,22 +7721,30 @@
    "category": "moderate",
    "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 2,
+   "last_seen_round": 3,
    "rounds_seen": [
     1,
-    2
+    2,
+    3
    ],
-   "total_occurrences": 2,
-   "consecutive_recurrences": 1,
+   "total_occurrences": 3,
+   "consecutive_recurrences": 2,
    "primary_owner": "rebuttal_reviewer1",
    "collaborating_agent": null,
    "affected_files": [],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: partly"
+    "reviewer1": "R4: RESOLVED (caveat option)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6848,9 +7752,11 @@
    "recurrence_by_reviewer": {
     "reviewer1": {
      "rounds": [
-      1
+      1,
+      2,
+      3
      ],
-     "consecutive_recurrences": 0
+     "consecutive_recurrences": 2
     }
    }
   },
@@ -6869,30 +7775,66 @@
      "round": 2,
      "comment_id": "R2-8",
      "source": ".claude/worktrees/adversarial-review/review/normal_audit/second_round_review.md"
+    },
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "P2-13",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 1,
+     "comment_id": "MS-05",
+     "source": "review/technical_audit/issue_register.csv"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "MS-05",
+     "source": "review/rounds/round_003/reviewer2_issue_status.csv"
     }
    ],
    "reviewer_sources": [
-    "reviewer1"
+    "reviewer1",
+    "reviewer2"
    ],
    "category": "moderate",
    "severity": "P2",
    "first_seen_round": 1,
-   "last_seen_round": 2,
+   "last_seen_round": 5,
    "rounds_seen": [
     1,
-    2
+    2,
+    3,
+    4,
+    5
    ],
-   "total_occurrences": 2,
-   "consecutive_recurrences": 1,
+   "total_occurrences": 6,
+   "consecutive_recurrences": 4,
    "primary_owner": "rebuttal_reviewer1",
    "collaborating_agent": null,
    "affected_files": [],
-   "response_history": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "BLOCKED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "BLOCKED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "OPEN",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: open"
+    "reviewer1": "R5: UNRESOLVED (author): declarations, [VERIFY], release tag",
+    "reviewer2": "R5: BLOCKED (P2): Carried from round 4: 8 [VERIFY] markers in the Manuscript, 5 in the SI (one removed at S3.4). Author-only submission blockers."
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -6901,9 +7843,21 @@
     "reviewer1": {
      "rounds": [
       1,
-      2
+      2,
+      3,
+      4,
+      5
      ],
-     "consecutive_recurrences": 1
+     "consecutive_recurrences": 4
+    },
+    "reviewer2": {
+     "rounds": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "consecutive_recurrences": 3
     }
    }
   },
@@ -6938,7 +7892,7 @@
    "validation_evidence": [],
    "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "R2 assessment: accepted"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -7026,9 +7980,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -7074,9 +8028,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -7121,9 +8075,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -7168,9 +8122,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [
@@ -7216,9 +8170,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -7261,9 +8215,9 @@
    "response_history": [],
    "revision_history": [],
    "validation_evidence": [],
-   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "current_status": "RESOLVED_BY_REVIEWER",
    "resolution_status_by_reviewer": {
-    "reviewer1": "raised R2"
+    "reviewer1": "R3: resolved/accepted (round-3 table)"
    },
    "remaining_blockers": [],
    "related_issues": [],
@@ -7317,6 +8271,2218 @@
     "external (docs/critical_review.md, author unknown)": {
      "rounds": [
       1
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0152",
+   "canonical_description": "Reference-case attainment is set entirely by the 2030 liver-death benchmark, which the paper says penalises survival under hospital care; Abstract headlines it",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-1",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P2",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": "rebuttal_reviewer2",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0146"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0153",
+   "canonical_description": "38 acquisitions (2026-30) juxtaposed with 39 liver deaths (2026-50): mismatched horizons; 2026-50 acquisitions = 60",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-2",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P2",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0147"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0154",
+   "canonical_description": "Ratio-of-ratios 0.90-1.02 in every refit; text \"narrowing did not hold\" understates the robust relative finding; only additive Gamma moves",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-3",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P2",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": "rebuttal_reviewer2",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0122",
+    "ISSUE-0001"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0155",
+   "canonical_description": "SI S7 sentence truncated; S7 cites acb4c0c not fc9e8cf",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-5",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": "rebuttal_reviewer1",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0156",
+   "canonical_description": "Abstract 18.1 pp (2026 start, reference case) appears nowhere in Results/Discussion",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-7",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0157",
+   "canonical_description": "Attainment shares flip on knife-edges (98% -> 0% between 25% and 50% hospital care); report margins",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-8",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0158",
+   "canonical_description": "refit_summary.csv produced by frozen audit_response.R differing from fc9e8cf; regenerate with fixed script",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-9",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0159",
+   "canonical_description": "Reference case (2019 + hospital care 50% + reassignment) never run on refit or PSA posteriors, incl. relapse refits without 2019 runs; headline \">=95% at >=5,000\" is exactly 95.0% on the main fit",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-01",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P2",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": "rebuttal_reviewer1",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0002",
+    "ISSUE-0001"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0160",
+   "canonical_description": "Abstract absolute liver-death counts from main fit whose liver chain overstates 2015 liver deaths ~2.5x (41.1 vs 16.5 in liver refit)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-02",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P2",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": "rebuttal_reviewer2",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0012"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0161",
+   "canonical_description": "SI S8.2 PSA table gives main pi 0.78; correct 0.724 (0.78 is rho)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-03",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0162",
+   "canonical_description": "SI S7 / letter ECO-05: static allocations claimed dominated in every pool; false",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-04",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0163",
+   "canonical_description": "run_mcmc_reference.R records git_dirty_files [] for runs from frozen copy under ignored logs/",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-05",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0127"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0164",
+   "canonical_description": "output/prison_2015_counts.csv gives 15/122 below age 20, inconsistent with SI S1.2 / data README (DAT-02)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-06",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-02",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    3,
+    4
+   ],
+   "total_occurrences": 2,
+   "consecutive_recurrences": 1,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    },
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3,
+      4
+     ],
+     "consecutive_recurrences": 1
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0165",
+   "canonical_description": "SI note to Tables S9-S10 contradictory statements about reassignment effect on 25% rows",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-07",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0166",
+   "canonical_description": "Replicated-data PPC uses likelihood dispersions, so it is not an independent check; state this",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-08",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0167",
+   "canonical_description": "psa_fixed_inputs(): main values sit at the bound of NC->CC and GT3 cancer multiplier ranges",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-09",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "PARTIALLY_ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "ACCEPTED_LIMITATION",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: ACCEPTED_LIMITATION"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0168",
+   "canonical_description": "Cessation moves never-imprisoned D straight into X (post-release pool); definitional inconsistency",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-10",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": "rebuttal_reviewer1",
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0169",
+   "canonical_description": "\"share of viraemia about 70% set by assumption\" wording vs refitted values",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-11",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0170",
+   "canonical_description": "Letter Part C claims disagree with artefacts (CAL-09 chain length half, SCN-07, STR-09)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-12",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0171",
+   "canonical_description": "Table S12 caption / S8.2 does not list S8 refit rows as 500-draw refits",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-13",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0172",
+   "canonical_description": "RK4 guard uses largest single rate not sum of exit rates; bound 2.5 near stability limit",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-15",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer2",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0173",
+   "canonical_description": "Discussion para 1 repeats a sentence (residual of R2-9)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 3,
+     "comment_id": "R3-6",
+     "source": "review/rounds/round_003/reviewer1_feedback.md"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 3,
+     "comment_id": "V2-14",
+     "source": "review/rounds/round_003/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1",
+    "reviewer2"
+   ],
+   "category": "round-3",
+   "severity": "P3",
+   "first_seen_round": 3,
+   "last_seen_round": 3,
+   "rounds_seen": [
+    3
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": "rebuttal_reviewer1",
+   "collaborating_agent": null,
+   "affected_files": [],
+   "response_history": [
+    {
+     "round": 3,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "rounds/round_003/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R4: RESOLVED",
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0150"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    },
+    "reviewer2": {
+     "rounds": [
+      3
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0174",
+   "canonical_description": "Results/S8.4 robustness sentence (\"within 1.5 points at both 95% bounds at 5,000 except where more resumed injecting\") is false: liver, jcount, disp and PSA also exceed it",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-1",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-03",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1",
+    "reviewer2"
+   ],
+   "category": "results-reporting",
+   "severity": "P2",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md",
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED",
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0159"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    },
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0175",
+   "canonical_description": "\"Less than 0.5 points\" at 8,000: relapse032 median is -0.5002",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-2",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "results-reporting",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md",
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0176",
+   "canonical_description": "Reference-case refit attainment re-enters Results attributed to \"capacity\" though limited by the liver-death benchmark",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-3",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "interpretation",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0152"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0177",
+   "canonical_description": "SI S8 preamble (no hospital care, kept in group) contradicts S8.4 (care 0.5, reassignment)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-4",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "consistency",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0178",
+   "canonical_description": "Abstract states proportional effect \"does not depend\" on prison timing: null claim overstated",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-5",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "interpretation",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0154"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0179",
+   "canonical_description": "Abstract 461 words (from 341); refit ranges belong in main text",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-6",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "writing",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0180",
+   "canonical_description": "S7 should note S8.4 runs used fc9e8cf tree and baf7bf7 changes sim.cpp only in the bit-identical stability guard",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 4,
+     "comment_id": "R4-7",
+     "source": "review/rounds/round_004/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "reproducibility",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0127"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0181",
+   "canonical_description": "SI S8.4 swaps F and X twice",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-01",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "consistency",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0182",
+   "canonical_description": "Discussion \"shares unchanged\" with liver refit false in reference case (95.0% -> 66.8%)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-04",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "interpretation",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0183",
+   "canonical_description": "Discussion mixes Gamma from reference and no-hospital-care configurations unlabelled",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-05",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "consistency",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer1",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer1.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0184",
+   "canonical_description": "Stability-guard factor of 2 (nit)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-06",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "code",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "scripts/model/sim.cpp"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0172"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0185",
+   "canonical_description": "Provenance message wording (nit)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-07",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "code",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "scripts/run_calibration.R"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0163"
+   ],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0186",
+   "canonical_description": "Minimum-over-allocations attainment statistic (nit)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 4,
+     "comment_id": "V3-08",
+     "source": "review/rounds/round_004/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "statistics",
+   "severity": "P3",
+   "first_seen_round": 4,
+   "last_seen_round": 4,
+   "rounds_seen": [
+    4
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Supplementary Information.md",
+    "scripts/audit_response.R"
+   ],
+   "response_history": [
+    {
+     "round": 4,
+     "agent": "rebuttal_reviewer2",
+     "disposition": "ADDRESSED",
+     "source": "review/rounds/round_004/rebuttal_reviewer2.md"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESOLVED_BY_REVIEWER",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "R5: RESOLVED"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      4
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0187",
+   "canonical_description": "SI S1.2 calls the target denominators \"numbers in prison\"; they sum to 3,367 screened, not 8,725 in custody",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 5,
+     "comment_id": "R5-1",
+     "source": "review/rounds/round_005/reviewer1_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1"
+   ],
+   "category": "consistency",
+   "severity": "P3",
+   "first_seen_round": 5,
+   "last_seen_round": 5,
+   "rounds_seen": [
+    5
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 5,
+     "agent": "review_coordinator (at investigator request, after termination)",
+     "disposition": "ADDRESSED",
+     "detail": "SI S1.2: \"numbers screened among people in prison on 31 December 2015 (3,367 of the 8,725 held)\""
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "raised R5"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0164"
+   ],
+   "notes": "Fixed after termination at the investigator's request; not re-reviewed.",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      5
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0188",
+   "canonical_description": "Abstract \"about 2 points\" should read \"2-3 points\" (medians 2.0-3.3)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer1",
+     "round": 5,
+     "comment_id": "R5-2",
+     "source": "review/rounds/round_005/reviewer1_feedback.md"
+    },
+    {
+     "reviewer": "reviewer2",
+     "round": 5,
+     "comment_id": "V4-03",
+     "source": "review/rounds/round_005/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer1",
+    "reviewer2"
+   ],
+   "category": "results-reporting",
+   "severity": "P3",
+   "first_seen_round": 5,
+   "last_seen_round": 5,
+   "rounds_seen": [
+    5
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 5,
+     "agent": "review_coordinator (at investigator request, after termination)",
+     "disposition": "ADDRESSED",
+     "detail": "Abstract: \"by 2-3 points (medians)\""
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "resolution_status_by_reviewer": {
+    "reviewer1": "raised R5",
+    "reviewer2": "raised R5"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0174"
+   ],
+   "notes": "Fixed after termination at the investigator's request; not re-reviewed.",
+   "recurrence_by_reviewer": {
+    "reviewer1": {
+     "rounds": [
+      5
+     ],
+     "consecutive_recurrences": 0
+    },
+    "reviewer2": {
+     "rounds": [
+      5
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0189",
+   "canonical_description": "Refit labels inconsistent between Results and SI headings (weaker-data/weaker observation model; liver-progression/liver-hazard)",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 5,
+     "comment_id": "V4-01",
+     "source": "review/rounds/round_005/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "consistency",
+   "severity": "P3",
+   "first_seen_round": 5,
+   "last_seen_round": 5,
+   "rounds_seen": [
+    5
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md",
+    "docs/result/Supplementary Information.md"
+   ],
+   "response_history": [
+    {
+     "round": 5,
+     "agent": "review_coordinator (at investigator request, after termination)",
+     "disposition": "ADDRESSED",
+     "detail": "Manuscript Results and SI S8.4 use \"liver-hazard refit\" and \"weaker-observation-model refit\"; build.py table label \"Weaker observation model\""
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "raised R5"
+   },
+   "remaining_blockers": [],
+   "related_issues": [],
+   "notes": "Fixed after termination at the investigator's request; not re-reviewed.",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      5
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0190",
+   "canonical_description": "Abstract \"about a third fewer\" attached to 2026-2050 figures where it is 28-31%",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 5,
+     "comment_id": "V4-02",
+     "source": "review/rounds/round_005/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "results-reporting",
+   "severity": "P3",
+   "first_seen_round": 5,
+   "last_seen_round": 5,
+   "rounds_seen": [
+    5
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "docs/result/Manuscript.md"
+   ],
+   "response_history": [
+    {
+     "round": 5,
+     "agent": "review_coordinator (at investigator request, after termination)",
+     "disposition": "ADDRESSED",
+     "detail": "Abstract: \"with alternative liver-progression inputs, 28-38% fewer deaths were averted\""
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "raised R5"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0160"
+   ],
+   "notes": "Fixed after termination at the investigator's request; not re-reviewed.",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      5
+     ],
+     "consecutive_recurrences": 0
+    }
+   }
+  },
+  {
+   "issue_id": "ISSUE-0191",
+   "canonical_description": "run_calibration.R git_sha system() call without tryCatch stops run before git_provenance() reports git unavailable",
+   "original_comments": [
+    {
+     "reviewer": "reviewer2",
+     "round": 5,
+     "comment_id": "V4-04",
+     "source": "review/rounds/round_005/reviewer2_feedback.md"
+    }
+   ],
+   "reviewer_sources": [
+    "reviewer2"
+   ],
+   "category": "code",
+   "severity": "P3",
+   "first_seen_round": 5,
+   "last_seen_round": 5,
+   "rounds_seen": [
+    5
+   ],
+   "total_occurrences": 1,
+   "consecutive_recurrences": 0,
+   "primary_owner": null,
+   "collaborating_agent": null,
+   "affected_files": [
+    "scripts/run_calibration.R"
+   ],
+   "response_history": [
+    {
+     "round": 5,
+     "agent": "review_coordinator (at investigator request, after termination)",
+     "disposition": "ADDRESSED",
+     "detail": "run_calibration.R git_sha: tryCatch + status check, NA outside git or without git (tested 3 cases)"
+    }
+   ],
+   "revision_history": [],
+   "validation_evidence": [],
+   "current_status": "RESPONDED_PENDING_REREVIEW",
+   "resolution_status_by_reviewer": {
+    "reviewer2": "raised R5"
+   },
+   "remaining_blockers": [],
+   "related_issues": [
+    "ISSUE-0185"
+   ],
+   "notes": "Fixed after termination at the investigator's request; not re-reviewed.",
+   "recurrence_by_reviewer": {
+    "reviewer2": {
+     "rounds": [
+      5
      ],
      "consecutive_recurrences": 0
     }

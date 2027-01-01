@@ -126,6 +126,19 @@ predictions <- data.frame(
 write.csv(predictions, file.path(OUT, "predictions.csv"), row.names = FALSE)
 write.csv(eq_best$by_age, file.path(OUT, "equilibrium.csv"), row.names = FALSE)
 
+# Provenance of the code that ran (round-3 V2-05, round-4 V3-07). A frozen copy (logs/frozen_*) sits inside the
+# repository but is not its top level, so git status there would describe the live tree instead.
+git_provenance <- function(root) {
+  top <- tryCatch(suppressWarnings(system2("git", c("-C", root, "rev-parse", "--show-toplevel"),
+                                           stdout = TRUE, stderr = FALSE)), error = function(e) character(0))
+  if (length(top) != 1 || !nzchar(top) || !is.null(attr(top, "status")))
+    return("git unavailable or not a repository: see code_md5")
+  if (!identical(normalizePath(top), normalizePath(root)))
+    return("frozen copy, not the repository top level: see code_md5 and the batch MANIFEST.txt")
+  tryCatch(system2("git", c("-C", root, "status", "--porcelain", "--", "scripts", "data"), stdout = TRUE),
+           error = function(e) NA_character_)
+}
+
 # config: Config used in current calibration run 
 config <- list(
   run_id = RUN_ID,
@@ -160,11 +173,15 @@ config <- list(
   liver_deaths_2015 = cs_best$liver_deaths,
   objective_components = as.list(fit_metrics(cs_best)[grep("^nll_", names(fit_metrics(cs_best)))]),
   bounds_active = active_bounds(best$theta),  # e.g. entry6_lo: an entry scale at s_i = 1
-  git_sha = system("git rev-parse HEAD", intern = TRUE),
+  # NA when git is missing or ROOT is not a repository, so the run is not stopped (round-5 V4-04).
+  git_sha = local({
+    x <- tryCatch(suppressWarnings(system2("git", c("-C", ROOT, "rev-parse", "HEAD"), stdout = TRUE, stderr = FALSE)),
+                  error = function(e) NA_character_)
+    if (length(x) == 1 && is.null(attr(x, "status"))) x else NA_character_
+  }),
   # Uncommitted changes under scripts/ and data/ at launch: a non-empty list means git_sha alone
   # does not identify the code that ran (adversarial review P1-6; see also the md5 fields).
-  git_dirty_files = I(tryCatch(system2("git", c("-C", ROOT, "status", "--porcelain", "--", "scripts", "data"),
-                                       stdout = TRUE), error = function(e) NA_character_)),
+  git_dirty_files = I(git_provenance(ROOT)),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
   sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp"))),
   # Every sourced model/calibration file and the targets, and the exact command (technical audit

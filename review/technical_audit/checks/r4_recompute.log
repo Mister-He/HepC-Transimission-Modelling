@@ -1,0 +1,15 @@
+main       n=2000 paired=2000  Gamma 12.8 (9.0 to 15.0)   RoR 0.94 (0.83 to 1.04) min5000+ 1899/2000 S5000 joint by F25/50/75 [1972, 1899, 1899] identical=False  min8000 2000/2000 (100.0%)  min acq-pass >=2000 99.3%  min ld-pass S5000 95.0%
+relapse032 n= 500 paired= 500  Gamma 9.3 (5.7 to 11.8)    RoR 0.97 (0.90 to 1.03) min5000+ 499/500 S5000 joint by F25/50/75 [499, 500, 500] identical=False  min8000 500/500 (100.0%)  min acq-pass >=2000 96.8%  min ld-pass S5000 100.0%
+relapse10  n= 500 paired= 500  Gamma 5.8 (3.6 to 8.3)     RoR 1.01 (0.97 to 1.05) min5000+ 500/500 S5000 joint by F25/50/75 [500, 500, 500] identical=True  min8000 500/500 (100.0%)  min acq-pass >=2000 98.4%  min ld-pass S5000 100.0%
+pi060      n= 500 paired= 500  Gamma 7.0 (3.0 to 11.5)    RoR 0.96 (0.86 to 1.04) min5000+ 392/500 S5000 joint by F25/50/75 [392, 392, 392] identical=True  min8000 491/500 (98.2%)  min acq-pass >=2000 96.8%  min ld-pass S5000 79.8%
+pi085      n= 500 paired= 500  Gamma 12.4 (9.1 to 15.2)   RoR 1.02 (0.91 to 1.06) min5000+ 500/500 S5000 joint by F25/50/75 [500, 500, 500] identical=True  min8000 500/500 (100.0%)  min acq-pass >=2000 100.0%  min ld-pass S5000 100.0%
+cess10     n= 500 paired= 500  Gamma 6.9 (2.6 to 11.9)    RoR 0.96 (0.87 to 1.04) min5000+ 181/500 S5000 joint by F25/50/75 [181, 181, 181] identical=True  min8000 469/500 (93.8%)  min acq-pass >=2000 96.0%  min ld-pass S5000 36.6%
+cess20     n= 500 paired= 500  Gamma 10.0 (5.6 to 13.6)   RoR 0.92 (0.84 to 1.02) min5000+ 364/500 S5000 joint by F25/50/75 [364, 364, 364] identical=True  min8000 497/500 (99.4%)  min acq-pass >=2000 99.0%  min ld-pass S5000 72.8%
+liver      n= 500 paired= 500  Gamma 13.0 (9.9 to 15.4)   RoR 0.91 (0.79 to 1.05) min5000+ 334/500 S5000 joint by F25/50/75 [365, 334, 334] identical=False  min8000 498/500 (99.6%)  min acq-pass >=2000 100.0%  min ld-pass S5000 66.8%
+cprior     n= 500 paired= 500  Gamma 14.1 (8.5 to 16.0)   RoR 0.98 (0.82 to 1.06) min5000+ 479/500 S5000 joint by F25/50/75 [495, 479, 479] identical=False  min8000 499/500 (99.8%)  min acq-pass >=2000 99.2%  min ld-pass S5000 96.0%
+revised    n= 500 paired= 500  Gamma 10.0 (5.5 to 13.8)   RoR 0.90 (0.82 to 1.02) min5000+ 347/500 S5000 joint by F25/50/75 [347, 347, 347] identical=True  min8000 497/500 (99.4%)  min acq-pass >=2000 99.0%  min ld-pass S5000 69.6%
+jcount     n= 500 paired= 500  Gamma 13.2 (8.6 to 15.2)   RoR 0.98 (0.85 to 1.07) min5000+ 331/500 S5000 joint by F25/50/75 [439, 331, 331] identical=False  min8000 499/500 (99.8%)  min acq-pass >=2000 98.4%  min ld-pass S5000 66.2%
+disp       n= 500 paired= 500  Gamma 13.0 (8.7 to 15.3)   RoR 0.95 (0.82 to 1.06) min5000+ 456/500 S5000 joint by F25/50/75 [487, 456, 456] identical=False  min8000 498/500 (99.6%)  min acq-pass >=2000 98.8%  min ld-pass S5000 91.2%
+psa        n=1000 paired=1000  Gamma 12.8 (6.8 to 16.5)   RoR 0.94 (0.82 to 1.08) min5000+ 764/1000 S5000 joint by F25/50/75 [796, 768, 764] identical=False  min8000 955/1000 (95.5%)  min acq-pass >=2000 98.5%  min ld-pass S5000 76.5%
+
+mismatches against the two files: 0

@@ -1,0 +1,41 @@
+{
+  "round": 4,
+  "snapshot": {
+    "ref": "refs/review/round4-baseline",
+    "commit": "baf7bf76f723fedb5d01f445a0a6d4c4df690acb",
+    "tree": "864289d366f4c01586543bd26588cf75b694f365"
+  },
+  "dispatched": "2027-01-01T13:06:44+08:00",
+  "inputs": [
+    "review/rounds/round_003/integrated_rebuttal.md"
+  ],
+  "feedback": {
+    "reviewer1": {
+      "file": "reviewer1_feedback.md",
+      "received": "2027-01-01T13:16:39+08:00",
+      "source": "archived from reviewer1 worktree",
+      "verdict": "minor revision"
+    },
+    "reviewer2": {
+      "file": "reviewer2_feedback.md",
+      "csv": "reviewer2_issue_status.csv",
+      "received": "2027-01-01T13:16:39+08:00",
+      "verdict": "minor revision"
+    }
+  },
+  "termination_check": "A no (ISSUE-0174 open, author P2s); B no (ISSUE-0174 new substantive); C no -> continue",
+  "revision_completed": "2027-01-01T13:24:29+08:00",
+  "next_baseline": {
+    "ref": "refs/review/round5-baseline",
+    "commit": "9e48371169c328b92543ae6bb745afff05acb827",
+    "tree": "c74811777851e31ccab43c0dcae2f02e6390da4b",
+    "parent": "baf7bf7"
+  },
+  "artefacts_final": [
+    "rebuttal_reviewer1.md",
+    "rebuttal_reviewer2.md",
+    "integrated_rebuttal.md",
+    "validation_report.md",
+    "round_summary.md"
+  ]
+}

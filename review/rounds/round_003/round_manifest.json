@@ -1,6 +1,39 @@
 {
- "round": 3,
- "status": "not started; awaiting revision barrier (see state.json)",
- "synchronised": true,
- "snapshot": null
+  "round": 3,
+  "status": "reviews complete; revision in progress",
+  "synchronised": true,
+  "dispatched_at": "2027-01-01T09:36:02+0800",
+  "snapshot": {
+    "commit": "fc9e8cf",
+    "branch": "review/round3-baseline (local; push pending investigator look at file list)",
+    "working_tree": "clean at dispatch; rebuttal sessions frozen"
+  },
+  "inputs": {
+    "integrated_rebuttal": "review/rounds/round_002/integrated_rebuttal.md",
+    "validation_report": "review/rounds/round_002/validation_report.md",
+    "issue_registry": "review/issue_registry.json"
+  },
+  "expected_feedback": {
+    "reviewer1": "review/rounds/round_003/reviewer1_feedback.md",
+    "reviewer2": "review/rounds/round_003/reviewer2_feedback.md"
+  },
+  "feedback": {
+    "reviewer1": "reviewer1_feedback.md (copied by coordinator from reviewer1 worktree; sha256 543c6377\u2026)",
+    "reviewer2": "reviewer2_feedback.md, reviewer2_issue_status.csv"
+  },
+  "termination_check": "A no, B no (new P2s), C no -> continue",
+  "revision_completed": "2027-01-01",
+  "next_baseline": {
+    "ref": "refs/review/round4-baseline",
+    "commit": "baf7bf76f723fedb5d01f445a0a6d4c4df690acb",
+    "tree": "864289d366f4c01586543bd26588cf75b694f365",
+    "parent": "fc9e8cf"
+  },
+  "artefacts_final": [
+    "rebuttal_reviewer1.md",
+    "rebuttal_reviewer2.md",
+    "integrated_rebuttal.md",
+    "validation_report.md",
+    "round_summary.md"
+  ]
 }

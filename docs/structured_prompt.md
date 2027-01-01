@@ -56,7 +56,7 @@ wherever X is compared with F.
 
 | # | Item | Main analysis | Sensitivities |
 |---|---|---|---|
-| 1 | Community target | *Superseded 23 Dec:* log(11,000) vs log(model D + F + X), log SD 0.2453 (Teo 2019). Originally log(3,470), Quaye et al. *J Int AIDS Soc* 2023;26:e25973, NSUM 2019, 95% CI 1,540–7,830, log SD 0.41485 | `quaye3470`: D + F + X = 3,470, log SD 0.41485. The old target (D + F = 11,000) is retired |
+| 1 | Community target | *Current since 23 Dec:* log(11,000) vs log(model D + F + X), log SD 0.2453 (Teo 2019). Originally log(3,470), Quaye et al. *J Int AIDS Soc* 2023;26:e25973, NSUM 2019, 95% CI 1,540–7,830, log SD 0.41485 | `quaye3470`: D + F + X = 3,470, log SD 0.41485. The old target (D + F = 11,000) is retired |
 | 2 | First arrests | Multinomial age composition (as now) **and** the total (108 = sum of `first_arrests` since 23 Dec; was 105) as negative binomial, mean = model total, size 5 (an assumption) | `total_unfitted`: composition only (the 21 Dec likelihood) |
 | 3 | Relapse X → F | `relapse_rate` = 0 (model identical to the current one) | `relapse032` (0.032/yr, SPS pilot MLE), `relapse10` (0.1/yr); both recalibrated with the relapse in place. Flow for every age, HCV state h and liver stage k: dX −= ηX, dF += ηX (η = `relapse_rate`; ρ is the genotype-3 share); people keep their infection and liver state; state t keeps treating |
 | 4 | Out of scope | X survival unchanged; no injecting attribute; no record linkage; no registry-recall arm | — |

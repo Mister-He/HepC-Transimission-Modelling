@@ -1,0 +1,122 @@
+issue_id,r1_id,r1_severity,status_r3,residual_severity,evidence
+ISSUE-0001,STR-02,P0 (conditional),PARTIAL,P2,cessation_rate in sim.cpp; refits cess10/cess20/revised converged; Gamma 7.1/10.3/10.1 vs 13.3 reproduced (r3_recompute.log); S8.1 and Discussion state the condition. Residual: refits never run in the new reference case (V2-01); Discussion lead still says 'about 13 points' unconditionally
+ISSUE-0002,STR-01,P1,PARTIAL,P2,"X-as-proxy stated (MS Methods); relapse refits in Table S12 but 2026 history only, not 2019 or reference case (refit_summary draws_2019 empty) -> V2-01"
+ISSUE-0003,UNC-02,P1,RESOLVED,-,"pi060/pi085 refits with lambda3 profiled at fixed pi (rearrest_profile_pi.csv), main chain length, R-hat 1.004; both histories; Gamma 7.2/12.9 reproduced; text says size not direction holds"
+ISSUE-0004,DAT-01,P1,PARTIAL,P2,"jcount refit: AP J 787 < 1,165, community 13,578; conflict stated as finding (S8.1, Discussion). Not resolvable without route data; PPC omits the prison-stock term"
+ISSUE-0005,DAT-02,P1,PARTIAL,P3,"u20_6/revised use 6/102; other numerators not rebuilt. output/prison_2015_counts.csv gives <20 positive 15 / screened 122 (admission-age grouping?), close to stored 12.7%: the age definition, not extract vintage, may explain the gap -> V2-06"
+ISSUE-0006,DAT-03,P1,PARTIAL,P2,"D+F 1,675 and X 84% reported (Table S7); D+F=11,000 mapping not rerun (justified as retired design, S3.4); capacity thresholds (5,000) still scale with this unverified estimand; survey authors not contacted"
+ISSUE-0007,DAT-04,P1,RESOLVED,P3,"262 vs 108 reported as a finding (MS Methods para 'The negative binomial term...', Discussion, Abstract limitation). Structural cause (STR-05) open"
+ISSUE-0008,IDN-02,P1,RESOLVED,-,"disp refit: community 11,092, contrasts within 1 pt, attainment within 2 pp (refit_summary)"
+ISSUE-0009,STR-03,P1,PARTIAL,P2,as DAT-03
+ISSUE-0129,SCN-04,P1,RESOLVED,P3,"hospital care 50%/yr from 2018 now in the reference case (bgcare/p050_j2019 reproduces abstract 5.2/3.2 and is bit-identical to the hashed rerun audit/bgcare_p050_j2019); courses counted (345, S$11.0 m). Rate is assumed; attainment 77-100% across 25-75%"
+ISSUE-0011,STR-05,P1,UNRESOLVED,P2,deferred; disclosed in Methods/Discussion with direction uncertain
+ISSUE-0012,MAT-08,P1,PARTIAL,P2,"liver refit (16.5 vs 41.1 liver deaths 2015) reported; main fit kept. Abstract still quotes main-fit absolute liver deaths (3.7, 39, 400->361) that the authors' own refit implies are ~2.5x too high -> V2-02"
+ISSUE-0013,IDN-01,P1,RESOLVED,-,"cprior refit: c 3.23, SD(log c) 1.012, Gamma 14.5 (verified from mcmc_draws); SI states c prior-determined"
+ISSUE-0014,UNC-01,P1,RESOLVED,P3,"PSA over fixed inputs, 1,000 draws x 2 histories, all valid; 25.9% / 88% / Spearman -0.91, -0.62 verified (run_summary, psa_input_rank_correlation). Residuals: pi drawn without conditional lambda3 (stated); uncalibrated combinations; stress configuration only (V2-01); one-sided uniform ranges at the main value shift the centre"
+ISSUE-0015,XA-04,P1 (fixed in v2),RESOLVED,-,Table S13 populated
+ISSUE-0138,REP-01,P1,RESOLVED,-,.dockerignore allow-list committed; only aggregate rds/csv left in output/ (Stan fits hold summaries and draws only)
+ISSUE-0017,DAT-06,P2,UNRESOLVED,P3,deferred; disclosed; pi range brackets
+ISSUE-0018,MS-06,P2 (largely fixed),RESOLVED,-,Conclusions quantify
+ISSUE-0019,SCN-05,P2,RESOLVED,P3,50/90% runs in Table S13 and Results; uptake still [VERIFY]
+ISSUE-0020,CAL-04,P2,RESOLVED,-,disp refit
+ISSUE-0021,CAL-05,P2,RESOLVED,-,disclosed; share variants bracket
+ISSUE-0022,IDN-03,P2,RESOLVED,-,"contact ratio <20/30-39: 136 main, 67 u20_6, 87 revised (verified)"
+ISSUE-0023,DAT-05,P2,PARTIAL,P3,disclosed; share variants refitted; no route data
+ISSUE-0024,MAT-06,P2,PARTIAL,P3,hazards in liver/revised refits only; SI states probabilities in main
+ISSUE-0025,MS-05,P2,PARTIAL,P2,"psidc1 run done (71.0%, 6.0 pt verified). 13 [VERIFY] markers (ethics, funding, Park 2025 overlap, uptake) remain: submission blockers, author-only"
+ISSUE-0026,PAR-02,P2,RESOLVED,-,dropped in liver/revised; PSA 1-1.93; Methods states 0.119 is above cohort estimates
+ISSUE-0027,STR-06,P2,RESOLVED,-,onset-equivalent rate in liver refit; stated
+ISSUE-0028,CAL-08,P2,RESOLVED,P3,c prior tested; contact-prior centre not (PAR-07)
+ISSUE-0029,ECO-04,P2,RESOLVED,-,"S7: tie within MCSE, not a recommendation"
+ISSUE-0030,UNC-03,P2,RESOLVED,-,"contrast_cumulative.csv, distance_to_threshold.csv; cumulative deaths in Results/Abstract"
+ISSUE-0031,UNC-04,P2,PARTIAL,P3,"tornado kept, labelled; superseded by PSA/refits"
+ISSUE-0032,SCN-01,P2,RESOLVED,-,text corrected (12.2 -> 8.1)
+ISSUE-0033,SCN-06,P2,RESOLVED,-,"attend070: 4.2 pt, 95%, S$50.8 vs 54.5 m verified (run_summary)"
+ISSUE-0034,STR-07,P2,RESOLVED,-,"screened run: starts <1%, contrasts <=0.1 pt (run_summary)"
+ISSUE-0035,ECO-01,P2,PARTIAL,P3,PSA price 25-100% of list; 'illustrative'; no net price
+ISSUE-0036,ECO-02,P2,RESOLVED,-,budget impact labelling
+ISSUE-0037,ECO-03,P2,RESOLVED,-,independent recomputation agrees in 77/80 history x horizon x benefit groups; 3 quaye3470 groups differ only through the relative vs absolute tie tolerance (r3_frontier.log)
+ISSUE-0038,ECO-05,P2,PARTIAL,P3,"frontier reported in S7 and justified; main text silent; S7 sentence 'static allocations dominated in every pool' is false for infections averted (S2000_F75, S5000_F75 on the frontier) -> V2-04"
+ISSUE-0039,SCN-03,P2,RESOLVED,-,"39% vs 37%, ratio of ratios 0.94 in Abstract/S8.3"
+ISSUE-0040,SCN-10,P2,RESOLVED,-,Table S13 and R rows exist
+ISSUE-0041,XA-01,P2,RESOLVED,-,MS Results: identical in >95% (max 1.7 pt); F25-without vs F75-with described correctly
+ISSUE-0042,XA-02,P2,RESOLVED,P3,"note corrected; SI says 'unchanged at 600-2,000' then 'changes <1% at 1,000' (wording clash) -> V2-07"
+ISSUE-0043,XA-03,P2,RESOLVED,-,Abstract names reference case and 2026 stress test
+ISSUE-0044,REP-02,P2,PARTIAL,P3,"ci.yml fixed locally, but fc9e8cf is not pushed; last CI run (acb4c0c, 30 Dec) failed; fix unverified on CI"
+ISSUE-0045,REP-03,P2,PARTIAL,P3,"R 4.5.1 aligned, versions printed; no lockfile (deferred)"
+ISSUE-0046,REP-04,P2,RESOLVED,-,logs/*.sh tracked; run configs record code_md5 + command_args (tracked). Frozen MANIFESTs are local (logs/ ignored) but code_md5 suffices
+ISSUE-0047,XA-07,P2,RESOLVED,P3,"refit code_md5 match fc9e8cf except preprocess.R, rearrest_rate.stan (not used by refits) and calibration_targets.json (only pi-variant edits, both rerun) (r3_provenance.log). git_dirty_files is [] for frozen runs -> V2-05"
+ISSUE-0048,MAT-01,P2,RESOLVED,-,equations.tex superseded banner listing differences
+ISSUE-0049,MAT-02,P2,RESOLVED,-,as MAT-01
+ISSUE-0050,MAT-03,P2,RESOLVED,-,"docs/AGENTS.md states D+F+X = 11,000, D+F retired"
+ISSUE-0051,PAR-06,P2,PARTIAL,P3,75+ mortality in revised only
+ISSUE-0052,STR-04,P2,PARTIAL,P3,band ageing in revised only; effects not separable from cessation/liver in that refit (stated)
+ISSUE-0053,STR-08,P2,UNRESOLVED,P3,deferred; stated
+ISSUE-0054,PAR-05,P3,PARTIAL,P3,"SI:12-14 discloses 2008 left truncation and 2,236 post-cutoff events (26,166 under strict cutoff); release hazard not re-estimated with censoring (preprocess.R still counts them)"
+ISSUE-0055,STR-12,P3,UNRESOLVED,P3,No stay-order check in SI S1.1 or outputs; deferred in letter only
+ISSUE-0056,IDN-05,P3,RESOLVED,-,SI:311 'first-imprisonment proxy and the scale for entry share administrative data'; SI:330 entry bounds = lower-limit assumption; MS:60 bound stated
+ISSUE-0057,MS-12,P3,RESOLVED,-,MS:60 'bounded below by 1 ... this bound and the prior dominate the multipliers above age 50 (S3)'; Table S5 60+ entry 3.884 (1.064-42.069)
+ISSUE-0058,ECO-08,P3,RESOLVED,-,MS:128 'exclude treatment delivered before 2026 so they cannot establish which prison start year costs less overall'; SI:565
+ISSUE-0059,MAT-12,P3,PARTIAL,P3,SI:290 states check and non-uniqueness; SI:321 posterior restricted to set passing check; seed dependence/tiny-seed failure not disclosed; no warm start
+ISSUE-0060,MAT-07,P3,RESOLVED,-,SI:192 '0.069 is itself the annual probability 1-0.7^(1/5) whose hazard would be -log(0.7)/5=0.0713'; liver refit S8.1 SI:779
+ISSUE-0061,MS-08,P3,RESOLVED,-,"MS:76 lists CC->HCC 0.23, CC->DC 0.07, DC death 0.40, HCC death 0.34, DC->HCC unchanged"
+ISSUE-0062,PAR-08,P3,RESOLVED,-,SI:224 'assigns HCC the response assumed for DC with ribavirin while costing sofosbuvir-velpatasvir alone'; S12 Neither/Both with RBV rows (5.7/6.7)
+ISSUE-0063,PAR-09,P3,RESOLVED,-,MS:76 immediate/observational stated with psi 0.88/1.0 and phi 0.5 runs; SI:820-822 psi/phi in PSA; Table S13
+ISSUE-0064,CAL-12,P3,RESOLVED,-,"MS:60 4,000/2,000/500 draws, seeds 20261101, 20262102-09, 20261005; SI:418 S6 separate subsample; MS:74 MCSE"
+ISSUE-0065,IDN-04,P3,RESOLVED,-,MS:60; identifiability_contraction.csv main contact5 0.23 contact6 0.33 entry5 0.57 entry6 0.13 c 0.04; SI:853
+ISSUE-0066,UNC-05,P3,RESOLVED,-,"MS:74 whole percentages, MCSE 1.1 (2,000) and 2.2 (500); S9/S10 whole %. Minor gap: S8 1,000-draw shares (e.g. 88% SI:839) have no MCSE stated"
+ISSUE-0067,SCN-07,P3,UNRESOLVED,P3,No statement of the direction of memoryless re-sampling found in SI S4.1 (SI:430-439) or MS:72; MS:72 'favours yield' refers to unlinked courses not re-sampling
+ISSUE-0068,SCN-08,P3,UNRESOLVED,P3,SI:551 'omits an extra round of testing for that initial stock' already present at acb4c0c; no launch round costed; 'common to all strategies' justification not in SI
+ISSUE-0069,SCN-12,P3,RESOLVED,-,"MS:102 '1,250 available under 25% of 5,000 ... enough in about half of the projections'; Abstract no longer makes claim"
+ISSUE-0070,ECO-06,P3,PARTIAL,P3,MS:76 states two rules and reports no cost per event; SI:767 DA discounts both. No single rule and no main-text sensitivity with discounted events
+ISSUE-0071,ECO-07,P3,PARTIAL,P3,"SI:767 now discloses cell values 'learned on the fixed inputs and on overlapping parameter draws' and CC choice a tie within MC error; theta not de-duplicated, cell_values not rerun"
+ISSUE-0072,MS-18,P3,RESOLVED,-,MS:76 'Drug costs use an illustrative list price for sofosbuvir-velpatasvir'
+ISSUE-0073,SI-05,P3,RESOLVED,-,SI:565 'one consultation per treatment start and none per screen ... (author decision)'
+ISSUE-0074,MS-09,P3,PARTIAL,P3,MS:84 still 'The model therefore reproduced prevalence in prison' for a fitted target (wording new since acb4c0c); MS:58 OK
+ISSUE-0075,MS-10,P3,RESOLVED,-,MS:60 defines posterior intervals as central 95% ranges of deterministic outputs excluding observation noise
+ISSUE-0076,MS-13,P3,PARTIAL,P3,MS:60 now 'maximum-likelihood estimate ... pilot analysis of the same re-imprisonment records'; but SI:424 still '[VERIFY: Document the source and estimand of the pilot return rate.]'
+ISSUE-0077,MS-14,P3,RESOLVED,-,"MS:64 'return to prison about every two to four years, depending on age'"
+ISSUE-0078,MS-15,P3,RESOLVED,-,"MS:100 reworded: 'Because both histories were compared at equal coverage, the similar narrowing is not independent evidence of robustness'"
+ISSUE-0079,MS-16,P3,PARTIAL,P3,MS:122 Chaillon now conditional ('If ... applied the same estimate'); MS:128 ETT 270 still '[VERIFY: Confirm the throughput figure.]'
+ISSUE-0080,MS-17,P3,RESOLVED,-,MS:60 draws and seeds; MS:76 '(S5.3)'; SI:767 seed 20261005
+ISSUE-0081,MS-19,P3,RESOLVED,-,Abstract last sentence rewritten (MS:13); no 'infections' for viraemia there
+ISSUE-0082,SCN-11,P3,RESOLVED,-,"MS:112 denominators ~107/41 and counts 211 (128-362)/66 (48-88), 62/47; match contrast_cumulative.csv (211.2, -65.6, 62.3, -46.7)"
+ISSUE-0083,UNC-06,P3,RESOLVED,-,"MS:11,96 reference 38/3.7/39 (recomputed from bgcare/p050_j2019: 37.8, -3.7, -38.5 (-51.4 to -28.3)); MS:112"
+ISSUE-0084,XA-06,P3 (fixed),RESOLVED,-,SI:702 'ranged from 5.7 to 6.7' matches Table S12 SI:668-669
+ISSUE-0085,REP-05,P3,RESOLVED,-,scenarios_2026.R:135-144 warns when sim_cpp_md5/setup_md5 differ; check_fit_current at :107
+ISSUE-0086,REP-06,P3,PARTIAL,P3,provenance.json still hashes only output files (no code); working tree now clean outside review/ so listed files tracked
+ISSUE-0087,REP-07,P3,RESOLVED,-,MANUAL.md:161 '10 test files; about 10 s'; tests/unit 8 + integration 2 tracked (git ls-files)
+ISSUE-0088,XA-08,P3,PARTIAL,P3,run_calibration.R:166 and run_mcmc_reference.R:211 record git_dirty_files; scenarios_2026.R records no git state/code hash (relies on logs/*.sh frozen-copy manifests)
+ISSUE-0089,XA-12,P3,RESOLVED,-,"Manuscript.docx/pdf 1 Jan 09:32 after .md 09:29; docx text contains new strings ('211 more', '0.83-1.05')"
+ISSUE-0090,CAL-11,P3,RESOLVED,-,"docs/AGENTS.md:137-145 fixed zero-centred priors, NPE removed; MANUAL.md:437,521 96%; no 'Normal(best fit' or 'pinned' found"
+ISSUE-0091,DAT-10,P3,RESOLVED,-,scripts/model/README.md:33-34 entry = beta x calibrated scales; SI:12 'Release dates are recorded only from January 2008'
+ISSUE-0092,MAT-04,P3,RESOLVED,-,equations.tex:1-40 superseded banner lists FOI and ageing differences; SI:107-110 FOI and SI:143 ageing operator authoritative
+ISSUE-0093,MAT-05,P3,PARTIAL,P3,"omega/varpi fixed, but delta used for equilibrium log-change (SI:290) and day length (SI:489); w for injecting share (SI:76) partition (SI:475) and RK4 weights (SI:489); r for state, NB size (SI:308), GT3 ratio (SI:181)"
+ISSUE-0094,MAT-09,P3,PARTIAL,P3,SI:112 effective coefficient per year (pre-existing); setup.R:46 still 'transmission prob per needle-sharing event'
+ISSUE-0095,MAT-15,P3,RESOLVED,-,MS:48 'after recovery there is no progression from the non-cirrhotic stage'
+ISSUE-0096,SCN-09,P3,PARTIAL,P3,"output/scenarios_2026/README.md:3 old tables removed (later sections flagged old numbers); decision_frontier/topsis png/svg still 22 Dec, only flagged (output/decision_analysis/README.md:38)"
+ISSUE-0097,SI-02,P3,UNRESOLVED,P3,"No paragraph in SI S3/S4/S5 on the 2016-2025 projection period, a 2016 check or treatment age range (no '2016' timeline hits in SI)"
+ISSUE-0098,SI-03,P3,PARTIAL,P3,SI:810-826 PSA distribution table added (no sources); SI:88 still defers to docs/assumption_justification.md for inputs and sources
+ISSUE-0099,SI-16,P3,RESOLVED,-,SI:496 trapezoid vs solver match to 1e-4 relative; SI:857
+ISSUE-0100,XA-09,P3,PARTIAL,P3,equations.tex banner and structured_prompt.md:11 updated; GOAL.md:19-21 still lists 'PSA over all inputs' and TOPSIS deliverables unmarked; structured_prompt.md:59 labels current target '*Superseded 23 Dec:*'
+ISSUE-0101,XA-13,P3,RESOLVED,-,MS:48 'People who have never been imprisoned (D) are not offered treatment in any programme'
+ISSUE-0102,DAT-09,P3,RESOLVED,-,SI:814 rho Beta 0.74-0.82 in PSA; Table S12 genotype 3 10%/50% rows (SI:671-672)
+ISSUE-0103,PAR-07,P3,UNRESOLVED,P3,Prior not re-centred; SI:127 notes prior centre shift under row rescaling but the ~2 prior SD displacement is not stated in SI/MS
+ISSUE-0104,STR-09,P3,UNRESOLVED,P3,SI:125 'directed matrix' already present at acb4c0c; no explicit statement that C is non-reciprocal or that row scaling breaks reciprocity
+ISSUE-0105,STR-10,P3,RESOLVED,-,Minimal correction 'None needed'; no statement found in S2 despite claim
+ISSUE-0106,STR-11,P3,PARTIAL,P3,MS:35 'no injecting in prison' (pre-existing); nothing states DC/HCC people keep injecting and arrest/release rates (SI:143 only 'each transition preserves ... liver stage')
+ISSUE-0107,CAL-06,P3,RESOLVED,-,"ppc_replicated.csv main p 0.54-0.92, composition 0.6155, total 0.141, community 0.829 = SI:851"
+ISSUE-0108,CAL-09,P3,PARTIAL,P3,"R-hat up to 1.015 disclosed (SI S3.3); S8 refits use 15k+15k evals vs main 20k+40k, correctly stated in SI; the letter's 'same chain length' is wrong. Chain-to-chain medians agree to <0.1 posterior SD (checked)"
+ISSUE-0109,CAL-10,P3,RESOLVED,-,"SI:346 limited claim ('can reveal gross failures but provide little information on ... coverage'), unchanged since acb4c0c; docs/AGENTS.md:143 still calls it 'cross-validation'"
+ISSUE-0110,COD-01,P3,UNRESOLVED,P3,Refactor deferred; COD-02 reply admits three off-by-one test lines found
+ISSUE-0111,COD-02,P3,RESOLVED,-,tests/integration/test_independent_rhs.R:165-178 trapezoid incidence vs C++ fall in u
+ISSUE-0112,COD-03,P3,RESOLVED,-,"likelihood.R:55-60 log_first_error writes first error per process; used at :163,166"
+ISSUE-0113,COD-04,P3,UNRESOLVED,P3,"e.g. scenarios_2026.R:652 'z[nrow(z),498:521]' still hard-coded"
+ISSUE-0114,COD-06,P3,UNRESOLVED,P3,scenarios_2026.R now 917 lines
+ISSUE-0115,MAT-10,P3,RESOLVED,-,sim.cpp:519-535 stop if max_rate*dt > 2.5 (includes scaled FOI bound); test_independent_rhs.R:120. Guard takes max of single rates not their sum
+ISSUE-0116,MAT-11,P3,RESOLVED,-,sim.cpp:15-17 clipped_mass/max_clipped_share attributes; scenarios_2026.R:183 check_clipped
+ISSUE-0117,MAT-13,P3,RESOLVED,-,sim.cpp:536-537 stops capped run > 1 year; test_independent_rhs.R:118-119
+ISSUE-0118,MAT-14,P3,RESOLVED,-,"sim.cpp:572-580 background_starts; scenarios_2026.R:246,299,579-580 cost_background_sgd; test :134"
+ISSUE-0119,NUM-01,P3,RESOLVED,-,sim.cpp:19-20 header note; SI:496
+ISSUE-0120,NUM-02,P3,RESOLVED,-,likelihood.R:65-69 CLIP_TOL 1e-6; scenarios_2026.R:183; likelihood.R:166
+ISSUE-0121,NUM-03,P3,UNRESOLVED,P3,No tail-draw dt study; only guard added

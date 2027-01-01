@@ -27,3 +27,7 @@ archives stay local.
   Nelder–Mead fit after the main audit batch (its MCMC failed on a name clash in `run_mcmc_reference.R`, fixed).
 - `audit_refits_20261231_cess10.sh` → `audit_refits_20261231_cess10.log`: the same for `cess10` (its MCMC started minutes
   before the fix), after the `revised` follow-up; ends with `AUDIT_CESS10_DONE`.
+- `ref_case_20270101.sh` → `ref_case_20270101{,_A,_B}.log`, frozen tree `frozen_20270101_ref/` (round 3→4, V2-01): the
+  reference case (2019 history, hospital care 0.5 from 2018, `_sp` reassignment) on the 11 refit posteriors
+  (`output/scenarios_2026_<v>_ref/`) and the PSA (`output/scenarios_2026_audit/psa_ref/`); a 2026 start with hospital care
+  (`_bg`, `psa_bg`) for Γ in that configuration; 2019 history for the relapse refits (`_j2019`). Ends with `REF_CASE_DONE`.

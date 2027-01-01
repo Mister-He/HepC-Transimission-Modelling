@@ -1,0 +1,149 @@
+issue_id,r1_id,r1_severity,status_r4,status_r5,residual_severity,evidence
+ISSUE-0001,STR-02,P0 (conditional),RESOLVED,RESOLVED,P3,"Carried from round 4: Cessation refits now run in the reference case: Gamma 6.9/10.0/10.0 vs 12.8 main, RoR 0.90-0.96, direction holds (r4_recompute.log, 0 mismatches). Discussion para 1 now conditional ('13 in the main fit, 6-13' under the named alternatives). Residual: cessation outside prison is unmeasured (stated); cess10/cess20/revised R-hat 1.010-1.013 with short chains (caveat added, long rerun deferred)."
+ISSUE-0002,STR-01,P1,RESOLVED,RESOLVED,-,"Carried from round 4: relapse032/relapse10 run with 2019 history (Table S12 config) and in the reference case: contrast keeps sign, LD gain 1.7 and 0.6, Gamma 9.3 and 5.8, RoR 0.97 and 1.01 (reproduced, r4_recompute.log)."
+ISSUE-0003,UNC-02,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0004,DAT-01,P1,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Conflict stated; S8.3 now reports modelled/observed ratios (AP in J 0.50, first arrests 2.4) and that the stock enters only jcount; jcount carried into the reference case (5,000 attainment 66.2%). Needs detainee route data."
+ISSUE-0005,DAT-02,P1,PARTIAL,RESOLVED,-,"SI S1.2 and data/README.md now state year-end-age denominators with an earlier extract's numerators (13/102 ... 63/147, sum 1,170; current 6..65, sum 1,165), matching r4_v206_ages.log."
+ISSUE-0006,DAT-03,P1,BLOCKED,BLOCKED,P2,"Carried from round 4: D+F vs D+F+X mapping needs the survey authors. D+F and X share reported; Discussion says capacity thresholds scale with the estimand. The 5,000/8,000 thresholds in the Abstract and Conclusions inherit this."
+ISSUE-0007,DAT-04,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0008,IDN-02,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0009,STR-03,P1,BLOCKED,BLOCKED,P2,Carried from round 4: as ISSUE-0006
+ISSUE-0129,SCN-04,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0011,STR-05,P1,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Back-cast needs pre-2000 entry data; disclosed with direction uncertain. Absolute liver-death level now bracketed by the liver/revised refits (1.5-4.2 averted 2026-2030), so downgraded."
+ISSUE-0012,MAT-08,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Abstract/Results/Discussion qualify the main-fit counts: 'about a third fewer' with liver-progression inputs (2.3 vs 3.7 is 38% fewer over 2026-2030, 27.7 vs 38.5 is 28% over 2026-2050); refit range 1.5-4.2 reproduced. See V3-04 for one unscoped sentence."
+ISSUE-0013,IDN-01,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0014,UNC-01,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0015,XA-04,P1 (fixed in v2),RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0138,REP-01,P1,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0017,DAT-06,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Deferred, disclosed; pi refits 0.60/0.85 now also in the reference case."
+ISSUE-0018,MS-06,P2 (largely fixed),RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0019,SCN-05,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0020,CAL-04,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0021,CAL-05,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0022,IDN-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0023,DAT-05,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: No change; disclosed.
+ISSUE-0024,MAT-06,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Hazards in liver/revised only (author decision 31 Dec, stated S2.3); both refits now in the reference case."
+ISSUE-0025,MS-05,P2,BLOCKED,BLOCKED,P2,"Carried from round 4: 8 [VERIFY] markers in the Manuscript, 5 in the SI (one removed at S3.4). Author-only submission blockers."
+ISSUE-0026,PAR-02,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0027,STR-06,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0028,CAL-08,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0029,ECO-04,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0030,UNC-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0031,UNC-04,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: No change; tornado labelled, superseded by PSA/refits."
+ISSUE-0032,SCN-01,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0033,SCN-06,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0034,STR-07,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0035,ECO-01,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: No change; price illustrative.
+ISSUE-0036,ECO-02,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0037,ECO-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0038,ECO-05,P2,RESOLVED,RESOLVED,-,"Carried from round 4: S7 now says one frontier over all strategies per history/horizon/benefit; infections frontier includes S2000/S5000 F75, as in r3_frontier.log."
+ISSUE-0039,SCN-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0040,SCN-10,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0041,XA-01,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0042,XA-02,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0043,XA-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0044,REP-02,P2,BLOCKED,BLOCKED,P3,Carried from round 4: CI fix unverifiable until pushed (investigator).
+ISSUE-0045,REP-03,P2,DEFERRED,DEFERRED,P3,Carried from round 4: No lockfile.
+ISSUE-0046,REP-04,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0047,XA-07,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0048,MAT-01,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0049,MAT-02,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0050,MAT-03,P2,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0051,PAR-06,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: In revised only; revised now run in the reference case.
+ISSUE-0052,STR-04,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: As ISSUE-0051.
+ISSUE-0053,STR-08,P2,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Deferred, stated."
+ISSUE-0054,PAR-05,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Deferred, stated."
+ISSUE-0055,STR-12,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Deferred, stated."
+ISSUE-0056,IDN-05,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0057,MS-12,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0058,ECO-08,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0059,MAT-12,P3,RESOLVED,RESOLVED,-,Carried from round 4: SI S3 discloses seed dependence and that failing draws are rejected.
+ISSUE-0060,MAT-07,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0061,MS-08,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0062,PAR-08,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0063,PAR-09,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0064,CAL-12,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0065,IDN-04,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0066,UNC-05,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0067,SCN-07,P3,RESOLVED,RESOLVED,-,Carried from round 4: SI S4.1 states memoryless sampling and its direction (understates benefit for X when quota < stock).
+ISSUE-0068,SCN-08,P3,RESOLVED,RESOLVED,-,"Carried from round 4: SI S5 costs the launch round: 1,733 x S$25.31 + 577 x S$307 = S$0.22 m, common to every strategy (arithmetic checked)."
+ISSUE-0069,SCN-12,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0070,ECO-06,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: Two discounting rules stated; DA not rerun.
+ISSUE-0071,ECO-07,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: Overlap disclosed; DA not rerun.
+ISSUE-0072,MS-18,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0073,SI-05,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0074,MS-09,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Results now 'followed the age pattern ... held about half the observed antibody-positive detainees (ratio 0.50, 0.33-0.77)'."
+ISSUE-0075,MS-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0076,MS-13,P3,RESOLVED,RESOLVED,-,Carried from round 4: SI S3.4 [VERIFY] replaced with the source given in Methods.
+ISSUE-0077,MS-14,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0078,MS-15,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0079,MS-16,P3,BLOCKED,BLOCKED,P3,Carried from round 4: ETT throughput [VERIFY] for the investigator.
+ISSUE-0080,MS-17,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0081,MS-19,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0082,SCN-11,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0083,UNC-06,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0084,XA-06,P3 (fixed),RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0085,REP-05,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0086,REP-06,P3,DEFERRED,DEFERRED,P3,Carried from round 4: provenance.json still hashes outputs only.
+ISSUE-0087,REP-07,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0088,XA-08,P3,PARTIAL,PARTIAL,P3,Carried from round 4: Calibration/MCMC configs fixed (V2-05); scenarios_2026.R still writes no code hash; batch manifests cover it.
+ISSUE-0089,XA-12,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0090,CAL-11,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0091,DAT-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0092,MAT-04,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0093,MAT-05,P3,RESOLVED,RESOLVED,P3,"Carried from round 4: S4.4 now Delta t, nu_j, g. Nit: w is still used for the partition (x_X, Z_X) in the S4 proof, not only for the injecting share as the letter says."
+ISSUE-0094,MAT-09,P3,RESOLVED,RESOLVED,-,Carried from round 4: setup.R comment on q corrected (code diff).
+ISSUE-0095,MAT-15,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0096,SCN-09,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,"Carried from round 4: Retired images flagged, not cited."
+ISSUE-0097,SI-02,P3,RESOLVED,RESOLVED,-,"Carried from round 4: SI S4 'Timeline' paragraph added (2015 equilibrium, shared 2016-2025, 2016 check, eligibility by stratum/stage)."
+ISSUE-0098,SI-03,P3,DEFERRED,DEFERRED,P3,Carried from round 4: Full sourced input table left for submission.
+ISSUE-0099,SI-16,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0100,XA-09,P3,RESOLVED,RESOLVED,-,Carried from round 4: GOAL.md deliverables describe PSA without refitting and frontier; TOPSIS marked retired.
+ISSUE-0101,XA-13,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0102,DAT-09,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0103,PAR-07,P3,RESOLVED,RESOLVED,P3,"Carried from round 4: SI S2.1 states the ~2 prior SD displacement (-2.9, -3.3; SD 1.5); re-centring not required given posterior SD 0.27/0.35."
+ISSUE-0104,STR-09,P3,RESOLVED,RESOLVED,-,Carried from round 4: SI S2.1 states non-reciprocity and row-wise reading.
+ISSUE-0105,STR-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0106,STR-11,P3,RESOLVED,RESOLVED,-,Carried from round 4: SI S2.2 states DC/HCC keep injecting and moving at stratum rates.
+ISSUE-0107,CAL-06,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0108,CAL-09,P3,RESOLVED,RESOLVED,-,Carried from round 4: Letter claim corrected (15k+15k vs 20k+40k); SI was already right.
+ISSUE-0109,CAL-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0110,COD-01,P3,DEFERRED,DEFERRED,P3,Carried from round 4: Refactor deferred.
+ISSUE-0111,COD-02,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0112,COD-03,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0113,COD-04,P3,DEFERRED,DEFERRED,P3,Carried from round 4: Hard-coded indices remain.
+ISSUE-0114,COD-06,P3,DEFERRED,DEFERRED,P3,Carried from round 4: Driver size unchanged.
+ISSUE-0115,MAT-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0116,MAT-11,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0117,MAT-13,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0118,MAT-14,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0119,NUM-01,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0120,NUM-02,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Resolved in round 3; not touched by the round-4 diff, or touched without regression."
+ISSUE-0121,NUM-03,P3,DEFERRED,DEFERRED,P3,Carried from round 4: No tail-draw dt study; guard bound now about 50x below its limit on main and option-on draws (r4_bit_identity.log).
+V2-01,V2-01,P2,RESOLVED,RESOLVED,-,"Carried from round 4: 26 runs (11 refits x ref/bg, 2 relapse j2019, PSA ref/bg), every draw valid, REF_CASE_DONE, no FAILED. All reference_case_summary/attainment values reproduced independently, 0 mismatches (r4_recompute.log). Frozen code = fc9e8cf (manifest md5); round-4 sim.cpp bit-identical (r4_bit_identity.log). Headline corrected to 'in the main fit' / '8,000 under every alternative'."
+V2-02,V2-02,P2,RESOLVED,RESOLVED,-,Carried from round 4: As ISSUE-0012.
+V2-03,V2-03,P3,RESOLVED,RESOLVED,-,Carried from round 4: PSA table pi main value 0.724.
+V2-04,V2-04,P3,RESOLVED,RESOLVED,-,Carried from round 4: As ISSUE-0038.
+V2-05,V2-05,P3,RESOLVED,RESOLVED,P3,Carried from round 4: Code compares ROOT with git top level (diff). Nits in V3-07.
+V2-06,V2-06,P3,PARTIAL,RESOLVED,-,As ISSUE-0005.
+V2-07,V2-07,P3,RESOLVED,RESOLVED,-,Carried from round 4: Note to Tables S9-S10 reworded (reviewer 1 text).
+V2-08,V2-08,P3,RESOLVED,RESOLVED,-,Carried from round 4: S8.3/S8.1 call the PPC a consistency check and report the ratios.
+V2-09,V2-09,P3,ACCEPTED_LIMITATION,ACCEPTED_LIMITATION,P3,Carried from round 4: (a) stated; (b) not recomputed but bounded in S8.2 (<= 0.018); (c) stated.
+V2-10,V2-10,P3,RESOLVED,RESOLVED,-,"Carried from round 4: S8.1 gives 18/10/13% and 8/4/5%, matching r3_cessation_x.log."
+V2-11,V2-11,P3,RESOLVED,RESOLVED,-,Carried from round 4: Discussion para 2 attribution widened.
+V2-12,V2-12,P3,RESOLVED,RESOLVED,-,"Carried from round 4: Letter corrected; SCN-07, STR-09, SI-02 text now present in SI."
+V2-13,V2-13,P3,RESOLVED,RESOLVED,-,Carried from round 4: Table S12 note gives draws per row and MCSE bounds.
+V2-14,V2-14,P3,RESOLVED,RESOLVED,-,Carried from round 4: Duplicate Discussion sentence removed.
+V2-15,V2-15,P3,RESOLVED,RESOLVED,P3,Carried from round 4: Guard sums per-process maxima; outputs bit-identical. Nit in V3-06.
+V3-01,V3-01,P3,NEW,RESOLVED,-,"S8.4 now 'from F to X' and '25% or 50% for F'; matches reference_case_attainment.csv (S2000 F25 100, F50 98.0, F75 51.2 for pi085)."
+V3-02,V3-02,P3,NEW,RESOLVED,-,As ISSUE-0005.
+V3-03,V3-03,P3,NEW,RESOLVED,nit,"Results and S8.4 now list the six refits (relapse032, relapse10, pi085, jcount, liver, disp) plus the PSA whose bounds exceed 1.5, max -7.2 / 4.0; the five within (cess10, cess20, pi060, cprior, revised) and medians >0.5 only in the resumption refits and jcount LD 0.9: all checked against reference_case_summary.csv. Label nit in V4-01."
+V3-04,V3-04,P3,NEW,RESOLVED,-,Discussion scoped 'without hospital care ... (Table S12)' and adds 66.8% vs 95.0% in the reference case (S8.4) - both verified.
+V3-05,V3-05,P3,NEW,RESOLVED,-,"Discussion labels both configurations: 13.3/12.8, 7.2/7.0, 10.3/10.0, 7.1/6.9, Gamma 7.2-12.9 vs 7.0-12.4, RoR 0.90-1.01 for the other refits; S8 preamble separates S8.1-S8.3 from S8.4. All values verified against refit_summary.csv and reference_case_summary.csv."
+V3-06,V3-06,P3,NEW,RESOLVED,-,"Criterion kept, comment now calls it a heuristic and states the sufficient condition; checked draws meet 2*total*dt <= 0.11. Diff is comment-only (no non-comment line changed)."
+V3-07,V3-07,P3,NEW,RESOLVED,nit,"git_provenance() tested (r5_git_provenance.log): repo root -> git status; logs/frozen_* -> 'frozen copy, not the repository top level'; non-repository and git off PATH -> 'git unavailable'. Residual nit V4-04."
+V3-08,V3-08,P3,NEW,RESOLVED,-,S8.4 states the downward bias of the minimum and the independence assumption of the MCSE.
+V4-01,V4-01,nit,,NEW,nit,Refit labels differ between places: Results 'weaker-data refit' / S8.4 'refit with weaker data' vs the S8.1 heading 'Weaker observation model (disp)'; Results 'liver-progression refit' vs S8.4 'liver-hazard refit'. Use the S8.1 names.
+V4-02,V4-02,nit,,NEW,nit,"Abstract: 'about a third fewer deaths with alternative liver-progression inputs' now follows the 2026-2050 figures only, where the reduction is 28% (liver) to 31% (revised); over 2026-2030 it is 38%. Acceptable as 'about'; 'a quarter to a third' would be exact."
+V4-03,V4-03,nit,,NEW,nit,Abstract: 'by about 2 points where more people resumed injecting' - the acquisition medians are 2.0-3.3 (S8.4); 'about 2-3 points'.
+V4-04,V4-04,nit,,NEW,nit,"run_calibration.R still sets git_sha with system('git rev-parse HEAD', intern = TRUE) in the working directory and without tryCatch, so without git the run stops before git_provenance() can report 'git unavailable' (run_mcmc_reference.R wraps it). Pre-existing; wrap it as in run_mcmc_reference.R."

@@ -516,22 +516,31 @@ NumericMatrix run_sim(List params_r, List data_r) {
   const bool cell_capped = data_r.containsElementNamed("cell_capacity");
   const bool capped = cell_capped || data_r.containsElementNamed("treatment_capacity");
   const int n_event_cols = cell_capped ? N_EVENTS : (capped ? N_STRATUM_EVENTS : 0);
-  // RK4 stability guard (audit MAT-10): the fastest per-capita rate times dt must stay below
-  // 2.5 (RK4's real-axis limit is 2.785); above it the step diverges and clipping would mask it.
-  // The force of infection is bounded by q x the largest row sum of C_contact (share <= 1).
+  // RK4 stability guard (audit MAT-10, round-3 V2-15, round-4 V3-06): stop if a bound on the total per-capita
+  // exit rate of any compartment times dt exceeds 2.5, a screen against steps far outside RK4's real-axis
+  // stability limit (2.785), where the step diverges and clipping would mask it. It is a heuristic, not a
+  // sufficient condition: the flow Jacobian's columns sum to zero, so Gershgorin gives |lambda| <= 2 x the
+  // exit rate, and a sufficient real-axis condition is 2 x total x dt < 2.785. Checked main-posterior draws
+  // meet the stricter condition too (total x dt 0.047-0.055 at the daily step, with cessation, hospital care
+  // and relapse on; review/technical_audit/checks/r4_bit_identity.log). The bound sums the largest rate of each process that can act
+  // on one compartment (HCV state, treatment, movement, mortality, infection, liver progression,
+  // ageing, cessation, relapse). The force of infection is bounded by q x the largest row sum of
+  // C_contact (share <= 1).
   {
-    double max_rate = std::max(1.0 / p.iota1, 1.0 / p.iota2);
-    for (double v : p.tau_by_stratum) max_rate = std::max(max_rate, v + 1.0 / p.iota2);
-    for (double v : p.tau_background) max_rate = std::max(max_rate, v + 1.0 / p.iota2);
+    double tau_max = 0.0, tau_bg_max = 0.0, move = 0.0, mort_bg = 0.0, foi = 0.0, age = 0.0;
+    for (double v : p.tau_by_stratum) tau_max = std::max(tau_max, v);
+    for (double v : p.tau_background) tau_bg_max = std::max(tau_bg_max, v);
     for (int i = 0; i < N_AGES; ++i) {
-      max_rate = std::max(max_rate, p.lambda2[i] + p.c_first * p.lambda3[i] + p.lambda3[i]);
-      max_rate = std::max(max_rate, p.mu[i] * std::max(p.smr_viraemic, p.smr_nonviraemic) +
-                                        std::max(p.mu_DC, p.mu_HCC));
-      max_rate = std::max(max_rate, p.q * arma::accu(p.C_contact.row(i)));
+      move = std::max(move, p.lambda2[i] + p.c_first * p.lambda3[i] + p.lambda3[i]);
+      mort_bg = std::max(mort_bg, p.mu[i] * std::max(p.smr_viraemic, p.smr_nonviraemic));
+      foi = std::max(foi, p.q * arma::accu(p.C_contact.row(i)));
     }
-    max_rate += p.cessation_rate + p.relapse_rate;
-    if (max_rate * dt > 2.5)
-      stop("RK4 step unstable: fastest rate %f per year x dt %f > 2.5", max_rate, dt);
+    for (double v : p.age_rate) age = std::max(age, v);
+    const double liver = std::max(p.ptc_NC_CC, std::max(p.ptc_CC_DC + p.ptc_CC_HCC, p.ptc_DC_HCC));
+    const double total = std::max(1.0 / p.iota1, 1.0 / p.iota2) + tau_max + tau_bg_max + move + mort_bg +
+                         std::max(p.mu_DC, p.mu_HCC) + foi + liver + age + p.cessation_rate + p.relapse_rate;
+    if (total * dt > 2.5)
+      stop("RK4 step unstable: summed exit-rate bound %f per year x dt %f > 2.5", total, dt);
   }
   if (capped && t_end - t_start > 1.0 + 1e-9)
     stop("a capped run is one quota period: t_end - t_start must be at most one year");

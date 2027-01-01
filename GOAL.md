@@ -15,10 +15,12 @@ who stopped (X).
 
 ## Deliverables
 
-1. Calibrated model with documented uncertainty (MCMC posterior; probabilistic analysis over all inputs).
+1. Calibrated model with documented uncertainty (MCMC posterior; probabilistic analysis over the fixed inputs around
+   that posterior, without refitting: SI S8.2).
 2. Scenario results to 2050 with sensitivity analyses (prison coverage and timing, linkage, liver stages,
    regimen, inflow, genotype 3).
-3. Strategy selection (multi-seed Pareto set + TOPSIS, as in Chapter 1 / DEMOS-MISCAN-Lung).
+3. Strategy selection: efficiency frontier over all programme families (`output/decision_analysis/`, SI S7). The
+   multi-seed Pareto set + TOPSIS of the original plan is retired (its 22 Dec figures are kept only as flagged history).
 4. PLOS Medicine-style manuscript and S1 Supplementary Information (`docs/result/`), built from saved outputs.
 
 ## Ground rules

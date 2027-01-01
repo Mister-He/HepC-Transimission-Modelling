@@ -1,0 +1,19 @@
+sens_burden            no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_cess10            files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_cess20            files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_comm11000         no code_md5 (git_sha f912fc4, sim d8ba6580)
+sens_cprior            files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_disp              files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_jcount            files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_liver             files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_pi060             files 16 mismatches vs fc9e8cf 0 [] git_sha acb4c0c dirty []
+sens_pi085             files 16 mismatches vs fc9e8cf 0 [] git_sha acb4c0c dirty []
+sens_pwid_kajang       no code_md5 (git_sha 0931ecd, sim 6ef7b871)
+sens_quaye3470         no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_relapse032        no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_relapse10         no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_revised           files 15 mismatches vs fc9e8cf 3 [('scripts/model/preprocess.R', '4b9e1a3a', 'a086328a'), ('scripts/model/rearrest_rate.stan', '9f64baa2', '3bf42a6d'), ('data/calibration_targets.json', 'add12fa1', '4e11d752')] git_sha acb4c0c dirty []
+sens_share_cambodia    no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_share_kajang      no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_total_unfitted    no code_md5 (git_sha 07c66bd, sim d8ba6580)
+sens_u20_6             no code_md5 (git_sha acb4c0c, sim bb9f06f6)

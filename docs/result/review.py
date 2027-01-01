@@ -25,6 +25,12 @@ second_pairs=[('_bgcare/p025','_bgcare/p025_j2019'),('_bgcare/p075','_bgcare/p07
 review_pairs+=second_pairs
 review_runs+=[x for pr in second_pairs for x in pr if x not in variant_runs]
 optional_runs|={x for pr in second_pairs for x in pr}
+# Reference-case batch (1 Jan 2027, logs/ref_case_20270101.sh): 2019 history for the return-to-injecting refits
+# (STR-01), so Table S12 gets their ratio of ratios. Skipped until they exist.
+relapse_pairs=[('_relapse032','_relapse032_j2019'),('_relapse10','_relapse10_j2019')]
+review_pairs+=relapse_pairs
+review_runs+=[x for pr in relapse_pairs for x in pr if x not in variant_runs]
+optional_runs|={x for pr in relapse_pairs for x in pr if x not in variant_runs}
 sources={}
 def read(path):
     b=Path(path).read_bytes()
@@ -114,6 +120,10 @@ def collect():
                         ko={k:j for j,k in enumerate(keysets[other])}; common=[j for j,k in enumerate(keys) if k in ko]
                         assert other.startswith('_audit/psa') or keysets[other]==keys
                         add('interaction'+this+'.'+z,'output/scenarios_2026'+other+' and '+path,a,b,'all',yr,col+' 2019 minus 2026 contrast',[diff[z][j]-diffs[other][z][ko[keys[j]]] for j in common],'pp' if code!='C' else unit,2,'S6')
+                        if code=='I':
+                            # Ratio of ratios for each pair (round-3 review R3-3), as 'ratio.' for the main runs.
+                            rn='ratio'+str(n)
+                            add('ratio'+this+'.'+str(n),'output/scenarios_2026'+other+' and '+path,a,b,'all',yr,'remaining acquisitions F25/F75, 2019 over 2026',[diff[rn][j]/diffs[other][rn][ko[keys[j]]] for j in common],'ratio',2,'S6')
                 if has_spill and n>=2000:
                     # Contrast with unused appointments reassigned (critical review M1): F25 against F75_sp.
                     add(label+'.sp'+z,path,a,b+'_sp','all',yr,col+' paired difference, unused slots reassigned',[x-y for x,y in zip(v[a],v[b+'_sp'])],'pp' if code!='C' else unit,2,'Results / S5')

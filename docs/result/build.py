@@ -1,12 +1,12 @@
 """Build the two author drafts with Pandoc, XeLaTeX and Arial."""
 from pathlib import Path
 import csv, re, subprocess, tempfile, zipfile, os
-from review import L, fmt, here, collect
+from review import L, fmt, here, collect, review_pairs
 from xml.etree import ElementTree as ET
 os.chdir(here.parents[1])
 names=['Manuscript','Supplementary Information']
-fits={'main':'Main fit','quaye3470':'Community 3,470','share_cambodia':'Cambodian shares','share_kajang':'Malaysian share','total_unfitted':'Age shares only','burden':'Chronic burden','relapse032':'Return 0.032','relapse10':'Return 0.10','pi060':'Resuming 0.60','pi085':'Resuming 0.85','u20_6':'Under-20 6/102','cess10':'Cessation 0.10/yr','cess20':'Cessation 0.05/yr','liver':'Liver hazards','cprior':'Wide c prior','revised':'Revised structure','jcount':'Prison stock term','disp':'Weaker data'}
-variants={'2026':'Reference','_jcov/j000':'Prison 0%','_jcov/j050':'Prison 50%','_jcov/j090':'Prison 90%','_linkage/l060':'Capacity 60%','_linkage/l080':'Capacity 80%','_stages/early':'NC and CC only','_regimen/norbv':'Neither with RBV','_regimen/rbv':'Both with RBV','_inflow':'Varying entry','_gt3/rho010':'Genotype 3 at 10%','_gt3/rho050':'Genotype 3 at 50%','_quaye3470':'Community 3,470','_share_cambodia':'Cambodian shares','_share_kajang':'Malaysian share','_total_unfitted':'Age shares only','_burden':'Chronic burden','_relapse032':'Return 0.032','_relapse10':'Return 0.10','_pi060':'Resuming 0.60','_pi085':'Resuming 0.85','_u20_6':'Under-20 6/102','_cess10':'Cessation 0.10/yr','_cess20':'Cessation 0.05/yr','_liver':'Liver hazards','_cprior':'Wide c prior','_revised':'Revised structure','_jcount':'Prison stock term','_disp':'Weaker data','_audit/psa':'PSA, fixed inputs','_audit/psidc1':'ψ DC 1.0','_audit/screened':'Screened-share starts','_audit/attend070':'Attendance 70% + outreach','_audit/bgcare_p050':'Hospital care, counted'}
+fits={'main':'Main fit','quaye3470':'Community 3,470','share_cambodia':'Cambodian shares','share_kajang':'Malaysian share','total_unfitted':'Age shares only','burden':'Chronic burden','relapse032':'Return 0.032','relapse10':'Return 0.10','pi060':'Resuming 0.60','pi085':'Resuming 0.85','u20_6':'Under-20 6/102','cess10':'Cessation 0.10/yr','cess20':'Cessation 0.05/yr','liver':'Liver hazards','cprior':'Wide c prior','revised':'Revised structure','jcount':'Prison stock term','disp':'Weaker observation model'}
+variants={'2026':'Reference','_jcov/j000':'Prison 0%','_jcov/j050':'Prison 50%','_jcov/j090':'Prison 90%','_linkage/l060':'Capacity 60%','_linkage/l080':'Capacity 80%','_stages/early':'NC and CC only','_regimen/norbv':'Neither with RBV','_regimen/rbv':'Both with RBV','_inflow':'Varying entry','_gt3/rho010':'Genotype 3 at 10%','_gt3/rho050':'Genotype 3 at 50%','_quaye3470':'Community 3,470','_share_cambodia':'Cambodian shares','_share_kajang':'Malaysian share','_total_unfitted':'Age shares only','_burden':'Chronic burden','_relapse032':'Return 0.032','_relapse10':'Return 0.10','_pi060':'Resuming 0.60','_pi085':'Resuming 0.85','_u20_6':'Under-20 6/102','_cess10':'Cessation 0.10/yr','_cess20':'Cessation 0.05/yr','_liver':'Liver hazards','_cprior':'Wide c prior','_revised':'Revised structure','_jcount':'Prison stock term','_disp':'Weaker observation model','_audit/psa':'PSA, fixed inputs','_audit/psidc1':'ψ DC 1.0','_audit/screened':'Screened-share starts','_audit/attend070':'Attendance 70% + outreach','_audit/bgcare_p050':'Hospital care, counted'}
 sizes=(600,1000,2000,5000,8000)
 def pct(x):
     # Share of draws, to whole percentages: the Monte Carlo standard error with 2,000 draws is up to
@@ -30,14 +30,19 @@ def fill():
         ids+=[(f'{n:,} · {f}% R',f'S{n}_F{f}_sp') for n in (2000,5000,8000) for f in [50,75]]
         T[9+i]=table('Ceiling · F share/Acquisitions (%)/Liver deaths (%)/Cost (S$ m)/Both (%)',[[label]+[fmt(h+'.'+s+c) for c in 'IMC']+[pct(L[h+'.'+s+'joint'][7])] for label,s in ids],[17,22,22,24,10])
     T[11]=table('Ceiling/Acquisitions (pp)/Liver deaths (pp)/Cost (S$ m)/Acquisitions, ratio of ratios',[[format(n,',')]+[fmt('interaction.'+str(n)+c,2) for c in 'IMC']+[fmt('ratio.'+str(n),2)] for n in sizes],[10,22,24,25,22])
-    T[12]=table('Assumption/Acquisitions (pp)/Liver deaths (pp)/Cost (S$ m)/All eligible, both (%)',[[name]+[fmt(k+'.1000'+v,1) for v in 'IMC']+[pct(L[k+'.SInfjoint'][7])] for k,name in variants.items() if k+'.1000I' in L],[18,25,19,22,10])
+    # Ratio of ratios for fits run under both histories (round-3 review R3-3); blank where no 2019 run exists.
+    partner={a:b for a,b in review_pairs}
+    def rr(k):
+        key='ratio.1000' if k=='2026' else 'ratio'+partner.get(k,'')+'.1000'
+        return fmt(key,2) if k in partner or k=='2026' else ''
+    T[12]=table('Assumption/Acquisitions (pp)/Liver deaths (pp)/Cost (S$ m)/All eligible, both (%)/Ratio of ratios',[[name]+[fmt(k+'.1000'+v,1) for v in 'IMC']+[pct(L[k+'.SInfjoint'][7]),rr(k) if (k=='2026' or 'ratio'+partner.get(k,'')+'.1000' in L) else ''] for k,name in variants.items() if k+'.1000I' in L],[16,22,17,19,9,17])
     # Critical review M5 and M7: prison coverage under both histories and post-SVR HCC inputs.
     rows=[]
     for name,a,b in [('Reference','2026','_j2019'),('Prison 90%','_jcov/j090','_jcov/j2019_j090'),('Prison 50%','_jcov/j050','_jcov/j2019_j050'),
                      ('ψ HCC 0.88','_postsvr/psi088','_postsvr/psi088_j2019'),('ψ HCC 1.0','_postsvr/psi100','_postsvr/psi100_j2019'),('φ CC→HCC 0.5','_postsvr/phi050','_postsvr/phi050_j2019'),
                      ('HCC rate 0.037','_postsvr/hcc037','_postsvr/hcc037_j2019'),('Hospital care 25%','_bgcare/p025','_bgcare/p025_j2019'),('Hospital care 50%','_bgcare/p050','_bgcare/p050_j2019'),('Hospital care 75%','_bgcare/p075','_bgcare/p075_j2019'),('Resuming 0.60','_pi060','_pi060_j2019'),('Resuming 0.85','_pi085','_pi085_j2019'),
                      ('Cessation 0.10/yr','_cess10','_cess10_j2019'),('Cessation 0.05/yr','_cess20','_cess20_j2019'),('Liver hazards','_liver','_liver_j2019'),('Revised structure','_revised','_revised_j2019'),
-                     ('Wide c prior','_cprior','_cprior_j2019'),('Prison stock term','_jcount','_jcount_j2019'),('Weaker data','_disp','_disp_j2019'),
+                     ('Wide c prior','_cprior','_cprior_j2019'),('Prison stock term','_jcount','_jcount_j2019'),('Weaker observation model','_disp','_disp_j2019'),
                      ('PSA, fixed inputs','_audit/psa','_audit/psa_j2019'),('Screened-share starts','_audit/screened','_audit/screened_j2019')]:
         if b+'.1000I' not in L: continue
         g='interaction' if a=='2026' else 'interaction'+b

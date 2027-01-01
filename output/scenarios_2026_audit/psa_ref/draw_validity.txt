@@ -1,0 +1,10 @@
+draws_requested 1000
+draws_valid 1000
+j_start_year 2019
+j_annual_start_probability 0.99995
+end_year 2050
+background_care 0.5
+background_year 2018
+psa_seed 20261231
+command_args --root|/Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/logs/frozen_20270101_ref|--fit|output/calibration/r_20261223_dfx11000/fit.rds|--posterior-files|output/calibration/mcmc_reference/mcmc_draws.csv|--sample-seed|20261005|--draws-per-seed|1000|--cores|8|--families|static_spill|--psa-seed|20261231|--min-valid-share|0.5|--j-start-year|2019|--background-care|0.5|--out-dir|output/scenarios_2026_audit/psa_ref
+families static_spill

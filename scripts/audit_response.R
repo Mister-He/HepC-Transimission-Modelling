@@ -18,6 +18,10 @@
 #   run_summary.csv           the same contrasts for the main-posterior audit runs (PSA, psi_DC = 1,
 #                             screened-share starts, attendance, background care)
 #   psa_input_rank_correlation.csv  Spearman correlation of each PSA input with key outcomes (E6)
+#   reference_case_summary.csv     reference case (2019, hospital care 0.5, reassignment) on every posterior:
+#                             contrasts at 1,000/5,000/8,000, smallest attainment at >=5,000 with N and MCSE,
+#                             cumulative events, Gamma and ratio of ratios against a 2026 start with hospital care (V2-01)
+#   reference_case_attainment.csv  per run and allocation: joint, acquisition-only and liver-only attainment, gaps
 # Run from the repository root: Rscript scripts/audit_response.R
 # =============================================================================
 suppressMessages(library(data.table))
@@ -121,8 +125,11 @@ run_contrasts <- function(s) {
 gamma_row <- function(c26, c19) {  # 2019 minus 2026 history, paired by (seed, draw)
   k <- intersect(c26$I$key, c19$I$key); g <- function(X, Y, a, b) { X <- X[match(k, X$key)]; Y <- Y[match(k, Y$key)]
     100 * ((Y[[a]] - Y[[b]]) - (X[[a]] - X[[b]])) }
+  r <- function(X, Y, a, b) { X <- X[match(k, X$key)]; Y <- Y[match(k, Y$key)]  # remaining acquisitions F25/F75, 2019 over 2026
+    ((1 - Y[[a]]) / (1 - Y[[b]])) / ((1 - X[[a]]) / (1 - X[[b]])) }
   data.table(gamma_S1000_acq_pp = fmt3(q3(g(c26$I, c19$I, "S1000_F25", "S1000_F75"))),
-             gamma_S1000_ld_pp = fmt3(q3(g(c26$M, c19$M, "S1000_F25", "S1000_F75"))))
+             gamma_S1000_ld_pp = fmt3(q3(g(c26$M, c19$M, "S1000_F25", "S1000_F75"))),
+             ratio_of_ratios_S1000_acq = fmt3(q3(r(c26$I, c19$I, "S1000_F25", "S1000_F75")), 2))
 }
 
 # ---- 5. Refits: 2015 fit, injecting career, diagnostics, contrasts -------------------------------------
@@ -208,4 +215,38 @@ if (file.exists(f)) { cr <- cor(as.matrix(fread(f, select = paste0("theta", 1:13
   ut <- which(upper.tri(cr), arr.ind = TRUE)
   fwrite(data.table(a = nm[ut[, 1]], b = nm[ut[, 2]], correlation = cr[ut])[order(-abs(correlation))][1:20],
          file.path(OUT, "identifiability_top_correlations.csv")) }
+# ---- 9. Reference case (2019 history, hospital care 0.5 from 2018, reassignment) on every posterior (V2-01) ----
+# Runs from logs/ref_case_20270101.sh: <v>_ref (2019) and <v>_bg (2026 start, for Gamma). Main = scenarios_2026_bgcare.
+ref_dirs <- function(v) switch(v, main = c("_bgcare/p050_j2019", "_bgcare/p050"), psa = c("_audit/psa_ref", "_audit/psa_bg"),
+                               c(paste0("_", v, "_ref"), paste0("_", v, "_bg")))
+ATT <- c("J_only", sprintf("S%d_F%d_sp", rep(c(2000, 5000, 8000), each = 3), c(25, 50, 75)), "SInf")
+cumw <- function(s, col) { c <- fread(file.path(scen_dir(s), "scenario_cumulative_draws.csv")); c[, key := paste(seed, draw)]
+  dcast(c, key ~ scenario_id, value.var = col) }
+ref_att <- list()
+ref <- rbindlist(lapply(c("main", setdiff(fits[-1], c("quaye3470", "share_cambodia", "share_kajang", "total_unfitted", "burden", "u20_6")), "psa"), function(v) {
+  s <- ref_dirs(v); if (!exists_run(s[1])) { message("reference case: missing ", s[1]); return(NULL) }
+  d <- endpoint(s[1]); w <- function(col) dcast(d, key ~ scenario_id, value.var = col)
+  I <- w("incidence_reduction"); M <- w("mortality_reduction"); N <- nrow(I)
+  ct <- function(X, a, b) fmt3(100 * q3(X[[a]] - X[[b]]), 1)
+  a <- d[scenario_id %in% ATT, .(N = .N, joint_k = sum(who_joint_pass), joint_pct = 100 * mean(who_joint_pass),
+         joint_mcse_pct = 100 * sqrt(mean(who_joint_pass) * (1 - mean(who_joint_pass)) / .N),
+         acq_pass_pct = 100 * mean(who_incidence_pass), ld_pass_pct = 100 * mean(who_mortality_pass),
+         ld_gap_pp = fmt3(100 * q3(mortality_reduction - .65)), acq_gap_pp = fmt3(100 * q3(incidence_reduction - .8))), by = scenario_id]
+  ref_att[[v]] <<- cbind(variant = v, a)
+  big <- a[grepl("^S(5000|8000)_", scenario_id)][which.min(joint_pct)]
+  L30 <- cumw(s[1], "liver_deaths_2026_2030"); L50 <- cumw(s[1], "liver_deaths_2026_2050")
+  N30 <- cumw(s[1], "new_infections_2026_2030"); N50 <- cumw(s[1], "new_infections_2026_2050")
+  row <- data.table(variant = v, draws = N,
+    S1000_contrast_acq_pp = ct(I, "S1000_F25_sp", "S1000_F75_sp"), S1000_contrast_ld_pp = ct(M, "S1000_F25_sp", "S1000_F75_sp"),
+    S5000_sp_contrast_acq_pp = ct(I, "S5000_F25_sp", "S5000_F75_sp"), S5000_sp_contrast_ld_pp = ct(M, "S5000_F25_sp", "S5000_F75_sp"),
+    S8000_sp_contrast_acq_pp = ct(I, "S8000_F25_sp", "S8000_F75_sp"), S8000_sp_contrast_ld_pp = ct(M, "S8000_F25_sp", "S8000_F75_sp"),
+    min_joint_5000plus = sprintf("%s: %d/%d (%.1f%%, MCSE %.1f)", big$scenario_id, big$joint_k, big$N, big$joint_pct, big$joint_mcse_pct),
+    S1000_ld_fewer_2026_2030 = fmt3(q3(L30$S1000_F75_sp - L30$S1000_F25_sp)), S1000_ld_fewer_2026_2050 = fmt3(q3(L50$S1000_F75_sp - L50$S1000_F25_sp)),
+    S1000_acq_more_2026_2030 = fmt3(q3(N30$S1000_F25_sp - N30$S1000_F75_sp), 0), S1000_acq_more_2026_2050 = fmt3(q3(N50$S1000_F25_sp - N50$S1000_F75_sp), 0))
+  if (exists_run(s[2])) { cb <- run_contrasts(s[2]); cr <- run_contrasts(s[1])
+    gr <- gamma_row(cb, cr); row <- cbind(row, setnames(gr, function(x) paste0(x, "_ref"))) }
+  row
+}), fill = TRUE)
+if (nrow(ref)) { fwrite(ref, file.path(OUT, "reference_case_summary.csv"))
+  fwrite(rbindlist(ref_att), file.path(OUT, "reference_case_attainment.csv")) }
 cat("Wrote derived audit tables to", OUT, "\n")

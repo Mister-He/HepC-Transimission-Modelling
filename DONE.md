@@ -4,6 +4,18 @@ Finished work, newest first. Each entry: date, branch, what changed, where the r
 
 ## 2027-01-01
 
+- Round 4 → 5, T-R5-RB2 (text/SI only; not committed):
+  - `review/rounds/round_004/rebuttal_reviewer2.md` is complete.
+  - V3-01 to V3-08 and R4-2/3/4/7 fixed in SI S1.2, S7, the S8 preamble and S8.4, and in `data/README.md`. The prison targets are year-end-age proportions from an earlier extract.
+  - The sim.cpp guard comment is rewritten (the criterion is unchanged), and calibration runs use the `git_provenance()` helper.
+  - Tests 320/0; bit identity vs fc9e8cf 30/30.
+- Round 3 → 4, T-R4-RB2 (branch review/liver-deaths-recalibration, not committed):
+  - `review/rounds/round_003/rebuttal_reviewer2.md` is complete; every item has an ISSUE ID and a status.
+  - V2-01: the reference case was run on 11 refits and the PSA (`logs/ref_case_20270101.sh`; 26 runs, all draws valid). Results are in SI S8.4 and `output/scenarios_2026_audit/reference_case_{summary,attainment}.csv`.
+  - The 1,000-appointment trade-off and the ratio of ratios hold in every posterior.
+  - 95% joint attainment at 5,000 holds in the main fit only: 36–100% across refits and 76% in the PSA, against ≥93.8% at 8,000. Reviewer 1 rewrote the Abstract, Conclusions and Results accordingly.
+  - The return-to-injecting refits gained 2019 runs (STR-01) and their Table S12 ratio (`review.py` relapse_pairs).
+  - P3 fixes: sim.cpp guard, git_dirty for frozen copies, and SI corrections. Tests: 320 pass, 0 fail.
 - Second-round review answered (`review/normal_audit/response_to_second_round.md`, every item has a status). `logs/second_round_20261231.sh` finished 09:25: hospital care 0.25/0.75 (Table S13; Abstract, Results, Discussion, S6) and the π 0.60/0.85 refits with conditional λ3 and main-length chains (R-hat 1.004). At π 0.60 the prison-history narrowing Γ falls to 7.2 points; the Discussion now says Γ depends on π. Final `review.py`/`build.py` rebuild done; tests 10/10.
 - Technical audit response completed (branch review/liver-deaths-recalibration): `revised` and `cess10` refits
   converged (R-hat 1.013 each); results in SI S8.1, the manuscript Discussion and `review/technical_audit/rebuttal_letter.md`
@@ -97,3 +109,4 @@ Finished work, newest first. Each entry: date, branch, what changed, where the r
   `docs/example/` and scratch files; `docs/result/build.py` is the only manuscript build.
 - `.gitignore` now excludes `logs/`, `scenario_cumulative_draws.csv`, Nelder–Mead traces and the
   superseded `r_20261215_prisonpwid` fit; the 23–25 Dec batch outputs are committed.
+- 2027-01-01: Round-3 Reviewer 1 answered (`review/rounds/round_003/rebuttal_reviewer1.md`). Abstract, Results and Discussion now match the reference-case results on the refits and PSA (SI S8.4). Table S12 has a ratio-of-ratios column. Build ran clean, and the tests passed (320 checks, 0 failures). Nothing committed.

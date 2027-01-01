@@ -3,11 +3,14 @@
 Input files, not generated results. `calibration_targets.json` holds the calibration targets and their
 variants:
 - 2015 age-specific prison seroprevalence with the fixed precision `beta_precision` of its Beta likelihood
-  (values rebuilt from an earlier NPE run's `x_obs.csv`). These stored targets come from an earlier
-  extract of the screening records: their implied numerators (13, 192, 242, 364, 296, 63) differ from
-  the current extract (6, 195, 237, 366, 296, 65), most at <20 (13/102 stored, 6/102 current). The
-  main fit keeps the stored values; the variants `u20_6` and `revised` use 6/102 at <20 (technical
-  audit DAT-02);
+  (values rebuilt from an earlier NPE run's `x_obs.csv`). The stored proportions equal, to machine
+  precision, 13/102, 192/1,001, 242/806, 364/754, 296/557 and 63/147. Those denominators are the
+  **year-end-age** counts in prison on 31 Dec 2015 (`output/prison_2015_counts.csv`, `n_in_prison`), the
+  modelled current-age definition. The current extract gives 6, 195, 237, 366, 296 and 65 positives on the
+  same denominators, so the stored numerators come from an earlier extract or positivity definition. The gap
+  is mainly at <20 (13 against 6 of 102). Grouping by age at admission (`positive`/`screened`, e.g. 15/122)
+  comes within 0.5 points but never exactly (round-4 V3-02, correcting the round-3 V2-06 note). The main fit
+  keeps the stored values; the variants `u20_6` and `revised` use 6/102 at <20 (technical audit DAT-02);
 - `first_arrests`, the CNB 2015 new drug abusers by age (257, 644, 292, 94, 21, 1) times the share who
   inject (`pwid_share_by_age`, main since 2026-12-23: 8.22% at every age, from `pwid_share_hk2015.csv`;
   source in `pwid_share_source`), rounded to 21, 53, 24, 8, 2, 0 (total 108).

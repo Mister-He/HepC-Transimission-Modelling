@@ -43,7 +43,7 @@ idx <- function(s, k, h, i) s * 4 * 5 * 6 + (k - 1) * 5 * 6 + h * 6 + i + 2L
 params <- list(
 
   # ── Transmission & natural history ────────────────────────────────────────
-  q      = 0.0057,          # transmission prob per needle-sharing event
+  q      = 0.0057,          # transmission coefficient per contact-matrix unit per year (effective; SI S2.1), not a per-event probability
   kappa  = 0.26,            # prob spontaneous clearance after acute infection
   iota1  = 180 / 365,       # mean acute duration (years); 180 days
   iota2  =  84 / 365,       # mean treatment duration (years); 84 days = 12 weeks

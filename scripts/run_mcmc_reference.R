@@ -185,6 +185,19 @@ write.csv(jumps, file.path(OUT, "mcmc_jumps.csv"), row.names = FALSE)
 
 # Trace plots are drawn by scripts/figures.py from mcmc_draws.csv.
 
+# Provenance of the code that ran (round-3 V2-05, round-4 V3-07). A frozen copy (logs/frozen_*) sits inside the
+# repository but is not its top level, so git status there would describe the live tree instead.
+git_provenance <- function(root) {
+  top <- tryCatch(suppressWarnings(system2("git", c("-C", root, "rev-parse", "--show-toplevel"),
+                                           stdout = TRUE, stderr = FALSE)), error = function(e) character(0))
+  if (length(top) != 1 || !nzchar(top) || !is.null(attr(top, "status")))
+    return("git unavailable or not a repository: see code_md5")
+  if (!identical(normalizePath(top), normalizePath(root)))
+    return("frozen copy, not the repository top level: see code_md5 and the batch MANIFEST.txt")
+  tryCatch(system2("git", c("-C", root, "status", "--porcelain", "--", "scripts", "data"), stdout = TRUE),
+           error = function(e) NA_character_)
+}
+
 jsonlite::write_json(list(
   fit = FIT, targets = TARGETS, variant = VARIANT, relapse_rate = base_params$relapse_rate,
   first_arrests_mode = targets$first_arrests_mode, burden_term = targets$burden_term,
@@ -208,8 +221,7 @@ jsonlite::write_json(list(
   git_sha = tryCatch(system2("git", c("-C", ROOT, "rev-parse", "HEAD"), stdout = TRUE), error = function(e) NA),
   # Uncommitted changes under scripts/ and data/ at launch: a non-empty list means git_sha alone
   # does not identify the code that ran (adversarial review P1-6; see also the md5 fields).
-  git_dirty_files = I(tryCatch(system2("git", c("-C", ROOT, "status", "--porcelain", "--", "scripts", "data"),
-                                       stdout = TRUE), error = function(e) NA_character_)),
+  git_dirty_files = I(git_provenance(ROOT)),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
   sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp"))),
   # Every sourced model/calibration file and the targets, and the exact command (technical audit

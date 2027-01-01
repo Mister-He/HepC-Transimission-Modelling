@@ -1,0 +1,32 @@
+{
+  "round": 5,
+  "snapshot": {
+    "ref": "refs/review/round5-baseline",
+    "commit": "9e48371169c328b92543ae6bb745afff05acb827",
+    "tree": "c74811777851e31ccab43c0dcae2f02e6390da4b"
+  },
+  "dispatched": "2027-01-01T13:24:29+08:00",
+  "inputs": [
+    "review/rounds/round_004/integrated_rebuttal.md"
+  ],
+  "feedback": {
+    "reviewer1": {
+      "file": "reviewer1_feedback.md",
+      "received": "2027-01-01T13:27:54+08:00",
+      "verdict": "accept on scientific grounds subject to 2 P3",
+      "source": "archived from reviewer1 worktree"
+    },
+    "reviewer2": {
+      "file": "reviewer2_feedback.md",
+      "csv": "reviewer2_issue_status.csv",
+      "received": "2027-01-01T13:27:54+08:00",
+      "verdict": "accept on technical grounds once author-only items closed"
+    }
+  },
+  "termination_check": {
+    "A": "not met: 4 P2 issues unresolved (ISSUE-0006, 0009, 0128, 0142), all author/data-blocked",
+    "B": "MET: no new substantive issue from either reviewer (round-5 new items are P3/nits: ISSUE-0187..0191); every outstanding substantive issue has >=2 consecutive recurrences (0006: 3, 0009: 3, 0128: 3, 0142: 4 reviewer1 / 3 reviewer2) and remains unresolved despite prior responses",
+    "C": "the remaining items require investigator action (recorded as B-2/B-3), not a workflow blocker",
+    "decision": "TERMINATE under Criterion B (recurrence-based stagnation); stagnation cause = investigator-only and unavailable-data items, not scientific disagreement"
+  }
+}
