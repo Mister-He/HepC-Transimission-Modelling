@@ -1,0 +1,20 @@
+[PASS] tau_j = -log(1-0.99995) per year: 9.903
+[PASS] tau_fx = -log(1-0.99) per year: 4.605
+[PASS] RK4 stability: tau_j * dt (bound ~2.78): 0.02713
+[PASS] mass balance gap / annual deaths (trapezoid quadrature): 5.176e-05
+[PASS] clipped mass, capped policy year: 0
+[PASS] F starts - F capacity (binding quota, courses): -5.684e-14
+[PASS] X starts - X capacity (binding quota, courses): -1.037e-12
+[PASS] max(starts - random capacity), 20 runs: -1.421e-14
+[PASS] capacity 0 in F/X == no F/X treatment (max abs state diff): 0
+[PASS] q = 0: annual new infections: 0
+[PASS] q = 0: max increase of total acute between days: -0.03213
+[PASS] completions counter vs trapezoid of t/iota2 (rel diff): 3.448e-05
+[PASS] common 2026 state deterministic across calls (max abs diff): 0
+lsoda: 0.3 s
+[PASS] RK4 (dt=1/365) vs lsoda: annual incidence rel diff: 5.545e-06
+[PASS] RK4 (dt=1/365) vs lsoda: annual mortality rel diff: 7.855e-07
+[PASS] RK4 vs lsoda: max rel diff of end-of-year compartments > 1 person: 0.0001416
+[PASS] RK4 vs lsoda: end-of-year chronic c rel diff: 1.496e-06
+[PASS] RK4 vs lsoda: end-of-year cured r rel diff: 1.416e-06
+[PASS] RK4 vs lsoda: end-of-year on treatment t rel diff: 3.31e-06

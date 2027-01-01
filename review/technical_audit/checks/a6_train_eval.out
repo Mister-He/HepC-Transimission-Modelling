@@ -1,0 +1,11 @@
+posterior rows 32000  unique theta rows 25124 
+row overlap 0 
+training thetas identical to an evaluation theta: 4 of 100
+eval duplicated thetas within eval: 34 
+chains: 8 
+ [1] "chain"       "iteration"   "theta1"      "theta2"      "theta3"     
+ [6] "theta4"      "theta5"      "theta6"      "theta7"      "theta8"     
+[11] "theta9"      "theta10"     "theta11"     "theta12"     "theta13"    
+[16] "lp"          "accepted"    "evals"       "ode"         "elapsed_sec"
+[21] "jump"       
+training rows adjacent (+-1) to an eval row: 14 

@@ -1,0 +1,331 @@
+Running 10 test files (scope: all )
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/integration/test_independent_rhs.R ==
+  [PASS] sim.cpp one-day step equals an independently derived RHS (RK4 + split ageing)
+  [PASS] with X -> F relapse (0.1/yr) the one-day step equals the independent RHS
+  [PASS] relapse_rate 0 is bit-identical to a parameter list without relapse_rate
+  [PASS] relapse moves people between strata without changing the total
+  [PASS] with background care in DC/HCC the one-day step equals the independent RHS
+  [PASS] tau_background of zeros is bit-identical to a parameter list without it
+  [PASS] background starts are not programme starts: the quota counters stay at zero
+  [PASS] background care moves DC/HCC chronic infection into treatment, uncapped
+  [PASS] treating DC without alpha_DC is an error (no silent alpha_DC_pos)
+  [PASS] negative tau_background is rejected
+  [PASS] run_sim records the clipped negative mass, negligible on a valid step
+  [PASS] independent RHS: total change = entry - deaths (mass balance)
+  [PASS] liver + extrahepatic HCV deaths split exactly into liver deaths and the viraemic excess
+  [PASS] liver deaths (WHO outcome) are positive and below liver + extrahepatic deaths
+  [PASS] run_sim keeps the last step when t_end / dt is an integer up to rounding
+  [PASS] a genuinely fractional t_end / dt still truncates to whole steps
+
+[SUMMARY] tests/integration/test_independent_rhs.R: 16 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/integration/test_sim_and_pipeline.R ==
+  [PASS] simulator returns time plus 480 states
+  [PASS] short simulation has finite non-negative compartments
+  [PASS] J seroprevalence remains in [0,1]
+  [PASS] doubling c_first moves more of D into J
+  [PASS] D leaves at c * lambda3 + mu * SMR + ageing
+  [PASS] a negative c_first is rejected
+  [PASS] J deaths follow mu * SMR by viraemic status
+  [PASS] viraemic people die faster than non-viraemic
+  [PASS] rate_components HCV deaths (liver + extrahepatic) match the sim.cpp mortality terms
+  [PASS] annual_events of a constant state is rate x duration
+  [PASS] annual_events counts deaths over the year, below the start rate as people die
+  [PASS] acute infection flows to recovered
+  [PASS] treatment flows to recovered through SVR12
+  [PASS] lower eligible age receives treatment
+  [PASS] upper age bound excludes older compartment
+  [PASS] recovered post-SVR progression enters later stages
+  [PASS] recovered people are susceptible to reinfection
+  [PASS] save_every keeps every k-th row and the last row unchanged
+  [PASS] one year of entry adds beta people (minus a few deaths)
+  [PASS] entry is the same in every projection year
+  [PASS] F/X independent quotas stop exactly; J continues
+  [PASS] completion and cure continue after quota exhaustion
+  [PASS] annual F quota resets with retained disease state
+  [PASS] zero F/X quota leaves J treatment active
+  [PASS] c-to-t start flow matches t inflow before treatment completions
+  [PASS] capped runs append 16 event columns
+  [PASS] DC/HCC starts equal all starts when only DC/HCC are treated
+  [PASS] no DC/HCC starts when only NC/CC are treated
+  [PASS] cell-capped runs append 16 + 24 event columns
+  [PASS] cell quotas stop exactly and independently; uncapped and unbinding cells continue
+  [PASS] cell starts sum to the stratum starts
+  [PASS] a tiny positive cell quota against a fast start rate closes without error
+  [PASS] the same holds for a per-stratum quota
+  [PASS] uncapped cells leave the per-stratum quota path unchanged
+  [PASS] X falls at the relapse rate
+  [PASS] relapsed people enter F in the same state and stage
+  [PASS] a negative relapse rate is rejected
+  [PASS] likelihood is finite at theta zero
+  [PASS] base parameters satisfy the 10-year equilibrium gate
+  [PASS] the MCMC log posterior is prior + seroprevalence + first arrests + community
+  [PASS] a 30-year run fails the equilibrium check
+  [PASS] Nelder-Mead penalises a failed equilibrium
+  [PASS] the MCMC rejects a failed equilibrium
+  [PASS] doubling entry doubles first arrests
+  [PASS] doubling entry doubles community PWID (up to seed survivors in X)
+  [PASS] doubling entry leaves seroprevalence unchanged
+  [PASS] stored fit matches setup.R and sim.cpp
+  [PASS] the check uses the fit's time step, not the caller's
+  [PASS] a changed model parameter is detected
+  [PASS] a changed simulation result is detected
+  [PASS] the 17 original scenario ids and their order are unchanged
+  [PASS] static spillover, two-phase and reversed rules are added once
+  [PASS] spillover moves unusable F slots to X
+  [PASS] without spillover unusable slots are lost
+  [PASS] spillover in money converts at the receiving unit cost
+  [PASS] two-phase: F share s1 for T years from 2026, then s2
+  [PASS] equal-F-slot comparator has the two-phase rule's 2026-2050 F slots
+  [PASS] original strategies keep the original allocation path
+  [PASS] a stratum rule spread over ages by eligible stock equals the per-stratum plan
+  [PASS] greedy GL(Inf) fills the highest-value cells first, within stock
+  [PASS] greedy with small lambda ranks by acquisitions
+  [PASS] greedy ranks by value per course x yield, not by value per course alone
+  [PASS] a greedy year respects every cell quota
+  [PASS] cell values are read in F ages 1-6 then X order, x the plan yield
+  [PASS] after 2050 the 2100-horizon values per course apply
+  [PASS] cell values trained with another evaluation sample are refused
+  [PASS] cell values trained under another J history are refused
+  [PASS] lagged: last year's observed courses per test where tested, else the plan yield
+  [PASS] training rows are disjoint from the evaluation sample
+  [PASS] the evaluation draws are the rows sample_rows excludes
+  [PASS] money-mode greedy fills cells cheapest first when value per test is equal
+  [PASS] money mode buys tests whose expected cost is the annual cap
+
+[SUMMARY] tests/integration/test_sim_and_pipeline.R: 72 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_allocation.R ==
+  [PASS] static below saturation
+  [PASS] spill equals static below saturation
+  [PASS] static: F saturated, its unused slots are lost
+  [PASS] spill: F's unused slots go to X
+  [PASS] spill uses the whole capacity while anyone is eligible
+  [PASS] spill capped by eligible stocks
+  [PASS] spill: X's unused slots go to F
+
+[SUMMARY] test_allocation.R: 7 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_decision.R ==
+  [PASS] Pareto: strictly worse row is dominated; ties are not
+  [PASS] normalise01: benefit scaled 0-1
+  [PASS] normalise01: cost reverse-coded
+  [PASS] normalise01: constant column is 1
+  [PASS] TOPSIS: ideal 1, anti-ideal 0, midpoint 0.5
+  [PASS] TOPSIS: weights favour the heavier criterion
+  [PASS] TOPSIS is computed only on the Pareto set
+  [PASS] frontier: strong and extended dominance flagged
+  [PASS] frontier: ICERs vs previous frontier strategy
+  [PASS] budget rule: most benefit within the cap
+  [PASS] budget rule: NA when nothing is affordable
+  [PASS] budget rule: chance feasibility overrides cost <= cap
+  [PASS] discount factor 3% to 2026
+  [PASS] discounted sum: 2026..h only
+  [PASS] discounted events: exact back-out, NA filled by the strategy's ratio
+  [PASS] discounted events: explicit column wins
+  [PASS] chance rule p=0.9: only C qualifies (all, p1 none, p2)
+  [PASS] chance rule reports the best attainable P when infeasible
+  [PASS] chance rule p=0.75: cheapest feasible is A
+  [PASS] chance rule: A cheapest feasible in every draw
+  [PASS] chance rule: cost ties broken by more benefit
+  [PASS] lambda flips: a strategy under the envelope is skipped
+  [PASS] lambda flips: flip at lambda* = 8
+  [PASS] lambda flips: three segments in order of falling lambda
+  [PASS] lambda flips: segment upper ends
+  [PASS] lambda flips: segment lower ends
+  [PASS] lambda flips: dominant strategy alone
+  [PASS] read_run: horizons from programme_cost columns
+  [PASS] read_run: NA family filled from scenario_type (finite -> static, ideal -> ideal)
+  [PASS] read_run: pools by capacity, money cap, uncapped (no S$NA/yr)
+  [PASS] draw_table: scenarios_2026.R discounted_* columns are used
+  [PASS] tests: per-draw count x flat discount ratio
+  [PASS] tests_source labelled
+  [PASS] draw_table: events vs J within the draw
+  [PASS] per-course metric: discounted events vs J per discounted F/X course
+  [PASS] per-test metric: discounted events vs J per 1,000 discounted F/X tests
+  [PASS] lambda_tables: envelope over all families
+  [PASS] lambda_tables: flip points
+  [PASS] lambda_tables: to_strategy names the next segment
+  [PASS] lambda_tables: static set excludes two_phase
+  [PASS] lambda_tables: static flip at 10 = 60 / lambda
+  [PASS] lambda grid: all + static sets for the one multi-strategy pool
+  [PASS] tests fallback: nominal capacity for tests mode only (NA for money and uncapped)
+  [PASS] courses fallback: incremental vs J x flat
+
+[SUMMARY] test_decision.R: 44 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_equilibrium.R ==
+  [PASS] unchanged five-state trajectory passes
+  [PASS] stable population ratio is zero
+  [PASS] stable seroprevalence change is zero
+  [PASS] a final-state jump fails the gate
+  [PASS] five-state compartment jump is detected
+  [PASS] the 10-year lag reaches back to the first row
+
+[SUMMARY] tests/unit/test_equilibrium.R: 6 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_likelihood.R ==
+  [PASS] exactly 13 fitted parameters (six contact scales, six entry scales and c)
+  [PASS] contact, entry and c bounds are valid; entry scales are at least 1
+  [PASS] theta = 0 leaves C_contact unchanged
+  [PASS] theta = 0 gives c = 1
+  [PASS] theta = 0 keeps entry at the CNB counts
+  [PASS] theta[1] = 1 scales contact row 1 by e
+  [PASS] other contact rows unchanged
+  [PASS] theta[8] = log 2 doubles entry at age 20-29 only
+  [PASS] entry scales leave the contact matrix unchanged
+  [PASS] theta[13] = log c sets the first-arrest multiplier
+  [PASS] theta[13] leaves entry unchanged
+  [PASS] theta[13] leaves the re-arrest rate unchanged
+  [PASS] zero theta is within bounds
+  [PASS] large theta is out of bounds
+  [PASS] c must be at least 0.5
+  [PASS] an entry scale below 1 is out of bounds
+  [PASS] prior means are 0 (no data-dependent centre)
+  [PASS] prior SDs: 1.5 contact, 2.5 entry, 0.5 log c
+  [PASS] the prior term is 0.5 * sum((theta / sd)^2)
+  [PASS] a contact scale one prior SD from 0 adds 0.5
+  [PASS] the Beta NLL is lower at the observed seroprevalence than 0.05 away
+  [PASS] nll_prev is the Beta(p * phi, (1 - p) * phi) negative log density
+  [PASS] no population likelihood, pattern penalty or fit-centred prior
+  [PASS] the composition term is the multinomial negative log density
+  [PASS] the total term is the negative binomial (size 5, mean = model total) negative log density
+  [PASS] main first-arrest NLL = composition + total
+  [PASS] scaling the model first arrests leaves the composition term unchanged
+  [PASS] main: a model total 7 times the target is penalised
+  [PASS] the total term is lowest near the target total
+  [PASS] the first-arrest NLL is lowest at the observed age composition
+  [PASS] nll_community is the log-normal density at the estimate
+  [PASS] one log SD away adds 0.5
+  [PASS] main: no burden term
+  [PASS] main nll_targets sums seroprevalence, first arrests and community
+  [PASS] total_unfitted: no total term
+  [PASS] total_unfitted: scaling the model first arrests leaves the NLL unchanged
+  [PASS] burden: log-normal density at 3,855, SD 0.5
+  [PASS] burden: one log SD away adds 0.5
+  [PASS] burden: nll_targets adds the burden term
+  [PASS] theta = 0 puts every entry scale at its lower bound s_i = 1
+  [PASS] no active bound in the interior
+  [PASS] c at its lower bound
+  [PASS] build_params rejects length-7 theta
+  [PASS] SBC total ~ NB(mu = model total, size), never 0
+  [PASS] SBC first arrests follow the model age shares
+  [PASS] SBC community PWID is log-normal around the model value
+  [PASS] composition mode keeps the observed total
+  [PASS] burden value is redrawn only when the burden term is on
+  [PASS] relapse-variant fit passes against raw setup params
+  [PASS] fit whose stored relapse_rate disagrees with its targets is rejected
+  [PASS] pre-variant fit (no relapse_rate stored) reads as relapse 0
+  [PASS] summary_ok rejects a non-finite chronic viraemic only in the burden variant
+  [PASS] Nelder-Mead restarts do not worsen the fit and log every evaluation
+
+[SUMMARY] tests/unit/test_likelihood.R: 53 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_mcmc.R ==
+  [PASS] sampler finishes within its evaluation budget
+  [PASS] every proposal costs exactly one evaluation
+  [PASS] Gaussian mean recovered (within 0.15 SD)
+  [PASS] Gaussian SDs recovered (within 10%)
+  [PASS] Gaussian correlation recovered
+  [PASS] adapted acceptance rate is in a sensible range
+  [PASS] no retained draw leaves the support
+  [PASS] truncated (half-normal) target recovered
+  [PASS] near_lo counts draws at the lower bound
+  [PASS] near_hi counts draws at the upper bound
+  [PASS] no bound columns without bounds
+
+[SUMMARY] tests/unit/test_mcmc.R: 11 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_metrics.R ==
+  [PASS] five-state model has 480 compartments
+  [PASS] compartment indices are unique
+  [PASS] indices fit output
+  [PASS] state_cols keeps the nested order (age fastest, then h, k, s)
+  [PASS] J population includes r
+  [PASS] J seropositive states are a,c,t,r
+  [PASS] J denominator includes u and r
+  [PASS] J seroprevalence includes recovered
+  [PASS] viremic prevalence excludes recovered
+  [PASS] treatment-rate vector follows C++ stratum-major indexing
+  [PASS] viraemic share counts a, c and t states over all PWID
+  [PASS] first arrests are c * lambda3 * D by age
+  [PASS] community PWID counts D, F and X (not J)
+  [PASS] chronic viraemic counts c and t in every stratum, not u, a or r
+  [PASS] HCC deaths: mu_HCC, times psi_HCC after SVR only
+  [PASS] liver deaths add DC deaths
+  [PASS] HCC deaths are NA without liver mortality rates
+
+[SUMMARY] tests/unit/test_metrics.R: 17 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_rate_params.R ==
+  [PASS] rate handoff runs on a copy of setup.R
+  [PASS] stored rate fits reproduce the setup.R rate entries exactly
+  [PASS] rate handoff fails when an expected setup entry is missing
+  [PASS] a failed rate handoff writes nothing
+
+[SUMMARY] tests/unit/test_rate_params.R: 4 checks, 0 failures
+OK
+
+== /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/tests/unit/test_targets.R ==
+  [PASS] targets describe the 2015 snapshot
+  [PASS] six age groups are loaded
+  [PASS] six seroprevalence targets in (0, 1)
+  [PASS] the Beta likelihood has a positive fixed precision
+  [PASS] no prison population or screened-count fields
+  [PASS] drug-type total equals the age-split total of 2015 new drug abusers
+  [PASS] HK 2015 drug-specific shares x SG 2015 mix (derivation file)
+  [PASS] the derivation covers all 1,309 new drug abusers
+  [PASS] main injecting share = 8.22% at every age (HK 2015, SG drug mix)
+  [PASS] the default variant is main
+  [PASS] the resolved targets drop the variants object
+  [PASS] main fits the first-arrest composition and total
+  [PASS] first-arrest total: negative binomial size 5 (assumption)
+  [PASS] first-arrest total target is 108
+  [PASS] first-arrest target = CNB 2015 new drug abusers x injecting share, rounded
+  [PASS] entry into D (setup.R beta) = CNB 2015 new drug abusers x PWID share, unrounded
+  [PASS] main community PWID target (D + F + X) = Teo 2019 NSUM 2017
+  [PASS] main community log SD = 0.2453, from the 6,500-17,000 interval
+  [PASS] main community target is D + F + X
+  [PASS] main: no relapse, no burden term
+  [PASS] burden check numbers: 3,855 chronic viraemic, 35-60 HCC deaths/yr
+  [PASS] the targets file lists exactly the eleven variants
+  [PASS] every variant resolves and records its name
+  [PASS] quaye3470: D + F + X = 3,470 (log SD 0.4148), nothing else changes
+  [PASS] share_cambodia: Cambodia 2012-13 age shares, first arrests 8, 46, 36, 12, 3, 0
+  [PASS] share_kajang: Malaysia Kajang 7.34% at every age
+  [PASS] variant_params sets entry from the variant's share
+  [PASS] main: variant_params leaves setup.R entry unchanged
+  [PASS] total_unfitted: composition only
+  [PASS] burden: burden term on
+  [PASS] relapse variants set relapse_rate 0.032 and 0.1
+  [PASS] pi variants set pi_recid 0.6 and 0.85 only
+  [PASS] variant_params sets pi_recid
+  [PASS] main: pi_recid unchanged
+  [PASS] u20_6: <20 target 6/102 only
+  [PASS] an unknown variant is an error
+  [PASS] variant_params sets relapse_rate
+  [PASS] variant_params: relapse_rate 0 when absent
+  [PASS] a resolved file keeps its own values
+  [PASS] a resolved file cannot be read as another variant
+  [PASS] the former 47 percent target is absent
+  [PASS] no entry or population likelihood settings
+  [PASS] SingStat new drug abuser data (Table S2 source) are versioned in the repository
+  [PASS] a fit without $variant is read as main, with a warning
+  [PASS] a fit's variant is kept
+  [PASS] non-main variants default to their own output folder
+
+[SUMMARY] tests/unit/test_targets.R: 46 checks, 0 failures
+OK
+
+All 10 test file(s) passed.
+Rscript scripts/run_tests.R --scope all  6.59s user 0.84s system 80% cpu 9.227 total
+exit=0

@@ -1,0 +1,11 @@
+sim.cpp used: /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim_age0.cpp 
+sha256: a77f18593569bba415ba21cf46326facba58247c3d00f1522b7882a55eeb4bac  /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim_age0.cpp 
+columns: D+F+X, D+F, X, liver deaths/y, first arrests/y, J seroprevalence by age (6)
+targets J seroprev: 0.127451 0.1918082 0.3002481 0.4827586 0.5314183 0.4285714 
+baseline (median theta)                        10099.604  1614.685  8484.919    39.163   255.512     0.113     0.192     0.304     0.488     0.487     0.446
+youngest band ageing 0.2 (15-19 width 5)       9890.949 1620.760 8270.190   38.450  255.507    0.072    0.181    0.297    0.483    0.483    0.442
+60+ mortality incl. 75+ (21.88/1000)           8419.490 1554.949 6864.541   34.448  255.368    0.113    0.192    0.304    0.488    0.487    0.436
+NC->CC so 20y cirrhosis = 16% (Thein)          10608.595  1657.033  8951.562    16.807   255.550     0.130     0.219     0.345     0.541     0.553     0.533
+liver death p->hazard (0.139, 0.562)           10094.606  1612.770  8481.836    39.391   255.503     0.112     0.190     0.301     0.484     0.483     0.441
+CC/DC->HCC 0.014 (previous value)              10261.634  1637.490  8624.144    32.498   255.546     0.125     0.210     0.331     0.522     0.529     0.496
+S4.3: max |D,J,F diff| X cap 120 vs 0 vs Inf   1.328e-11 1.328e-11

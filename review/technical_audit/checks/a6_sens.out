@@ -1,0 +1,15 @@
+main          n=2000 dInc -18.8 (-25.8 to -13.9) dMort 6.4 (3.8 to 9.4) | joint S8000_F25 98.2% SInf 98.3% | j_start_year 2026; j_annual_start_probability 0.99995
+j2019         n=2000 dInc -5.5 (-11.2 to -3.4) dMort 5.3 (3.5 to 7.2) | joint S8000_F25 100.0% SInf 100.0% | j_start_year 2019; j_annual_start_probability 0.99995
+j000          n=2000 dInc -42.1 (-47.7 to -30.8) dMort -1.0 (-2.5 to 1.9) | joint S8000_F25 52.3% SInf 85.1% | j_start_year 2026; j_annual_start_probability 0
+j050          n=2000 dInc -31.7 (-38.6 to -24.4) dMort 3.6 (1.3 to 6.8) | joint S8000_F25 96.7% SInf 96.9% | j_start_year 2026; j_annual_start_probability 0.5
+j090          n=2000 dInc -23.3 (-30.4 to -17.5) dMort 5.6 (3.1 to 8.8) | joint S8000_F25 97.7% SInf 97.8% | j_start_year 2026; j_annual_start_probability 0.9
+j2019_j050    n=2000 dInc -17.9 (-25.9 to -13.4) dMort 4.6 (2.7 to 7.0) | joint S8000_F25 99.2% SInf 99.2% | j_start_year 2019; j_annual_start_probability 0.5
+j2019_j090    n=2000 dInc -8.6 (-15.4 to -5.8) dMort 5.2 (3.4 to 7.3) | joint S8000_F25 100.0% SInf 100.0% | j_start_year 2019; j_annual_start_probability 0.9
+psi088        n=2000 dInc -18.8 (-25.8 to -13.9) dMort 3.9 (2.1 to 6.2) | joint S8000_F25 10.4% SInf 68.3% | j_start_year 2026; j_annual_start_probability 0.99995; param_override {"psi_HCC":0.88}
+psi088_j2019  n=2000 dInc -5.5 (-11.2 to -3.4) dMort 3.7 (2.5 to 5.3) | joint S8000_F25 100.0% SInf 100.0% | j_start_year 2019; j_annual_start_probability 0.99995; param_override {"psi_HCC":0.88}
+psi100        n=2000 dInc -18.8 (-25.8 to -13.9) dMort 3.6 (1.9 to 5.8) | joint S8000_F25 11.7% SInf 76.2% | j_start_year 2026; j_annual_start_probability 0.99995; param_override {"psi_HCC":1}
+psi100_j2019  n=2000 dInc -5.5 (-11.2 to -3.4) dMort 3.6 (2.3 to 5.1) | joint S8000_F25 100.0% SInf 100.0% | j_start_year 2019; j_annual_start_probability 0.99995; param_override {"psi_HCC":1}
+phi050        n=2000 dInc -18.8 (-25.8 to -13.9) dMort 5.9 (3.6 to 8.7) | joint S8000_F25 85.0% SInf 97.9% | j_start_year 2026; j_annual_start_probability 0.99995; param_override {"phi_CC_HCC":0.5}
+phi050_j2019  n=2000 dInc -5.5 (-11.2 to -3.4) dMort 4.8 (3.2 to 6.6) | joint S8000_F25 100.0% SInf 100.0% | j_start_year 2019; j_annual_start_probability 0.99995; param_override {"phi_CC_HCC":0.5}
+linkage060 missing /Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/output/scenarios_2026_linkage/linkage060/scenario_2030_draws.csv 
+stages        n=2000 dInc -18.6 (-25.3 to -13.9) dMort 3.7 (1.9 to 6.1) | joint S8000_F25 91.6% SInf 97.5% | j_start_year 2026; j_annual_start_probability 0.99995; stages early

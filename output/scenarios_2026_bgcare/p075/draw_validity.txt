@@ -1,0 +1,9 @@
+draws_requested 2000
+draws_valid 2000
+j_start_year 2026
+j_annual_start_probability 0.99995
+end_year 2050
+background_care 0.75
+background_year 2018
+command_args --root|/Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/logs/frozen_20261231_second|--fit|output/calibration/r_20261223_dfx11000/fit.rds|--posterior-files|output/calibration/mcmc_reference/mcmc_draws.csv|--sample-seed|20261005|--draws-per-seed|2000|--cores|8|--families|static_spill|--background-care|0.75|--out-dir|output/scenarios_2026_bgcare/p075
+families static_spill

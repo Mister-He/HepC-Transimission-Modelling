@@ -4,7 +4,8 @@
 # stratum (D, J, F, X), from the reference MCMC draws unless --posterior-files is given, and the
 # posterior predictive checks of spec item 5 (22 Dec 2026): community PWID D + F + X, first-arrest
 # total vs 105, chronic viraemic (c + t, D + J + F + X) vs Chaillon 2021 3,855 and HCC deaths/yr
-# among PWID vs 35-60/yr. Both burden numbers are UNVERIFIED (3,855 is a 2019 model-derived
+# among PWID vs 35-60/yr. antibody_positive_J (a+c+t+r in J) is compared with the 1,156-1,165
+# antibody positives recorded among the 3,367 screened detainees (critical review M2). Both burden numbers are UNVERIFIED (3,855 is a 2019 model-derived
 # estimate for all ever-PWID; 35-60 is a derived national HCV-attributable range), so they are
 # checks only, except that the "burden" variant also fits the 3,855 (likelihood.R).
 # --variant (default: the --fit's variant) selects the targets and relapse_rate. Default --out-dir:
@@ -57,10 +58,11 @@ if (MAX_DRAWS > 0 && nrow(draws) > MAX_DRAWS) {
 }
 
 PPC_NAMES <- c("community_pwid_DFX", "first_arrests_total", "chronic_viraemic_ever_PWID",
-               "hcc_deaths_per_year", "liver_deaths_per_year")
+               "hcc_deaths_per_year", "liver_deaths_per_year", "antibody_positive_J")
 N_VALUES <- 12L + length(PPC_NAMES)
 population_idx <- lapply(0:3, function(s) state_cols(s) - 1L)  # state = output row without time
 active_idx <- lapply(0:3, function(s) state_cols(s, 1:3) - 1L)
+antibody_J_idx <- state_cols(1, 1:4) - 1L  # J: a, c, t, r
 
 one_prediction <- function(theta) {
   tryCatch({
@@ -75,7 +77,8 @@ one_prediction <- function(theta) {
     active <- vapply(active_idx, function(ii) sum(state[ii]), numeric(1))
     values <- c(total[1:4], total[1] + total[3], sum(total),
                 active[1:4], active[1] + active[3], sum(active),
-                cs$community_pwid, sum(cs$first_arrests), cs$chronic_viraemic, cs$hcc_deaths, cs$liver_deaths)
+                cs$community_pwid, sum(cs$first_arrests), cs$chronic_viraemic, cs$hcc_deaths, cs$liver_deaths,
+                sum(state[antibody_J_idx]))
     if (any(!is.finite(values))) return(NULL)
     names(values) <- c(paste0("population_", c("D", "J", "F", "X", "current_PWID", "ever_PWID")),
                        paste0("active_hcv_", c("D", "J", "F", "X", "current_PWID", "ever_PWID")),
@@ -117,7 +120,8 @@ summary$point_estimate <- unname(point[match(summary$measure, names(point))])
 summary$definition <- ifelse(grepl("active_hcv", summary$measure),
   "a+c+t; viremic/active HCV states", "u+a+c+t+r; all model states")
 summary$definition[match(PPC_NAMES, summary$measure)] <- c("D+F+X, all states", "c * lambda3 * D per year",
-  "c+t in D+J+F+X", "HCC deaths per year, D+J+F+X", "DC + HCC deaths per year, D+J+F+X")
+  "c+t in D+J+F+X", "HCC deaths per year, D+J+F+X", "DC + HCC deaths per year, D+J+F+X",
+  "a+c+t+r in J")
 write.csv(summary, file.path(OUT, paste0("model_prediction_", FILE_TAG, "_strata.csv")), row.names = FALSE)
 
 # Posterior predictive checks (model values, no observation noise) against the external numbers.

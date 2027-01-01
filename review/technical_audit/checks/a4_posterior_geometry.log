@@ -1,0 +1,161 @@
+                  param prior_mean_tr prior_sd_tr post_median post_q025
+contact_u20 contact_u20       0.00536       1.492       1.630    0.9317
+contact_20s contact_20s       0.00536       1.492      -2.879   -3.4627
+contact_30s contact_30s       0.00536       1.492      -3.290   -4.1433
+contact_40s contact_40s       0.00536       1.492      -0.960   -1.8716
+contact_50s contact_50s       0.00536       1.492      -0.314   -2.9652
+contact_60p contact_60p       0.00536       1.492      -1.123   -3.4054
+entry_u20     entry_u20       1.74319       1.187       0.982    0.4102
+entry_20s     entry_20s       1.74319       1.187       0.965    0.4812
+entry_30s     entry_30s       1.74319       1.187       0.617    0.0583
+entry_40s     entry_40s       1.74319       1.187       0.527    0.0256
+entry_50s     entry_50s       1.74319       1.187       0.677    0.0304
+entry_60p     entry_60p       1.74319       1.187       1.357    0.0631
+log_c             log_c       0.08320       0.431       0.295   -0.4389
+            post_q975 post_sd sd_ratio contraction z_shift
+contact_u20     2.093   0.295    0.198      0.9608   1.068
+contact_20s    -2.421   0.267    0.179      0.9681  -1.944
+contact_30s    -2.741   0.346    0.232      0.9462  -2.233
+contact_40s    -0.374   0.379    0.254      0.9354  -0.674
+contact_50s     1.436   1.153    0.773      0.4023  -0.296
+contact_60p     0.490   1.003    0.672      0.5481  -0.816
+entry_u20       1.556   0.291    0.245      0.9398  -0.641
+entry_20s       1.461   0.247    0.208      0.9566  -0.654
+entry_30s       1.282   0.327    0.275      0.9241  -0.940
+entry_40s       1.403   0.379    0.319      0.8982  -0.983
+entry_50s       1.856   0.509    0.429      0.8161  -0.838
+entry_60p       3.727   1.033    0.870      0.2423  -0.197
+log_c           1.189   0.413    0.960      0.0792   0.547
+
+Largest |correlations|:
+             a           b      r
+1  contact_30s contact_40s -0.613
+2  contact_20s contact_30s -0.586
+3    entry_u20   entry_20s  0.486
+4  contact_20s       log_c  0.318
+5  contact_40s contact_50s -0.312
+6  contact_u20 contact_20s -0.291
+7  contact_u20       log_c  0.280
+8    entry_20s   entry_30s  0.280
+9    entry_u20   entry_30s  0.270
+10   entry_30s       log_c  0.240
+11   entry_u20       log_c -0.233
+12   entry_20s       log_c -0.214
+13   entry_20s   entry_40s  0.211
+14 contact_20s contact_40s  0.210
+15 contact_30s       log_c  0.193
+
+Eigenvalues of posterior cov in prior-SD units (1 = no information):
+ [1] 0.9441 0.7660 0.6175 0.4343 0.1874 0.1190 0.1024 0.0761 0.0435 0.0417
+[11] 0.0266 0.0205 0.0036
+Effective number of data-informed directions (sum 1 - lambda, lambda<1): 9.62 
+Eigenvalues of posterior correlation:
+ [1] 2.0818 1.8652 1.5820 1.2247 1.0668 1.0445 0.9749 0.8944 0.8141 0.5288
+[11] 0.4969 0.3547 0.0713
+Condition number of posterior covariance (raw theta): 184 
+
+Per-chain mean lp:
+        1         2         3         4         5         6         7         8 
+-13.23377 -12.90012 -12.93721 -13.09540 -13.36440 -12.87324 -13.12980 -13.25131 
+Max |chain median - pooled median|/sd over params:
+contact_u20 contact_20s contact_30s contact_40s contact_50s contact_60p 
+      0.093       0.063       0.046       0.061       0.090       0.059 
+  entry_u20   entry_20s   entry_30s   entry_40s   entry_50s   entry_60p 
+      0.065       0.134       0.060       0.106       0.114       0.171 
+      log_c 
+      0.097 
+first-half vs second-half mean diff / sd:
+contact_u20 contact_20s contact_30s contact_40s contact_50s contact_60p 
+     -0.069       0.086      -0.034      -0.013       0.009       0.006 
+  entry_u20   entry_20s   entry_30s   entry_40s   entry_50s   entry_60p 
+     -0.018      -0.008      -0.001      -0.001       0.077       0.007 
+      log_c 
+      0.002 
+
+Combos: sd of mean entry log-scale, and of mean entry + log_c (first-arrest scale):
+  sd_mean_entry sd_entry_plus_c cor_meanentry_c 
+     0.24583991      0.48576914      0.02368281 
+
+Correlation of 2015 outputs with parameters (rows15 join):
+            community_pwid_DFX first_arrests_total population_J
+contact_u20              -0.04               -0.02        -0.02
+contact_20s              -0.07               -0.03        -0.03
+contact_30s              -0.04               -0.02        -0.02
+contact_40s              -0.06               -0.06        -0.06
+contact_50s              -0.03               -0.03        -0.03
+contact_60p               0.02                0.01         0.01
+entry_u20                 0.76                0.72         0.72
+entry_20s                 0.90                0.90         0.89
+entry_30s                 0.49                0.56         0.58
+entry_40s                 0.27                0.32         0.32
+entry_50s                 0.16                0.18         0.18
+entry_60p                 0.06                0.06         0.06
+log_c                    -0.19               -0.13        -0.13
+            antibody_positive_J liver_deaths_per_year
+contact_u20               -0.03                 -0.04
+contact_20s                0.01                  0.07
+contact_30s                0.04                  0.02
+contact_40s               -0.07                 -0.10
+contact_50s               -0.05                 -0.06
+contact_60p               -0.01                 -0.01
+entry_u20                  0.65                  0.65
+entry_20s                  0.85                  0.85
+entry_30s                  0.59                  0.56
+entry_40s                  0.34                  0.31
+entry_50s                  0.19                  0.18
+entry_60p                  0.06                  0.05
+log_c                     -0.13                 -0.11
+            chronic_viraemic_ever_PWID
+contact_u20                      -0.04
+contact_20s                       0.06
+contact_30s                       0.02
+contact_40s                      -0.08
+contact_50s                      -0.05
+contact_60p                      -0.01
+entry_u20                         0.64
+entry_20s                         0.85
+entry_30s                         0.57
+entry_40s                         0.32
+entry_50s                         0.19
+entry_60p                         0.05
+log_c                            -0.11
+log first arrests vs mean entry + log c: 0.199 
+log DFX vs mean entry: 0.567 
+cor(log DFX, log FA): 0.992 
+ratio FA/108 quantiles: 2.5%   50% 97.5% 
+ 1.64  2.42  3.69 
+P(NB size 5, mu=FA) of y<=108 at posterior median FA: 0.062 
+posterior predictive p-value P(y_rep <= 108): 0.073 
+prison ratio J/8725: 2.5%   50% 97.5% 
+0.135 0.199 0.302 
+P(antibody_positive_J >= 1165): 0.00075 
+P(liver deaths in 35-60): 0.72275 
+
+2030 policy contrasts S1000 F25 vs F75 (2000 draws): quantiles
+         dinc   dmort   jinc
+2.5%  -0.2582 -0.0944 0.3981
+50%   -0.1879 -0.0637 0.5139
+97.5% -0.1392 -0.0381 0.5806
+Monte Carlo SE of medians (approx 1.253*sd/sqrt(n)):   dinc   dmort    jinc 
+0.00085 0.00040 0.00132 
+R^2 of contrasts on 13 params (linear): dinc dmort  jinc 
+0.667 0.979 0.553 
+Correlation of contrasts with params:
+             dinc dmort  jinc
+contact_u20 -0.15 -0.01  0.07
+contact_20s -0.02 -0.12  0.23
+contact_30s  0.02 -0.01  0.17
+contact_40s -0.53 -0.03 -0.58
+contact_50s  0.24 -0.04  0.29
+contact_60p  0.13  0.04  0.12
+entry_u20   -0.04  0.75  0.03
+entry_20s   -0.12  0.88  0.06
+entry_30s   -0.28  0.51  0.04
+entry_40s   -0.25  0.30 -0.05
+entry_50s   -0.19  0.16 -0.14
+entry_60p   -0.02  0.04 -0.04
+log_c       -0.49 -0.13  0.09
+contact_50s : median dinc low/high half -0.1941 -0.182  dmort -0.0628 -0.0646 
+contact_60p : median dinc low/high half -0.1914 -0.1843  dmort -0.0638 -0.0634 
+entry_60p : median dinc low/high half -0.1882 -0.1877  dmort -0.0636 -0.0637 
+log_c : median dinc low/high half -0.1776 -0.1988  dmort -0.062 -0.065 

@@ -1,3 +1,41 @@
+% =============================================================================
+% SUPERSEDED (31 Dec 2026). This file does not describe the current model.
+% Authoritative: docs/result/Supplementary Information.md S2 (S2.4 equations)
+% and scripts/model/sim.cpp (rhs()). Kept as a historical record; see the
+% list of known differences below (technical audit MAT-01..04, XA-09).
+% =============================================================================
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+\textbf{Superseded (31 Dec 2026).} These equations do not describe the current
+model. Use Supplementary Information S2 (S2.4) and \texttt{scripts/model/sim.cpp}.
+Known differences from the current code:
+\begin{itemize}
+\item $\psi_{DC}$, $\psi_{HCC}$ multiply only the liver death rates
+  $\mu_{DC}$, $\mu_{HCC}$ of cured people ($r$); here they are applied to all-cause
+  DC/HCC mortality and to people on treatment ($t$).
+\item Non-liver mortality is $\mu_i \times 4.73$ for $u$, $r$ and
+  $\mu_i \times 4.73 \times 1.47$ for viraemic $a$, $c$, $t$; liver deaths
+  ($\mu_{DC}$, $\mu_{HCC}$) carry no SMR. Here one SMR multiplies every death rate.
+\item Entry $b_i$ uses the Hong Kong CRDA 2015 injecting shares weighted by
+  Singapore's 2015 drug mix, 8.22\% at every age (first-arrest proxy total 108);
+  the Cambodian shares are the variant \texttt{share\_cambodia}.
+\item The community target is Teo 2019, 11,000 against model $D+F+X$
+  (log-normal, log SD 0.2453); 3,470 (Quaye 2023) is the variant \texttt{quaye3470}.
+  The first-arrest proxy total is 108, not 105, and its total is fitted
+  (negative binomial, size 5) as well as its age composition.
+\item The force of infection is not defined here. In the code
+  $\gamma_i = q\,s_i\sum_j C_{ij}\,(a_j+c_j)/N_j$, where $a_j$, $c_j$, $N_j$ are
+  summed over $D$ and $F$ only (people on treatment are not infectious) and
+  $s_i$ is the calibrated contact scale of row $i$ (\texttt{build\_params()}).
+\item The ageing operator is not written out: people move from band $i$ to
+  $i+1$ at rate 0.1 a year (\texttt{age\_rate}, band-specific only in the
+  variant \texttt{revised}), in a step split from the RK4 step.
+\item Not described here at all: injecting cessation outside prison $D,F\to X$
+  (\texttt{cessation\_rate}, 0 in main), background hospital care
+  (\texttt{tau\_background}, 0 in main), the 13 calibrated parameters and their
+  fixed prior.
+\end{itemize}}}
+
 \subsection{Effective Rate Definitions}
 
 The population-entry term is constant in model time. The state at model year

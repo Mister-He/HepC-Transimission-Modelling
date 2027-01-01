@@ -161,8 +161,17 @@ config <- list(
   objective_components = as.list(fit_metrics(cs_best)[grep("^nll_", names(fit_metrics(cs_best)))]),
   bounds_active = active_bounds(best$theta),  # e.g. entry6_lo: an entry scale at s_i = 1
   git_sha = system("git rev-parse HEAD", intern = TRUE),
+  # Uncommitted changes under scripts/ and data/ at launch: a non-empty list means git_sha alone
+  # does not identify the code that ran (adversarial review P1-6; see also the md5 fields).
+  git_dirty_files = I(tryCatch(system2("git", c("-C", ROOT, "status", "--porcelain", "--", "scripts", "data"),
+                                       stdout = TRUE), error = function(e) NA_character_)),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
-  sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp")))
+  sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp"))),
+  # Every sourced model/calibration file and the targets, and the exact command (technical audit
+  # REP-04/XA-07): identifies the code that ran even from a frozen copy or an uncommitted tree.
+  code_md5 = as.list(tools::md5sum(c(list.files(file.path(ROOT, c("scripts/model", "scripts/calibration")),
+    pattern = "[.](R|cpp|stan)$", full.names = TRUE), file.path(ROOT, "data/calibration_targets.json")))),
+  command_args = I(commandArgs(trailingOnly = FALSE))
 )
 jsonlite::write_json(config, file.path(OUT, "run_config.json"), pretty = TRUE,
                      auto_unbox = TRUE)

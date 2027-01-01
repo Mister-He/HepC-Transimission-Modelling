@@ -1,0 +1,169 @@
+{
+ "schema_version": 1,
+ "updated_at": "2026-12-31T16:42:41+0800",
+ "writer": "review_coordinator",
+ "state": "REVISION_IN_PROGRESS",
+ "current_round": 3,
+ "round_note": "Rounds 1 (both reviewers) and 2 (reviewer1 only, unsynchronised) are complete reviews. The revision now in progress answers both. The next synchronised review is round_003 for both reviewers, dispatched only after the barrier below.",
+ "completed_stages": [
+  "R1 reviews (reviewer1, reviewer2, external critical_review)",
+  "R1 rebuttal drafts (both)",
+  "R2 review (reviewer1 only)",
+  "R2 rebuttal draft (rebuttal_reviewer1)",
+  "coordinator recovery 2026-12-31"
+ ],
+ "sessions": {
+  "review_coordinator": {
+   "ref": "1acaaa",
+   "role": "orchestrator"
+  },
+  "reviewer1": {
+   "ref": "e6965a",
+   "role": "scientific reviewer",
+   "authored": [
+    ".claude/worktrees/adversarial-review/review/adversarial_review.md (R1)",
+    ".claude/worktrees/adversarial-review/review/normal_audit/second_round_review.md (R2)"
+   ],
+   "state": "idle, awaiting dispatch",
+   "last_round_completed": 2
+  },
+  "reviewer2": {
+   "ref": "77a746",
+   "role": "technical reviewer",
+   "authored": [
+    "review/technical_audit/ (except rebuttal_letter.md) (R1)"
+   ],
+   "state": "idle, awaiting dispatch",
+   "last_round_completed": 1
+  },
+  "rebuttal_reviewer1": {
+   "ref": "ffc573",
+   "role": "scientific rebuttal",
+   "authored": [
+    "review/normal_audit/response_to_reviewers.md (answers R1 reviewer1 + docs/critical_review.md)",
+    "review/normal_audit/response_to_second_round.md (answers R2 reviewer1)"
+   ],
+   "state": "waiting on logs/second_round_20261231.sh"
+  },
+  "rebuttal_reviewer2": {
+   "ref": "fe8256",
+   "role": "technical rebuttal",
+   "authored": [
+    "review/technical_audit/rebuttal_letter.md (answers R1 reviewer2; {{...}} slots unfilled)"
+   ],
+   "state": "waiting on logs/audit_refits_20261231*.sh"
+  }
+ },
+ "file_ownership": {
+  "rebuttal_reviewer2": [
+   "scripts/scenarios_2026.R",
+   "scripts/run_mcmc_reference.R",
+   "scripts/model/sim.cpp",
+   "scripts/calibration/{targets,likelihood,model_metrics}.R",
+   "scripts/decision_analysis.R",
+   "scripts/audit_response.R",
+   "SI S7, S8",
+   "Manuscript refit paragraph (Results/Discussion)",
+   "audit variants in data/calibration_targets.json",
+   "audit_fits/audit_pairs blocks in docs/result/review.py, build.py",
+   "output/scenarios_2026_audit/",
+   "review/technical_audit/rebuttal_letter.md"
+  ],
+  "rebuttal_reviewer1": [
+   "pi-specific sentences (Manuscript Discussion, SI S6, S3.3 R-hat pi values)",
+   "reference-case Abstract/Methods/Results text",
+   "Table S13 hospital-care/pi rows",
+   "second_pairs in docs/result/review.py",
+   "pi060/pi085 lambda3 in data/calibration_targets.json",
+   "scripts/model/rearrest_rate.stan, rearrest_profile.R, preprocess.R",
+   "review/normal_audit/*"
+  ],
+  "source": "agreed by the two rebuttal sessions; reported to coordinator 2026-12-31 16:40"
+ },
+ "running_jobs": [
+  {
+   "script": "logs/audit_refits_20261231.sh",
+   "owner": "rebuttal_reviewer2",
+   "done_marker": "AUDIT_REFITS_DONE",
+   "eta": "~03:00 2027-01-01"
+  },
+  {
+   "script": "logs/audit_refits_20261231_revised.sh",
+   "owner": "rebuttal_reviewer2",
+   "done_marker": "AUDIT_REVISED_DONE",
+   "eta": "~05:00 2027-01-01"
+  },
+  {
+   "script": "logs/audit_refits_20261231_cess10.sh",
+   "owner": "rebuttal_reviewer2",
+   "done_marker": "AUDIT_CESS10_DONE",
+   "eta": "~07:00 2027-01-01"
+  },
+  {
+   "script": "logs/second_round_20261231.sh",
+   "owner": "rebuttal_reviewer1",
+   "waits_for": "AUDIT_REFITS_DONE",
+   "eta": "~midday 2027-01-01 or later"
+  }
+ ],
+ "pending_tasks": [
+  {
+   "id": "T-R3-RB2-FILL",
+   "owner": "rebuttal_reviewer2",
+   "what": "after audit batches: run scripts/audit_response.R, fill SI S8, manuscript refit paragraph, rebuttal_letter.md {{...}} slots, rebuild"
+  },
+  {
+   "id": "T-R3-RB1-FILL",
+   "owner": "rebuttal_reviewer1",
+   "what": "after second_round batch: fill [pending] items (R2-2 hospital-care range, R2-5 pi refits), review.py/build.py, full tests"
+  },
+  {
+   "id": "T-R3-INTEG",
+   "owner": "review_coordinator",
+   "what": "barrier: both letters final -> integration checks, tests, integrated_rebuttal.md, baseline fingerprint/commit"
+  },
+  {
+   "id": "T-R3-DISPATCH",
+   "owner": "review_coordinator",
+   "what": "dispatch round_003 to reviewer1 and reviewer2 against the same frozen snapshot"
+  }
+ ],
+ "barrier_for_round_003": [
+  "all running_jobs finished (markers present, logs checked)",
+  "no {{...}} or [pending] markers left in rebuttal letters, Manuscript.md or SI",
+  "both rebuttal sessions report completion",
+  "tests pass (Rscript scripts/run_tests.R)",
+  "integrated_rebuttal.md written",
+  "baseline snapshot recorded"
+ ],
+ "blockers": [
+  {
+   "id": "B-2",
+   "type": "investigator_only",
+   "what": "[VERIFY] items: ethics, funding, Park 2025 overlap disclosure, psi_DC source; source for 0.5/yr hospital-care probability",
+   "blocking": "publication readiness (ISSUE for P2-13/R2-8), not the workflow"
+  },
+  {
+   "id": "B-3",
+   "type": "data_unavailable",
+   "what": "injecting share among detainees, prison DAA uptake, Singapore DAA net price, Singapore injecting-career length",
+   "blocking": "no"
+  }
+ ],
+ "usage": {
+  "monitor": "review/usage/statusline.sh registered as statusLine in ~/.claude/settings.json (backup ~/.claude/backups/settings.json.pre-review-statusline); writes review/usage/latest.json",
+  "pause_threshold_used_pct": 95
+ },
+ "next_actions": [
+  "wait (no LLM polling) for batch completion markers via background watcher",
+  "on markers: notify owners, verify fills",
+  "integration + round_003 dispatch"
+ ],
+ "baseline_plan": {
+  "branch": "review/round3-baseline",
+  "push": "origin, approved by investigator 2026-12-31 23:30",
+  "no_coauthor_trailer": true,
+  "repo_visibility": "public",
+  "when": "after barrier, before round_003 dispatch"
+ }
+}

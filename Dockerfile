@@ -8,10 +8,12 @@
 # Covers the R pipeline (tests, calibration, MCMC, scenarios). Not included:
 # cmdstanr/CmdStan (only scripts/model/preprocess.R, which also needs the
 # untracked data/sps.csv) and the Python figure/manuscript stack (requirements.txt). rocker/r-ver pins CRAN to
-# a dated snapshot, so package versions are fixed by the image tag.
+# a dated snapshot, so package versions are fixed by the image tag. .dockerignore keeps the
+# restricted records (data/sps.csv, output/cleaned_data.rds) and logs/ out of the build context.
 # =============================================================================
 
-FROM rocker/r-ver:4.4.1
+# R 4.5.1: the version the calibrations recorded.
+FROM rocker/r-ver:4.5.1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libcurl4-openssl-dev \

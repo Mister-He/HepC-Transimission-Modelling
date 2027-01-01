@@ -1,0 +1,22 @@
+{
+ "round": 1,
+ "status": "review complete; rebuttal drafts written; revision in progress",
+ "synchronised": true,
+ "snapshot": {
+  "commit": "acb4c0c0060de7c2156fe85214cab6617b0ab5b0",
+  "branch": "review/liver-deaths-recalibration",
+  "working_tree": "dirty; reviewer2 recorded review/technical_audit/checks/snapshot_start.txt and snapshot_end.txt (another agent edited during the review). reviewer1 reviewed at acb4c0c read-only."
+ },
+ "feedback": {
+  "reviewer1": "reviewer1_feedback.md (copy of .claude/worktrees/adversarial-review/review/adversarial_review.md, 30 Dec 2026)",
+  "reviewer2": "review/technical_audit/ (fingerprint of all files except rebuttal_letter.md: b983a8848714e6bf48a9be46fb048475f4108ed60b04ccea915d6d2409faed0e)",
+  "external": "external_critical_review.md (copy of docs/critical_review.md; author not one of the managed sessions; also docs/result/Audit.md exists, author unknown)"
+ },
+ "independence": "reviewer1 reconciled with docs/critical_review.md and docs/result/Audit.md after forming its own view (adversarial_review.md §L). It did not see reviewer2 technical_audit. reviewer2 did not see reviewer1 feedback (per its report).",
+ "rebuttals": {
+  "rebuttal_reviewer1": "review/normal_audit/response_to_reviewers.md (draft copy here)",
+  "rebuttal_reviewer2": "review/technical_audit/rebuttal_letter.md (draft with unfilled slots; copy here)"
+ },
+ "recovered_by": "review_coordinator",
+ "recovered_at": "2026-12-31T16:42:41+0800"
+}

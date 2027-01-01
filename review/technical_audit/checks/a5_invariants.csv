@@ -1,0 +1,20 @@
+"check","value","pass"
+"tau_j = -log(1-0.99995) per year",9.90348755253624,TRUE
+"tau_fx = -log(1-0.99) per year",4.60517018598809,TRUE
+"RK4 stability: tau_j * dt (bound ~2.78)",0.0271328426096883,TRUE
+"mass balance gap / annual deaths (trapezoid quadrature)",5.17575136994919e-05,TRUE
+"clipped mass, capped policy year",0,TRUE
+"F starts - F capacity (binding quota, courses)",-5.6843418860808e-14,TRUE
+"X starts - X capacity (binding quota, courses)",-1.03739239420975e-12,TRUE
+"max(starts - random capacity), 20 runs",-1.4210854715202e-14,TRUE
+"capacity 0 in F/X == no F/X treatment (max abs state diff)",0,TRUE
+"q = 0: annual new infections",0,TRUE
+"q = 0: max increase of total acute between days",-0.0321284995572126,TRUE
+"completions counter vs trapezoid of t/iota2 (rel diff)",3.44768830931041e-05,TRUE
+"common 2026 state deterministic across calls (max abs diff)",0,TRUE
+"RK4 (dt=1/365) vs lsoda: annual incidence rel diff",5.5445531248477e-06,TRUE
+"RK4 (dt=1/365) vs lsoda: annual mortality rel diff",7.85460439800545e-07,TRUE
+"RK4 vs lsoda: max rel diff of end-of-year compartments > 1 person",0.000141584968515795,TRUE
+"RK4 vs lsoda: end-of-year chronic c rel diff",1.4955404317174e-06,TRUE
+"RK4 vs lsoda: end-of-year cured r rel diff",1.4156744143623e-06,TRUE
+"RK4 vs lsoda: end-of-year on treatment t rel diff",3.3097451064279e-06,TRUE

@@ -1,0 +1,68 @@
+# Snapshot at review start 2026-12-30 22:13 +08
+HEAD acb4c0c0060de7c2156fe85214cab6617b0ab5b0 branch review/liver-deaths-recalibration
+ M DONE.md
+ M GOAL.md
+ M TODO.md
+ M docs/README.md
+ M docs/result/Manuscript.md
+ M docs/result/README.md
+ M "docs/result/Supplementary Information.md"
+ M docs/result/analysis-map.md
+ M docs/result/build.py
+ M docs/result/claim-evidence-map.md
+ M docs/result/provenance.json
+ M docs/result/results-ledger.tsv
+ M docs/result/review.py
+ M docs/result/scenario-outcome-dictionary.md
+ M output/README.md
+ M output/calibration/mcmc_reference/model_prediction_2015_draws.csv
+ M output/calibration/mcmc_reference/model_prediction_2015_strata.csv
+ M output/scenarios_2026/cost_evidence.csv
+ M output/scenarios_2026_jcov/README.md
+ M scripts/model/sim.cpp
+ M scripts/predict_2015_posterior.R
+ M tests/unit/README.md
+?? docs/HepC_Modelling.zip
+?? docs/critical_review.md
+?? docs/instructions.md
+?? docs/result/Audit.md
+?? docs/result/audit.R
+?? output/scenarios_2026_jcov/j2019_j050/
+?? output/scenarios_2026_jcov/j2019_j090/
+?? output/scenarios_2026_postsvr/
+?? review/
+?? tests/unit/test_allocation.R
+
+## sha256 of reviewed source/doc files
+7d2d01c758fe9281e2bd30d38a0431f4565f108fa2b5cfa954c61a50db3856bb  scripts/cell_values.R
+ed72130ea633e4db7d4e83245a8c763f78ac3ee498d2a30553fb867d017dfda8  scripts/check_calibration.R
+dafcfc13165cbf980ff2995def916dc8f6e46761c13072c7e28bd8bf4438d3d2  scripts/decision_analysis.R
+57a99a642853e141c78137fd9be378ca6864e68f770921c3d41144df9fc685e6  scripts/gt3_params.R
+2ed7faf3d5909a44509da05bba0571a99b2985363fd8510e1fac6f2f3a2f7d02  scripts/predict_2015_posterior.R
+706724833640c6397f79c7e6297bc23957cb2a8affdac725853414a98fd5108d  scripts/run_calibration.R
+bdadd90b38fdf9ea3602b1370167bd80e48f729da8441f2a32c3908109c793e4  scripts/run_mcmc_reference.R
+474cec2d3326faf9cc469324b7d33f259e49ba65755544954766d540349e38f2  scripts/run_tests.R
+adf9d96e783a6bfc3ebcfd1fa160c9ac29edc94c6ab84d09b57a55d01611b65f  scripts/sbc_mcmc.R
+b604dd47c9b79f60411bd0fd73b8cbbf0856ffc1d94a1b940433d61d3d308045  scripts/scenarios_2026.R
+e8451327610581623d7186a8d6892ea2ff221b4f61e6e342919fc8e3c393f0a5  scripts/tornado.R
+a873457da32a7b563510136c0bedd61998c46867176bba27491da2d4f11b39a2  scripts/figures.py
+4d0ad99f5e48efaef24e4bb308465a569908e667b97ac1027d87a2b4ce623f9a  scripts/model/sim.cpp
+ed85047ffa8af1270598da078336ce5d51db45f38465015d0b4098594727fd31  scripts/model/genotype.R
+637ace5360e6ff0a0fcbb1b47c92989bd02da5590be5828bcf52d946ab01baea  scripts/model/preprocess.R
+3806cb16f6b041f1cb1bc0c0a767f139e920599579faaeddb84136d9cb728043  scripts/model/setup.R
+9364e2d74f3c11cdfabefeeb5f105fc082c3d35764eaba843e352d42d9629378  scripts/model/update_rate_params.R
+3d64abd62075c2cbb582fb756220f5c0cfd5196bf0abbd45b3b7074f47c1e794  scripts/model/rearrest_rate.stan
+1fe2c4e3321672f02386fc82e46ae7f96feead84e956e4f4c940c9c68c934403  scripts/model/release_rate.stan
+d448702e56dbf4457b4fe186cc5fbedcf85facd9ba3b5fa737b308fa9fcaeec6  scripts/calibration/calibrate_nm.R
+1ab9f6fb55e1ba65ae1ad4d5a50a14e88bdebd38fce175626e534bd39469eaa3  scripts/calibration/equilibrium.R
+a92c7154c63af37dfb8ede3eac1bd719420974fc0e6c35b57861dcac8d1935ac  scripts/calibration/likelihood.R
+d553e40da201751369541fb62b3ae2cbb696ee9ca4fde46f3e4603425c761fcf  scripts/calibration/mcmc.R
+2e52d24013f440ebe8ed425eadc9aaeb5fedb5dea56bb931c061e269bc61cfcb  scripts/calibration/model_metrics.R
+6f89127d9765f5499a95e335bb120f865cc303f70849047c06fe6e05db885bb7  scripts/calibration/prior_sampling.R
+550aa05b11790a61211b3ccf6018e75677396356c5e366f2943306256656ba40  scripts/calibration/targets.R
+68a92471279a3415b0f1a9203b222d04652edf3b508a30e41468e7f138906a8a  data/calibration_targets.json
+e476379517a54895d0706730440f21af452e9b472471099296339634166c0731  data/scenario_policy_config.json
+140940118a16a9dd784b9913bde2731486c4fc0aeb01aec6a28d765a0bed9615  docs/equations.tex
+d49638580f382f5bab801338aa62eed266562f6434bc2e5ba0a032452155a627  docs/result/Manuscript.md
+2ab23c7aa260e9b701fc0d0ed4a9e912ee573e1a05f9300c58d1057832753611  docs/result/Supplementary Information.md
+c3484af82cacee05cbc86b0a37d4d426fe282b1a05b6da3b7999e152d017e674  MANUAL.md

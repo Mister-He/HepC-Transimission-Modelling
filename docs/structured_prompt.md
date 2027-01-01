@@ -6,6 +6,30 @@ specification (age-specific injecting share, 21 Dec 2026) is in git:
 `git show HEAD:docs/structured_prompt.md`. Its decisions D1, D2, D4–D7 still hold; D3 (community
 target 11,000 on D + F, first-arrest total not fitted) is replaced by items 1–2 below.
 
+## Decisions after 22 Dec 2026 (these override the table below)
+
+- **23 Dec 2026.** Main community target: Teo 2019, 11,000 on D + F + X (log SD 0.2453);
+  Quaye 2023, 3,470, is the `quaye3470` variant. Injecting share: Hong Kong 2015 registry shares
+  weighted by Singapore's drug mix, 8.22% at every age (first-arrest proxy total 108); Cambodia and
+  Kajang are the `share_cambodia` and `share_kajang` variants. CC/DC → HCC 0.069 a year.
+- **30 Dec 2026 (adversarial reviews).** The paper reports `static` and `static_spill` side by side
+  and leads with the 2019 prison history. Added: the 2019 history at J coverage 0.5/0.9; one-way
+  ψ_HCC 0.88/1.0, φ_CC→HCC 0.5 and HCC rate 0.037 on the main posterior; background hospital care
+  for DC/HCC from 2018 (`--background-care`); refits `pi060`, `pi085` (share resuming injecting) and
+  `u20_6` (<20 antibody target 6/102). Prison size and antibody-positive count are posterior
+  predictive checks (`antibody_positive_J`).
+- **31 Dec 2026 (technical audit, `review/technical_audit/`).** Author decision: keep the main fit
+  and add structural sensitivity refits, each with its own MCMC and 500 scenario draws under both
+  prison histories (`logs/audit_refits_20261231.sh`): `cess10`, `cess20` (D, F → X cessation
+  outside prison at 0.1 or 0.05 a year), `liver` (NC → CC from infection onset, annual
+  probabilities converted to hazards, no GT3 HCC multiplier), `cprior` (log c prior SD 1.5),
+  `disp` (Beta precision 50, NB size 2), `jcount` (one-sided term, model antibody-positive J ≥
+  1,165) and `revised` (cessation 1/15 + `liver` + band-specific ageing + `u20_6`). On the main
+  posterior: PSA over fixed inputs (`--psa-seed`), ψ_DC = 1, screened-share start hazard
+  (`--screened-hazard`), attendance 0.7 with X outreach S$50 (`--attendance`,
+  `--x-outreach-sgd`) and background care with counted starts. All new model terms are 0 or off
+  in main, which is unchanged.
+
 ## Question
 
 Given a fixed post-release screening capacity, when should case-finding move from people still
@@ -32,8 +56,8 @@ wherever X is compared with F.
 
 | # | Item | Main analysis | Sensitivities |
 |---|---|---|---|
-| 1 | Community target | log(3,470) vs log(model D + F + X); Quaye et al. *J Int AIDS Soc* 2023;26:e25973, NSUM 2019, 95% CI 1,540–7,830; log SD = (ln 7830 − ln 1540)/(2 × 1.959964) = 0.41485 | `comm11000`: D + F + X = 11,000, log SD 0.2453 (Teo 2019). The old target (D + F = 11,000) is retired |
-| 2 | First arrests | Multinomial age composition (as now) **and** the total (105 = sum of `first_arrests`) as negative binomial, mean = model total, size 5 (an assumption) | `total_unfitted`: composition only (the 21 Dec likelihood) |
+| 1 | Community target | *Superseded 23 Dec:* log(11,000) vs log(model D + F + X), log SD 0.2453 (Teo 2019). Originally log(3,470), Quaye et al. *J Int AIDS Soc* 2023;26:e25973, NSUM 2019, 95% CI 1,540–7,830, log SD 0.41485 | `quaye3470`: D + F + X = 3,470, log SD 0.41485. The old target (D + F = 11,000) is retired |
+| 2 | First arrests | Multinomial age composition (as now) **and** the total (108 = sum of `first_arrests` since 23 Dec; was 105) as negative binomial, mean = model total, size 5 (an assumption) | `total_unfitted`: composition only (the 21 Dec likelihood) |
 | 3 | Relapse X → F | `relapse_rate` = 0 (model identical to the current one) | `relapse032` (0.032/yr, SPS pilot MLE), `relapse10` (0.1/yr); both recalibrated with the relapse in place. Flow for every age, HCV state h and liver stage k: dX −= ηX, dF += ηX (η = `relapse_rate`; ρ is the genotype-3 share); people keep their infection and liver state; state t keeps treating |
 | 4 | Out of scope | X survival unchanged; no injecting attribute; no record linkage; no registry-recall arm | — |
 | 5 | External burden | Posterior predictive check only: 2015 chronic viraemic in D + J + F + X vs Chaillon 2021, 3,855 (2019, model-derived, all ever-PWID); HCC deaths a year among PWID vs a national HCV-attributable HCC-death range of 35–60/yr (derived, unverified). Flag both as unverified in code comments | `burden`: adds a log-normal term on total chronic viraemic (D + J + F + X) vs 3,855, log SD 0.5 |
@@ -109,7 +133,7 @@ wherever X is compared with F.
     coverage) and discounting; `scenarios_2026.R` refuses a file that differs from the run in any
     of them.
   - *Which runs get their own values:* every run whose posterior, fit or J history differs:
-    j2026, j2019, J coverage 0/0.5/0.9, and each recalibrated variant (`comm11000`,
+    j2026, j2019, J coverage 0/0.5/0.9, and each recalibrated variant (`quaye3470`, the share variants,
     `total_unfitted`, `burden`, `relapse032`, `relapse10`; with relapse, X acquisitions averted
     are no longer 0, so main values would bias GL against X). Linkage, stages, regimen, inflow,
     genotype 3, Kajang and money runs reuse the main values; that is their declared base path.
@@ -119,7 +143,9 @@ wherever X is compared with F.
 
 ## Interfaces (shared between tracks)
 
-- Calibration: `--variant {main, comm11000, total_unfitted, burden, relapse032, relapse10}` on
+- Calibration: `--variant` (`TARGET_VARIANTS` in `scripts/calibration/targets.R`: `main`, `quaye3470`,
+  `share_cambodia`, `share_kajang`, `total_unfitted`, `burden`, `relapse032`, `relapse10`, and the
+  30–31 Dec review variants listed above) on
   `run_calibration.R`, `run_mcmc_reference.R` and the 2015 checks; model parameter
   `relapse_rate` (η, per year; 0 = main).
 - Cell values: `scripts/cell_values.R` (sources `scenarios_2026.R` in library mode, so it takes
@@ -139,17 +165,17 @@ wherever X is compared with F.
 ## Run order (detached with `nohup`, from frozen script copies)
 
 1. `Rscript scripts/run_tests.R --scope all` passes; regression reproduction passes.
-2. **One consolidated recalibration batch**, all six variants: `main`, `comm11000`,
+2. **One consolidated recalibration batch**, all variants: `main`, `quaye3470` (22 Dec text: `comm11000`),
    `total_unfitted`, `burden`, `relapse032`, `relapse10`. Each: Nelder–Mead, reference MCMC,
    `predict_2015_posterior.R` (includes the burden PPC), `check_calibration.R`. Main writes its
-   Nelder–Mead fit to the new run id `output/calibration/r_20261223_dfx3470/` and its MCMC to
+   Nelder–Mead fit to `output/calibration/r_20261223_dfx11000/` (22 Dec text: `r_20261223_dfx3470`, retired) and its MCMC to
    `output/calibration/mcmc_reference/` (overwritten); the others to `output/calibration/sens_<variant>/{nm,mcmc}/`. MCMC
    SBC on the main variant only.
 3. **Cell values** (training draws disjoint from the evaluation draws) per prison history
    (j2026, j2019, coverage 0/0.5/0.9) and per recalibrated variant, each on its own posterior.
 4. **One scenario batch**: every family × capacity, for each prison history; budget mode `money`;
    the `--end-year 2100` check; the existing sensitivities (linkage, stages, regimen, inflow,
-   genotype 3) on the main posterior (Kajang is a separate fit, not rerun); main-policy runs on the `comm11000`,
+   genotype 3) on the main posterior (Kajang is a separate fit, not rerun); main-policy runs on the `quaye3470`,
    `total_unfitted`, `burden`, `relapse032` and `relapse10` posteriors.
 5. `decision_analysis.R` (item 8), `tornado.R`, `python scripts/figures.py .`.
 

@@ -34,8 +34,18 @@ unless explicitly requested.
 - Seroprevalence is always
   `(r + a + c + t) / (u + r + a + c + t)` within the relevant population.
   Viremic prevalence remains `(a + c + t) / N` and is a separate diagnostic.
-- `docs/equations.tex` is the equation reference. Its post-SVR progression
-  terms are retained and must be kept consistent with the C++ implementation.
+- `docs/equations.tex` is superseded (banner and list of differences added
+  31 Dec 2026: ψ on all-cause DC mortality, one SMR, 3,470 target, no force of
+  infection or ageing operator). SI S2.4 and `scripts/model/sim.cpp` are
+  authoritative.
+- Optional uncapped background hospital care for DC/HCC (`tau_background`,
+  `scenarios_2026.R --background-care`); 0 in the main analysis.
+- Optional, default-off model terms added 31 Dec 2026 for the technical audit
+  (bit-identical to the main model at their defaults): `cessation_rate`
+  (D, F -> X injecting cessation outside prison; 0 in main) and `age_rate`
+  (length 5, band-specific ageing; 0.1 each in main). `sim.cpp` stops on an
+  unstable RK4 step (fastest rate x dt > 2.5) or a non-finite state, and a
+  capped run may span at most one year.
 
 ## Repository layout
 
@@ -62,18 +72,30 @@ All executable model and calibration code is under `scripts/`:
   applied.
 - The calibration observations (`data/calibration_targets.json`) are:
   - the six age-specific prison seroprevalence targets (Beta, phi = 100);
-  - first arrests (CNB 2015 x age-specific injecting share, rounded; total
-    105): multinomial age composition **and** the total as negative binomial
+  - first arrests (CNB 2015 x injecting share 8.22% at every age, Hong Kong
+    2015 registry shares weighted by Singapore's drug mix, rounded; total
+    108): multinomial age composition **and** the total as negative binomial
     with mean = model total and size 5 (an assumption);
-  - the community PWID estimate against **D + F + X**: 3,470 (Quaye 2023, NSUM
-    2019, 95% CI 1,540-7,830), log-normal, log SD 0.41485.
+  - the community PWID estimate against **D + F + X**: 11,000 (Teo 2019, NSUM
+    2017, 95% CI 6,500-17,000), log-normal, log SD 0.2453.
 - The previous community target, D + F = 11,000, is retired. The 0.861
-  heroin/methamphetamine share is retired; Kajang 7.34% is the share
-  sensitivity. No halfway-house/release-cohort target is used.
-- Calibration variants (`--variant`): `main`; `comm11000` (D + F + X = 11,000,
-  log SD 0.2453, Teo 2019); `total_unfitted` (composition only);
+  heroin/methamphetamine share is retired; the Cambodian age shares and Kajang
+  7.34% are share sensitivities. No halfway-house/release-cohort target is used.
+- Calibration variants (`--variant`): `main`; `quaye3470` (D + F + X = 3,470,
+  log SD 0.41485, Quaye 2023); `share_cambodia`, `share_kajang`;
+  `total_unfitted` (composition only);
   `burden` (adds log-normal total chronic viraemic D + J + F + X vs 3,855, log
-  SD 0.5); `relapse032`, `relapse10`. In the main analysis the external burden
+  SD 0.5); `relapse032`, `relapse10`; `pi060`, `pi085` (share resuming
+  injecting after release, `pi_recid`); `u20_6` (<20 antibody target 6/102).
+  Technical-audit variants (31 Dec 2026, sensitivity refits; the main fit is
+  kept): `cess10`, `cess20` (cessation 0.1, 0.05 a year); `liver` (NC -> CC
+  from infection onset, probabilities converted to hazards, no GT3 HCC
+  multiplier); `cprior` (log c prior SD 1.5); `disp` (Beta precision 50, NB
+  size 2); `jcount` (one-sided term: model antibody-positive J >= 1,165);
+  `revised` (cessation 1/15, `liver`, band-specific ageing, `u20_6`). A
+  variant's `model_params` object replaces `setup.R` parameters;
+  `prior_c_sd`/`prior_c_mean` replace the log c prior.
+  In the main analysis the external burden
   numbers (Chaillon 3,855; 35-60 HCV-attributable HCC deaths a year) are
   posterior predictive checks only; both are derived and unverified.
 - The population target uses the log SD stated above (the old
@@ -81,7 +103,9 @@ All executable model and calibration code is under `scripts/`:
 
 ## Policy contract
 
-- Main policy families: sequenced two-phase rules (`two_phase`) and the greedy
+- The manuscript reports `static` and `static_spill` side by side (unused slots
+  lost vs reassigned) and leads with the 2019 prison history (30 Dec 2026).
+- Main policy families of the driver: sequenced two-phase rules (`two_phase`) and the greedy
   cell rule GL(lambda) (`greedy`); static F shares 25/50/75% (`static`,
   `static_spill`) and the nominal equal-F-slot static shares
   (`static_equal_slot`) are comparators. Call allocation rules "sequenced" or
@@ -105,23 +129,24 @@ All executable model and calibration code is under `scripts/`:
 
 ## Calibration and uncertainty
 
-- Fit the 12 log-scale contact and entry-rate parameters with multi-start
-  Nelder-Mead, recording starts, objectives, and equilibrium diagnostics.
+- Fit the 13 log-scale parameters (6 contact scales, 6 entry scales, the
+  first-arrest multiplier c) with multi-start Nelder-Mead, recording starts, objectives, and equilibrium diagnostics.
   Every objective evaluation runs model years 0--150 and checks the final
-  five-year equilibrium window; model year 150 is the 2015 snapshot.
+  ten-year equilibrium window (years 140 and 150); model year 150 is the 2015
+  snapshot.
 - The production posterior is the reference MCMC: adaptive random-walk
-  Metropolis on the exact posterior with the independent Normal(best fit, 0.20)
-  prior documented in `MANUAL.md` §10, chains started from prior draws and a
+  Metropolis on the exact posterior with fixed, data-independent zero-centred
+  log-scale priors (SD 1.5 contact, 2.5 entry, 0.5 first-arrest ratio, with
+  natural-scale bounds; SI S3.2), chains started from prior draws and a
   prior-scaled initial proposal covariance. Report its convergence diagnostics
   (R-hat, bulk/tail ESS, MCSE, acceptance, adaptation drift) with the results.
-- Single-round NPE trained on LHS prior simulations, with simulation-based
-  calibration (SBC), is the only cross-validation. It must not feed the prior
-  centre, proposal covariance, starting points or scenarios. Multi-round NPE,
-  MAP/Hessian and pilot proposals are not part of this repository, nor is a
-  Laplace approximation.
+- Direct MCMC simulation-based calibration (`scripts/sbc_mcmc.R`, LHS prior
+  draws) is the only cross-validation. NPE was removed on 2026-10-30; MAP/Hessian
+  and pilot proposals are not part of this repository, nor is a Laplace
+  approximation.
 - Inflow is held at the 2015 level (CNB 2015 age-specific new drug abusers x
-  the age-specific share of people who use drugs who inject, Cambodia 2012-13:
-  13/410, 56/788, 46/369 at 30+; times the calibrated entry scales) in every
+  the injecting share, 8.22% at every age (Hong Kong 2015 x Singapore drug
+  mix); times the calibrated entry scales) in every
   year, 2015 equilibrium and 2016--2030 projection (main analysis). The observed
   2016--2025 SingStat/CNB series in `data/singstat_new_drug_abusers.csv`, with
   2025 held through 2030, is a sensitivity analysis (`scenarios_2026.R --inflow

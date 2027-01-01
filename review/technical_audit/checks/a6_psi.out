@@ -1,0 +1,13 @@
+psi088 SInf mort median 65.15 q2.5 63.8 q97.5 65.46 P(>=.65) 0.6835 P(inc>=.8) 0.983 
+psi088 S8000_F25 mort median 63.83 q2.5 59.59 q97.5 65.32 P(>=.65) 0.104 P(inc>=.8) 0.982 
+psi088 J_only mort median 25.35 q2.5 24.46 q97.5 26.25 P(>=.65) 0 P(inc>=.8) 0 
+$psi_HCC
+[1] 0.88
+
+psi100 SInf mort median 65.25 q2.5 63.85 q97.5 65.56 P(>=.65) 0.7625 P(inc>=.8) 0.983 
+psi100 S8000_F25 mort median 63.71 q2.5 59.19 q97.5 65.41 P(>=.65) 0.1165 P(inc>=.8) 0.982 
+psi100 J_only mort median 25.11 q2.5 24.23 q97.5 26.01 P(>=.65) 0 P(inc>=.8) 0 
+$psi_HCC
+[1] 1
+
+paired psi100 - psi088 SInf mortality reduction: min 0.0003908374 median 0.0009435425 max 0.001086179  share >0: 1 

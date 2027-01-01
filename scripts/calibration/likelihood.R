@@ -13,7 +13,7 @@ BOUND_PENALTY_FACTOR <- 1e6
 CONTACT_LO <- rep(0.01, 6); CONTACT_HI <- rep(1000, 6)
 # theta7-12 = log entry scales: entry into D_i = s_i * setup.R beta_i (CNB 2015 new drug abusers_i x
 # the age-specific share who inject). s_i >= 1 (user decision: these counts are a lower bound on
-# entry into injecting). Kept with the D + F + X = 3,470 target and the fitted first-arrest total
+# entry into injecting). Kept with the D + F + X = 11,000 target and the fitted first-arrest total
 # (22 Dec 2026), which pull entry down so the lower bound may bind: active_bounds() reports it in
 # the calibration outputs.
 ENTRY_LO <- rep(1, 6); ENTRY_HI <- rep(100, 6)
@@ -28,13 +28,19 @@ THETA_LO <- log(c(CONTACT_LO, ENTRY_LO, C_LO)); THETA_HI <- log(c(CONTACT_HI, EN
 #   of a scale 0.05-19.
 # - theta7-12 (log entry scales): Normal(0, 2.5) truncated at 0, i.e. half-normal; median scale
 #   5.4, 95% below 134 (so the 1-100 bounds bind first). Widened from SD 1 on 2026-12-21 (user
-#   decision) because beta now counts only the share who inject (about 105/yr rather than 1,127/yr),
+#   decision) because beta now counts only the share who inject (about 108/yr rather than 1,127/yr),
 #   so the community PWID target, not the prior, sets the entry scale.
 # - theta13 (log c): Normal(0, 0.5), centred on first arrest as fast as re-arrest.
 PRIOR_MEAN <- rep(0, N_THETA)
 PRIOR_SD <- c(rep(1.5, 6), rep(2.5, 6), 0.5)
-prior_spec <- function() list(mean = PRIOR_MEAN, sd = PRIOR_SD, lo = THETA_LO, hi = THETA_HI)
-nlp <- function(theta) 0.5 * sum(((theta - PRIOR_MEAN) / PRIOR_SD)^2)  # -log prior + const
+# Variant prior on log c (technical audit IDN-01: c is prior-determined): targets$prior_c_sd and
+# targets$prior_c_mean replace the defaults when the loaded targets carry them (variant cprior).
+prior_sd <- function() { s <- PRIOR_SD
+  if (exists("targets", inherits = TRUE) && !is.null(targets$prior_c_sd)) s[IDX_C] <- targets$prior_c_sd; s }
+prior_mean <- function() { m <- PRIOR_MEAN
+  if (exists("targets", inherits = TRUE) && !is.null(targets$prior_c_mean)) m[IDX_C] <- targets$prior_c_mean; m }
+prior_spec <- function() list(mean = prior_mean(), sd = prior_sd(), lo = THETA_LO, hi = THETA_HI)
+nlp <- function(theta) 0.5 * sum(((theta - prior_mean()) / prior_sd())^2)  # -log prior + const
 
 within_bounds <- function(theta) all(theta >= THETA_LO & theta <= THETA_HI)
 
@@ -44,6 +50,23 @@ active_bounds <- function(theta, tol = 1e-3) {
   nm <- c(paste0("contact", 1:6), paste0("entry", 1:6), "c")
   paste(c(sprintf("%s_lo", nm[theta - THETA_LO < tol]), sprintf("%s_hi", nm[THETA_HI - theta < tol])),
         collapse = ";")
+}
+
+# First simulation error of this process, written once to stderr (COD-03).
+.first_error <- new.env()
+log_first_error <- function(e) {
+  if (is.null(.first_error$msg)) {
+    .first_error$msg <- conditionMessage(e)
+    message("[simulate_theta] first simulation error in process ", Sys.getpid(), ": ", .first_error$msg)
+  }
+  invisible(NULL)
+}
+# Negative mass set to zero by sim.cpp must stay negligible (technical audit NUM-02, MAT-11).
+CLIP_TOL <- 1e-6
+check_clipped <- function(out, tol = CLIP_TOL) {
+  s <- attr(out, "max_clipped_share")
+  if (!is.null(s) && is.finite(s) && s > tol) stop(sprintf("clipped negative mass share %.3g > %g", s, tol))
+  invisible(TRUE)
 }
 
 bound_barrier <- function(theta) sum(pmax(THETA_LO - theta, 0)^2 + pmax(theta - THETA_HI, 0)^2)
@@ -64,7 +87,7 @@ build_params <- function(theta, base_params) {
 # - first arrests: the AGE COMPOSITION of the proxy first-arrest counts (CNB 2015 new drug abusers
 #   x the age-specific share who inject, rounded) is multinomial, conditional on their total, with
 #   probabilities equal to the model's D -> J flow shares c * lambda3_i * D_i / sum. In mode
-#   "composition_and_total" (main, 22 Dec 2026) the total (105) is also fitted: negative binomial,
+#   "composition_and_total" (main, 22 Dec 2026) the total (108 since 23 Dec 2026; was 105) is also fitted: negative binomial,
 #   mean = model total, size first_arrests_nb_size = 5 (an assumption: CV >= 0.45 allows for the
 #   proxy's injecting share and arrest under-ascertainment). Mode "composition" (sensitivity
 #   total_unfitted) is the former likelihood;
@@ -92,9 +115,18 @@ nll_burden <- function(v) {
   if (!isTRUE(targets$burden_term)) return(0)
   -dnorm(log(targets$burden_chronic_viraemic), log(max(v, EPS)), targets$burden_chronic_viraemic_log_sd, log = TRUE)
 }
+# - prison antibody-positive stock (variant jcount only; technical audit DAT-01/CAL-01): one-sided
+#   log-normal, 0 when model antibody-positive J (a, c, t, r) >= j_antibody_positive_min (1,165
+#   recorded among the 3,367 screened, a lower bound on the stock), otherwise
+#   0.5 * (log(min / model) / sd)^2. Otherwise 0.
+nll_jcount <- function(m) {
+  if (is.null(targets$j_antibody_positive_min) || is.null(m)) return(0)
+  z <- log(targets$j_antibody_positive_min / max(m, EPS)) / targets$j_antibody_positive_log_sd
+  if (z <= 0) 0 else 0.5 * z^2
+}
 nll_targets <- function(cs)
   nll_prev(cs$p_sero) + nll_first_arrests(cs$first_arrests) + nll_community(cs$community_pwid) +
-    nll_burden(cs$chronic_viraemic)
+    nll_burden(cs$chronic_viraemic) + nll_jcount(cs$j_antibody_positive)
 
 # One synthetic dataset for the MCMC SBC, drawn from the same likelihood as nll_targets():
 # x = noise-free summaries (6 seroprevalences, 6 first arrests, community, chronic viraemic).
@@ -126,8 +158,12 @@ summary_ok <- function(out, cs) {
 # or its summaries are not finite and positive (outside the support).
 simulate_theta <- function(theta, base_params, data) {
   pm <- tryCatch(build_params(theta, base_params), error = function(e) NULL)
-  out <- if (!is.null(pm)) tryCatch(run_sim(pm, data), error = function(e) NULL)
+  # A failed simulation is outside the support; the first error message per process is logged
+  # (technical audit COD-03) so a coding error cannot pass silently as -Inf.
+  out <- if (!is.null(pm)) tryCatch(run_sim(pm, data), error = function(e) { log_first_error(e); NULL })
   if (is.null(out) || nrow(out) < 2) return(NULL)
+  # Clipped mass above tolerance: outside the support here (logged); scenarios stop instead.
+  if (!tryCatch(check_clipped(out), error = function(e) { log_first_error(e); FALSE })) return(NULL)
   cs <- calib_summary(out, pm)
   if (!summary_ok(out, cs)) return(NULL)
   list(cs = cs, eq = tryCatch(check_equilibrium(out), error = function(e) NULL))

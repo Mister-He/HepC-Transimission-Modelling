@@ -30,6 +30,14 @@ fr <- efficiency_frontier(c("O", "A", "B", "C", "D"), c(0, 10, 30, 40, 50), c(0,
 check_identical(fr$status, c("frontier", "frontier", "extendedly dominated", "frontier", "dominated"),
                 "frontier: strong and extended dominance flagged")
 check_equal(fr$icer_vs_previous[c(2, 4)], c(10, 10), "frontier: ICERs vs previous frontier strategy")
+# Exact ties (technical audit ECO-03): the duplicate is "tied", the loop is not stopped by a NaN ICER,
+# and a point beaten by a mix of its neighbours is still removed.
+fr2 <- efficiency_frontier(c("O", "A", "A2", "B", "C"), c(0, 10, 10, 30, 40), c(0, 1, 1, 1.5, 4))
+check_identical(fr2$status, c("frontier", "frontier", "tied", "extendedly dominated", "frontier"),
+                "frontier: exact ties are tied, not frontier, and extended dominance still runs")
+check_true(all(is.finite(fr2$icer_vs_previous[fr2$status == "frontier"][-1])), "frontier: no NaN ICERs")
+fr3 <- efficiency_frontier(c("O", "A", "B"), c(0, 10, 12), c(0, 1, 1))
+check_identical(fr3$status, c("frontier", "frontier", "dominated"), "frontier: same effect at higher cost is dominated")
 check_identical(best_within_budget(c("O", "A", "C"), c(0, 10, 40), c(0, 1, 4), 20), "A",
                 "budget rule: most benefit within the cap")
 check_true(is.na(best_within_budget("A", 10, 1, 5)), "budget rule: NA when nothing is affordable")

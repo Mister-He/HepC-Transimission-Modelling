@@ -1,0 +1,15 @@
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "coordinator_started", "detail": "session review_coodinator [1acaaa]; recovery mode"}
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "sessions_discovered", "detail": "reviewer1 e6965a, reviewer2 77a746, rebuttal_reviewer1 ffc573, rebuttal_reviewer2 fe8256; unrelated session demos-6e left alone"}
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "status_reports_received", "detail": "all four replied to R0-STATUS requests"}
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "usage_monitor_installed", "detail": "statusLine -> review/usage/statusline.sh; first reading 5h 34%, 7d 21%"}
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "archive_created", "detail": "rounds 1-2 feedback and rebuttal drafts copied; issue_registry.json built (151 entries incl. 2 merged)"}
+{"ts": "2026-12-31T16:42:41+0800", "actor": "review_coordinator", "event": "state_transition", "from": "RECOVERING", "to": "REVISION_IN_PROGRESS"}
+{"ts":"2026-12-31T16:44:21+0800","actor":"review_coordinator","event":"tasks_confirmed","detail":"T-R3-RB1-FILL, T-R3-RB2-FILL confirmed with completion criteria; reviewers told to hold; watcher armed"}
+{"ts":"2026-12-31T23:25:45+0800","actor":"investigator","event":"decision","detail":"B-1: commit approved, push to separate branch review/round3-baseline"}
+{"ts":"2027-01-01T01:15:39+0800","actor":"batch","event":"marker","detail":"AUDIT_REFITS_DONE 01:14; expected MCMC failures sens_cess10, sens_revised (replaced by reruns); owners notified"}
+{"ts":"2027-01-01T04:20:39+0800","actor":"batch","event":"marker","detail":"AUDIT_REVISED_DONE 04:19, no FAILED steps; cess10 rerun next"}
+{"ts":"2027-01-01T07:07:20+0800","actor":"batch","event":"marker","detail":"AUDIT_CESS10_DONE 07:06, no FAILED; rebuttal_reviewer2 told to fill; final rebuild after SECOND_ROUND_DONE"}
+{"ts":"2027-01-01T07:12:30+0800","actor":"rebuttal_reviewer2","event":"task_progress","detail":"T-R3-RB2-FILL filled (0 slots), tests 10/10 pass; awaiting final build after SECOND_ROUND_DONE (proposed run by rebuttal_reviewer1); PPC seeding fix in audit_response.R"}
+{"ts":"2027-01-01T09:27:33+0800","actor":"batch","event":"marker","detail":"SECOND_ROUND_DONE 09:25, no FAILED; rebuttal_reviewer1 told to fill + single final build"}
+{"ts":"2027-01-01T09:31:51+0800","actor":"rebuttal_reviewer2","event":"task_done","detail":"T-R3-RB2-FILL done after 09:55 build; tests 10/10; 0 slots; all 141 register IDs covered; flagged X-share definition mismatch 82.7/45.0 vs 90.7/65.7"}
+{"ts":"2027-01-01T09:32:56+0800","actor":"rebuttal_reviewer1","event":"task_done","detail":"T-R3-RB1-FILL done ~10:10; tests 10 files 296 checks 0 fail; final build exit 0; claim changed: Gamma 7.2 at pi 0.60"}

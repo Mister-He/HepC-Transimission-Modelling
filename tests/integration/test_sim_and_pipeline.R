@@ -86,6 +86,7 @@ age_params <- e$params
 age_params$q <- 0; age_params$beta <- rep(0, 6)
 age_params$p_NC_CC <- 0; age_params$tau <- rep(1, 4); age_params$tau_stratum <- rep(1, 4)
 age_params$tau_min_age <- 2; age_params$tau_max_age <- 3
+age_params$alpha_DC <- age_params$alpha_DC_pos  # explicit: sim.cpp no longer defaults it when DC is treated
 age_params$tau_by_stratum <- as.vector(t(outer(age_params$tau_stratum, age_params$tau)))
 age_out <- run_sim(age_params, age_data)
 check_true(age_out[nrow(age_out), idx(0, 1, 4, 1)] > 0,
@@ -136,6 +137,7 @@ cap_pm <- e$params; cap_pm$q <- 0; cap_pm$beta <- rep(0,6)
 cap_pm$lambda2 <- cap_pm$lambda3 <- rep(0,6)
 cap_pm$tau_by_stratum <- c(rep(0,4),rep(10,12))
 cap_pm$tau_min_age <- 1; cap_pm$tau_max_age <- 6
+cap_pm$alpha_DC <- cap_pm$alpha_DC_pos  # explicit: sim.cpp no longer defaults it when DC is treated
 cap_out <- run_sim(cap_pm,cap_data)
 cap_events <- cap_out[nrow(cap_out),482:493]
 check_true(abs(cap_events[3]-5)<1e-6 && abs(cap_events[4]-10)<1e-6 &&
@@ -209,7 +211,7 @@ check_true(!inherits(fast_s,"error") && fast_s[nrow(fast_s),484] <= 5e-9+1e-12,
            "the same holds for a per-stratum quota")
 same_data <- cap_data; same_data$t_start <- 160; same_data$t_end <- 161
 cell_same <- same_data; cell_same$cell_capacity <- rep(Inf,24)
-check_identical(run_sim(cap_pm,cell_same)[,1:497],run_sim(cap_pm,same_data),
+check_identical(run_sim(cap_pm,cell_same)[,1:497],run_sim(cap_pm,same_data)[,1:497],
                 "uncapped cells leave the per-stratum quota path unchanged")
 
 # Relapse X -> F: with no other X exits, deaths or ageing out of the top band, X falls at

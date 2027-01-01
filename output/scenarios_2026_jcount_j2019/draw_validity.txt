@@ -1,0 +1,8 @@
+draws_requested 500
+draws_valid 500
+j_start_year 2019
+j_annual_start_probability 0.99995
+end_year 2050
+command_args --root|/Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/logs/frozen_20261231_audit|--fit|output/calibration/sens_jcount/nm/fit.rds|--posterior-files|output/calibration/sens_jcount/mcmc/mcmc_draws.csv|--sample-seed|20261005|--draws-per-seed|500|--cores|8|--families|static_spill|--j-start-year|2019|--out-dir|output/scenarios_2026_jcount_j2019
+variant jcount
+families static_spill

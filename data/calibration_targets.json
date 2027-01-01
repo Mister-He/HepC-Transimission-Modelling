@@ -109,6 +109,105 @@
     },
     "relapse10": {
       "relapse_rate": 0.1
+    },
+    "pi060": {
+      "pi_recid": 0.6,
+      "pi_recid_note": "Share of released people who resume injecting, 0.6 instead of the re-arrest mixture weight 0.724 (adversarial review M3/P1-3); re-arrest hazards lambda3 refitted with pi fixed (scripts/model/rearrest_profile.R, output/rearrest_profile_pi.csv; second-round review R2-5)",
+      "model_params": {
+        "lambda3": [0.602, 0.558, 0.555, 0.548, 0.478, 0.388]
+      }
+    },
+    "pi085": {
+      "pi_recid": 0.85,
+      "pi_recid_note": "Share of released people who resume injecting, 0.85 instead of the re-arrest mixture weight 0.724 (adversarial review M3/P1-3); re-arrest hazards lambda3 refitted with pi fixed (scripts/model/rearrest_profile.R, output/rearrest_profile_pi.csv; second-round review R2-5)",
+      "model_params": {
+        "lambda3": [0.458, 0.367, 0.353, 0.366, 0.291, 0.191]
+      }
+    },
+    "u20_6": {
+      "seroprevalence": [
+        0.058823529411764705,
+        0.191808191808192,
+        0.300248138957816,
+        0.482758620689655,
+        0.531418312387792,
+        0.428571428571429
+      ],
+      "seroprevalence_note": "<20 antibody target 6/102 (reconstructed from screening records, Table S2) instead of 13/102; other ages unchanged"
+    },
+    "cess10": {
+      "model_params": {
+        "cessation_rate": 0.1
+      },
+      "model_params_note": "Injecting cessation outside prison, D and F -> X at 0.1/yr (mean injecting career 10 years without arrest); technical audit STR-02 / E1"
+    },
+    "cess20": {
+      "model_params": {
+        "cessation_rate": 0.05
+      },
+      "model_params_note": "Injecting cessation outside prison, D and F -> X at 0.05/yr (mean career 20 years); technical audit STR-02 / E1"
+    },
+    "liver": {
+      "model_params": {
+        "p_NC_CC": 0.008718,
+        "p_CC_HCC": 0.071335,
+        "p_DC_HCC": 0.071335,
+        "r3_CC_HCC": 1,
+        "r3_DC_HCC": 1,
+        "mu_DC": 0.139262,
+        "mu_HCC": 0.562119
+      },
+      "model_params_note": "Liver natural history re-derived (technical audit MAT-06/07/08, PAR-01/02/03): NC->CC from infection onset -log(1-0.16)/20 (Thein 2008, 16% cirrhosis 20 years after infection); CC/DC->HCC hazard -log(0.7)/5 for 30% at 5 years with no GT3 multiplier on the Japanese base; mu_DC and mu_HCC annual probabilities converted to hazards -log(1-p)"
+    },
+    "cprior": {
+      "prior_c_sd": 1.5,
+      "prior_note": "log c prior Normal(0, 1.5) instead of Normal(0, 0.5) (technical audit IDN-01/CAL-08)"
+    },
+    "disp": {
+      "beta_precision": 50,
+      "first_arrests_nb_size": 2,
+      "dispersion_note": "Weaker data: Beta precision 50 (was 100) and NB size 2 (was 5) (technical audit CAL-04/IDN-02)"
+    },
+    "jcount": {
+      "j_antibody_positive_min": 1165,
+      "j_antibody_positive_log_sd": 0.25,
+      "j_antibody_positive_note": "One-sided term: model antibody-positive J (a, c, t, r) at least 1,165, the antibody positives recorded among the 3,367 detainees screened in 2015 (a lower bound on the stock); log SD 0.25 (technical audit DAT-01/CAL-01/E4)"
+    },
+    "revised": {
+      "model_params": {
+        "cessation_rate": 0.066667,
+        "p_NC_CC": 0.008718,
+        "p_CC_HCC": 0.071335,
+        "p_DC_HCC": 0.071335,
+        "r3_CC_HCC": 1,
+        "r3_DC_HCC": 1,
+        "mu_DC": 0.139262,
+        "mu_HCC": 0.562119,
+        "age_rate": [
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ],
+        "mu": [
+          0.0002,
+          0.00025,
+          0.00045,
+          0.0012,
+          0.00335,
+          0.02188
+        ]
+      },
+      "seroprevalence": [
+        0.058823529411764705,
+        0.191808191808192,
+        0.300248138957816,
+        0.482758620689655,
+        0.531418312387792,
+        0.428571428571429
+      ],
+      "model_params_note": "Revised structure (technical audit stage 1-2): cessation outside prison 1/15 a year; liver natural history as variant liver; ageing out of <20 at 1/5 a year (15-19 band) and 60+ background mortality including ages 75+ (21.88/1000, SingStat 2015 60-90+ mean); <20 antibody target 6/102 (u20_6)"
     }
   }
 }

@@ -1,0 +1,17 @@
+{
+ "round": 2,
+ "status": "reviewer1-only review complete; rebuttal draft with [pending] items",
+ "synchronised": false,
+ "note": "Reviewer2 did not review in round 2. Its issues have one appearance only. Recurrence for reviewer1 items counts round 2 as an independent re-review of a revised tree.",
+ "snapshot": {
+  "commit": "acb4c0c (HEAD)",
+  "working_tree": "uncommitted 31 Dec 2026 revision; no fingerprint recorded at the time (UNKNOWN exact state)"
+ },
+ "feedback": {
+  "reviewer1": "reviewer1_feedback.md (copy of .claude/worktrees/adversarial-review/review/normal_audit/second_round_review.md)"
+ },
+ "rebuttals": {
+  "rebuttal_reviewer1": "review/normal_audit/response_to_second_round.md (draft copy here)"
+ },
+ "recovered_at": "2026-12-31T16:42:41+0800"
+}

@@ -3,7 +3,11 @@
 Input files, not generated results. `calibration_targets.json` holds the calibration targets and their
 variants:
 - 2015 age-specific prison seroprevalence with the fixed precision `beta_precision` of its Beta likelihood
-  (values rebuilt from an earlier NPE run's `x_obs.csv`);
+  (values rebuilt from an earlier NPE run's `x_obs.csv`). These stored targets come from an earlier
+  extract of the screening records: their implied numerators (13, 192, 242, 364, 296, 63) differ from
+  the current extract (6, 195, 237, 366, 296, 65), most at <20 (13/102 stored, 6/102 current). The
+  main fit keeps the stored values; the variants `u20_6` and `revised` use 6/102 at <20 (technical
+  audit DAT-02);
 - `first_arrests`, the CNB 2015 new drug abusers by age (257, 644, 292, 94, 21, 1) times the share who
   inject (`pwid_share_by_age`, main since 2026-12-23: 8.22% at every age, from `pwid_share_hk2015.csv`;
   source in `pwid_share_source`), rounded to 21, 53, 24, 8, 2, 0 (total 108).
@@ -20,6 +24,10 @@ variants:
   Malaysia, 7.34%; proxy 19, 47, 21, 7, 2, 0), `total_unfitted` (composition only), `burden` (fits the
   chronic viraemic total), `relapse032` and `relapse10` (relapse 0.032 and 0.1/yr, recalibrated). The
   share variants change entry too: `variant_params()` sets `beta` from the variant's share.
+  `pi060`, `pi085` (`pi_recid` 0.6/0.85) and `u20_6` (<20 target 6/102) were added on 30 Dec 2026;
+  `cess10`, `cess20`, `liver`, `cprior`, `disp`, `jcount` and `revised` on 31 Dec 2026 for the technical
+  audit (`model_params` replaces `setup.R` parameters; `prior_c_sd`, `j_antibody_positive_min` and the
+  dispersion fields are read by `likelihood.R`; details at the top of `scripts/calibration/targets.R`).
   `comm11000` is retired (11,000 is now main).
   `read_targets(path, variant)` in `scripts/calibration/targets.R` resolves them.
 

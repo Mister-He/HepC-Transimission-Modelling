@@ -1,0 +1,156 @@
+output/scenarios_2026 rows in contrasts 40000 
+output/scenarios_2026_j2019 rows in contrasts 40000 
+600  passes F25/F75 0 0 loss >0.01/>1 pp 2000 2000 
+     simultaneous_I simultaneous_M simultaneous_cost_m    early_I  early_M
+[1,]      -25.22661       2.049068            3.910425 -11.318938 2.157764
+[2,]      -18.59927       3.523387            4.930202  -5.601690 3.315312
+[3,]      -13.05604       5.513565            6.068252  -3.535018 4.742745
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     2.934140      8.352918     -0.832913          -1.859811
+[2,]     3.586741     12.983388     -0.211533          -1.358715
+[3,]     4.384178     15.374651      0.103290          -0.818187
+600 _sp passes F25/F75 0 0 loss >0.01/>1 pp 2000 2000 
+     simultaneous_I simultaneous_M simultaneous_cost_m    early_I  early_M
+[1,]      -25.22661       2.049068            3.910425 -11.318938 2.157764
+[2,]      -18.59927       3.523387            4.930202  -5.601690 3.315312
+[3,]      -13.05604       5.513565            6.068252  -3.535018 4.742745
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     2.934140      8.352918     -0.832913          -1.859811
+[2,]     3.586741     12.983388     -0.211533          -1.358715
+[3,]     4.384178     15.374651      0.103290          -0.818187
+600 new_infections_2026_2030 77.3145 101.1618 127.5132 count >1 2000 max 142.4481 
+600 liver_deaths_2026_2030 -3.665251 -2.710108 -1.910337 count >1 0 max -1.22573 
+600 programme_cost_sgd_2026_2030 3910425 4930202 6068252 count >1 2000 max 6679439 
+600 new_infections_2026_2050 133.0768 204.4859 341.4525 count >1 2000 max 818.6802 
+600 liver_deaths_2026_2050 -62.09795 -49.03223 -38.37651 count >1 0 max -28.82364 
+600 programme_cost_sgd_2026_2050 9754465 12904294 17089365 count >1 2000 max 23309900 
+1000  passes F25/F75 0 0 loss >0.01/>1 pp 2000 2000 
+     simultaneous_I simultaneous_M simultaneous_cost_m    early_I  early_M
+[1,]      -25.81896       3.808467            6.854139 -11.202079 3.521533
+[2,]      -18.78599       6.367509            8.469489  -5.481613 5.268685
+[3,]      -13.91817       9.438256           10.293416  -3.437444 7.225561
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     4.614575      9.256228     -2.259288          -3.555927
+[2,]     5.632712     13.297175     -1.103849          -2.866545
+[3,]     6.886650     15.483422     -0.303414          -2.026887
+1000 _sp passes F25/F75 0 0 loss >0.01/>1 pp 2000 2000 
+     simultaneous_I simultaneous_M simultaneous_cost_m    early_I  early_M
+[1,]      -25.81896       3.808467            6.840005 -11.202079 3.521533
+[2,]      -18.78599       6.367509            8.466390  -5.481613 5.268685
+[3,]      -13.91817       9.353100           10.293416  -3.437444 7.165422
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     4.604590      9.256228     -2.216746          -3.555927
+[2,]     5.632712     13.297175     -1.103849          -2.862207
+[3,]     6.886650     15.483422     -0.303414          -2.023368
+1000 new_infections_2026_2030 95.13574 135.1515 182.9844 count >1 2000 max 221.2711 
+1000 liver_deaths_2026_2030 -7.243567 -5.555499 -4.09712 count >1 0 max -2.964525 
+1000 programme_cost_sgd_2026_2030 6854139 8469489 10293416 count >1 2000 max 11288157 
+1000 new_infections_2026_2050 128.3817 211.2371 361.638 count >1 2000 max 926.3005 
+1000 liver_deaths_2026_2050 -87.5146 -65.61503 -48.30329 count >1 0 max -34.77738 
+1000 programme_cost_sgd_2026_2050 10902116 15543379 21910226 count >1 2000 max 29998291 
+2000  passes F25/F75 1 0 loss >0.01/>1 pp 2000 1999 
+     simultaneous_I simultaneous_M simultaneous_cost_m   early_I  early_M
+[1,]     -17.993306       8.274766            10.88958 -7.032638  6.46081
+[2,]      -9.655980      12.226766            14.30725 -2.849417  8.87049
+[3,]      -3.491122      15.280366            18.31778 -0.971032 10.72509
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     7.103231      2.491951     -4.557156          -6.795225
+[2,]     9.146374      6.651704     -3.338826          -5.154560
+[3,]    11.715949     12.002042     -1.810291          -3.776296
+2000 _sp passes F25/F75 1 1 loss >0.01/>1 pp 2000 1999 
+     simultaneous_I simultaneous_M simultaneous_cost_m   early_I  early_M
+[1,]     -17.993306       3.769959            3.453879 -7.032638 2.962568
+[2,]      -9.655980       8.078272           10.240130 -2.849417 6.294181
+[3,]      -3.491122      10.381157           18.117501 -0.971032 7.961495
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     2.255878      2.491951     -2.553529          -6.675012
+[2,]     6.666096      6.651704     -1.784549          -3.565445
+[3,]    11.636238     12.002042     -0.820167          -1.228393
+2000 new_infections_2026_2030 46.12968 119.93 237.6133 count >1 2000 max 336.4458 
+2000 liver_deaths_2026_2030 -17.30616 -14.15576 -11.05928 count >1 0 max -8.643875 
+2000 programme_cost_sgd_2026_2030 10889584 14307252 18317781 count >1 2000 max 21335118 
+2000 new_infections_2026_2050 52.88424 145.6769 329.8521 count >1 2000 max 665.4971 
+2000 liver_deaths_2026_2050 -118.5477 -80.50377 -52.86173 count >1 0 max -35.42021 
+2000 programme_cost_sgd_2026_2050 10023856 15839309 26162956 count >1 2000 max 35262645 
+5000  passes F25/F75 1804 0 loss >0.01/>1 pp 955 278 
+     simultaneous_I simultaneous_M simultaneous_cost_m   early_I  early_M
+[1,]      -2.650269       13.30623            10.36512 -0.963580  9.23135
+[2,]      -0.000533       16.22403            17.25724 -0.007994 11.23757
+[3,]       0.000000       17.03649            27.20342  0.000000 11.96073
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     7.409054     -0.009992     -5.116741          -9.020095
+[2,]    12.030285      0.000000     -4.981013          -5.207609
+[3,]    18.357540      1.763767     -4.123943          -2.936161
+5000 _sp passes F25/F75 1804 1671 loss >0.01/>1 pp 955 278 
+     simultaneous_I simultaneous_M simultaneous_cost_m   early_I  early_M
+[1,]      -2.650269       0.000000            0.000000 -0.963580 0.000000
+[2,]      -0.000533       0.000888            0.000672 -0.007994 0.033957
+[3,]       0.000000       2.846119            5.903553  0.000000 2.244237
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     0.000000     -0.009992     -0.614420          -2.077724
+[2,]     0.031983      0.000000      0.000000           0.000000
+[3,]     3.811478      1.763767      0.049138           0.055047
+5000 new_infections_2026_2030 0 0.000546 82.70068 count >1 890 max 229.7101 
+5000 liver_deaths_2026_2030 -39.55646 -30.09309 -21.43014 count >1 0 max -14.64691 
+5000 programme_cost_sgd_2026_2030 10365123 17257243 27203425 count >1 2000 max 34835309 
+5000 new_infections_2026_2050 0 0.025773 90.45556 count >1 898 max 253.4869 
+5000 liver_deaths_2026_2050 -126.4754 -67.28001 -35.12005 count >1 0 max -18.92969 
+5000 programme_cost_sgd_2026_2050 8939818 13415468 23110832 count >1 2000 max 33898346 
+8000  passes F25/F75 1964 138 loss >0.01/>1 pp 33 4 
+     simultaneous_I simultaneous_M simultaneous_cost_m early_I   early_M
+[1,]              0       6.719155             7.19976       0  4.552288
+[2,]              0      12.506186            14.65144       0  8.658927
+[3,]              0      16.330789            27.50324       0 11.371718
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]     5.516927             0     -4.992578          -8.223794
+[2,]    10.623146             0     -3.867124          -4.055673
+[3,]    19.225002             0     -2.129901          -1.719236
+8000 _sp passes F25/F75 1964 1964 loss >0.01/>1 pp 33 4 
+     simultaneous_I simultaneous_M simultaneous_cost_m early_I early_M
+[1,]              0              0                   0       0       0
+[2,]              0              0                   0       0       0
+[3,]              0              0                   0       0       0
+     early_cost_m interaction_I interaction_M interaction_cost_m
+[1,]            0             0             0                  0
+[2,]            0             0             0                  0
+[3,]            0             0             0                  0
+8000 new_infections_2026_2030 0 0 0 count >1 27 max 75.50744 
+8000 liver_deaths_2026_2030 -49.80934 -31.97604 -18.20765 count >1 0 max -8.208398 
+8000 programme_cost_sgd_2026_2030 7199760 14651438 27503243 count >1 2000 max 37926389 
+8000 new_infections_2026_2050 0 0 0.000253 count >1 27 max 77.82196 
+8000 liver_deaths_2026_2050 -105.4385 -49.08182 -22.46027 count >1 0 max -8.885855 
+8000 programme_cost_sgd_2026_2050 9144768 13340061 21436502 count >1 2000 max 30502052 
+[1] 1059.013 1674.568 2690.173
+[1] 0.803339 0.838182 0.860322
+[1] 0.848911 0.849135 0.849370
+[1] 0.07337554
+output/scenarios_2026 training rows, shared indices, shared parameter vectors 100 0 4 
+output/scenarios_2026_j2019 training rows, shared indices, shared parameter vectors 100 0 4 
+  strategy cost effect   status icer_vs_previous
+1        a    0      0 frontier               NA
+2        b   10      1 frontier               10
+3        c   10      1 frontier              NaN
+4        d   12      2 frontier                2
+frontiers, affected, local violations 80 49 302 
+isolated cohort, acute at 1 year, total 13.16277 100 
+invalid kappa, total 108.6837 
+2026 J_only errors 4.440892e-16 -3.885781e-16 -2.235174e-08 
+2026 S1000_F25 errors -1.110223e-16 -3.885781e-16 3.72529e-08 
+2026 S1000_F75 errors 4.440892e-16 1.110223e-16 -7.450581e-09 
+2026 S5000_F25 errors 4.440892e-16 -1.110223e-16 2.235174e-08 
+2026 S8000_F25 errors -3.330669e-16 2.220446e-16 2.980232e-08 
+2026 S8000_F75 errors 1.110223e-16 -3.330669e-16 -3.72529e-08 
+2026 SInf errors -2.220446e-16 -3.330669e-16 1.490116e-08 
+2019 J_only errors 0 -4.440892e-16 -1.862645e-09 
+2019 S1000_F25 errors -2.220446e-16 0 3.352761e-08 
+2019 S1000_F75 errors 2.220446e-16 -5.551115e-16 -9.313226e-10 
+2019 S5000_F25 errors 3.330669e-16 -4.440892e-16 -3.72529e-09 
+2019 S8000_F25 errors -2.220446e-16 2.220446e-16 -4.097819e-08 
+2019 S8000_F75 errors -3.330669e-16 3.330669e-16 7.450581e-09 
+2019 SInf errors 2.220446e-16 -4.440892e-16 2.980232e-08 
+0.002739726 S1000_F25 acquisition, chronic onset, liver reductions 78.31035 73.87275 45.98722 
+0.002739726 S1000_F75 acquisition, chronic onset, liver reductions 96.7427 95.13874 39.09174 
+0.002739726 S5000_F25 acquisition, chronic onset, liver reductions 98.6176 97.92551 70.55729 
+0.001369863 S1000_F25 acquisition, chronic onset, liver reductions 78.31004 73.87274 45.98686 
+0.001369863 S1000_F75 acquisition, chronic onset, liver reductions 96.74265 95.13873 39.09136 
+0.001369863 S5000_F25 acquisition, chronic onset, liver reductions 98.61757 97.92549 70.55712 

@@ -69,19 +69,19 @@ TH <- paste0("theta", 1:N_THETA)
 # ---- sampling ----
 T_METHOD0 <- proc.time()[["elapsed"]]
 prior <- prior_spec()
-prior_mean <- prior$mean; prior_sd <- prior$sd
+pr_mean <- prior$mean; pr_sd <- prior$sd  # not prior_mean/prior_sd: those are likelihood.R functions used by nlp()
 logpost <- function(theta) log_posterior_exact(theta, base_params, data)
 
 # Transformed-prior variances from prior draws (no ODE solves). theta is already
 # unconstrained and the prior is defined on theta, so no Jacobian is needed.
-prior_draws <- sample_prior_random(N_PRIOR_VAR, prior_mean, prior_sd, SEED + 3000, THETA_LO, THETA_HI)
+prior_draws <- sample_prior_random(N_PRIOR_VAR, pr_mean, pr_sd, SEED + 3000, THETA_LO, THETA_HI)
 prior_var <- apply(prior_draws, 2, stats::var)
 reg <- diag(1e-6 * prior_var)
 Sigma_init <- diag(INIT_SCALE^2 * prior_var)
 pre_chain_sec <- proc.time()[["elapsed"]] - T_METHOD0
 
 run_chain <- function(i) {
-  draw_prior <- function() prior_from_unit(matrix(runif(N_THETA), 1), prior_mean, prior_sd, THETA_LO, THETA_HI)[1, ]
+  draw_prior <- function() prior_from_unit(matrix(runif(N_THETA), 1), pr_mean, pr_sd, THETA_LO, THETA_HI)[1, ]
   res <- arwm_budget(logpost, draw_prior, Sigma_init, reg, n_warmup = N_WARMUP,
                      max_evals = MAX_EVALS, adapt_start = ADAPT_START, adapt_every = ADAPT_EVERY,
                      seed = SEED + 1000 + i, t_offset = pre_chain_sec)
@@ -195,7 +195,7 @@ jsonlite::write_json(list(
   initial_covariance = "init_scale^2 * diag(prior variance)", starts = "independent prior draws",
   regularisation = "1e-6 * diag(prior variance)",
   prior = "independent Normal(prior_mean, prior_sd) on theta, truncated to the bounds (likelihood.R)",
-  prior_mean = prior_mean, prior_sd = prior_sd, theta_lo = THETA_LO, theta_hi = THETA_HI,
+  prior_mean = pr_mean, prior_sd = pr_sd, theta_lo = THETA_LO, theta_hi = THETA_HI,
   target = paste0("Beta seroprevalence + multinomial first-arrest age composition",
                   if (targets$first_arrests_mode == "composition_and_total") " + negative binomial first-arrest total" else "",
                   " + log-normal community PWID (D + F + X)",
@@ -206,8 +206,17 @@ jsonlite::write_json(list(
   startup_sec = startup_sec, pre_chain_sec = pre_chain_sec, method_sec = method_sec,
   cpu_sec_total = sum(chain_summary$cpu_sec), r_version = R.version.string,
   git_sha = tryCatch(system2("git", c("-C", ROOT, "rev-parse", "HEAD"), stdout = TRUE), error = function(e) NA),
+  # Uncommitted changes under scripts/ and data/ at launch: a non-empty list means git_sha alone
+  # does not identify the code that ran (adversarial review P1-6; see also the md5 fields).
+  git_dirty_files = I(tryCatch(system2("git", c("-C", ROOT, "status", "--porcelain", "--", "scripts", "data"),
+                                       stdout = TRUE), error = function(e) NA_character_)),
   setup_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/setup.R"))),
-  sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp")))
+  sim_cpp_md5 = unname(tools::md5sum(file.path(ROOT, "scripts/model/sim.cpp"))),
+  # Every sourced model/calibration file and the targets, and the exact command (technical audit
+  # REP-04/XA-07): identifies the code that ran even from a frozen copy or an uncommitted tree.
+  code_md5 = as.list(tools::md5sum(c(list.files(file.path(ROOT, c("scripts/model", "scripts/calibration")),
+    pattern = "[.](R|cpp|stan)$", full.names = TRUE), file.path(ROOT, "data/calibration_targets.json")))),
+  command_args = I(commandArgs(trailingOnly = FALSE))
 ), file.path(OUT, "mcmc_run_config.json"), pretty = TRUE, auto_unbox = TRUE, digits = NA)
 writeLines("OK: all chains produced retained output; see mcmc_diagnostics.csv",
            file.path(OUT, "MCMC_STATUS.txt"))

@@ -4,7 +4,21 @@
 // and non-infectious. Optional: X -> F relapse at params$relapse_rate (default
 // 0 = no relapse, the main model) and annual treatment quotas per stratum
 // (data$treatment_capacity, length 4) and/or per stratum x age cell
-// (data$cell_capacity, length 24, index s * 6 + age; Inf = uncapped).
+// (data$cell_capacity, length 24, index s * 6 + age; Inf = uncapped). Optional
+// params$tau_background (length 16, stratum x stage): an uncapped treatment hazard
+// outside the programmes (hospital care), not counted in the quota or start events.
+// Optional params$cessation_rate (default 0): injecting cessation outside prison,
+// D and F -> X at that rate per year, every HCV state and liver stage kept (technical
+// audit STR-02; 0 = the main model, where injecting stops only through J -> X).
+// Optional params$age_rate (length 5, default 0.1 each): rate of moving from age band i
+// to i + 1 (band-specific ageing, audit STR-04; 0.1 = 10-year bands).
+// The output matrix carries attribute "clipped_mass": total mass of negative states
+// set to zero after each step, "max_clipped_share": its largest share of the
+// population in one step, and "background_starts" (length 4, D/J/F/X): courses
+// started through tau_background (left Riemann sum per step; not programme starts).
+// The ageing step is split from the RK4 step (first order in dt; error <= 8e-5
+// relative at dt = 1 day, audit NUM-01). A non-finite state stops the run, and a
+// capped run must not exceed one year (one run = one quota period, audit MAT-13).
 // =============================================================================
 
 // [[Rcpp::depends(RcppArmadillo)]]
@@ -19,7 +33,7 @@ constexpr int N_STATES = 5;
 constexpr int N_AGES = 6;
 constexpr int N_COMP = N_STRATA * N_STAGES * N_STATES * N_AGES;
 constexpr double AGE_RATE =
-    0.1; // 10-year bands: 1/10 per year moves up one band
+    0.1; // default: 10-year bands, 1/10 per year moves up one band
 
 inline int idx(int s, int k, int h, int i) {
   return s * N_STAGES * N_STATES * N_AGES + (k - 1) * N_STATES * N_AGES +
@@ -29,7 +43,7 @@ inline int idx(int s, int k, int h, int i) {
 struct Params {
   double q, kappa, iota1, iota2, rho;
   double alpha_NC, alpha_DC, alpha_DC_pos, alpha_DC_neg, alpha_HCC;
-  std::vector<double> tau, tau_stratum, tau_by_stratum;
+  std::vector<double> tau, tau_stratum, tau_by_stratum, tau_background;
   int tau_min_age, tau_max_age;
   double p_NC_CC, p_CC_DC, p_CC_HCC, p_DC_HCC;
   double r3_NC_CC, r3_CC_DC, r3_CC_HCC, r3_DC_HCC;
@@ -42,6 +56,8 @@ struct Params {
   std::vector<double> lambda2, lambda3;
   double pi_recid;
   double relapse_rate; // X -> F (former injectors resume injecting), per year
+  double cessation_rate; // D, F -> X (injecting cessation outside prison), per year
+  std::vector<double> age_rate; // ageing rate out of bands 1-5 (length 5)
   std::vector<double> cell_mask; // stratum x age switch on treatment starts (24); 0 once a cell's quota is used
   arma::mat C_contact;
   std::vector<double> beta; // entry into D per year, held at the 2015 counts
@@ -120,10 +136,12 @@ std::vector<double> rhs(double time, const std::vector<double> &y,
     const double l2 = p.lambda2[age];
     const double l3 = p.lambda3[age], pi = p.pi_recid;
     auto treatment_rate = [&](int s, int k) {
+      // Background care applies at every age and is never capped (+ 0.0 is exact).
+      const double bg = p.tau_background[s * N_STAGES + k - 1];
       if (age + 1 < p.tau_min_age || age + 1 > p.tau_max_age)
-        return 0.0;
+        return bg;
       // cell_mask is 1 unless the cell's annual quota is used (x 1.0 is exact).
-      return p.tau_by_stratum[s * N_STAGES + k - 1] * p.cell_mask[s * N_AGES + age];
+      return p.tau_by_stratum[s * N_STAGES + k - 1] * p.cell_mask[s * N_AGES + age] + bg;
     };
 
     // Active strata.  r can be reinfected; it remains antibody-reactive.
@@ -263,6 +281,16 @@ std::vector<double> rhs(double time, const std::vector<double> &y,
           dydt[idx(2, k, h, age)] += m;
         }
     }
+    // Cessation D, F -> X outside prison: HCV state and liver stage kept.
+    // Skipped at 0 so the main model is bit-identical.
+    if (p.cessation_rate > 0.0)
+      for (int s : {0, 2})
+        for (int k = 1; k <= N_STAGES; ++k)
+          for (int h = 0; h < N_STATES; ++h) {
+            const double m = p.cessation_rate * y[idx(s, k, h, age)];
+            dydt[idx(s, k, h, age)] -= m;
+            dydt[idx(3, k, h, age)] += m;
+          }
   }
   return dydt;
 }
@@ -353,9 +381,10 @@ NumericMatrix run_sim(List params_r, List data_r) {
   p.alpha_NC = as<double>(params_r["alpha_NC"]);
   p.alpha_DC_pos = as<double>(params_r["alpha_DC_pos"]);
   p.alpha_DC_neg = as<double>(params_r["alpha_DC_neg"]);
-  p.alpha_DC = params_r.containsElementNamed("alpha_DC")
-                   ? as<double>(params_r["alpha_DC"])
-                   : p.alpha_DC_pos;
+  // alpha_DC (DC response) must be given whenever DC can be treated; the old silent
+  // fallback to alpha_DC_pos is kept only for untreated runs, where it is never used.
+  const bool has_alpha_DC = params_r.containsElementNamed("alpha_DC");
+  p.alpha_DC = has_alpha_DC ? as<double>(params_r["alpha_DC"]) : p.alpha_DC_pos;
   p.alpha_HCC = as<double>(params_r["alpha_HCC"]);
   NumericVector tau = as<NumericVector>(params_r["tau"]);
   p.tau.assign(tau.begin(), tau.end());
@@ -381,6 +410,21 @@ NumericMatrix run_sim(List params_r, List data_r) {
       for (int k = 0; k < N_STAGES; ++k)
         p.tau_by_stratum[s * N_STAGES + k] = p.tau[k] * p.tau_stratum[s];
   }
+  p.tau_background.assign(N_STRATA * N_STAGES, 0.0);
+  if (params_r.containsElementNamed("tau_background")) {
+    NumericVector x = as<NumericVector>(params_r["tau_background"]);
+    if (x.size() != N_STRATA * N_STAGES)
+      stop("tau_background must have length 16");
+    for (int i = 0; i < N_STRATA * N_STAGES; ++i) {
+      if (!std::isfinite(x[i]) || x[i] < 0.0)
+        stop("tau_background must be finite and non-negative");
+      p.tau_background[i] = x[i];
+    }
+  }
+  if (!has_alpha_DC)
+    for (int s = 0; s < N_STRATA; ++s)
+      if (p.tau_by_stratum[s * N_STAGES + 2] > 0.0 || p.tau_background[s * N_STAGES + 2] > 0.0)
+        stop("alpha_DC must be given when DC can be treated");
   p.p_NC_CC = as<double>(params_r["p_NC_CC"]);
   p.p_CC_DC = as<double>(params_r["p_CC_DC"]);
   p.p_CC_HCC = as<double>(params_r["p_CC_HCC"]);
@@ -428,6 +472,22 @@ NumericMatrix run_sim(List params_r, List data_r) {
                        : 0.0;
   if (!std::isfinite(p.relapse_rate) || p.relapse_rate < 0.0)
     stop("relapse_rate must be finite and non-negative");
+  p.cessation_rate = params_r.containsElementNamed("cessation_rate")
+                         ? as<double>(params_r["cessation_rate"])
+                         : 0.0;
+  if (!std::isfinite(p.cessation_rate) || p.cessation_rate < 0.0)
+    stop("cessation_rate must be finite and non-negative");
+  p.age_rate.assign(N_AGES - 1, AGE_RATE);
+  if (params_r.containsElementNamed("age_rate")) {
+    NumericVector x = as<NumericVector>(params_r["age_rate"]);
+    if (x.size() != N_AGES - 1)
+      stop("age_rate must have length 5");
+    for (int i = 0; i < N_AGES - 1; ++i) {
+      if (!std::isfinite(x[i]) || x[i] < 0.0)
+        stop("age_rate must be finite and non-negative");
+      p.age_rate[i] = x[i];
+    }
+  }
   p.cell_mask.assign(N_CELLS, 1.0);
   NumericMatrix C = as<NumericMatrix>(params_r["C_contact"]);
   if (C.nrow() != N_AGES || C.ncol() != N_AGES)
@@ -456,6 +516,25 @@ NumericMatrix run_sim(List params_r, List data_r) {
   const bool cell_capped = data_r.containsElementNamed("cell_capacity");
   const bool capped = cell_capped || data_r.containsElementNamed("treatment_capacity");
   const int n_event_cols = cell_capped ? N_EVENTS : (capped ? N_STRATUM_EVENTS : 0);
+  // RK4 stability guard (audit MAT-10): the fastest per-capita rate times dt must stay below
+  // 2.5 (RK4's real-axis limit is 2.785); above it the step diverges and clipping would mask it.
+  // The force of infection is bounded by q x the largest row sum of C_contact (share <= 1).
+  {
+    double max_rate = std::max(1.0 / p.iota1, 1.0 / p.iota2);
+    for (double v : p.tau_by_stratum) max_rate = std::max(max_rate, v + 1.0 / p.iota2);
+    for (double v : p.tau_background) max_rate = std::max(max_rate, v + 1.0 / p.iota2);
+    for (int i = 0; i < N_AGES; ++i) {
+      max_rate = std::max(max_rate, p.lambda2[i] + p.c_first * p.lambda3[i] + p.lambda3[i]);
+      max_rate = std::max(max_rate, p.mu[i] * std::max(p.smr_viraemic, p.smr_nonviraemic) +
+                                        std::max(p.mu_DC, p.mu_HCC));
+      max_rate = std::max(max_rate, p.q * arma::accu(p.C_contact.row(i)));
+    }
+    max_rate += p.cessation_rate + p.relapse_rate;
+    if (max_rate * dt > 2.5)
+      stop("RK4 step unstable: fastest rate %f per year x dt %f > 2.5", max_rate, dt);
+  }
+  if (capped && t_end - t_start > 1.0 + 1e-9)
+    stop("a capped run is one quota period: t_end - t_start must be at most one year");
   std::vector<double> capacity(N_STRATA, R_PosInf), cumulative(N_EVENTS, 0.0);
   std::vector<double> cellcap(N_CELLS, R_PosInf);
   if (data_r.containsElementNamed("treatment_capacity")) {
@@ -489,7 +568,18 @@ NumericMatrix run_sim(List params_r, List data_r) {
   out(0, 0) = t_start;
   for (int c = 0; c < N_COMP; ++c)
     out(0, c + 1) = y[c];
-  double time = t_start;
+  double time = t_start, clipped_mass = 0.0, max_clipped_share = 0.0;
+  std::vector<double> background_starts(N_STRATA, 0.0);
+  // Background-care starts over a (sub)step of length h from state x (left Riemann sum).
+  auto add_background = [&](const std::vector<double> &x, double h) {
+    for (int s = 0; s < N_STRATA; ++s)
+      for (int k = 1; k <= N_STAGES; ++k) {
+        const double bg = p.tau_background[s * N_STAGES + k - 1];
+        if (bg > 0.0)
+          for (int age = 0; age < N_AGES; ++age)
+            background_starts[s] += h * bg * x[idx(s, k, 2, age)];
+      }
+  };
   for (int step = 1; step < n_steps; ++step) {
     if (capped) {
       double left = dt;
@@ -540,23 +630,35 @@ NumericMatrix run_sim(List params_r, List data_r) {
           full = rk4_policy_step(time, duration, y, active);
         for (int i = 0; i < N_EVENTS; ++i)
           cumulative[i] += full.events[i];
+        add_background(y, duration);
         y.swap(full.y);
         time += duration;
         left -= duration;
       }
     } else {
+      add_background(y, dt);
       y = rk4_step(time, dt, y, p);
       time += dt;
     }
-    for (double &value : y)
-      if (value < 0.0)
+    double clipped = 0.0, total = 0.0;
+    for (double &value : y) {
+      if (!std::isfinite(value))
+        stop("non-finite state at t = %f: step too large for the rates (RK4 instability)", time);
+      if (value < 0.0) {
+        clipped -= value;
         value = 0.0;
+      }
+      total += value;
+    }
+    clipped_mass += clipped;
+    if (clipped > 0.0 && total > 0.0)
+      max_clipped_share = std::max(max_clipped_share, clipped / total);
     std::vector<double> aged = y;
     for (int s = 0; s < N_STRATA; ++s)
       for (int k = 1; k <= N_STAGES; ++k)
         for (int h = 0; h < N_STATES; ++h)
           for (int age = 0; age < N_AGES - 1; ++age) {
-            double moved = y[idx(s, k, h, age)] * AGE_RATE * dt;
+            double moved = y[idx(s, k, h, age)] * p.age_rate[age] * dt;
             aged[idx(s, k, h, age)] -= moved;
             aged[idx(s, k, h, age + 1)] += moved;
           }
@@ -570,5 +672,8 @@ NumericMatrix run_sim(List params_r, List data_r) {
     for (int c = 0; c < n_event_cols; ++c)
       out(row, N_COMP + 1 + c) = cumulative[c];
   }
+  out.attr("clipped_mass") = clipped_mass;
+  out.attr("max_clipped_share") = max_clipped_share;
+  out.attr("background_starts") = NumericVector(background_starts.begin(), background_starts.end());
   return out;
 }

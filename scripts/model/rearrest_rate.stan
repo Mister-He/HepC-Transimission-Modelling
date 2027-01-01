@@ -9,6 +9,8 @@ data {
   matrix<lower=0>[N, n_age] t;       // durations (years)
   array[N, 2] int<lower=1, upper=n_age> age_r; // corresponding age group index range
   array[N] int event;                // 1 = re-arrested at end of segment
+  int<lower=0, upper=1> fix_pi;      // 1 = profile fit with pi held at pi_fixed (rearrest_profile.R)
+  real<lower=0, upper=1> pi_fixed;   // ignored when fix_pi = 0
 }
 
 parameters {
@@ -18,7 +20,8 @@ parameters {
 }
 
 transformed parameters {
-  real<lower = 0, upper = 1> pi = inv_logit(pi_raw); 
+  // With fix_pi = 1, pi_raw keeps its prior and does not enter the likelihood.
+  real<lower = 0, upper = 1> pi = fix_pi ? pi_fixed : inv_logit(pi_raw);
   vector<lower=0>[n_age] lambda = exp(log_lambda);
   vector<lower=0>[N] hazard;
 

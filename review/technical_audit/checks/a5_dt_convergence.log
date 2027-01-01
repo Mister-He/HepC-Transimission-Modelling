@@ -1,0 +1,172 @@
+steps/yr    12: 2.8 s, clipped mass 0, max clipped share 0
+steps/yr    52: 2.9 s, clipped mass 0, max clipped share 0
+steps/yr   365: 5.1 s, clipped mass 0, max clipped share 0
+steps/yr   730: 7.4 s, clipped mass 0, max clipped share 0
+steps/yr  1460: 12.7 s, clipped mass 0, max clipped share 0
+steps/yr  2920: 21.3 s, clipped mass 0, max clipped share 0
+                             steps_per_year                      metric
+new_infections_2026_2030                 12    new_infections_2026_2030
+liver_deaths_2026_2030                   12      liver_deaths_2026_2030
+liver_deaths_2026_2050                   12      liver_deaths_2026_2050
+incidence_2030                           12              incidence_2030
+liver_deaths_2030                        12           liver_deaths_2030
+incidence_reduction                      12         incidence_reduction
+mortality_reduction                      12         mortality_reduction
+treatment_courses_2026_2030              12 treatment_courses_2026_2030
+cost_2026_2030                           12              cost_2026_2030
+new_infections_2026_20301                52    new_infections_2026_2030
+liver_deaths_2026_20301                  52      liver_deaths_2026_2030
+liver_deaths_2026_20501                  52      liver_deaths_2026_2050
+incidence_20301                          52              incidence_2030
+liver_deaths_20301                       52           liver_deaths_2030
+incidence_reduction1                     52         incidence_reduction
+mortality_reduction1                     52         mortality_reduction
+treatment_courses_2026_20301             52 treatment_courses_2026_2030
+cost_2026_20301                          52              cost_2026_2030
+new_infections_2026_20302               365    new_infections_2026_2030
+liver_deaths_2026_20302                 365      liver_deaths_2026_2030
+liver_deaths_2026_20502                 365      liver_deaths_2026_2050
+incidence_20302                         365              incidence_2030
+liver_deaths_20302                      365           liver_deaths_2030
+incidence_reduction2                    365         incidence_reduction
+mortality_reduction2                    365         mortality_reduction
+treatment_courses_2026_20302            365 treatment_courses_2026_2030
+cost_2026_20302                         365              cost_2026_2030
+new_infections_2026_20303               730    new_infections_2026_2030
+liver_deaths_2026_20303                 730      liver_deaths_2026_2030
+liver_deaths_2026_20503                 730      liver_deaths_2026_2050
+incidence_20303                         730              incidence_2030
+liver_deaths_20303                      730           liver_deaths_2030
+incidence_reduction3                    730         incidence_reduction
+mortality_reduction3                    730         mortality_reduction
+treatment_courses_2026_20303            730 treatment_courses_2026_2030
+cost_2026_20303                         730              cost_2026_2030
+new_infections_2026_20304              1460    new_infections_2026_2030
+liver_deaths_2026_20304                1460      liver_deaths_2026_2030
+liver_deaths_2026_20504                1460      liver_deaths_2026_2050
+incidence_20304                        1460              incidence_2030
+liver_deaths_20304                     1460           liver_deaths_2030
+incidence_reduction4                   1460         incidence_reduction
+mortality_reduction4                   1460         mortality_reduction
+treatment_courses_2026_20304           1460 treatment_courses_2026_2030
+cost_2026_20304                        1460              cost_2026_2030
+                             max_abs_err max_rel_err
+new_infections_2026_2030        5.34e-01    2.63e-03
+liver_deaths_2026_2030          1.75e-01    1.53e-03
+liver_deaths_2026_2050          6.69e-01    1.72e-03
+incidence_2030                  8.45e-02    2.03e-03
+liver_deaths_2030               3.27e-02    1.64e-03
+incidence_reduction             6.62e-04    9.47e-04
+mortality_reduction             2.10e-04    6.55e-04
+treatment_courses_2026_2030     1.45e+00    8.93e-04
+cost_2026_2030                  6.21e+04    8.97e-04
+new_infections_2026_20301       1.20e-01    3.91e-04
+liver_deaths_2026_20301         3.92e-02    3.38e-04
+liver_deaths_2026_20501         1.52e-01    3.97e-04
+incidence_20301                 1.93e-02    5.50e-04
+liver_deaths_20301              7.44e-03    3.70e-04
+incidence_reduction1            7.62e-05    1.43e-04
+mortality_reduction1            5.33e-05    1.50e-04
+treatment_courses_2026_20301    3.30e-01    2.03e-04
+cost_2026_20301                 1.42e+04    2.05e-04
+new_infections_2026_20302       1.52e-02    5.16e-05
+liver_deaths_2026_20302         4.96e-03    4.29e-05
+liver_deaths_2026_20502         1.93e-02    5.03e-05
+incidence_20302                 2.46e-03    7.77e-05
+liver_deaths_20302              9.45e-04    4.70e-05
+incidence_reduction2            9.72e-06    1.82e-05
+mortality_reduction2            6.72e-06    1.90e-05
+treatment_courses_2026_20302    4.19e-02    2.58e-05
+cost_2026_20302                 1.80e+03    2.60e-05
+new_infections_2026_20303       6.51e-03    2.27e-05
+liver_deaths_2026_20303         2.13e-03    1.84e-05
+liver_deaths_2026_20503         8.25e-03    2.15e-05
+incidence_20303                 1.05e-03    3.37e-05
+liver_deaths_20303              4.05e-04    2.01e-05
+incidence_reduction3            4.17e-06    7.80e-06
+mortality_reduction3            2.88e-06    8.14e-06
+treatment_courses_2026_20303    1.79e-02    1.11e-05
+cost_2026_20303                 7.70e+02    1.11e-05
+new_infections_2026_20304       2.17e-03    7.64e-06
+liver_deaths_2026_20304         7.09e-04    6.13e-06
+liver_deaths_2026_20504         2.75e-03    7.18e-06
+incidence_20304                 3.51e-04    1.13e-05
+liver_deaths_20304              1.35e-04    6.71e-06
+incidence_reduction4            1.39e-06    2.60e-06
+mortality_reduction4            9.60e-07    2.71e-06
+treatment_courses_2026_20304    5.98e-03    3.69e-06
+cost_2026_20304                 2.57e+02    3.71e-06
+   steps_per_year    K d_mortality_reduction_pp d_incidence_reduction_pp
+1              12  600                    3.796               -1.984e+01
+2              12 1000                    6.894               -1.848e+01
+3              12 2000                   12.893               -7.151e+00
+4              12 5000                   15.888               -8.384e-06
+5              12 8000                   11.185               -1.090e-05
+6              52  600                    3.798               -1.979e+01
+7              52 1000                    6.895               -1.843e+01
+8              52 2000                   12.893               -7.131e+00
+9              52 5000                   15.896                8.795e-10
+10             52 8000                   11.197               -5.130e-09
+11            365  600                    3.798               -1.979e+01
+12            365 1000                    6.895               -1.843e+01
+13            365 2000                   12.894               -7.132e+00
+14            365 5000                   15.898               -1.221e-13
+15            365 8000                   11.200               -3.442e-13
+16            730  600                    3.798               -1.979e+01
+17            730 1000                    6.896               -1.843e+01
+18            730 2000                   12.894               -7.132e+00
+19            730 5000                   15.898                4.441e-14
+20            730 8000                   11.201               -1.110e-14
+21           1460  600                    3.798               -1.979e+01
+22           1460 1000                    6.896               -1.843e+01
+23           1460 2000                   12.894               -7.132e+00
+24           1460 5000                   15.898                5.551e-14
+25           1460 8000                   11.201               -4.441e-14
+26           2920  600                    3.798               -1.979e+01
+27           2920 1000                    6.896               -1.843e+01
+28           2920 2000                   12.894               -7.132e+00
+29           2920 5000                   15.898                0.000e+00
+30           2920 8000                   11.201               -3.331e-14
+   d_liver_deaths_2026_2030 d_new_infections_2026_2030
+1                    -2.297                  9.446e+01
+2                    -4.891                  1.211e+02
+3                   -12.844                  8.946e+01
+4                   -25.054                 -1.138e-04
+5                   -25.489                  9.108e-05
+6                    -2.304                  9.436e+01
+7                    -4.899                  1.208e+02
+8                   -12.852                  8.930e+01
+9                   -25.076                 -4.409e-07
+10                  -25.521                  3.893e-07
+11                   -2.305                  9.436e+01
+12                   -4.901                  1.209e+02
+13                  -12.856                  8.932e+01
+14                  -25.083                 -4.086e-12
+15                  -25.530                  2.267e-11
+16                   -2.305                  9.437e+01
+17                   -4.901                  1.209e+02
+18                  -12.856                  8.932e+01
+19                  -25.084                  5.116e-13
+20                  -25.530                  3.979e-13
+21                   -2.305                  9.437e+01
+22                   -4.901                  1.209e+02
+23                  -12.856                  8.933e+01
+24                  -25.084                 -1.315e-12
+25                  -25.531                 -4.192e-13
+26                   -2.305                  9.437e+01
+27                   -4.901                  1.209e+02
+28                  -12.856                  8.933e+01
+29                  -25.084                 -6.395e-14
+30                  -25.531                  3.553e-14
+Reproduction vs stored main run, max relative difference: 4.662937e-15 
+sha256 at run time:
+4d0ad99f5e48efaef24e4bb308465a569908e667b97ac1027d87a2b4ce623f9a  scripts/model/sim.cpp
+a2f73c3fbec6d1a58607d149def428fd451ee93958760260d86114fb0149f2b8  scripts/scenarios_2026.R
+3806cb16f6b041f1cb1bc0c0a767f139e920599579faaeddb84136d9cb728043  scripts/model/setup.R
+d448702e56dbf4457b4fe186cc5fbedcf85facd9ba3b5fa737b308fa9fcaeec6  scripts/calibration/calibrate_nm.R
+1ab9f6fb55e1ba65ae1ad4d5a50a14e88bdebd38fce175626e534bd39469eaa3  scripts/calibration/equilibrium.R
+a92c7154c63af37dfb8ede3eac1bd719420974fc0e6c35b57861dcac8d1935ac  scripts/calibration/likelihood.R
+d553e40da201751369541fb62b3ae2cbb696ee9ca4fde46f3e4603425c761fcf  scripts/calibration/mcmc.R
+2e52d24013f440ebe8ed425eadc9aaeb5fedb5dea56bb931c061e269bc61cfcb  scripts/calibration/model_metrics.R
+6f89127d9765f5499a95e335bb120f865cc303f70849047c06fe6e05db885bb7  scripts/calibration/prior_sampling.R
+1c3787b39eb89733ba4f249cee332ca51a7af7c7d9149f392fc1a5bbaf50b704  scripts/calibration/targets.R

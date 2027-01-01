@@ -1,7 +1,8 @@
 # =============================================================================
 # tests/integration/test_independent_rhs.R — checks sim.cpp against an independent R derivation of the
 # full right-hand side (written from the model contract, not from sim.cpp), with and without X -> F
-# relapse, the liver/excess split of HCV deaths, and the whole-step count of run_sim.
+# relapse, the liver/excess split of HCV deaths, the whole-step count of run_sim, uncapped background
+# care (tau_background), the clipped-mass record and the alpha_DC guard.
 # =============================================================================
 
 args0 <- commandArgs(FALSE)
@@ -44,7 +45,12 @@ indep_rhs <- function(y, P) {
   # Relapse X -> F at relapse_rate, keeping every HCV state and liver stage.
   rr <- if (is.null(P$relapse_rate)) 0 else P$relapse_rate
   dY[, , , Fs] <- dY[, , , Fs] + rr * Y[, , , Xs]; dY[, , , Xs] <- dY[, , , Xs] - rr * Y[, , , Xs]
+  # Cessation outside prison D, F -> X at cessation_rate, keeping every HCV state and liver stage.
+  cr <- if (is.null(P$cessation_rate)) 0 else P$cessation_rate
+  dY[, , , Xs] <- dY[, , , Xs] + cr * (Y[, , , Ds] + Y[, , , Fs])
+  dY[, , , Ds] <- dY[, , , Ds] - cr * Y[, , , Ds]; dY[, , , Fs] <- dY[, , , Fs] - cr * Y[, , , Fs]
   tau_ok <- seq_len(6) >= P$tau_min_age & seq_len(6) <= P$tau_max_age
+  bg <- if (is.null(P$tau_background)) rep(0, 16) else P$tau_background  # every age, never capped
   for (s in 1:4) for (k in 1:4) {
     if (s %in% c(Ds, Fs)) {
       iu <- gam * Y[, U, k, s]; ir <- gam * Y[, R, k, s]
@@ -54,7 +60,7 @@ indep_rhs <- function(y, P) {
     a <- Y[, A, k, s] / P$iota1
     dY[, A, k, s] <- dY[, A, k, s] - a
     dY[, R, k, s] <- dY[, R, k, s] + P$kappa * a; dY[, C, k, s] <- dY[, C, k, s] + (1 - P$kappa) * a
-    st <- P$tau_by_stratum[(s - 1) * 4 + k] * tau_ok * Y[, C, k, s]; fin <- Y[, Tr, k, s] / P$iota2
+    st <- (P$tau_by_stratum[(s - 1) * 4 + k] * tau_ok + bg[(s - 1) * 4 + k]) * Y[, C, k, s]; fin <- Y[, Tr, k, s] / P$iota2
     dY[, C, k, s] <- dY[, C, k, s] - st + (1 - alpha[k]) * fin
     dY[, Tr, k, s] <- dY[, Tr, k, s] + st - fin
     dY[, R, k, s] <- dY[, R, k, s] + alpha[k] * fin
@@ -87,7 +93,8 @@ one_day <- function(P) {
   cpp <- run_sim(P, d)[2, -1]; f <- function(x) indep_rhs(x, P)
   k1 <- f(y); k2 <- f(y + h / 2 * k1); k3 <- f(y + h / 2 * k2); k4 <- f(y + h * k3)
   Y <- array(pmax(y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), 0), c(6, 5, 4, 4))
-  moved <- 0.1 * h * Y[1:5, , , , drop = FALSE]
+  ar <- if (is.null(P$age_rate)) rep(0.1, 5) else P$age_rate
+  moved <- ar * h * Y[1:5, , , , drop = FALSE]
   Y[1:5, , , ] <- Y[1:5, , , ] - moved; Y[2:6, , , ] <- Y[2:6, , , ] + moved
   max(abs(cpp - as.vector(Y)) / pmax(abs(cpp), 1e-8))
 }
@@ -97,6 +104,41 @@ check_identical(run_sim(modifyList(P, list(relapse_rate = 0)), d), run_sim(P[set
                 "relapse_rate 0 is bit-identical to a parameter list without relapse_rate")
 check_equal(sum(indep_rhs(y, modifyList(P, list(relapse_rate = 0.1)))), sum(indep_rhs(y, P)), tol = 1e-10,
             "relapse moves people between strata without changing the total")
+check_true(one_day(modifyList(P, list(cessation_rate = 0.1))) < 1e-12,
+           "with cessation D, F -> X (0.1/yr) the one-day step equals the independent RHS (audit STR-02)")
+check_identical(run_sim(modifyList(P, list(cessation_rate = 0)), d), run_sim(P, d),
+                "cessation_rate 0 is bit-identical to a parameter list without it")
+check_equal(sum(indep_rhs(y, modifyList(P, list(cessation_rate = 0.1)))), sum(indep_rhs(y, P)), tol = 1e-10,
+            "cessation moves people between strata without changing the total")
+check_true(one_day(modifyList(P, list(age_rate = c(0.2, 0.1, 0.1, 0.1, 0.1)))) < 1e-12,
+           "band-specific ageing (<20 at 0.2/yr) equals the independent split ageing step (audit STR-04)")
+check_identical(run_sim(modifyList(P, list(age_rate = rep(0.1, 5))), d), run_sim(P, d),
+                "age_rate of 0.1 is bit-identical to a parameter list without it")
+check_error(run_sim(modifyList(P, list(age_rate = rep(0.1, 6))), d), "age_rate must have length 5")
+check_error(run_sim(P, modifyList(d, list(treatment_capacity = c(Inf, Inf, 5, 5), t_end = 1.5))),
+            "a capped run longer than one year is rejected (one run = one quota period, audit MAT-13)")
+check_error(run_sim(modifyList(P, list(tau_by_stratum = rep(1e7, 16))), d),
+            "a step too large for the rates stops with a non-finite state instead of being clipped (audit MAT-10)")
+check_true(one_day(modifyList(P, list(tau_background = rep(c(0, 0, 0.7, 0.7), 4)))) < 1e-12,
+           "with background care in DC/HCC the one-day step equals the independent RHS")
+check_identical(unclass(run_sim(modifyList(P, list(tau_background = rep(0, 16))), d)), unclass(run_sim(P, d)),
+                "tau_background of zeros is bit-identical to a parameter list without it")
+cap_d <- modifyList(d, list(treatment_capacity = c(Inf, Inf, 5, 5), t_end = 30 / 365))
+P_cap <- modifyList(P, list(tau_by_stratum = rep(0, 16)))  # no programme treatment
+z0 <- run_sim(P_cap, cap_d); z1 <- run_sim(modifyList(P_cap, list(tau_background = rep(c(0, 0, 2, 2), 4))), cap_d)
+check_equal(z1[nrow(z1), 482:485], rep(0, 4), tol = 0,
+            "background starts are not programme starts: the quota counters stay at zero")
+check_true(sum(z1[nrow(z1), state_cols(0:3, 3, 3:4)]) > sum(z0[nrow(z0), state_cols(0:3, 3, 3:4)]),
+           "background care moves DC/HCC chronic infection into treatment, uncapped")
+bg_t <- sum(z1[nrow(z1), state_cols(0:3, 3, 3:4)]) - sum(z0[nrow(z0), state_cols(0:3, 3, 3:4)])
+check_true(all(attr(z0, "background_starts") == 0) && sum(attr(z1, "background_starts")) > bg_t,
+           "background starts are counted (attribute background_starts) and exceed those still on treatment (audit MAT-14)")
+check_error(run_sim(modifyList(P[setdiff(names(P), "alpha_DC")], list(tau_background = rep(c(0, 0, 1, 1), 4))), d),
+            "treating DC without alpha_DC is an error (no silent alpha_DC_pos)")
+check_error(run_sim(modifyList(P, list(tau_background = rep(-1, 16))), d), "negative tau_background is rejected")
+z <- run_sim(P, d)
+check_true(is.numeric(attr(z, "clipped_mass")) && attr(z, "max_clipped_share") < 1e-6,
+           "run_sim records the clipped negative mass, negligible on a valid step")
 no_entry <- modifyList(P, list(beta = rep(0, 6)))
 check_equal(sum(f(y)), sum(P$beta) + sum(indep_rhs(y, no_entry)), tol = 1e-10,
             "independent RHS: total change = entry - deaths (mass balance)")
@@ -119,3 +161,18 @@ check_equal(tail(run_sim(e$params, short)[, 1], 1), 0.2, tol = 1e-12,
 
 n_fail <- test_report("tests/integration/test_independent_rhs.R")
 if (n_fail > 0) quit(status = 1)
+
+# Incidence cross-check (technical audit COD-02): the force of infection is coded in sim.cpp (states)
+# and again in model_metrics.R (reported events). In a closed population (no entry, deaths, prison
+# movement, clearance or treatment) every infection moves a person out of u, so the trapezoid sum of
+# R's daily incidence over a year must equal the fall in u computed by the C++ solver.
+Pc <- modifyList(e$params, list(beta = rep(0, 6), mu = rep(0, 6), mu_DC = 0, mu_HCC = 0, c_first = 0,
+                                lambda2 = rep(0, 6), lambda3 = rep(0, 6), kappa = 0,
+                                p_NC_CC = 0, p_CC_DC = 0, p_CC_HCC = 0, p_DC_HCC = 0))
+dc <- e$data; dc$t_end <- 1; yc <- rep(0, 480)
+for (i in 0:5) { yc[idx(0, 1, 0, i) - 1L] <- 500; yc[idx(0, 1, 2, i) - 1L] <- 100; yc[idx(2, 1, 0, i) - 1L] <- 200 }
+dc$y0 <- yc; zc <- run_sim(Pc, dc)
+u_fall <- sum(zc[1, state_cols(c(0, 2), 0)]) - sum(zc[nrow(zc), state_cols(c(0, 2), 0)])
+inc <- annual_events(zc, Pc)[["incidence"]]
+check_true(u_fall > 10 && abs(inc / u_fall - 1) < 2e-4,  # trapezoid error ~1e-4 at 47% infected in a year
+           sprintf("R incidence (trapezoid, %.4f) equals the C++ fall in susceptibles (%.4f) in a closed population", inc, u_fall))

@@ -1,0 +1,36 @@
+sim.cpp used: /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim.cpp 
+sha256: 4d0ad99f5e48efaef24e4bb308465a569908e667b97ac1027d87a2b4ce623f9a  /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim.cpp 
+1 burn-in wall time (s)                                    0.190551
+1 clipped_mass / max_clipped_share                         0 0
+1 min state over stored rows                               0
+1 D J F X at year 150                                       393.43 1694.79 1221.25 8484.92
+1 X share of D+F+X                                         0.840124
+1 total |log(W150/W140)|                                   0.000725233
+1 max u at stages 2-4 (structurally empty)                 0
+2 max rel diff cell (y150 vs y300), floor 1e-3             0.00979763
+2 total 150 / 300                                          11794.4 11806.9
+2 seropos share J 150 / 300                                0.325884 0.325924
+2 DC+HCC 150 / 300                                         122.789 122.846
+3 alt IC: max rel diff vs standard at 150                  0.0400683
+3 alt IC: max rel diff vs standard at 300                  2.7924e-05
+3 tiny seed (0.06 acute): max rel diff at 150              0.722419
+4 untreated: dW, entry-deaths, rel err, clipped            6.35275e-01 6.22195e-01 1.10899e-06 0.00000e+00
+4 capped (J 9.9/yr; F,X 4.6/yr, caps 50/120)               8.36483e+00 8.35201e+00 1.08647e-06 0.00000e+00
+4 capped starts by stratum D J F X                           0.000 559.028  50.000 120.000
+5 q=0: acute after 1 y / 50 y                              6.58953e+00 1.16705e-43
+5 q=0: viraemic (a+c) y150 -> y200                         1818.0188   58.4081
+5 beta=0: W monotone non-increasing                        TRUE
+5 beta=0: W150, W200                                       11794.39  2334.96
+5 no treatment: max t over run                             0
+5 empty state stays empty (q=0 irrelevant)                 TRUE
+6 max rel diff indep RHS vs sim.cpp (1 day)                2.1096e-16
+6 sum(rhs) = entry - deaths (indep, no ageing)             6.82121e-13
+7 split vs coupled after 1 y (treated): max rel / total rel 1.18903e-03 1.03604e-06
+7 chronic c: split vs coupled                              46.9102 46.9101
+8 J tau=9.90349: clipped_mass, max share, finite           0 0 1
+8 J tau=100: clipped_mass, max share, finite               0 0 1
+8 J tau=500: clipped_mass, max share, finite               0 0 1
+8 J tau=1000: clipped_mass, max share, finite              0 0 1
+8 J tau=1100: clipped_mass, max share, finite              5.27629e+56 2.89844e-01 1.00000e+00
+8 J tau=2000: clipped_mass, max share, finite                 Inf 0.9517 0.0000
+8 q x100: clipped share, seroprev D+F                      0.000000 0.994187

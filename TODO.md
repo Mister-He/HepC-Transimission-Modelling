@@ -2,7 +2,16 @@
 
 Open work, most urgent first. Move items to `DONE.md` when finished. Last updated 2026-12-23.
 
-## In progress (2026-12-29)
+## Finished (2027-01-01): technical audit response
+
+- All audit batches finished (AUDIT_REFITS_DONE 1 Jan 01:14, AUDIT_REVISED_DONE 04:19, AUDIT_CESS10_DONE 07:06;
+  no failures). `audit_response.R` rerun; SI S8, the manuscript Discussion paragraph and every rebuttal slot are filled;
+  tests pass (10/10).
+- Final rebuild after `SECOND_ROUND_DONE` done (1 Jan 09:55, rebuttal_reviewer1); the rebuttal cites the repeated π refits;
+  tests 10/10. Nothing open except the deferred items in §4 of the letter. Not committed.
+- Peer session (normal_audit rebuttal) launches hospital-care 0.25/0.75 and π refits after the batch.
+
+## Earlier (2026-12-29)
 
 - **Rerun batch finished** 2026-12-25 15:53 (`logs/dfx11000_20261223.sh`), money run + decision rerun 19:47
   (`logs/dfx11000_money_after.sh`). Only failure: the inline money-budget step (fixed by hand).
@@ -15,6 +24,31 @@ Open work, most urgent first. Move items to `DONE.md` when finished. Last update
 - Backup of the pre-change uncommitted state: `logs/backup_20261223_preDFX11000/`.
 
 ## Decisions needed from the author
+
+- [30 December software audit](docs/result/Audit.md) — exclude restricted records from Docker builds,
+  resolve the prison denominators and release cutoff, and correct duplicate points on the economic
+  frontier before releasing the decision analysis.
+
+- **30 Dec 2026 adversarial reviews** (`docs/critical_review.md`, fuller
+  `.claude/worktrees/adversarial-review/review/adversarial_review.md`): addressed in the drafts (see DONE).
+  Overnight batch `logs/adv_refits_20261230.sh` finished 31 Dec 04:33 and is written into the drafts.
+- **Second-round review**: done 1 Jan 2027 (see DONE.md). R2-6 commit + tag needs the author's go-ahead.
+  Still open (author):
+  - **Background-care hazard**: 0.5/yr is an assumption; supply a source or a range. With it, no 2026-start
+    projection meets the 65% liver-death decline (Table S13), so the value matters.
+  - **Prison count (M2/P1-3), scoped, not built.** Options: (a) a non-injecting detainee stratum in J fed by
+    drug-consumption admissions without injecting, so the antibody targets apply to all detainees and J's
+    size can be a target (8,725 held); needs the injecting share among detainees (SPS admission offence
+    or urine data) and new J inflow/outflow rates; (b) a one-sided count term: J antibody positives ≥ the
+    1,165 recorded among those screened, times the injecting share of detainees. (b) is a likelihood
+    change only; (a) changes the state space (480 → 600+ compartments) and every test.
+  - `[VERIFY]` items added to the drafts: prison treatment uptake since 2019 (Wong 2021 has no
+    denominator), national source for the share of infections from injecting, `park2025` overlap
+    disclosure, ψ_DC source (Pageaux 2022), ETT throughput.
+  - Not done: incident chronic infections and the ≤2/100 PY absolute target (P2-5); fixed-budget
+    comparison from `scenarios_2026_money` (P2-3); attendance below 100%; probabilistic analysis over
+    natural history (merge `psa/seeds-100`, M4); `docs/equations.tex` (protected, marked superseded).
+  - Refit R-hat: eight of ten refits exceed 1.01 (max 1.015); longer chains if Table S12 is kept.
 
 0. **Liver deaths too low in the latest fit (2026-12-23).** MCMC rerun of 02:21 (uncommitted; community
    target D + F + X = 3,470) gives 21 (15–34) liver deaths/yr in 2015, 7,121 ever-PWID, J 1,130 vs 8,725 held

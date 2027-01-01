@@ -1,0 +1,9 @@
+draws_requested 1000
+draws_valid 1000
+j_start_year 2026
+j_annual_start_probability 0.99995
+end_year 2050
+attendance 0.7
+x_outreach_sgd 50
+command_args --root|/Users/yichenhe/Documents/Work/HepC-Transimission-Modelling/logs/frozen_20261231_audit|--fit|output/calibration/r_20261223_dfx11000/fit.rds|--posterior-files|output/calibration/mcmc_reference/mcmc_draws.csv|--sample-seed|20261005|--draws-per-seed|1000|--cores|8|--families|static_spill|--attendance|0.7|--x-outreach-sgd|50|--out-dir|output/scenarios_2026_audit/attend070
+families static_spill

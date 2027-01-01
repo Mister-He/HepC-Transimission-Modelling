@@ -268,7 +268,8 @@ data_list <- list(
     N = nrow(rearrest_dat_lexis),
     t = rearrest_dat_lexis[ , 2 + 1:n_age],
     age_r = rearrest_dat_lexis[ , 1:2],
-    event = rearrest_dat_lexis[ , 2 + n_age + 1]
+    event = rearrest_dat_lexis[ , 2 + n_age + 1],
+    fix_pi = 0, pi_fixed = 0.5  # pi estimated; scripts/model/rearrest_profile.R fixes it
 )
 
 model <- cmdstan_model("scripts/model/rearrest_rate.stan")

@@ -5,6 +5,8 @@ Progress tracking: `GOAL.md` (what we are aiming for), `TODO.md` (open work, nex
 
 ## Project goal
 
+The [30 December audit](docs/result/Audit.md) assesses which parts of the goal the current evidence supports.
+
 A defensible HCV transmission model for people who inject drugs in Singapore (PhD thesis, Chapter 2)
 that answers: **which mix of prison treatment and community screening after release reaches the WHO
 2030 targets** (new infections −80%, liver deaths −65% vs 2015), at what programme cost, and how a

@@ -1,0 +1,18 @@
+equation_id,description,manuscript_location,si_location,equations_tex_location,code_location,units,status,notes
+E1,Force of infection gamma_i over D+F,Methods 'Transmission imprisonment' FOI display,S2.1,undefined (gamma_{i,j}(t) used),sim.cpp:57-72;118-123;likelihood.R:54,per year,consistent code=MS=SI; eq.tex incomplete,MAT-04 MAT-09
+E2,Movement D->J J->F J->X F->J,Methods para 1,S2.2 M_i,lines 85-619,sim.cpp:124-126;170;192;231,per year,consistent,STR-01 STR-02
+E3,Relapse X->F,Methods para 1,S2.2 (omega),lines 50-58 (eta),sim.cpp:264-271,per year,consistent; notation clash,MAT-05
+E4,Background mortality mu_i x SMR(h),Methods last para of section,S2.2 m_hi,single omega mu_i,sim.cpp:89-90;setup.R:123-137,per year,eq.tex differs,MAT-02 STR-04
+E5,Liver mortality with psi for r only,Methods (cure reduces death),S2.2 l_kh,lines 77-78 psi on liver+background and on t,sim.cpp:91-94,per year,eq.tex differs,MAT-01
+E6,Genotype-weighted progression,Methods (GT3 increased rate),S2.3 p^c,lines 17-26,sim.cpp:415-418,per year,consistent; values implausible,MAT-08 MAT-07
+E7,Post-SVR progression phi,Methods final para,S2.3 Table S3,lines 28-33,sim.cpp:108-116;422-424,per year,consistent; Fig1 caption implies r NC->CC,MAT-15
+E8,Acute clearance kappa/iota1,Methods (180 days 26%),S2.3,lines 39-40,sim.cpp:174-182,per year,consistent,
+E9,Treatment start tau and SVR alpha/iota2,Methods screening,S2.4 S4.2,lines 41-43,sim.cpp:127-134;177-183,per year,consistent,STR-07
+E10,Entry beta_i,Methods 'population at risk',S1.3,lines 3-13 Cambodia (stale),sim.cpp:172;setup.R:188-196;likelihood.R:55,persons per year,eq.tex and model README stale,MAT-03 STR-05
+E11,Ageing operator v=0.1,not stated,S2.2 S4.4,absent,sim.cpp:26-27;585-594,per year,code=SI; eq.tex absent,STR-04 MAT-04 MAT-11
+E12,Population balance,not stated,S2.4,absent,implied,persons per year,verified 1.1e-6/yr,MAT-V1
+E13,Treatment probability to hazard -ln(1-p),Methods screening (99.995% 99%),S4.2,absent,scenarios_2026.R:144-145,per year,correct,
+E14,Capacity switch with bisection,Methods screening,S4.2 S4.4,Screening Allocation section,sim.cpp:309-329;516-569,courses,correct; per-call quota,MAT-13 MAT-14 STR-07
+E15,Likelihood,Methods calibration,S3.2,lines 622-660 main=3470 (stale),likelihood.R,-,eq.tex stale,MAT-03 STR-03
+E16,Equilibrium criterion 140 vs 150,Methods calibration,S3.1,absent,equilibrium.R:19-50,-,consistent; seed dependent,MAT-12
+E17,Liver death prob to hazard (0.13 0.43),not stated,S2.3,omega mu^DC,setup.R:142-143,per year,probabilities used as hazards (+0.6% effect),MAT-06

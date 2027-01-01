@@ -1,0 +1,21 @@
+HK-weighted injecting count 107.61 / 1309 = 0.08221 
+share sensitivity: heroin-only contribution 48.4 ; meth 48.4 ; nimetazepam 6.1 
+first arrests unrounded 21.13 52.94 24.01 7.73 1.73 0.08  total 107.61  rounded 21 53 24 8 2 0 sum 108 
+Teo log SD 0.2453  lower-half 0.2684  upper-half 0.2221  geo-mean of CI 10512 
+Quaye log SD 0.414849 
+SVR: NC 0.97864  DC+ 0.881  DC- 0.549 
+mu60+ 10.13856 
+p=0.027 hazard=0.02737; used-as-hazard annual prob=0.0266
+p=0.039 hazard=0.03978; used-as-hazard annual prob=0.0382
+p=0.069 hazard=0.07150; used-as-hazard annual prob=0.0667
+p=0.130 hazard=0.13926; used-as-hazard annual prob=0.1219
+p=0.430 hazard=0.56212; used-as-hazard annual prob=0.3495
+1/sum(1/rates) = 0.0268 
+t=10 y: P(cirrhosis) 4-stage Thein 0.024 | model exp(0.027) 0.237 | model with GT3 x1.281 0.292 | 4-stage with GT3 0.052
+t=20 y: P(cirrhosis) 4-stage Thein 0.173 | model exp(0.027) 0.417 | model with GT3 x1.281 0.499 | 4-stage with GT3 0.300
+t=30 y: P(cirrhosis) 4-stage Thein 0.405 | model exp(0.027) 0.555 | model with GT3 x1.281 0.646 | 4-stage with GT3 0.592
+effective CC->HCC 0.1191  CC->DC 0.05 
+5-y cumulative direct HCC from CC (competing DC only): 0.402 
+non-liver death rate, <20 and 20-29 with SMR 4.73: 0.000946 0.0011825 
+mean residence 60+ (no liver disease, uninfected): 20.9 years
+SOF/VEL USD 30924  SGD 40405.3 ; abstract 32325 USD -> 42235.85 SGD

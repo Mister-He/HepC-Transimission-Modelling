@@ -158,10 +158,10 @@ docker run --rm -v "$PWD":/workspace hepc-model:r
 **Check the install:**
 
 ```bash
-Rscript scripts/run_tests.R --scope all     # 9 test files; a few minutes
+Rscript scripts/run_tests.R --scope all     # 10 test files; about 10 s idle, about 1 min beside a batch
 ```
 
-All files should report `0 failures` and the last line should say `All 9 test file(s) passed.`
+All files should report `0 failures` and the last line should say `All 10 test file(s) passed.`
 
 ---
 
@@ -177,7 +177,7 @@ after changing its inputs, then rerun everything after it.
 | 1. Best fit | `Rscript scripts/run_calibration.R --run-id <id> --maxit 5000 --nm-restarts 5 --n-starts 8 --sd-perturb 0.9 --seed 20261001 --cores 8` | ~2 h | `output/calibration/<id>/` |
 | 2. Posterior (MCMC) | `Rscript scripts/run_mcmc_reference.R` | ~2–5 h | `output/calibration/mcmc_reference/` |
 | 3. MCMC check (optional) | `Rscript scripts/sbc_mcmc.R --n-datasets 8 --cores 8` | ~2 h | `output/calibration/mcmc_sbc/` |
-| 1, 2, 4 variants | steps 1, 2 and 4 with `--variant quaye3470` (or `share_cambodia`, `share_kajang`, `total_unfitted`, `burden`, `relapse032`, `relapse10`) and a `sens_<variant>` output folder; MCMC 30,000 evaluations, 15,000 warmup (`--max-evals 30000 --n-warmup 15000 --adapt-start 5000`); step 4 also takes `--fit output/calibration/sens_<v>/nm/fit.rds --posterior-files output/calibration/sens_<v>/mcmc/mcmc_draws.csv --out-dir output/calibration/sens_<v>/mcmc`. SBC (step 3) on the main variant only | as above | `output/calibration/sens_<variant>/` |
+| 1, 2, 4 variants | steps 1, 2 and 4 with `--variant quaye3470` (or any other name in `TARGET_VARIANTS`, `scripts/calibration/targets.R`; table in §10) and a `sens_<variant>` output folder; MCMC 30,000 evaluations, 15,000 warmup (`--max-evals 30000 --n-warmup 15000 --adapt-start 5000`); step 4 also takes `--fit output/calibration/sens_<v>/nm/fit.rds --posterior-files output/calibration/sens_<v>/mcmc/mcmc_draws.csv --out-dir output/calibration/sens_<v>/mcmc`. SBC (step 3) on the main variant only | as above | `output/calibration/sens_<variant>/` |
 | 4. 2015 fit checks | `Rscript scripts/predict_2015_posterior.R --max-draws 4000 --cores 14` and `Rscript scripts/check_calibration.R --cores 14 --max-draws 2000` | ~10 min | `mcmc_reference/`, `figures/` |
 | 4b. Cell values | `Rscript scripts/cell_values.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005` (reproduces the evaluation sample and draws training rows from the rest; one run per prison history and variant, §10.5) | see §10.5 | `output/scenarios_2026/cell_values.csv` |
 | 5. Scenarios | `Rscript scripts/scenarios_2026.R --root . --draws-per-seed 2000 --cores 14 --sample-seed 20261005 --cell-values output/scenarios_2026/cell_values.csv` | ~15–20 min per run | `output/scenarios_2026/` |
@@ -198,7 +198,8 @@ after changing its inputs, then rerun everything after it.
 | Genotype 3 share 10% / 50% | `Rscript scripts/gt3_params.R --root .` first, then `--param-file …` | `output/scenarios_2026_gt3/` |
 | Annual S$ budget instead of tests | `--budget-mode money` | `output/scenarios_2026_money` |
 | Truncation check, liver deaths to 2100 | `--end-year 2100` | `output/scenarios_2026_end2100` |
-| Recalibrated posteriors (community target, injecting share, total, burden, relapse; 500 draws) | `--posterior-files output/calibration/sens_<variant>/mcmc/mcmc_draws.csv` (and `--fit`) | `output/scenarios_2026_<variant>` |
+| Recalibrated posteriors (community target, injecting share, total, burden, relapse; 30–31 Dec review variants with `--families static_spill` under both prison histories, `_j2019` suffix; 500 draws) | `--posterior-files output/calibration/sens_<variant>/mcmc/mcmc_draws.csv` (and `--fit`) | `output/scenarios_2026_<variant>` |
+| Technical-audit runs on the main posterior (31 Dec 2026) | `--psa-seed 20261231` (PSA over fixed inputs; writes `psa_inputs.csv`), `--screened-hazard`, `--attendance 0.7 --x-outreach-sgd 50`, `--param-file` with `psi_DC = 1`, `--background-care 0.5` (starts and costs counted in `background_starts`, `cost_background_sgd`) | `output/scenarios_2026_audit/<run>` |
 | One-way (tornado) | `Rscript scripts/tornado.R --root . --fit <main fit> --cores 14` (the 17 original strategies, `--families legacy`) | `output/tornado/` |
 
 The decision analysis needs the main run, the three coverage runs and the J-from-2019 run. Full
@@ -208,7 +209,12 @@ command list: §10.5. The authoritative command list of the 23 Dec 2026 rerun is
 **Practical tips:**
 - **Shell:** in zsh, `$SC` does not split into words. Use `${=SC}` or run the command under `bash -c`.
 - **Long runs:** start them with `nohup`, from a *copy* of the script. Rscript reads the file lazily,
-  so editing a script while it runs changes the run.
+  so editing a script while it runs changes the run. Since 31 Dec 2026 a batch script copies the
+  whole `scripts/` and `data/` trees (record-level files excluded) to `logs/frozen_<date>_<name>/`,
+  links `output/` back into it, runs every step as `Rscript $F/scripts/<step>.R --root $F`, and
+  writes `MANIFEST.txt` there (git revision, uncommitted diff, md5 sums). Example:
+  `logs/audit_refits_20261231.sh`. Calibration and MCMC run configs record `code_md5` and
+  `command_args`.
 - **Overwriting:** a scenario run replaces its output folder. Use `--out-dir` to keep a test run
   separate.
 - **Figures:** all figures are drawn by `scripts/figures.py` (Python); the R scripts write only data.
@@ -308,7 +314,8 @@ command list: §10.5. The authoritative command list of the 23 Dec 2026 rerun is
 ## 10. Technical reference (commands, settings, results)
 
 Production calibration path:
-1. **Nelder–Mead multi-start** finds the posterior mode (fixed prior + seroprevalence likelihood).
+1. **Nelder–Mead multi-start** finds the posterior mode (fixed prior + the full likelihood:
+   seroprevalence, first-arrest composition and total, community PWID).
 2. **Reference MCMC** gives the production posterior.
 3. **Scenarios** run on draws from that posterior.
 
@@ -406,6 +413,18 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
   | `burden` | adds log-normal total chronic viraemic (D + J + F + X, 2015) vs 3,855 (Chaillon 2021, 2019, all ever-PWID), log SD 0.5 |
   | `relapse032` | X → F relapse 0.032 a year (SPS re-arrest pilot MLE), recalibrated |
   | `relapse10` | X → F relapse 0.1 a year, recalibrated |
+  | `pi060`, `pi085` | share resuming injecting after release `pi_recid` 0.6 / 0.85 (30 Dec 2026) |
+  | `u20_6` | <20 antibody target 6/102 from the current screening extract (30 Dec 2026) |
+  | `cess10`, `cess20` | injecting cessation outside prison D, F → X at 0.1 / 0.05 a year (`cessation_rate`; 31 Dec 2026) |
+  | `liver` | NC → CC from infection onset 0.0087 (−log(1 − 0.16)/20), annual probabilities converted to hazards, no GT3 HCC multiplier |
+  | `cprior` | log `c` prior N(0, 1.5) instead of N(0, 0.5) |
+  | `disp` | Beta precision 50, NB size 2 |
+  | `jcount` | one-sided term: model antibody-positive J ≥ 1,165 (log SD 0.25) |
+  | `revised` | cessation 1/15 + `liver` + band-specific ageing (`age_rate`, <20 at 0.2) and 60+ mortality including 75+ + `u20_6` |
+
+  A variant's `model_params` replace `setup.R` parameters (`variant_params()`); `prior_c_sd` /
+  `prior_c_mean` replace the log `c` prior (`prior_sd()`, `prior_mean()` in `likelihood.R`). The
+  31 Dec variants are run by `logs/audit_refits_20261231.sh` (results pending); the main fit is kept.
 
 - **External burden (main: posterior predictive check only):** 2015 chronic viraemic in
   D + J + F + X against Chaillon 2021 (3,855), and HCC deaths a year among PWID against a national
@@ -414,8 +433,9 @@ Rscript scripts/model/update_rate_params.R    # writes lambda2, lambda3 and pi_r
   their infection and liver state, and those on treatment keep treating (`docs/equations.tex`).
   X survival is unchanged.
 - Seroprevalence is unchanged when all entry scales rise together (transmission depends on the
-  infectious share), so entry is pinned by the count targets. `c` is pinned by the tension
-  between the first-arrest age composition and the scale targets.
+  infectious share), so entry is informed only by the count targets. `c` is weakly identified: its
+  posterior SD (0.41 on the log scale) is 96% of the truncated prior's (0.43), so the prior sets
+  it (the `cprior` variant tests this).
 - **Support:** draws outside the bounds and equilibrium failures are excluded (MCMC gives −∞).
 - **Solver:** RK4 with `dt = 1/365`.
 - **Mortality (2026-11-03):** each cause of death has one route. Non-liver deaths: general-population
@@ -487,8 +507,8 @@ Acceptance for every variant: R-hat ≤ 1.01 and bulk ESS ≥ 400 for all 13 par
   - 60,000 evaluations per chain;
   - draws stored every 10th iteration (`--thin`);
   - seed 20261101;
-  - fit `output/calibration/r_20261103_agepop/fit.rds` (script default, used only to check that
-    the model matches; the batch passes `--fit` the new main fit);
+  - fit `output/calibration/r_20261223_dfx11000/fit.rds` (script default; used to check that the
+    model matches and to set the variant);
   - output to `output/calibration/mcmc_reference/`.
 - **Sampler:** adaptive random-walk Metropolis (`arwm_budget` in `scripts/calibration/mcmc.R`). The
   initial proposal is `0.1² × diag(prior variance)`; adaptation uses the recent half of warmup
@@ -498,8 +518,8 @@ Acceptance for every variant: R-hat ≤ 1.01 and bulk ESS ≥ 400 for all 13 par
   - bulk ESS 2,121–4,217 and tail ESS ≥ 1,495;
   - MCSE of the mean ≤ 0.024 posterior SD;
   - acceptance 0.150–0.173 (chain 7 at 0.1499 is flagged; mixing is adequate by ESS).
-- **Posterior:** `c` median 1.34 (95% interval 0.65–3.29); posterior SD of log `c` 0.41, 83% of the
-  prior's 0.5. Entry scales (natural scale) 2.67 (1.51–4.73), 2.62 (1.62–4.31), 1.85 (1.06–3.60),
+- **Posterior:** `c` median 1.34 (95% interval 0.65–3.29); posterior SD of log `c` 0.41, 96% of the
+  truncated prior's 0.43 (prior-dominated). Entry scales (natural scale) 2.67 (1.51–4.73), 2.62 (1.62–4.31), 1.85 (1.06–3.60),
   1.69 (1.03–4.07), 1.96 (1.03–6.40), 3.88 (1.06–42.1).
 - **Variants (`sens_<variant>/mcmc/`, 30,000 evaluations):** bulk ESS 804–1,070 (≥ 400), but the
   largest R-hat is 1.008 (`share_cambodia`) to 1.015 (`total_unfitted`): 6 of 7 variants miss the
@@ -732,8 +752,16 @@ Rscript scripts/tornado.R --root . --fit output/calibration/r_20261223_dfx11000/
   `--j-start-year` (default `j_start_year` in `data/scenario_policy_config.json`, 2026) and
   `--j-probability` (default 0.99995) set the start and annual start probability of J treatment.
 - **Options:**
-  - `--posterior-files` accepts any CSV with `theta1..theta13`;
-  - `--min-valid-share` sets the share of draws that must pass equilibrium.
+  - `--posterior-files` accepts any CSV with `theta1..theta13` (a warning if its run config's
+    `sim_cpp_md5`/`setup_md5` differ from the current files);
+  - `--min-valid-share` sets the share of draws that must pass equilibrium;
+  - technical-audit options (31 Dec 2026, off by default): `--attendance a` (share of F/X
+    appointments attended), `--x-outreach-sgd c` (added cost per X antibody test),
+    `--screened-hazard` (F/X start rate scaled by the share screened), `--psa-seed S` (one draw of
+    the fixed natural-history, mortality, prison-rate, `pi` and price inputs per posterior draw, not
+    refitted; `psa_inputs.csv`). Background-care starts are counted and costed apart
+    (`background_starts`, `cost_background_sgd`; never in the programme total).
+  - `decision_analysis.R` marks exact ties on the efficiency frontier `tied` (audit ECO-03).
 - **Results (main, 287 policies × 2,000 draws, all valid; medians):**
   - J only: incidence −51.4% (39.8–58.1), liver deaths −29.1% (28.1–30.1); fails both.
   - Static (15): 12 meet incidence (not 600 or 1,000/yr F25%, 600/yr F50%); 3 meet mortality:

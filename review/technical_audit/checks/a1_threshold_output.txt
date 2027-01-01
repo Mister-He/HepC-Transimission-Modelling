@@ -1,0 +1,32 @@
+sim.cpp used: /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim.cpp 
+sha256: 4d0ad99f5e48efaef24e4bb308465a569908e667b97ac1027d87a2b4ce623f9a  /private/tmp/claude-503/s/233213874556/scratchpad/a1/sim.cpp 
+R0 (NGM at disease-free equilibrium), posterior median theta   1.4459
+R at endemic 2015 state (u+r susceptible) -- should be 1       1
+R at endemic 2015 state counting u only                        0.91036
+FOI share of acquisitions that are reinfections (r)            0.099047
+annual FOI by age (per susceptible-year)                       0.049119 0.073663 0.104529 0.259994 0.027425 0.012294
+D+F by age                                                     157.81 542.90 393.18 223.64 137.69 159.47
+X by age                                                        218.77  919.89 1382.24 1544.27 1423.47 2996.29
+X share aged 60+                                               0.35313
+J / (D+F)                                                      1.0496
+mean time in D before arrest (y), bands 1..6                   1.1943 1.3450 1.3655 1.3539 1.5827 2.4749
+expected F episodes per entrant pi/(1-pi)                      2.6232
+mean F spell / J spell (y), band 3                             2.1322 2.2026
+X death hazard u, by band                                      0.0009460 0.0011825 0.0021285 0.0056760 0.0158455 0.0479556
+<20 band: mean residence (ageing 0.1) vs width-5 band          1.19563441155901              band 15-19 => ageing rate 0.2
+cum P(cirrhosis) at 20y from chronic NC, no death [Thein 2008: ~16%] 0.49924
+cum P(cirrhosis) at 20y, with background death                 0.48137
+cum liver deaths, cirrhosis, HCC by 30y from chronic NC age 20s 0.44851 0.59938 0.41575
+lifetime (80y) liver death prob from chronic NC age 20s        0.62241
+cum HCC incidence 5y from CC (no death) [Fattovich 2004 untreated: 30%] 0.44018
+cum P(HCC) 5y from CC, other genotype only (rho=0), no death   0.28717
+effective chronic hazards NC>CC, CC>DC, CC>HCC, DC>HCC         0.034582 0.049951 0.119053 0.119053
+hazard equivalents -log(1-p) of 0.13, 0.43, 0.069              0.139262 0.562119 0.071496
+prison start hazard -log(5e-5), F/X -log(0.01)                 9.9035 4.6052
+tiny seed: check_equilibrium pass / max_comp_log_ratio         0.0000 0.4253
+standard seed: pass / max_comp_log_ratio                       1.0000000 0.0052708
+draw 1: R0, X/(D+F+X), D+F, c_first                               1.6348    0.8526 1460.0629    1.8480
+draw 2: R0, X/(D+F+X), D+F, c_first                               1.80493    0.85906 1039.06853    3.85140
+draw 3: R0, X/(D+F+X), D+F, c_first                               1.40352    0.83776 1757.63363    1.23864
+draw 4: R0, X/(D+F+X), D+F, c_first                               1.70101    0.84265 1357.39416    1.49731
+draw 5: R0, X/(D+F+X), D+F, c_first                               1.65322    0.83149 1704.67312    1.16716

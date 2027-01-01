@@ -60,6 +60,7 @@ calib_summary <- function(out, pm, row = summary_row(out)) {
        first_arrests = pm$c_first * pm$lambda3 * D,
        community_pwid = sum(out[row, state_cols(c(0, 2, 3))]),
        chronic_viraemic = sum(out[row, state_cols(0:3, 2:3)]),
+       j_antibody_positive = sum(out[row, state_cols(1, 1:4)]),
        hcc_deaths = hcc,
        liver_deaths = if (is.null(pm$mu_HCC)) NA_real_ else sum(y * liver_death_rates(pm)))
 }
@@ -82,7 +83,9 @@ fit_metrics <- function(cs) {
     nll_first_arrests_composition = nll_fa_composition(cs$first_arrests),
     nll_first_arrests_total = nll_fa_total(cs$first_arrests),
     nll_community = nll_community(cs$community_pwid),
-    nll_burden = nll_burden(cs$chronic_viraemic)
+    nll_burden = nll_burden(cs$chronic_viraemic),
+    j_antibody_positive = cs$j_antibody_positive,
+    nll_jcount = if (exists("nll_jcount")) nll_jcount(cs$j_antibody_positive) else 0
   )
 }
 

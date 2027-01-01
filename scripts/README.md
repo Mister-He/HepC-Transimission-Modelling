@@ -15,6 +15,8 @@ Executable model and analysis code. Each script starts with a short description.
 Workflow, in order:
 
 1. **Posterior mode:** `run_calibration.R`, a Nelder–Mead multi-start fit run in parallel with `--cores`.
+   It and `run_mcmc_reference.R` record `code_md5` and `command_args` in their run configs. For
+   batch runs from a frozen copy (`--root logs/frozen_*/`) see `logs/README.md`.
 2. **Production posterior:** `run_mcmc_reference.R`, the reference MCMC.
 3. **Cross-validation only** (nothing here feeds the production path):
    - `sbc_mcmc.R`: a small direct SBC of the reference MCMC.
@@ -36,13 +38,18 @@ Workflow, in order:
      ranks value per course × that plan yield (`--greedy-value plan`, main) or, with
      `--greedy-value lagged`, × the courses per test the rule observed in the cell the year before
      (non-oracle; no evaluation-draw state is read).
-   - The default posterior is the variant's (`output/calibration/mcmc_reference[_<variant>]`).
+   - The default posterior is the variant's (`output/calibration/mcmc_reference[_<variant>]`); a
+     posterior whose run config records a different `sim.cpp`/`setup.R` md5 gives a warning.
+   - Technical-audit options (31 Dec 2026, off by default): `--attendance`, `--x-outreach-sgd`,
+     `--screened-hazard` and `--psa-seed` (PSA over fixed inputs, `psa_inputs.csv`). Background-care
+     starts and costs are written as `background_starts` and `cost_background_sgd`.
    - Sensitivity: `tornado.R` (one-way, fixed inputs) and `gt3_params.R` (writes the genotype 3
      share inputs for `scenarios_2026.R --param-file`).
    - `decision_analysis.R`: strategy selection from each run's `scenario_cumulative_draws.csv`
      (all families): WHO 2030 chance constraints then minimum cost, λ* flip table by capacity ×
      horizon × prison history, budget rule and efficiency frontier, all discounted 3% to 2026,
-     per test and per course / S$; TOPSIS as an exploratory SI output only.
+     per test and per course / S$; TOPSIS as an exploratory SI output only. Exact ties on the
+     frontier keep the first strategy and mark the others `tied`.
 6. **Manuscript:**
    - `figures.py`: redraws every figure (manuscript, SI, calibration diagnostics) from the saved
      outputs with the `scientific-visualization` skill, as PNG (300 dpi) plus editable SVG. It is the only figure code;

@@ -1,0 +1,55 @@
+component_or_claim,data_source,mathematical_specification,manuscript_location,si_location,code_location,runtime_configuration,supporting_output,recomputed_value,consistency_status
+Community D+F+X 2015 10272 (6830-15617),Teo 2019 NSUM 11000,lognormal sd 0.2453 on D+F+X,Abstract Results; Results para2,S3.2; Table S7,scripts/predict_2015_posterior.R; likelihood.R,calibration_targets.json main,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,10272 (6830-15617),consistent
+Prison J 1733 (1176-2631),SPS records 8725 held,sum J states,Abstract; Results para2,S1.2; S3.2,predict_2015_posterior.R,main,model_prediction_2015_draws.csv population_J,1733 (1176-2631),consistent
+Antibody-positive J 577 (384-896); 3 of 4000 >=1165/1156,SPS screening 1165/1156,a+c+t+r in J,Results para2,S1.2,predict_2015_posterior.R (uncommitted edit),main,model_prediction_2015_draws.csv antibody_positive_J,577 (384-896); 3 and 3,consistent
+First imprisonments 262 (177-399) vs 108; 2.4x,CNB 2015 x 8.22%,c*lambda3*D,Methods; Results para2,S3.2,model_metrics.R,first_arrests sum 108,model_prediction_2015_draws.csv,262 (177-399); 2.42,consistent
+Ever injected 12001 (8020-18217),-,sum all strata,Results para2,S3.2,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,12001 (8020-18217),consistent
+Liver deaths 41.1 (27.0-64.6); HCC 34.9 (22.9-54.9),-,L_k*psi,Results para2,S3.2; S3.4,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,41.1 (27.0-64.6); 34.9 (22.9-54.9),consistent
+Chronic c+t 1858 (1218-2910),Chaillon 2021 3855 (check),c+t all strata,Discussion para3,S3.4,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,1858 (1218-2910),consistent
+Viraemic prev F 34.1% / X 11.5%,-,(a+c+t)/N,Results para1,Table S7 note,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,34.1 (29.4-39.3); 11.5 (9.5-13.7),consistent
+F 1246 / X 8569,-,stratum totals,Results para1,Table S7,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,1246 (842-1894); 8569 (5741-13108),consistent
+X share of viraemia 69.9 (68.2-71.4),-,100 V_X/(V_X+V_F),Abstract; Results para1,Table S7,predict_2015_posterior.R,main,model_prediction_2015_draws.csv,69.9 (68.2-71.4),consistent
+Refit X share range 69.1-70.0; relapse 55.3 / 40.1,-,as above,Results para3,Table S7,predict_2015_posterior.R,variants,sens_*/mcmc/model_prediction_2015_draws.csv,69.05-70.00; 55.27; 40.06,consistent
+Quaye refit community 6373 (4674-9813),Quaye 2023 3470,lognormal sd 0.4148,Results para2,Table S7,likelihood.R,quaye3470,sens_quaye3470/mcmc/model_prediction_2015_draws.csv,6373 (4674-9813),consistent
+Total-unfitted FA 298; burden chronic 2109,-,-,-,S3.4,-,variants,sens_*/mcmc,298 (196-460); 2109 (1405-3189),consistent
+Table S5 multipliers,-,exp(theta quantiles),-,Table S5,mcmc_parameter_summary.csv,-,output/calibration/mcmc_reference/mcmc_parameter_summary.csv,contact<20 5.104 (2.535-8.118); HR 1.344,consistent (spot-checked)
+Table S6 age fit,SPS antibody; CNB proxy,p_i; m_i/m,Results para2 (49.7 vs 53.1),Table S6,predict_2015_posterior.R,main,model_prediction_2015_age_draws.csv,all 12 cells match,consistent
+MCMC diagnostics Rhat 1.004 ESS 2121/1495; refits 1.015/804/603,-,rank-normalised Rhat,-,S3.3,mcmc.R,mcmc_run_config.json,mcmc_diagnostics.csv (main+sens),1.0041/2121/1495; 1.0149/804/603,consistent (6/7 refits >1.01; disclosed in v2)
+2019 S1000 transfer dI -5.5 (-11.2 to -3.4) dM 5.3 (3.5-7.2),-,r(F25)-r(F75) within draw,Abstract; Results para5,Table S13,scenarios_2026.R,j_start 2019 p 0.99995,scenarios_2026_j2019/scenario_2030_draws.csv,-5.48 (-11.20 to -3.44); 5.27 (3.52-7.23),consistent
+2026 S1000 transfer -18.8 (-25.8 to -13.9) / 6.4 (3.8-9.4),-,same,Abstract; Results para5,Table S12,scenarios_2026.R,j_start 2026,scenarios_2026/scenario_2030_draws.csv,-18.79 (-25.82 to -13.92); 6.37 (3.81-9.44),consistent
+Gamma 13.3 (9.3-15.5),-,Delta2019-Delta2026 within draw,Results para6; Discussion,Table S11,review.py (ledger),both histories,scenario_2030_draws.csv x2,13.30 (9.26-15.48),consistent
+Table S11 all cells,-,Gamma by ceiling,-,Table S11,-,-,scenario_2030_draws.csv x2,all 15 cells match,consistent
+Ratio of ratios 0.94 (0.83-1.05) (added v2),-,(1-rI25/1-rI75)_2019 / same_2026,Results para6 (v2),Table S11 (v2),-,-,scenario_2030_draws.csv x2,0.94 (0.83-1.05),consistent
+600 appts 5.6 / 18.6,-,Delta,Results para6,-,-,-,scenario_2030_draws.csv,-5.60 (-11.32 to -3.54); -18.60 (-25.23 to -13.06),consistent
+Prison 90%/50% from 2019: 8.6 (5.8-15.4) / 17.9 (13.4-25.9),-,Delta,Abstract; Results para6,Table S13,scenarios_2026.R,j2019 p 0.9/0.5,scenarios_2026_jcov/j2019_j090|j050,-8.61 (-15.40 to -5.83); -17.91 (-25.89 to -13.39),consistent
+Gamma at 90%/50%: 14.6 / 13.7,-,j2019_j0x - j0x,Results para6,Table S13,-,-,jcov/j090 j050 j2019_j090 j2019_j050,14.63 (10.23-16.49); 13.74 (8.95-15.55),consistent
+J_only 2026: 51.4 / 29.1; S1000 F75 93.5 / F25 73.7,-,r,Results para5,Table S9,-,-,scenarios_2026/scenario_2030_draws.csv,51.39; 29.11; 93.49; 73.68,consistent
+8000 static dM 12.5 (2026) / 8.7 (2019),-,Delta,Results para7,-,-,-,scenario_2030_draws.csv x2,12.51 (6.72-16.33); 8.66 (4.55-11.37),consistent
+About 4800 unused at 8000 F75,-,6000 - screened F,Abstract; Results para7,Table S8 note,-,-,scenario_annual_services_costs.csv,6000-1233=4767 (2026 year only),consistent
+Reassigned difference -0.3 (-0.5 to 0.0),-,ledger: F25 (static) - F75_sp,Results para7,-,review.py line 97,static_spill,scenario_2030_draws.csv,-0.25 (-0.50 to 0.03) for F25 vs F75_sp; 0 (0-0) for F25_sp vs F75_sp,MISLABELLED (XA-01)
+25% rows unchanged by reassignment; 600/1000 no change,-,F25 vs F25_sp,-,S9/S10 note,-,-,scenario_2030_draws.csv,differ at 5000/8000 (max 0.56 pp); S1000_F75 per-draw max 4.76 pp,INCONSISTENT (XA-02)
+2000 appts reassignment 12.2 to 8.1 (added v2),-,Delta static vs F25 - F75_sp,Results para7 (v2),-,-,-,scenario_2030_draws.csv,12.23 to 8.08 (2026),consistent
+278 of 2000 at 5000 (added v2),-,count dI<-1,Results para7 (v2),-,-,-,scenario_2030_draws.csv,278 (2026 history); 46 (2019),consistent but history unstated (XA-03)
+Joint shares 8000: 98/95/7; reassigned 98; SInf 98; 2019 S2000 76%; 2026 S5000 90%,-,mean 1{rI>=80 & rM>=65},Abstract; Results para10,Tables S9-S10,scenarios_2026.R,-,scenario_2030_draws.csv x2,98.2/94.5/6.9; 98.2; 98.3; 76.35; 90.2,consistent (Abstract history ambiguous XA-03)
+At most 1 of 2000 for <=2000 appts (2026),-,count,Results para10,Table S9,-,-,scenario_2030_draws.csv,max 1,consistent
+SInf M 73.2 vs S8000 F25 72.7,-,r,Results para10,Table S9,-,-,scenario_2030_draws.csv,73.18; 72.71,consistent
+psi 0.88: dM 3.9 / 3.7; SInf M 65.2; joint 10% / 68%; 2019 all,Dang 2020 upper CL,psi_HCC=0.88,Abstract; Results para8/10,Table S13,scenarios_2026.R --param-file,postsvr/psi088.rds,scenarios_2026_postsvr/psi088[_j2019],3.89; 3.75; 65.15 (63.80-65.46); 10.4; 68.35; 100,consistent
+psi 1.0 3.6 both; phi 0.5 5.9 / 4.8,-,-,Results para8,Table S13,-,postsvr rds,scenarios_2026_postsvr,3.56/3.58; 5.92/4.85,consistent
+No prison treatment -42.1 / -1.0; capacity 60% 3.5; NC+CC 3.7,-,-,Results para8,Table S12,-,jcov j000; linkage l060; stages early,scenarios_2026_jcov/j000; _linkage/l060; _stages/early,-42.12; -1.03; 3.52; 3.71,consistent
+Refit loss range 9.2-20.2,-,-,Results para8,Table S12,-,variants 500 draws,scenarios_2026_<variant>,9.22 (relapse10) to 20.23 (cambodia),consistent
+Relapse10 8000: -5.3 (-12.3 to -1.0) / 0.3,-,-,Discussion para4,S6,-,relapse10,scenarios_2026_relapse10,-5.26 (-12.31 to -0.98); 0.30 (-0.03-1.14),consistent (v2 now gives -0.03)
+Quaye 5000 F25 >99%,-,-,Discussion para3,S6,-,quaye3470,scenarios_2026_quaye3470,99.6 (500 draws),consistent
+Cumulative 2026-30 S1000: 135 / 6 / S$8.5M; S8000: 0 / 32 / S$14.7M,-,sum within draw,Results para9,S5.4,-,-,docs/result/paired-outcomes.csv.gz,135.2 (95.1-183.0); 5.6 (4.1-7.2); 8.47 (6.85-10.29); 0; 32.0 (18.2-49.8); 14.65 (7.20-27.50),consistent
+Cumulative to 2050: 211 / 66 / 15.5; 49 / 13.3,-,-,-,S5.4,-,-,paired-outcomes.csv.gz,211.2; 65.6; 15.54; 49.1; 13.34,consistent
+Treatment starts 123->332 (X); 633->834 (J); 424; 677->987; 549,-,cumulative per draw,Results para9,S4.1,-,-,scenario_annual_services_costs.csv (ledger),122.8->331.6; 632.7->834.3; 424.2; 676.5->987.3; 548.7,consistent
+Table S8 2026 stocks 388 / 73 / 970 / 665; eligible 1233,-,year-start,Results para4/7,Table S8,-,-,scenario_annual_services_costs.csv x2,388.4; 73.2; 970.1; 664.7; 1233.4,consistent
+Tables S9 / S10 / S12 all cells,-,-,-,Tables S9/S10/S12,-,-,scenario_2030_draws.csv (all variants),all cells match,consistent
+Injecting share 8.22%; proxy 108; Cambodia 105; Kajang 96,CRDA 2015; SingStat; Cambodia 2012-13; Kajang,weighted share,Methods,S1.3; Table S2,setup.R beta; targets.R,pwid_share_by_age,mcmc_run_config.json,107.6/1309=8.22%; 108; 105; 96,consistent
+FOI gamma_i=q e^theta_i sum C_ij (A_j+B_j)/N_j,Smith 2018 Viet Nam,-,Methods eq,S2.1,sim.cpp infectious_share/rhs,C_contact x4 in setup.R,-,matrix cells match,consistent
+Mortality 4.73 x mu x 1.47 viraemic; L=(0.13 0.43); psi=(0.40 0.34),van Santen; Lim; Pageaux; Dang,-,Methods,S2.2,sim.cpp mortality(),setup.R,-,match,consistent
+Progression 0.027/0.039/0.069/0.069; r3 1.36/1.93; phi 0/0.07/0.23/1.0,literature,p(1+rho(r-1)),Methods,Table S3,sim.cpp ptc/ptu,setup.R,-,match; effective HCC 0.119,consistent
+J initiation 0.99995 (mean ~37 d); F/X 0.99,-,h=-log(1-p),Methods,S4.2,scenarios_2026.R,scenario_policy_config.json,-,9.90/yr -> 36.9 days,consistent
+Costs 25.31 / 307 / 25 / 40405.30 / 2209.20; 3% from 2026,DSC; Parkway; Wong 2019,C_H formula,Methods,S5.3,scenarios_2026.R,scenario_policy_config.json,-,match,consistent
+Model revision 07c66bd,-,-,-,S7,run_mcmc_reference.R,mcmc_run_config.json setup_md5,git objects,setup.R md5 != 07c66bd (= acb4c0c),INCONSISTENT (XA-07)
+Fig 1 pathways,-,-,Fig 1,S2.4,sim.cpp rhs,-,docs/result/model.tex,all arrows implemented,consistent (D no initiation not shown)
+Spec docs (structured_prompt / AGENTS / equations.tex),-,-,-,-,-,-,-,3470 / 105 / Cambodian main,STALE (XA-09)

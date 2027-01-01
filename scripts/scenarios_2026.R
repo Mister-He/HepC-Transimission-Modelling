@@ -39,9 +39,34 @@ STAGES <- arg("--stages", "all")
 # --regimen: "main" (DC RBV-free SVR, HCC the RBV SVR, SOF/VEL cost only), "norbv" (DC and HCC both
 # RBV-free) or "rbv" (DC and HCC both with RBV, plus config$ribavirin_course_sgd per DC/HCC start).
 REGIMEN <- arg("--regimen", "main")
+# --background-care: annual probability of hospital treatment for chronic infection in DC or HCC,
+# in every stratum from --background-year (default 2018, when DAAs became subsidised), outside the
+# programmes: uncapped, not counted as programme starts and not in the programme cost (sim.cpp tau_background).
+# Main analysis 0 (no care outside the programmes). The 2015 reference is unchanged.
+# Background starts are counted (sim.cpp attribute background_starts) and costed at the DAA course
+# price in the separate columns background_starts / cost_background_sgd (technical audit MAT-14).
+BG_PROB <- as.numeric(arg("--background-care", 0)); BG_YEAR <- as.integer(arg("--background-year", 2018))
+stopifnot(BG_PROB >= 0, BG_PROB < 1, BG_YEAR >= 2017)  # 2016 is the equilibrium check
+tau_background <- rep(c(0, 0, -log1p(-BG_PROB), -log1p(-BG_PROB)), 4)  # stratum x (NC, CC, DC, HCC)
 stopifnot(INFLOW %in% c("constant", "observed"), STAGES %in% c("all", "early"),
           REGIMEN %in% c("main", "norbv", "rbv"))
 TREATED_STAGES <- if (STAGES == "all") 1:4 else 1:2
+# Technical-audit sensitivities (added 31 Dec 2026), all off by default:
+# --attendance a: share of F/X screening appointments attended (SCN-06); the tests done are a x the
+#   appointments (capped by the eligible stock), so a < 1 lowers the people screened at the same capacity.
+# --x-outreach-sgd c: cost per X antibody test of finding and inviting people who stopped injecting
+#   (SCN-06), added to the X antibody-test cost.
+# --screened-hazard: the F/X start rate is scaled each year by the share of the stratum screened
+#   (screened / eligible), so courses reach only about the screened share of the chronic pool instead
+#   of anyone in it up to the quota (STR-07 bound).
+# --psa-seed S: probabilistic analysis over fixed inputs (E6, UNC-01): each posterior draw also gets
+#   one draw of the natural-history, post-SVR, mortality, prison-rate and pi inputs and unit-price
+#   multipliers (psa_fixed_inputs() below; not refitted, so each draw's 2015 state is its own
+#   equilibrium). Inputs per draw are written to psa_inputs.csv.
+ATTEND <- as.numeric(arg("--attendance", 1)); X_OUTREACH <- as.numeric(arg("--x-outreach-sgd", 0))
+SCREENED_HAZARD <- "--screened-hazard" %in% args
+PSA_SEED <- arg("--psa-seed"); if (!is.null(PSA_SEED)) PSA_SEED <- as.integer(PSA_SEED)
+stopifnot(ATTEND > 0, ATTEND <= 1, X_OUTREACH >= 0)
 # --budget-mode: "tests" (main; capacity = antibody tests a year) or "money" (sensitivity; each test
 # capacity becomes an annual S$ cap on F/X antibody and RNA tests, consultations and DAA courses,
 # config$money_budget_sgd, the 2026 F + X spend of the static F50 policy at that capacity).
@@ -106,6 +131,16 @@ for (f in posterior_files) local({
   rc <- file.path(dirname(f), "mcmc_run_config.json"); v <- if (file.exists(rc)) jsonlite::fromJSON(rc)$variant
   if (!is.null(v) && !identical(v, VARIANT)) stop("posterior ", f, " is variant ", v, ", run is ", VARIANT)
 })
+# The posterior's recorded sim.cpp/setup.R must match the code running now; a mismatch is a warning
+# (check_fit_current() already re-simulates the fit) (technical audit REP-05).
+for (f in posterior_files) local({
+  rc <- file.path(dirname(f), "mcmc_run_config.json"); if (!file.exists(rc)) return()
+  cfg <- jsonlite::fromJSON(rc)
+  for (nm in c("sim_cpp_md5", "setup_md5")) if (!is.null(cfg[[nm]])) {
+    cur <- unname(tools::md5sum(file.path(ROOT, "scripts/model", if (nm == "sim_cpp_md5") "sim.cpp" else "setup.R")))
+    if (!identical(cfg[[nm]], cur)) warning("posterior ", f, ": ", nm, " differs from the current file", call. = FALSE)
+  }
+})
 # Equal numbers of draws are taken from every posterior file.
 DRAWS_PER_SEED <- as.integer(arg("--draws-per-seed", 2000)); N_CORES <- as.integer(arg("--cores", 8))
 SAMPLE_SEED <- as.integer(arg("--sample-seed", 20261005))
@@ -142,8 +177,10 @@ run_year <- function(y0, year, pm, cap=rep(Inf,4), cell_cap=NULL) {
   d$treatment_capacity <- cap
   if (!is.null(cell_cap)) d$cell_capacity <- cell_cap  # 24 = stratum x age, index s*6+age
   pm$beta <- pm$beta * inflow_factor(year)
+  if (BG_PROB > 0 && year >= BG_YEAR) pm$tau_background <- tau_background
   z <- run_sim(pm,d)
   if (abs(z[nrow(z),1]-d$t_end)>1e-6) stop("Annual simulation lost endpoint")
+  check_clipped(z)  # negative mass set to zero must stay negligible (technical audit NUM-02)
   z
 }
 # Prison entries over a simulated year, by HCV state h: first arrests from D and re-arrests from F
@@ -163,7 +200,7 @@ screen_plan <- function(y, s, quota) {
   n <- sum_state(y,s,c(0,1,2,4))
   ab <- sum_state(y,s,c(1,2,4)); rna <- sum_state(y,s,c(1,2)); chronic <- sum_state(y,s,2)
   treatable <- if (STAGES == "all") chronic else sum_state(y,s,2,TREATED_STAGES)
-  tested <- if (is.infinite(quota)) n else min(quota,n)
+  tested <- (if (is.infinite(quota)) n else min(quota,n))*ATTEND
   p_ab <- if (n>0) ab/n else 0
   p_rna <- if (n>0) rna/n else 0
   p_c <- if (n>0) chronic/n else 0
@@ -186,7 +223,7 @@ cell_stats <- function(y, s) {
 # screen_plan for tests given by age (random within each age cell); cap6 is the treatment capacity
 # of each cell. With tests proportional to the eligible stock it equals screen_plan.
 cell_plan <- function(st, tests) {
-  t <- pmin(tests, st$n); r <- function(x) sum(ifelse(st$n > 0, t * x / st$n, 0))
+  t <- pmin(tests, st$n)*ATTEND; r <- function(x) sum(ifelse(st$n > 0, t * x / st$n, 0))
   cap6 <- ifelse(st$n > 0, t * st$t / st$n, 0) * LINKAGE
   list(eligible=sum(st$n), chronic_stock=sum(st$c), screening_quota=sum(tests), screened=sum(t),
        antibody_tests=sum(t), rna_tests=r(st$ab), rna_positive=r(st$rna), chronic_identified=r(st$c),
@@ -206,6 +243,7 @@ process_row <- function(id, year, s, plan, z, jt=NULL) {
     rnapos <- plan$rna_positive
   }
   starts <- events[s+1]
+  bg <- attr(z,"background_starts"); bg <- if (is.null(bg)) 0 else bg[s+1]
   if (is.finite(capacity) && starts>capacity+1e-6) stop("Treatment capacity exceeded")
   data.frame(scenario_id=id,year=year,stratum=strata[s+1],
     screening_quota=quota,screening_eligible=eligible,actual_screened=screened,
@@ -218,6 +256,7 @@ process_row <- function(id, year, s, plan, z, jt=NULL) {
     identified_chronic_start_ratio=if (identified>0) starts/identified else NA_real_,
     screened_chronic_stock_fraction=if (is.finite(chronic) && chronic>0) identified/chronic else NA_real_,
     screening_quota_use=if (is.finite(quota) && quota>0) screened/quota else NA_real_,
+    background_starts=bg,
     stringsAsFactors=FALSE)
 }
 price <- unlist(config$unit_cost_sgd)
@@ -226,9 +265,38 @@ stopifnot(config$sof_vel_usd_per_week*config$sof_vel_weeks==30924,
           abs(price["sof_vel_course"]-40405.2984)<1e-6)
 price["ribavirin_course"] <- if (REGIMEN == "rbv") config$ribavirin_course_sgd else 0
 stopifnot(length(price["ribavirin_course"]) == 1, is.finite(price["ribavirin_course"]))
+base_price <- price
+# Probabilistic analysis over fixed inputs (--psa-seed; technical audit E6/UNC-01). 95% ranges from
+# the sources in setup.R: log-normal for rates and ratios (median = base, log SD = log(hi/lo)/3.92),
+# Beta for probabilities, uniform where the range is structural: NC -> CC from the onset-derived
+# 0.0087 to the stage-collapsed 0.027 (MAT-08), the GT3 HCC multiplier from 1 (double count, PAR-02)
+# to 1.93, pi 0.60-0.85 (the pi060/pi085 refit range, PAR-04) and the DAA price 25-100% of the 2019
+# list price (ECO-01). Prison rates: one joint posterior draw of each Stan fit (release, re-arrest).
+psa_fixed_inputs <- function() {
+  ln <- function(m, lo, hi) exp(rnorm(1, log(m), log(hi/lo)/3.92))
+  bms <- function(m, lo, hi) { s <- (hi-lo)/3.92; k <- m*(1-m)/s^2-1; rbeta(1, m*k, (1-m)*k) }
+  lam <- function(f) { d <- readRDS(file.path(ROOT, f))[[2]]
+    d <- matrix(d, ncol=dim(d)[3], dimnames=list(NULL, dimnames(d)[[3]]))
+    exp(d[sample.int(nrow(d),1), grep("^log_lambda\\[", colnames(d))]) }
+  smr <- ln(4.73,3.47,6.45); p_hcc <- ln(0.069,0.045,0.094); r3h <- runif(1,1,1.93); r3c <- ln(1.36,1.27,1.46)
+  ov <- list(kappa=bms(0.26,0.22,0.29), iota1=ln(180/365,0.25,1), rho=bms(0.78,0.74,0.82),
+    p_NC_CC=runif(1,0.0087,0.027), p_CC_DC=rbeta(1,14.6,360.2), p_CC_HCC=p_hcc, p_DC_HCC=p_hcc,
+    r3_NC_CC=r3c, r3_CC_DC=r3c, r3_CC_HCC=r3h, r3_DC_HCC=r3h,
+    phi_CC_DC=ln(0.07,0.03,0.20), phi_CC_HCC=ln(0.23,0.16,0.35), phi_DC_HCC=runif(1,0.52,1),
+    mu_DC=rbeta(1,147,984), mu_HCC=rbeta(1,117.1,155.2),
+    psi_DC=min(ln(0.40,0.17,0.96),1), psi_HCC=min(ln(0.34,0.13,0.88),1),
+    smr_nonviraemic=smr, smr_viraemic=smr*ln(1.47,1.23,1.77),
+    lambda2=unname(lam("output/release_rate_fit.rds")), lambda3=unname(lam("output/rearrest_rate_fit.rds")),
+    pi_recid=runif(1,0.60,0.85))
+  cost <- setNames(rgamma(length(base_price),16,16), names(base_price))
+  cost["sof_vel_course"] <- runif(1,0.25,1)
+  list(override=ov, cost=cost)
+}
 add_cost <- function(d) {
   d$consultation_visits <- d$treatment_starts*config$consultations_per_start
-  d$cost_antibody_sgd <- d$antibody_tests*price["antibody"]
+  d$cost_antibody_sgd <- d$antibody_tests*(price["antibody"]+ifelse(d$stratum=="X",X_OUTREACH,0))
+  # Background (hospital) care courses: costed apart, never part of the programme total (MAT-14).
+  d$cost_background_sgd <- d$background_starts*(price["sof_vel_course"]+config$consultations_per_start*price["consultation"])
   d$cost_rna_sgd <- d$rna_tests*price["rna"]
   d$cost_consultation_sgd <- d$consultation_visits*price["consultation"]
   d$cost_daa_sgd <- d$treatment_starts*price["sof_vel_course"]+d$advanced_stage_starts*price["ribavirin_course"]
@@ -507,7 +575,9 @@ cumulative_outcomes <- function(traj,no_tx,process,endpoint) {
       infections_averted_vs_j_only_per_1000_tests=per(inf[j]-inf,tests,1000),
       liver_deaths_averted_vs_j_only_per_course=per(ld[j]-ld,dcourses),
       infections_averted_vs_j_only_per_course=per(inf[j]-inf,dcourses),
-      f_test_share=per(tot(fx[fx$stratum=="F",],"antibody_tests"),tests))  # realised F share of F/X tests
+      f_test_share=per(tot(fx[fx$stratum=="F",],"antibody_tests"),tests),  # realised F share of F/X tests
+      background_courses=tot(pr,"background_starts"),  # hospital care outside the programmes (MAT-14)
+      discounted_background_cost_sgd=tot(pr,"cost_background_sgd",(1+config$discount_rate)^-(pr$year-config$discount_base_year)))
   }
   for (h in names(added)) for (k in names(added[[h]])) out[[paste0(k,"_2026_",h)]] <- added[[h]][[k]]
   stopifnot(all(is.finite(out[[paste0("programme_cost_sgd_2026_",END_YEAR)]])),
@@ -517,8 +587,9 @@ cumulative_outcomes <- function(traj,no_tx,process,endpoint) {
 
 # One full policy analysis for one posterior parameter vector. Returns list(invalid = TRUE) if the
 # 2015 snapshot is not at equilibrium (NULL is reserved for a worker that died).
-evaluate_draw <- function(theta, setup_only=FALSE) {
-base <- build_params(theta, fit$base_params)
+evaluate_draw <- function(theta, setup_only=FALSE, psa=NULL) {
+if (!is.null(psa)) price <<- base_price * psa$cost  # forked worker: this draw's unit prices
+base <- build_params(theta, if (is.null(psa)) fit$base_params else modifyList(fit$base_params, psa$override))
 snapshot_data <- setup_env$data; snapshot_data$t_start <- 0; snapshot_data$t_end <- 150
 snapshot_data$save_every <- round(1 / snapshot_data$dt)  # yearly rows: all the equilibrium check and the end state need
 snapshot <- run_sim(base, snapshot_data)
@@ -571,6 +642,10 @@ run_policy <- function(row, y=common_2026_state, years=config$policy_start_year:
     if (keep_states) states[[as.character(year)]] <- y
     a <- allocate(row,year,y,tweak,prev); f <- a$f; x <- a$x
     pm <- if (row$scenario_type=="control") j_pm else fx_pm
+    if (SCREENED_HAZARD && row$scenario_type!="control")  # STR-07 bound: starts scale with the screened share
+      for (k in 2:3) { pl <- if (k==2) f else x
+        sh <- if (is.finite(pl$eligible) && pl$eligible>0) min(1,pl$screened/pl$eligible) else 0
+        pm$tau_by_stratum[k*4+TREATED_STAGES] <- pm$tau_by_stratum[k*4+TREATED_STAGES]*sh }
     z <- run_year(y,year,pm,a$cap,a$cell_cap)
     if (year==WHO_YEAR) stopifnot(abs(z[nrow(z),1]-(150+WHO_YEAR-2015))<1e-8)
     if (!is.null(a$cell_cap))  # starts per cell within the cell quotas (columns 498-521)
@@ -611,6 +686,7 @@ stopifnot(all(is.finite(process$cost_total_sgd)),all(process$cost_total_sgd>=0),
           all(table(process$scenario_id,process$year,process$stratum)==1),
           all(abs(process$cost_total_sgd-rowSums(process[,c("cost_antibody_sgd",
             "cost_rna_sgd","cost_consultation_sgd","cost_daa_sgd")]))<1e-7),
+          X_OUTREACH>0 || all(abs(process$cost_antibody_sgd-process$antibody_tests*price["antibody"])<1e-7),
           all(abs(process$cost_daa_sgd-process$treatment_starts*price["sof_vel_course"]-
                     process$advanced_stage_starts*price["ribavirin_course"])<1e-7),
           STAGES=="all" || all(process$advanced_stage_starts<1e-8),
@@ -707,8 +783,12 @@ agg_draws <- function(dfs,keys) {
 if (sys.nframe() == 0L) {
 cat("Running",nrow(scenario_table),"policies x",nrow(draw_table),"posterior draws (",
     paste(table(draw_table$seed),collapse="+"),"per seed ) on",N_CORES,"cores...\n")
+psa_list <- if (!is.null(PSA_SEED)) { set.seed(PSA_SEED); lapply(seq_len(nrow(draw_table)), function(i) psa_fixed_inputs()) }
+if (!is.null(PSA_SEED)) write.csv(cbind(draw_table[c("seed","draw")], do.call(rbind, lapply(psa_list, function(p)
+  c(unlist(p$override), setNames(p$cost, paste0("cost_mult_", names(p$cost))))))),
+  file.path(OUT,"psa_inputs.csv"), row.names=FALSE)
 results <- parallel::mclapply(seq_len(nrow(draw_table)),function(i)
-  tryCatch(evaluate_draw(as.numeric(draw_table[i,theta_cols])),error=function(e) e),
+  tryCatch(evaluate_draw(as.numeric(draw_table[i,theta_cols]), psa=psa_list[[i]]),error=function(e) e),
   mc.cores=N_CORES,mc.preschedule=TRUE)
 if (any(vapply(results,function(r) is.null(r) || inherits(r,"try-error"),logical(1))))
   stop("A parallel worker returned no result (crashed or killed)")
@@ -727,6 +807,10 @@ writeLines(c(paste("draws_requested", length(valid)), paste("draws_valid", sum(v
              if (STAGES != "all") paste("stages", STAGES),
              if (REGIMEN != "main") paste("regimen", REGIMEN),
              if (REGIMEN == "rbv") paste("ribavirin_course_sgd", price["ribavirin_course"]),
+             if (BG_PROB > 0) c(paste("background_care", BG_PROB), paste("background_year", BG_YEAR)),
+             if (ATTEND != 1) paste("attendance", ATTEND), if (X_OUTREACH > 0) paste("x_outreach_sgd", X_OUTREACH),
+             if (SCREENED_HAZARD) "screened_hazard TRUE", if (!is.null(PSA_SEED)) paste("psa_seed", PSA_SEED),
+             paste("command_args", gsub(" ", "%20", paste(args, collapse = "|"))),
              if (!is.null(PARAM_FILE)) paste("param_override", jsonlite::toJSON(override, auto_unbox = TRUE, digits = NA)),
              if (VARIANT != "main") paste("variant", VARIANT),
              if (fit$base_params$relapse_rate != 0) paste("fit_relapse_rate", fit$base_params$relapse_rate),

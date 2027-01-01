@@ -1,0 +1,30 @@
+main liver_deaths_averted_disc: repo frontier rows 43; corrected frontier 9
+    S600_TR100_1y_025 49.09 379.6 
+    S1000_TR100_1y_025 49.93 391.8 68511
+    S600_GL1 56.36 428.9 173607
+    S1000_GL1 64.71 476.1 176583
+    S2000_GL1 76.2 535.4 194037
+    S2000_GL2 77.81 542.3 233091
+    S5000_GL2 89.18 581.2 292476
+    S8000_GL2 95.18 591.5 578778
+    SInf 99.85 595.4 1193696
+main infections_averted_disc: repo frontier rows 4; corrected frontier 4
+    S600_TR100_1y_025 49.09 1730.4 
+    S1000_TR100_1y_025 49.93 1799.0 12210
+    S2000_F75 61.78 1897.7 119994
+    S5000_F75 73.69 1901.7 2989880
+j2019 liver_deaths_averted_disc: repo frontier rows 49; corrected frontier 9
+    S600_TR100_1y_025 9.86 497.3 
+    S1000_TR100_1y_025 11.01 503.7 180843
+    S1000_GL1 21.94 557.6 202556
+    S2000_GL2 30.73 598.4 215732
+    S5000_GL5 40.55 627.0 343443
+    S5000_GL10 40.62 627.1 706327
+    S8000_GL5 45.31 632.7 830526
+    S8000_GL10 45.49 632.9 843206
+    SInf 49.62 635.4 1659967
+j2019 infections_averted_disc: repo frontier rows 4; corrected frontier 4
+    S600_TR100_1y_025 9.86 1905.0 
+    S1000_TR100_1y_025 11.01 1926.4 53452
+    S2000_F75 19.71 1955.5 299034
+    S5000_F75 28.13 1956.8 6507610

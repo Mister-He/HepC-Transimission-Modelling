@@ -1,0 +1,49 @@
+NM best (perturb_5)          DFX    9190 FA  231.4 prevRMSE 0.0206 eq TRUE | prev=-12.68 comp=8.27 total=5.95 comm=-0.22 prior=5.54 | sum 6.861 (0.21s)
+posterior median             DFX   10105 FA  255.6 prevRMSE 0.0204 eq TRUE | prev=-12.59 comp=8.39 total=6.22 comm=-0.43 prior=5.91 | sum 7.496 (0.20s)
+NM best theta: 1.659 -2.898 -3.306 -1.026 -0.166 -0.939 0.902 0.876 0.536 0.309 0 0 0.139 
+NM best objective stored: 6.860511 
+p_sero model (median): 0.113 0.192 0.304 0.487 0.487 0.445 
+target: 0.127 0.192 0.3 0.483 0.531 0.429 
+FA shares model: 0.194 0.492 0.216 0.073 0.02 0.005  target: 0.194 0.491 0.222 0.074 0.019 0 
+entry shift -0.5             DFX    6127 FA  155.0 prevRMSE 0.0204 eq TRUE | prev=-12.59 comp=8.39 total=5.12 comm=2.36 prior=5.62 | sum 8.889 (0.18s)
+   DFX ratio 0.6063 exp(delta) 0.6065  max|dp_sero| 0.000106  max|d FA share| 1.67e-08 
+entry shift +0.5             DFX   16669 FA  421.4 prevRMSE 0.0204 eq TRUE | prev=-12.59 comp=8.39 total=7.86 comm=0.95 prior=6.44 | sum 11.046 (0.19s)
+   DFX ratio 1.6496 exp(delta) 1.6487  max|dp_sero| 0.000122  max|d FA share| 1.92e-08 
+c = 0.50 (slice)             DFX    9148 FA  250.2 prevRMSE 0.1644 eq TRUE | prev=23.98 comp=11.36 total=6.16 comm=-0.20 prior=6.69 | sum 47.988 (0.18s)
+c = 0.75 (slice)             DFX    9651 FA  253.8 prevRMSE 0.0789 eq TRUE | prev=-4.78 comp=9.35 total=6.20 comm=-0.34 prior=5.90 | sum 16.323 (0.18s)
+c = 1.00 (slice)             DFX    9915 FA  255.0 prevRMSE 0.0351 eq TRUE | prev=-11.64 comp=8.66 total=6.21 comm=-0.40 prior=5.73 | sum 8.569 (0.18s)
+c = 1.34 (slice)             DFX   10104 FA  255.6 prevRMSE 0.0203 eq TRUE | prev=-12.59 comp=8.39 total=6.22 comm=-0.43 prior=5.90 | sum 7.490 (0.18s)
+c = 2.00 (slice)             DFX   10263 FA  256.1 prevRMSE 0.0393 eq TRUE | prev=-10.63 comp=8.41 total=6.22 comm=-0.45 prior=6.69 | sum 10.251 (0.22s)
+c = 3.00 (slice)             DFX   10352 FA  256.3 prevRMSE 0.0536 eq TRUE | prev=-8.36 comp=8.63 total=6.23 comm=-0.46 prior=8.15 | sum 14.191 (0.20s)
+c = 5.00 (slice)             DFX   10412 FA  256.5 prevRMSE 0.0632 eq TRUE | prev=-6.37 comp=8.95 total=6.23 comm=-0.46 prior=10.91 | sum 19.267 (0.19s)
+c = 10.00 (slice)            DFX   10449 FA  256.6 prevRMSE 0.0690 eq TRUE | prev=-4.91 comp=9.29 total=6.23 comm=-0.46 prior=16.34 | sum 26.475 (0.19s)
+c = 30.00 (slice)            DFX   10471 FA  256.7 prevRMSE 0.0721 eq TRUE | prev=-4.01 comp=9.56 total=6.23 comm=-0.47 prior=28.87 | sum 40.185 (0.18s)
+      c   DFX    FA ratio_DFX_per_FA slice_negLP prof_delta prof_negLP prof_DFX
+1  0.50  9148 250.2            36.56      47.988   -0.02744     47.980     8900
+2  0.75  9651 253.8            38.02      16.323   -0.07388     16.269     8964
+3  1.00  9915 255.0            38.89       8.569   -0.09699      8.475     8999
+4  1.34 10104 255.6            39.53       7.490   -0.11298      7.363     9024
+5  2.00 10263 256.1            40.08      10.251   -0.12620     10.092     9046
+6  3.00 10352 256.3            40.39      14.191   -0.13355     14.014     9058
+7  5.00 10412 256.5            40.59      19.267   -0.13840     19.076     9066
+8 10.00 10449 256.6            40.72      26.475   -0.14143     26.276     9071
+9 30.00 10471 256.7            40.79      40.185   -0.14314     39.981     9074
+  prof_FA    prev   comp   eq
+1   243.5  23.979 11.361 TRUE
+2   235.7  -4.783  9.354 TRUE
+3   231.4 -11.639  8.661 TRUE
+4   228.3 -12.592  8.386 TRUE
+5   225.7 -10.630  8.410 TRUE
+6   224.3  -8.358  8.633 TRUE
+7   223.3  -6.367  8.954 TRUE
+8   222.8  -4.915  9.289 TRUE
+9   222.4  -4.010  9.563 TRUE
+Target ratio DFX/FA =  101.8519 
+eig1 -2 post-sd              DFX   10699 FA  268.5 prevRMSE 0.0412 eq TRUE | prev=-11.07 comp=9.42 total=6.36 comm=-0.48 prior=6.61 | sum 10.848 (0.18s)
+eig1 -1 post-sd              DFX   10454 FA  262.1 prevRMSE 0.0195 eq TRUE | prev=-12.69 comp=8.67 total=6.29 comm=-0.46 prior=5.91 | sum 7.723 (0.19s)
+eig1 +1 post-sd              DFX    9712 FA  249.7 prevRMSE 0.0201 eq TRUE | prev=-12.66 comp=8.24 total=6.15 comm=-0.36 prior=6.59 | sum 7.974 (0.21s)
+eig1 +2 post-sd              DFX    9321 FA  244.5 prevRMSE 0.0249 eq TRUE | prev=-12.45 comp=8.19 total=6.09 comm=-0.26 prior=7.97 | sum 9.553 (0.19s)
+eig13 -2 post-sd             DFX   10403 FA  254.4 prevRMSE 0.0835 eq TRUE | prev=-2.82 comp=8.38 total=6.20 comm=-0.46 prior=6.23 | sum 17.545 (0.19s)
+eig13 -1 post-sd             DFX   10254 FA  255.0 prevRMSE 0.0462 eq TRUE | prev=-9.95 comp=8.38 total=6.21 comm=-0.45 prior=6.07 | sum 10.266 (0.20s)
+eig13 +1 post-sd             DFX    9958 FA  256.2 prevRMSE 0.0359 eq TRUE | prev=-11.57 comp=8.39 total=6.23 comm=-0.40 prior=5.75 | sum 8.386 (0.18s)
+eig13 +2 post-sd             DFX    9814 FA  256.9 prevRMSE 0.0655 eq TRUE | prev=-7.61 comp=8.39 total=6.23 comm=-0.38 prior=5.59 | sum 12.228 (0.18s)

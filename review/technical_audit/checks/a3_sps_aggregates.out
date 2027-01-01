@@ -1,0 +1,74 @@
+HepC db exact values: [ Hep C Positive]=4210; [NIL]=40046; [No Hep C Record]=96 
+records 44352  persons 26519 
+records with CONSUMPTION==1: 26984 ; persons with any consumption: 20720 
+kept records 34801 ; of which CONSUMPTION==0 (non-consumption spells kept): 7817 
+
+Admission year x release missing (kept records):
+             rel_missing
+adm_year      FALSE  TRUE
+  (1999,2004]     1     0
+  (2004,2007]   227     6
+  (2007,2010]  9533    61
+  (2010,2013] 10998   539
+  (2013,2015]  5170  1991
+  (2015,2017]  3717  2558
+release dates after 2017-12-31 (treated as observed events): 2236 
+release before admission: 0 
+YEAR_OF_BIRTH NA: 0  range: 1933 2001 
+persons screened (any record with screening result): 26519 
+persons by screened x any consumption:
+        cons
+screened     0     1
+    TRUE  5799 20720
+persons with >1 distinct screening value across records: 0 
+first admission year distribution of kept persons:
+
+(1999,2004] (2004,2007] (2007,2010] (2010,2013] (2013,2015] (2015,2017] 
+          1         233        8028        6949        3035        2474 
+kept persons with a spell overlapping Dec2014-Feb2016: 12205 of 20720 
+
+cleaned rows 33557  persons 20720  censored (end NA) 5155 
+censored spells by admission year:
+
+(1999,2004] (2004,2007] (2007,2010] (2010,2013] (2013,2015] (2015,2017] 
+          0           6          70         556        2000        2523 
+t_injail (days) of censored spells: summary
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    2.0   375.0   748.0   822.6  1165.5  3981.0 
+observed release events with end > 2017-12-31: 2236 
+rows with a diagnosis date: 87 ; diagnosed >90d BEFORE admission (coded Negative unless screen+): 3 ; >90d AFTER: 45 
+
+releases by year of release: share followed by a re-admission (by 2017-12-31)
+# A tibble: 6 × 3
+  era             n rearrested
+  <fct>       <int>      <dbl>
+1 (2007,2010]  3792     0.805 
+2 (2010,2013]  8197     0.649 
+3 (2013,2014]  3470     0.530 
+4 (2014,2015]  3350     0.421 
+5 (2015,2016]  3637     0.268 
+6 (2016,2017]  3720     0.0659
+
+2015 screened-in-custody: by age in 2015: HEPC_IND positive / n ; screening-only positive / n
+# A tibble: 6 × 6
+  age15        n pos_HEPC pos_screen prev_HEPC prev_screen
+  <fct>    <int>    <int>      <int>     <dbl>       <dbl>
+1 [0,20)     102        6          6     0.059       0.059
+2 [20,30)   1001      195        189     0.195       0.189
+3 [30,40)    806      237        236     0.294       0.293
+4 [40,50)    754      366        366     0.485       0.485
+5 [50,60)    557      296        294     0.531       0.528
+6 [60,Inf)   147       65         65     0.442       0.442
+by age at admission:
+# A tibble: 6 × 4
+  ageadm     n pos_HEPC pos_screen
+  <chr>  <int>    <int>      <int>
+1 20-29    995      191        186
+2 30-39    803      241        240
+3 40-49    747      361        360
+4 50-59    557      296        295
+5 60+      143       61         61
+6 <20      122       15         14
+overall screened all (raw file, persons):
+persons 26519  reactive incl borderline 1603  of whom ever CONSUMPTION 20720 
+screened persons: share with any CONSUMPTION record: 0.781 

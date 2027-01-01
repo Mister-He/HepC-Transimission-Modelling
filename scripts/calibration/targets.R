@@ -9,11 +9,26 @@
 # only the fields it overrides (main = none). read_targets(path, variant) returns the resolved
 # targets with $variant set and $variants dropped, so a resolved copy written back to JSON (fit
 # outputs, the SBC's synthetic targets) is not overridden a second time when it is re-read.
-# variant_params() carries the model-side overrides (relapse_rate, X -> F; entry share) into the parameters.
+# variant_params() carries the model-side overrides (relapse_rate, X -> F; entry share; pi_recid) into
+# the parameters. pi060/pi085 change the share returning to injecting (pi_recid) and u20_6 the <20
+# antibody target (6/102), the refits requested by the 30 Dec 2026 adversarial review.
+# Structural refits of the 30 Dec 2026 technical audit (review/technical_audit/):
+#   cess10 / cess20: injecting cessation outside prison, D, F -> X at 1/10 or 1/20 a year (STR-02);
+#   liver: NC -> CC from infection onset (0.0087 = -log(1 - 0.16) / 20, Thein 2008 20-year
+#     cirrhosis 16%), annual probabilities converted to hazards (HCC -log(0.7)/5, mu_DC, mu_HCC) and
+#     no GT3 multiplier on the Japanese HCC base (MAT-06/07/08, PAR-01/02/03);
+#   cprior: first-arrest multiplier prior SD 1.5 instead of 0.5 (IDN-01, CAL-08);
+#   disp: weaker data, Beta precision 50 and NB size 2 (CAL-04, IDN-02);
+#   jcount: one-sided term, model antibody-positive J >= 1,165 recorded (DAT-01, CAL-01, E4);
+#   revised: cess (1/15) + liver + band-specific ageing (<20 at 1/5, 60+ mortality with 75+) +
+#     u20_6 (STR-04, PAR-06, DAT-02).
+# A variant's "model_params" object replaces setup.R parameters (variant_params()); prior_c_sd /
+# prior_c_mean replace the log c prior (likelihood.R prior_sd()).
 # =============================================================================
 
 TARGET_VARIANTS <- c("main", "quaye3470", "share_cambodia", "share_kajang", "total_unfitted", "burden",
-                     "relapse032", "relapse10")
+                     "relapse032", "relapse10", "pi060", "pi085", "u20_6",
+                     "cess10", "cess20", "liver", "cprior", "disp", "jcount", "revised")
 # CNB/SingStat 2015 new drug abusers by age (data/singstat_new_drug_abusers.csv); entry into D is
 # these counts x pwid_share_by_age x the calibrated entry scales.
 CNB_NEW_2015 <- c(257, 644, 292, 94, 21, 1)
@@ -46,7 +61,10 @@ read_targets <- function(path, variant = "main") {
             length(x$community_pwid) == 1L, x$community_pwid > 0,
             length(x$community_pwid_log_sd) == 1L, x$community_pwid_log_sd > 0,
             length(x$relapse_rate) == 1L, x$relapse_rate >= 0,
-            !x$burden_term || isTRUE(x$burden_chronic_viraemic > 0 && x$burden_chronic_viraemic_log_sd > 0))
+            !x$burden_term || isTRUE(x$burden_chronic_viraemic > 0 && x$burden_chronic_viraemic_log_sd > 0),
+            is.null(x$model_params) || is.list(x$model_params),
+            is.null(x$j_antibody_positive_min) || isTRUE(x$j_antibody_positive_min > 0 && x$j_antibody_positive_log_sd > 0),
+            is.null(x$prior_c_sd) || isTRUE(x$prior_c_sd > 0))
   x
 }
 
@@ -57,6 +75,11 @@ read_targets <- function(path, variant = "main") {
 variant_params <- function(base_params, targets) {
   base_params$relapse_rate <- targets$relapse_rate %||% 0
   if (!is.null(targets$pwid_share_by_age)) base_params$beta <- CNB_NEW_2015 * targets$pwid_share_by_age
+  if (!is.null(targets$pi_recid)) base_params$pi_recid <- targets$pi_recid
+  if (length(targets$model_params)) {
+    stopifnot(all(names(targets$model_params) %in% c(names(base_params), "cessation_rate", "age_rate")))
+    for (nm in names(targets$model_params)) base_params[[nm]] <- as.numeric(unlist(targets$model_params[[nm]]))
+  }
   base_params
 }
 

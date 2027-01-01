@@ -118,17 +118,31 @@ topsis_pareto <- function(M, maximise, w) {
   out <- rep(NA_real_, nrow(N)); out[eff] <- topsis(N[eff, , drop = FALSE], w); out
 }
 
-# Cost-effectiveness frontier for one benefit: strongly dominated (another strategy costs no more
-# and gains no less, one strictly), extendedly dominated (a mix of its neighbours would beat it,
-# i.e. ICERs fall along the frontier), else on the frontier with its ICER vs the previous one.
-efficiency_frontier <- function(id, cost, effect) {
+# Cost-effectiveness frontier for one benefit: exact ties (same cost and effect within tol, e.g.
+# static and spillover rules that never spill) keep the first strategy and mark the others "tied";
+# strongly dominated (another strategy costs no more and gains no less, one strictly), extendedly
+# dominated (a mix of its neighbours would beat it, i.e. ICERs fall along the frontier), else on the
+# frontier with its ICER vs the previous one. Ties used to be neither dominated nor removed, so an ICER
+# of 0/0 (NaN) stopped the extended-dominance loop and left dominated rows on the frontier (technical
+# audit ECO-03: 43 frontier rows instead of 9).
+efficiency_frontier <- function(id, cost, effect, tol = 1e-6) {
   n <- length(id); status <- rep("frontier", n)
-  for (i in seq_len(n)) if (any(cost <= cost[i] & effect >= effect[i] &
-                                (cost < cost[i] | effect > effect[i]))) status[i] <- "dominated"
+  eq <- function(a, b) abs(a - b) <= tol * pmax(1, abs(a), abs(b))
+  for (i in seq_len(n)) {
+    j <- which(eq(cost, cost[i]) & eq(effect, effect[i]))
+    if (length(j) && min(j) < i) status[i] <- "tied"
+  }
+  live <- status != "tied"
+  for (i in which(live)) {
+    better <- live & (cost <= cost[i] | eq(cost, cost[i])) & (effect >= effect[i] | eq(effect, effect[i])) &
+      !(eq(cost, cost[i]) & eq(effect, effect[i]))
+    if (any(better)) status[i] <- "dominated"
+  }
   repeat {
     f <- which(status == "frontier"); f <- f[order(cost[f], -effect[f])]
     if (length(f) < 3) break
     icer <- diff(cost[f]) / diff(effect[f])
+    stopifnot(all(is.finite(icer)), all(icer >= 0))  # ties and dominance removed above
     bad <- which(head(icer, -1) > tail(icer, -1))
     if (!length(bad)) break
     status[f[bad[1] + 1]] <- "extendedly dominated"

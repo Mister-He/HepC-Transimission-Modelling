@@ -1,0 +1,18 @@
+# Restricted Singapore Prison Service records and derived record-level files must never enter an image
+# (technical audit REP-01). data/ is an allow-list: only the aggregate inputs tracked in git.
+data/*
+!data/README.md
+!data/calibration_targets.json
+!data/singstat_new_drug_abusers.csv
+!data/singstat_drug_abusers_by_drug.csv
+!data/scenario_policy_config.json
+!data/pwid_share_hk2015.csv
+data/sps.csv
+output/cleaned_data.rds
+**/sps.csv
+**/cleaned_data.rds
+# Run material, worktrees and local tooling.
+logs/
+.claude/
+.git/
+*.zip

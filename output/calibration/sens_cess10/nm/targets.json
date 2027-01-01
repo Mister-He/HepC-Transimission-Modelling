@@ -1,0 +1,29 @@
+{
+  "target_year": 2015,
+  "age_groups": ["<20", "20-29", "30-39", "40-49", "50-59", "60+"],
+  "seroprevalence": [0.127450980392157, 0.191808191808192, 0.300248138957816, 0.482758620689655, 0.531418312387792, 0.428571428571429],
+  "beta_precision": 100,
+  "equilibrium_horizon_years": 150,
+  "pwid_share_by_age": [0.0822101464668481, 0.0822101464668481, 0.0822101464668481, 0.0822101464668481, 0.0822101464668481, 0.0822101464668481],
+  "pwid_share_source": "Hong Kong Central Registry of Drug Abuse 65th report (2015), Table 3d: share of reported users of each drug who injected it (heroin 1,880/4,393; methamphetamine 101/2,116; cannabis 10/331; ketamine 17/1,951; cocaine 13/576; triazolam/midazolam/zopiclone 452/968 for nimetazepam), weighted by Singapore's 2015 new drug abusers by main drug (SingStat M891521): 107.6/1,309 = 8.22%, all ages (data/pwid_share_hk2015.csv)",
+  "first_arrests": [21, 53, 24, 8, 2, 0],
+  "first_arrests_mode": "composition_and_total",
+  "first_arrests_nb_size": 5,
+  "first_arrests_note": "multinomial age composition (conditional on the total) + negative binomial total (sum = 108; mean = model total c*lambda3*D, size 5: an assumption, 22 Dec 2026). Mode \"composition\" fits the composition only",
+  "community_pwid": 11000,
+  "community_pwid_log_sd": 0.2453,
+  "community_pwid_year": 2017,
+  "community_pwid_definition": "model D + F + X (all ages, not in prison: everyone in the community who has injected)",
+  "community_pwid_source": "Teo et al. Sex Transm Infect 2019;95:602-607, network scale-up 2017: 11,000 (95% CI 6,500-17,000), applied to D + F + X (author decision 2026-12-23)",
+  "relapse_rate": 0,
+  "burden_term": false,
+  "burden_chronic_viraemic": 3855,
+  "burden_chronic_viraemic_log_sd": 0.5,
+  "burden_hcc_deaths_range": [35, 60],
+  "burden_note": "UNVERIFIED. chronic viraemic (c + t in D + J + F + X at the 2015 snapshot) vs Chaillon et al. 2021 3,855 (2019, model-derived, all ever-PWID); HCC deaths/yr among PWID vs a derived national HCV-attributable HCC-death range 35-60/yr. Posterior predictive checks only unless burden_term is true",
+  "model_params": {
+    "cessation_rate": 0.1
+  },
+  "model_params_note": "Injecting cessation outside prison, D and F -> X at 0.1/yr (mean injecting career 10 years without arrest); technical audit STR-02 / E1",
+  "variant": "cess10"
+}

@@ -1,0 +1,491 @@
+id,claim,source,med,lo,hi,n,reported
+P01,community D+F+X 2015,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,10271.6259034489,6830.00604527235,15617.1057416285,4000,"10,272 (6,830-15,617)"
+P02,population J,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,1732.60616387695,1175.73034128473,2630.88265696706,4000,"1,733 (1,176-2,631)"
+P03,antibody-positive J,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,577.391095649967,384.218246028408,896.188543816732,4000,577 (384-896)
+P04,draws with antibody_positive_J >= 1165,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,3,,,,"3 of 4,000 (MS: 1,165)"
+P04b,draws with antibody_positive_J >= 1156,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,3,,,,"3 of 4,000 (SI: 1,156)"
+P05,first imprisonments / yr,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,261.862019463336,177.261731017402,398.604316547819,4000,262 (177-399)
+P05b,ratio median first arrests / 108,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,2.42464832836422,,,,2.4
+P06,ever injected all settings,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,12000.9083728468,8020.4005251863,18216.9809948638,4000,"12,001 (8,020-18,217)"
+P07,liver deaths / yr 2015,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,41.0991234421085,26.9693887284858,64.6420099736457,4000,41.1 (27.0-64.6)
+P08,HCC deaths / yr 2015,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,34.8991500257283,22.9042467981057,54.8850401609286,4000,34.9 (22.9-54.9)
+P09,chronic c+t all settings,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,1858.1698481759,1217.77327907944,2910.31486934286,4000,"1,858 (1,218-2,910)"
+P10,viraemic prevalence F %,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,34.0817815795964,29.4356683122913,39.2505185704584,4000,34.1 (29.4-39.3)
+P11,viraemic prevalence X %,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,11.4709836108759,9.47924524777846,13.7324363014557,4000,11.5 (9.5-13.7)
+P12,population F,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,1246.08147637351,841.658951150784,1893.53565684474,4000,"1,246 (842-1,894)"
+P13,population X,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,8568.74964277441,5741.43453969015,13107.7841454999,4000,"8,569 (5,741-13,108)"
+P14,X share of viraemia after release %,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,69.8633674118218,68.2118850325235,71.4378020422025,4000,69.9 (68.2-71.4)
+P15,n draws main 2015,output/calibration/mcmc_reference/model_prediction_2015_draws.csv,4000,,,,"4,000"
+R_quaye3470_DFX,quaye3470 community D+F+X,output/calibration/sens_quaye3470/mcmc/model_prediction_2015_draws.csv,6372.97034424147,4674.30309362767,9813.18179591512,2000,"6,373 / 69.5"
+R_quaye3470_Xsh,quaye3470 X share %,output/calibration/sens_quaye3470/mcmc/model_prediction_2015_draws.csv,69.5421385672658,67.8089364033991,71.1007993185437,2000,"6,373 / 69.5"
+R_quaye3470_F,quaye3470 population F,output/calibration/sens_quaye3470/mcmc/model_prediction_2015_draws.csv,789.550190848898,585.520931303109,1206.94915915811,2000,Table S7
+R_quaye3470_X,quaye3470 population X,output/calibration/sens_quaye3470/mcmc/model_prediction_2015_draws.csv,5347.53366608969,3944.75756933599,8297.34104673073,2000,Table S7
+R_quaye3470_n,quaye3470 n draws 2015,output/calibration/sens_quaye3470/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_share_cambodia_DFX,share_cambodia community D+F+X,output/calibration/sens_share_cambodia/mcmc/model_prediction_2015_draws.csv,9765.40974189118,6595.50435121131,15210.589594859,2000,"9,765 / 69.1"
+R_share_cambodia_Xsh,share_cambodia X share %,output/calibration/sens_share_cambodia/mcmc/model_prediction_2015_draws.csv,69.0538715881695,67.344213487218,70.6882581524733,2000,"9,765 / 69.1"
+R_share_cambodia_F,share_cambodia population F,output/calibration/sens_share_cambodia/mcmc/model_prediction_2015_draws.csv,1287.38764381875,874.448107986668,1996.95046643429,2000,Table S7
+R_share_cambodia_X,share_cambodia population X,output/calibration/sens_share_cambodia/mcmc/model_prediction_2015_draws.csv,8058.22602747926,5496.20646786379,12469.568642115,2000,Table S7
+R_share_cambodia_n,share_cambodia n draws 2015,output/calibration/sens_share_cambodia/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_share_kajang_DFX,share_kajang community D+F+X,output/calibration/sens_share_kajang/mcmc/model_prediction_2015_draws.csv,9871.42461031057,6378.4058093923,15030.5069691626,2000,"9,871 / 69.9"
+R_share_kajang_Xsh,share_kajang X share %,output/calibration/sens_share_kajang/mcmc/model_prediction_2015_draws.csv,69.8748567305017,68.1377063215528,71.4288431222165,2000,"9,871 / 69.9"
+R_share_kajang_F,share_kajang population F,output/calibration/sens_share_kajang/mcmc/model_prediction_2015_draws.csv,1194.5618370973,776.195964326599,1802.31944422991,2000,Table S7
+R_share_kajang_X,share_kajang population X,output/calibration/sens_share_kajang/mcmc/model_prediction_2015_draws.csv,8261.1019220724,5363.42740379267,12535.1548510835,2000,Table S7
+R_share_kajang_n,share_kajang n draws 2015,output/calibration/sens_share_kajang/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_total_unfitted_DFX,total_unfitted community D+F+X,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,11771.3420485296,7624.48830701455,18196.1544841014,2000,"11,771 / 70.0; FA 298"
+R_total_unfitted_Xsh,total_unfitted X share %,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,69.957564543454,68.1572643989716,71.5675916167489,2000,"11,771 / 70.0; FA 298"
+R_total_unfitted_F,total_unfitted population F,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,1420.27770904858,929.557902666264,2195.26332512451,2000,Table S7
+R_total_unfitted_X,total_unfitted population X,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,9815.29602699485,6408.61760514148,15220.4766692439,2000,Table S7
+R_tu_FA,total_unfitted first arrests,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,298.281123895829,196.201951883579,460.184102336361,2000,298 (196-460)
+R_total_unfitted_n,total_unfitted n draws 2015,output/calibration/sens_total_unfitted/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_burden_DFX,burden community D+F+X,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,11377.2668429802,7684.06499673145,16895.9389403916,2000,"11,377 / 70.0; chronic 2,109"
+R_burden_Xsh,burden X share %,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,69.9966285681804,68.3083589539475,71.6171955304807,2000,"11,377 / 70.0; chronic 2,109"
+R_burden_F,burden population F,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,1379.90812270338,936.999003302478,2037.00146738044,2000,Table S7
+R_burden_X,burden population X,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,9464.42264878029,6413.11181180917,14125.1279279917,2000,Table S7
+R_burden_chr,burden chronic c+t,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,2108.53175188806,1405.4675895637,3189.30185433145,2000,"2,109 (1,405-3,189)"
+R_burden_n,burden n draws 2015,output/calibration/sens_burden/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_relapse032_DFX,relapse032 community D+F+X,output/calibration/sens_relapse032/mcmc/model_prediction_2015_draws.csv,9917.78950572914,6686.53158659053,15420.5815912985,2000,"9,918 / 55.3"
+R_relapse032_Xsh,relapse032 X share %,output/calibration/sens_relapse032/mcmc/model_prediction_2015_draws.csv,55.2660404991488,53.4209996603894,57.0321760596449,2000,"9,918 / 55.3"
+R_relapse032_F,relapse032 population F,output/calibration/sens_relapse032/mcmc/model_prediction_2015_draws.csv,2768.210556867,1873.97440151633,4285.69843260293,2000,Table S7
+R_relapse032_X,relapse032 population X,output/calibration/sens_relapse032/mcmc/model_prediction_2015_draws.csv,6613.71435338117,4456.78101693047,10197.9319724555,2000,Table S7
+R_relapse032_n,relapse032 n draws 2015,output/calibration/sens_relapse032/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+R_relapse10_DFX,relapse10 community D+F+X,output/calibration/sens_relapse10/mcmc/model_prediction_2015_draws.csv,9508.67666667547,6257.39595243993,14439.514882462,2000,"9,509 / 40.1"
+R_relapse10_Xsh,relapse10 X share %,output/calibration/sens_relapse10/mcmc/model_prediction_2015_draws.csv,40.06169258045,38.6312705972663,41.4042724840898,2000,"9,509 / 40.1"
+R_relapse10_F,relapse10 population F,output/calibration/sens_relapse10/mcmc/model_prediction_2015_draws.csv,4436.55830382629,2952.33511198494,6756.98282440786,2000,Table S7
+R_relapse10_X,relapse10 population X,output/calibration/sens_relapse10/mcmc/model_prediction_2015_draws.csv,4458.95764694414,2957.75276276867,6822.9281667149,2000,Table S7
+R_relapse10_n,relapse10 n draws 2015,output/calibration/sens_relapse10/mcmc/model_prediction_2015_draws.csv,2000,,,,"2,000"
+E01,2019 S1000 dI (F25-F75),output/scenarios_2026_j2019/scenario_2030_draws.csv,-5.48161346408195,-11.202078765628,-3.43744381348144,2000,-5.5 (-11.2 to -3.4)
+E02,2019 S1000 dM,output/scenarios_2026_j2019/scenario_2030_draws.csv,5.2686846506716,3.52153262305637,7.22556129678914,2000,5.3 (3.5-7.2)
+E03,2026 S1000 dI,output/scenarios_2026/scenario_2030_draws.csv,-18.7859910653679,-25.8189592547071,-13.9181693002198,2000,-18.8 (-25.8 to -13.9)
+E04,2026 S1000 dM,output/scenarios_2026/scenario_2030_draws.csv,6.3675089340286,3.80846675148861,9.43825573867925,2000,6.4 (3.8-9.4)
+G_I_600,Gamma acquisitions 600,both histories,12.9833878646316,8.35291776520204,15.3746507167637,2000,Table S11
+G_M_600,Gamma liver deaths 600,both histories,-0.211533271943452,-0.832912881892963,0.103289574225239,2000,Table S11
+G_C_600,Gamma cost 600,both histories,-1.35871513092004,-1.85981064805037,-0.818186770901406,2000,Table S11
+G_I_1000,Gamma acquisitions 1000,both histories,13.2971745046304,9.2562280550654,15.4834222053783,2000,Table S11
+G_M_1000,Gamma liver deaths 1000,both histories,-1.10384902113275,-2.25928758814919,-0.303413860010177,2000,Table S11
+G_C_1000,Gamma cost 1000,both histories,-2.86654539603507,-3.55592718501464,-2.0268867681955,2000,Table S11
+G_I_2000,Gamma acquisitions 2000,both histories,6.65170394102076,2.4919509920106,12.0020419338048,2000,Table S11
+G_M_2000,Gamma liver deaths 2000,both histories,-3.33882598669846,-4.5571564343573,-1.81029067753077,2000,Table S11
+G_C_2000,Gamma cost 2000,both histories,-5.15455981091079,-6.79522496920442,-3.77629590917817,2000,Table S11
+G_I_5000,Gamma acquisitions 5000,both histories,5.11590769747272e-13,-0.00999235158219456,1.76376725771104,2000,Table S11
+G_M_5000,Gamma liver deaths 5000,both histories,-4.98101332944305,-5.11674074300653,-4.12394327292623,2000,Table S11
+G_C_5000,Gamma cost 5000,both histories,-5.20760933917585,-9.02009526681502,-2.93616101477488,2000,Table S11
+G_I_8000,Gamma acquisitions 8000,both histories,1.98951966012828e-13,-2.98427949019242e-13,1.406874616805e-12,2000,Table S11
+G_M_8000,Gamma liver deaths 8000,both histories,-3.86712366531649,-4.99257801913455,-2.12990078481305,2000,Table S11
+G_C_8000,Gamma cost 8000,both histories,-4.05567331919909,-8.22379426424793,-1.71923552818121,2000,Table S11
+E05,2019 S600 dI,output/scenarios_2026_j2019/scenario_2030_draws.csv,-5.6016903622613,-11.318938154793,-3.5350180100849,2000,-5.6 (-11.3 to -3.5)
+E06,2026 S600 dI,output/scenarios_2026/scenario_2030_draws.csv,-18.5992745712705,-25.2266151495827,-13.0560432891218,2000,-18.6 (-25.2 to -13.1)
+E07,2026 J_only I,output/scenarios_2026/scenario_2030_draws.csv,51.3917799584841,39.810442546389,58.0643014720825,2000,51.4 (39.8-58.1)
+E08,2026 J_only M,output/scenarios_2026/scenario_2030_draws.csv,29.1094846271367,28.1041556014757,30.1427416371923,2000,29.1 (28.1-30.1)
+E09,2026 S1000_F75 I,output/scenarios_2026/scenario_2030_draws.csv,93.4872414017437,75.4277622455531,99.0552096204796,2000,93.5 (75.4-99.1)
+E10,2026 S1000_F25 I,output/scenarios_2026/scenario_2030_draws.csv,73.6775830612258,58.4080123813308,83.2292067650918,2000,73.7 (58.4-83.2)
+E11,2026 S8000 dM,output/scenarios_2026/scenario_2030_draws.csv,12.5061855386596,6.71915507365587,16.3307889717449,2000,12.5 (6.7-16.3)
+E12,2019 S8000 dM,output/scenarios_2026_j2019/scenario_2030_draws.csv,8.6589270075838,4.55228787762834,11.3717176549219,2000,8.7 (4.6-11.4)
+E12b,2026 S8000 dI,output/scenarios_2026/scenario_2030_draws.csv,-2.98427949019242e-13,-2.00373051484348e-12,9.9475983006414e-14,2000,no difference
+E13,2026 S8000 spill dM,output/scenarios_2026/scenario_2030_draws.csv,0,0,0,2000,-0.3 (-0.5 to 0.0)
+E13b,2026 S8000 spill dI,output/scenarios_2026/scenario_2030_draws.csv,0,0,0,2000,same
+E13c,2026 S5000 spill dM,output/scenarios_2026/scenario_2030_draws.csv,0.000888257022943151,0,2.84611924427846,2000,nearly same
+E13d,2026 S5000 spill dI,output/scenarios_2026/scenario_2030_draws.csv,-0.000532978803100548,-2.65026907689366,0,2000,nearly same
+T_h26_S600_F25_I,h26 S600_F25 I,output/scenarios_2026/scenario_2030_draws.csv,65.884110268625,52.2268551826879,74.0594958574193,2000,Table S9/S10
+T_h26_S600_F25_M,h26 S600_F25 M,output/scenarios_2026/scenario_2030_draws.csv,38.8895267517963,35.4416181829423,43.0894302428238,2000,Table S9/S10
+T_h26_S600_F25_C,h26 S600_F25 C,output/scenarios_2026/scenario_2030_draws.csv,49.4537522029007,35.3579225295597,74.6028539251403,2000,Table S9/S10
+T_h26_S600_F25_J,h26 S600_F25 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S600_F50_I,h26 S600_F50 I,output/scenarios_2026/scenario_2030_draws.csv,77.0339249607353,61.0539745887444,86.6582997548578,2000,Table S9/S10
+T_h26_S600_F50_M,h26 S600_F50 M,output/scenarios_2026/scenario_2030_draws.csv,37.4044507215612,34.4812213607879,40.925840384833,2000,Table S9/S10
+T_h26_S600_F50_C,h26 S600_F50 C,output/scenarios_2026/scenario_2030_draws.csv,47.2205730336723,33.3426291721215,72.1687408917206,2000,Table S9/S10
+T_h26_S600_F50_J,h26 S600_F50 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S600_F75_I,h26 S600_F75 I,output/scenarios_2026/scenario_2030_draws.csv,84.8980458261642,67.8150384390956,94.079454932455,2000,Table S9/S10
+T_h26_S600_F75_M,h26 S600_F75 M,output/scenarios_2026/scenario_2030_draws.csv,35.3648257109169,33.1654517105904,37.7863599953538,2000,Table S9/S10
+T_h26_S600_F75_C,h26 S600_F75 C,output/scenarios_2026/scenario_2030_draws.csv,44.4979858571183,30.6995329388509,69.0863817949318,2000,Table S9/S10
+T_h26_S600_F75_J,h26 S600_F75 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S1000_F25_I,h26 S1000_F25 I,output/scenarios_2026/scenario_2030_draws.csv,73.6775830612258,58.4080123813308,83.2292067650918,2000,Table S9/S10
+T_h26_S1000_F25_M,h26 S1000_F25 M,output/scenarios_2026/scenario_2030_draws.csv,44.3031804042404,39.3841414869491,50.1245828369417,2000,Table S9/S10
+T_h26_S1000_F25_C,h26 S1000_F25 C,output/scenarios_2026/scenario_2030_draws.csv,54.5064253097052,39.3867185000207,80.7543101669766,2000,Table S9/S10
+T_h26_S1000_F25_J,h26 S1000_F25 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S1000_F50_I,h26 S1000_F50 I,output/scenarios_2026/scenario_2030_draws.csv,86.9530765375282,69.6397007374399,95.5277902516262,2000,Table S9/S10
+T_h26_S1000_F50_M,h26 S1000_F50 M,output/scenarios_2026/scenario_2030_draws.csv,41.6758938524533,37.6357076990015,46.2253971817064,2000,Table S9/S10
+T_h26_S1000_F50_C,h26 S1000_F50 C,output/scenarios_2026/scenario_2030_draws.csv,50.7205791279654,36.0894226956272,76.560340646713,2000,Table S9/S10
+T_h26_S1000_F50_J,h26 S1000_F50 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S1000_F75_I,h26 S1000_F75 I,output/scenarios_2026/scenario_2030_draws.csv,93.4872414017437,75.4277622455531,99.0552096204796,2000,Table S9/S10
+T_h26_S1000_F75_M,h26 S1000_F75 M,output/scenarios_2026/scenario_2030_draws.csv,37.9654968491096,35.3384751640112,40.8247773477822,2000,Table S9/S10
+T_h26_S1000_F75_C,h26 S1000_F75 C,output/scenarios_2026/scenario_2030_draws.csv,45.9393975067051,31.905007478449,71.0656982522034,2000,Table S9/S10
+T_h26_S1000_F75_J,h26 S1000_F75 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S2000_F25_I,h26 S2000_F25 I,output/scenarios_2026/scenario_2030_draws.csv,86.9530765375245,69.6397007374393,95.5277902516253,2000,Table S9/S10
+T_h26_S2000_F25_M,h26 S2000_F25 M,output/scenarios_2026/scenario_2030_draws.csv,54.7380870992131,47.6535056512047,61.7482431106323,2000,Table S9/S10
+T_h26_S2000_F25_C,h26 S2000_F25 C,output/scenarios_2026/scenario_2030_draws.csv,63.9951886126793,46.2183683970536,92.9122662751828,2000,Table S9/S10
+T_h26_S2000_F25_J,h26 S2000_F25 joint %,output/scenarios_2026/scenario_2030_draws.csv,0.05,,,,Table S9/S10
+T_h26_S2000_F25_sp_J,h26 S2000_F25 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,0.05,,,,"MS: 98% every allocation (8,000)"
+T_h26_S2000_F50_I,h26 S2000_F50 I,output/scenarios_2026/scenario_2030_draws.csv,96.2449268031767,79.3437704097602,99.7179614988477,2000,Table S9/S10
+T_h26_S2000_F50_M,h26 S2000_F50 M,output/scenarios_2026/scenario_2030_draws.csv,49.7449457741039,44.0961402631081,55.6777985983983,2000,Table S9/S10
+T_h26_S2000_F50_C,h26 S2000_F50 C,output/scenarios_2026/scenario_2030_draws.csv,57.2527499677453,41.5289458398642,85.1214699846769,2000,Table S9/S10
+T_h26_S2000_F50_J,h26 S2000_F50 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S2000_F50_sp_J,h26 S2000_F50 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,0.05,,,,"MS: 98% every allocation (8,000)"
+T_h26_S2000_F75_I,h26 S2000_F75 I,output/scenarios_2026/scenario_2030_draws.csv,97.6180415056078,81.0876877690004,99.8448328336007,2000,Table S9/S10
+T_h26_S2000_F75_M,h26 S2000_F75 M,output/scenarios_2026/scenario_2030_draws.csv,42.5652221911846,39.1728100269385,46.6029592625063,2000,Table S9/S10
+T_h26_S2000_F75_C,h26 S2000_F75 C,output/scenarios_2026/scenario_2030_draws.csv,49.5894561372287,35.4491647289299,74.8805926640128,2000,Table S9/S10
+T_h26_S2000_F75_J,h26 S2000_F75 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S2000_F75_sp_J,h26 S2000_F75 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,0.05,,,,"MS: 98% every allocation (8,000)"
+T_h26_S5000_F25_I,h26 S5000_F25 I,output/scenarios_2026/scenario_2030_draws.csv,97.2552297016796,80.8751570652755,99.8174593592126,2000,Table S9/S10
+T_h26_S5000_F25_M,h26 S5000_F25 M,output/scenarios_2026/scenario_2030_draws.csv,69.3237277974712,62.8317604252056,72.6106693881779,2000,Table S9/S10
+T_h26_S5000_F25_C,h26 S5000_F25 C,output/scenarios_2026/scenario_2030_draws.csv,77.4868845913456,54.2560679620176,115.303115542481,2000,Table S9/S10
+T_h26_S5000_F25_J,h26 S5000_F25 joint %,output/scenarios_2026/scenario_2030_draws.csv,90.2,,,,Table S9/S10
+T_h26_S5000_F25_sp_J,h26 S5000_F25 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,90.2,,,,"MS: 98% every allocation (8,000)"
+T_h26_S5000_F50_I,h26 S5000_F50 I,output/scenarios_2026/scenario_2030_draws.csv,97.6924864630227,82.0128817503631,99.8492386606375,2000,Table S9/S10
+T_h26_S5000_F50_M,h26 S5000_F50 M,output/scenarios_2026/scenario_2030_draws.csv,63.7074073013912,56.5994222361211,69.346278037639,2000,Table S9/S10
+T_h26_S5000_F50_C,h26 S5000_F50 C,output/scenarios_2026/scenario_2030_draws.csv,71.3660981649497,51.0996522299436,103.666191225898,2000,Table S9/S10
+T_h26_S5000_F50_J,h26 S5000_F50 joint %,output/scenarios_2026/scenario_2030_draws.csv,34.75,,,,Table S9/S10
+T_h26_S5000_F50_sp_J,h26 S5000_F50 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,83.55,,,,"MS: 98% every allocation (8,000)"
+T_h26_S5000_F75_I,h26 S5000_F75 I,output/scenarios_2026/scenario_2030_draws.csv,97.6924864630225,82.0128817503646,99.8492386606375,2000,Table S9/S10
+T_h26_S5000_F75_M,h26 S5000_F75 M,output/scenarios_2026/scenario_2030_draws.csv,52.8767853787285,46.951943967782,59.1630686844457,2000,Table S9/S10
+T_h26_S5000_F75_C,h26 S5000_F75 C,output/scenarios_2026/scenario_2030_draws.csv,60.1213663791562,43.8812189031944,87.173164500929,2000,Table S9/S10
+T_h26_S5000_F75_J,h26 S5000_F75 joint %,output/scenarios_2026/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h26_S5000_F75_sp_J,h26 S5000_F75 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,83.55,,,,"MS: 98% every allocation (8,000)"
+T_h26_S8000_F25_I,h26 S8000_F25 I,output/scenarios_2026/scenario_2030_draws.csv,97.6857892079077,82.0128817503625,99.8492386606374,2000,Table S9/S10
+T_h26_S8000_F25_M,h26 S8000_F25 M,output/scenarios_2026/scenario_2030_draws.csv,72.7120470103779,69.3555893555948,73.3890072722937,2000,Table S9/S10
+T_h26_S8000_F25_C,h26 S8000_F25 C,output/scenarios_2026/scenario_2030_draws.csv,82.2961426032613,56.6933554426423,125.222084484959,2000,Table S9/S10
+T_h26_S8000_F25_J,h26 S8000_F25 joint %,output/scenarios_2026/scenario_2030_draws.csv,98.2,,,,Table S9/S10
+T_h26_S8000_F25_sp_J,h26 S8000_F25 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,98.2,,,,"MS: 98% every allocation (8,000)"
+T_h26_S8000_F50_I,h26 S8000_F50 I,output/scenarios_2026/scenario_2030_draws.csv,97.6924864630224,82.0128817503626,99.8492386606374,2000,Table S9/S10
+T_h26_S8000_F50_M,h26 S8000_F50 M,output/scenarios_2026/scenario_2030_draws.csv,70.027280357592,64.0400305681669,72.8382406797021,2000,Table S9/S10
+T_h26_S8000_F50_C,h26 S8000_F50 C,output/scenarios_2026/scenario_2030_draws.csv,78.250086228884,54.6802056787088,116.068149785972,2000,Table S9/S10
+T_h26_S8000_F50_J,h26 S8000_F50 joint %,output/scenarios_2026/scenario_2030_draws.csv,94.5,,,,Table S9/S10
+T_h26_S8000_F50_sp_J,h26 S8000_F50 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,98.2,,,,"MS: 98% every allocation (8,000)"
+T_h26_S8000_F75_I,h26 S8000_F75 I,output/scenarios_2026/scenario_2030_draws.csv,97.6924864630228,82.0128817503638,99.8492386606374,2000,Table S9/S10
+T_h26_S8000_F75_M,h26 S8000_F75 M,output/scenarios_2026/scenario_2030_draws.csv,60.149537619121,53.1867755551462,66.4663771516894,2000,Table S9/S10
+T_h26_S8000_F75_C,h26 S8000_F75 C,output/scenarios_2026/scenario_2030_draws.csv,67.6264967186993,48.9136242769791,97.8567942803063,2000,Table S9/S10
+T_h26_S8000_F75_J,h26 S8000_F75 joint %,output/scenarios_2026/scenario_2030_draws.csv,6.9,,,,Table S9/S10
+T_h26_S8000_F75_sp_J,h26 S8000_F75 spill joint %,output/scenarios_2026/scenario_2030_draws.csv,98.2,,,,"MS: 98% every allocation (8,000)"
+T_h19_S600_F25_I,h19 S600_F25 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,89.5212765716363,76.8170082522007,93.8405822046788,2000,Table S9/S10
+T_h19_S600_F25_M,h19 S600_F25 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,56.7961823014606,54.354674401257,59.7115940828331,2000,Table S9/S10
+T_h19_S600_F25_C,h19 S600_F25 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,11.6561325885702,8.79763449380259,16.4690812324131,2000,Table S9/S10
+T_h19_S600_F25_J,h19 S600_F25 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S600_F50_I,h19 S600_F50 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,93.0872238032626,81.4608763210775,96.6154281524226,2000,Table S9/S10
+T_h19_S600_F50_M,h19 S600_F50 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,55.2357564596423,53.2081226431276,57.5566131118278,2000,Table S9/S10
+T_h19_S600_F50_C,h19 S600_F50 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,9.92904738945009,7.27421969426801,14.6190134650954,2000,Table S9/S10
+T_h19_S600_F50_J,h19 S600_F50 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S600_F75_I,h19 S600_F75 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,95.4908222551981,84.293137911933,98.4352963194898,2000,Table S9/S10
+T_h19_S600_F75_M,h19 S600_F75 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,53.482363202595,51.8655716433701,55.2198497702556,2000,Table S9/S10
+T_h19_S600_F75_C,h19 S600_F75 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,8.02455782267936,5.62757927027076,12.6223393330059,2000,Table S9/S10
+T_h19_S600_F75_J,h19 S600_F75 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S1000_F25_I,h19 S1000_F25 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,92.02183001627,79.9338396098495,95.8431192454381,2000,Table S9/S10
+T_h19_S1000_F25_M,h19 S1000_F25 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,60.173332883468,56.8970932386326,63.9611307017487,2000,Table S9/S10
+T_h19_S1000_F25_C,h19 S1000_F25 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,14.8922468751839,11.4693388658454,20.3977943044717,2000,Table S9/S10
+T_h19_S1000_F25_J,h19 S1000_F25 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0.5,,,,Table S9/S10
+T_h19_S1000_F50_I,h19 S1000_F50 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,96.0276380727236,85.0254044731551,98.8039658060418,2000,Table S9/S10
+T_h19_S1000_F50_M,h19 S1000_F50 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,57.7696124263067,55.088627042379,60.8551630439751,2000,Table S9/S10
+T_h19_S1000_F50_C,h19 S1000_F50 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,12.2091275738398,9.25214616024139,17.183498543119,2000,Table S9/S10
+T_h19_S1000_F50_J,h19 S1000_F50 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S1000_F75_I,h19 S1000_F75 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,97.9663556845803,88.1395922849538,99.716753926296,2000,Table S9/S10
+T_h19_S1000_F75_M,h19 S1000_F75 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,54.9120735540658,53.0181362645327,57.0485915771199,2000,Table S9/S10
+T_h19_S1000_F75_C,h19 S1000_F75 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,9.20168301314927,6.67833196605595,13.9624017757972,2000,Table S9/S10
+T_h19_S1000_F75_J,h19 S1000_F75 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S2000_F25_I,h19 S2000_F25 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,96.0276380727234,85.0254044731548,98.803965806042,2000,Table S9/S10
+T_h19_S2000_F25_M,h19 S2000_F25 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,66.7818346627433,62.0609256697942,71.5036922886089,2000,Table S9/S10
+T_h19_S2000_F25_C,h19 S2000_F25 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,21.3108809860453,16.4440302773748,28.5486436745219,2000,Table S9/S10
+T_h19_S2000_F25_J,h19 S2000_F25 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,76.35,,,,Table S9/S10
+T_h19_S2000_F25_sp_J,h19 S2000_F25 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,76.35,,,,"MS: 98% every allocation (8,000)"
+T_h19_S2000_F50_I,h19 S2000_F50 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,98.8030183353962,89.4906996842538,99.9095021418284,2000,Table S9/S10
+T_h19_S2000_F50_M,h19 S2000_F50 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,62.953293826468,59.1002527770386,67.1696516636843,2000,Table S9/S10
+T_h19_S2000_F50_C,h19 S2000_F50 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,17.1346640529847,13.3108206563574,23.2604732131181,2000,Table S9/S10
+T_h19_S2000_F50_J,h19 S2000_F50 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,15.55,,,,Table S9/S10
+T_h19_S2000_F50_sp_J,h19 S2000_F50 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,15.95,,,,"MS: 98% every allocation (8,000)"
+T_h19_S2000_F75_I,h19 S2000_F75 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.1996250895333,90.2578374658397,99.9525545708542,2000,Table S9/S10
+T_h19_S2000_F75_M,h19 S2000_F75 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,57.9663165152898,55.3816852582989,60.9533168570667,2000,Table S9/S10
+T_h19_S2000_F75_C,h19 S2000_F75 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,12.1039810166794,9.26915616951399,17.0651137231272,2000,Table S9/S10
+T_h19_S2000_F75_J,h19 S2000_F75 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,0,,,,Table S9/S10
+T_h19_S2000_F75_sp_J,h19 S2000_F75 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,13.9,,,,"MS: 98% every allocation (8,000)"
+T_h19_S5000_F25_I,h19 S5000_F25 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.1044823509727,89.9332165402286,99.9446356546524,2000,Table S9/S10
+T_h19_S5000_F25_M,h19 S5000_F25 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,76.4942673694991,71.9483011575242,78.8023588069762,2000,Table S9/S10
+T_h19_S5000_F25_C,h19 S5000_F25 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,31.3737292373961,22.6555677135062,43.916336770957,2000,Table S9/S10
+T_h19_S5000_F25_J,h19 S5000_F25 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,Table S9/S10
+T_h19_S5000_F25_sp_J,h19 S5000_F25 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,"MS: 98% every allocation (8,000)"
+T_h19_S5000_F50_I,h19 S5000_F50 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.2418856702591,90.3346679333859,99.9539328098352,2000,Table S9/S10
+T_h19_S5000_F50_M,h19 S5000_F50 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,72.622383712093,67.5992159521896,76.5860224485348,2000,Table S9/S10
+T_h19_S5000_F50_C,h19 S5000_F50 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,27.0640229420288,20.2472990944123,36.5812326491119,2000,Table S9/S10
+T_h19_S5000_F50_J,h19 S5000_F50 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.8,,,,Table S9/S10
+T_h19_S5000_F50_sp_J,h19 S5000_F50 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.8,,,,"MS: 98% every allocation (8,000)"
+T_h19_S5000_F75_I,h19 S5000_F75 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.2418856702591,90.3346679333863,99.9539328098352,2000,Table S9/S10
+T_h19_S5000_F75_M,h19 S5000_F75 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,65.0962816570052,60.8329144249593,69.5473388715466,2000,Table S9/S10
+T_h19_S5000_F75_C,h19 S5000_F75 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,19.2938174852696,14.9614020581852,25.7236399968514,2000,Table S9/S10
+T_h19_S5000_F75_J,h19 S5000_F75 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,52.3,,,,Table S9/S10
+T_h19_S5000_F75_sp_J,h19 S5000_F75 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.8,,,,"MS: 98% every allocation (8,000)"
+T_h19_S8000_F25_I,h19 S8000_F25 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.2408864358766,90.3321805989625,99.9539328098352,2000,Table S9/S10
+T_h19_S8000_F25_M,h19 S8000_F25 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,78.8189131903872,76.568336041564,79.3648196154483,2000,Table S9/S10
+T_h19_S8000_F25_C,h19 S8000_F25 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,35.1309724103947,24.5490970756982,51.4275695147054,2000,Table S9/S10
+T_h19_S8000_F25_J,h19 S8000_F25 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,Table S9/S10
+T_h19_S8000_F25_sp_J,h19 S8000_F25 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,"MS: 98% every allocation (8,000)"
+T_h19_S8000_F50_I,h19 S8000_F50 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.2418856702591,90.3346679333862,99.9539328098352,2000,Table S9/S10
+T_h19_S8000_F50_M,h19 S8000_F50 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,76.9796207714758,72.7186577375396,78.9901322199384,2000,Table S9/S10
+T_h19_S8000_F50_C,h19 S8000_F50 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,31.9751721589556,22.9314781365198,45.1613400285208,2000,Table S9/S10
+T_h19_S8000_F50_J,h19 S8000_F50 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,Table S9/S10
+T_h19_S8000_F50_sp_J,h19 S8000_F50 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,"MS: 98% every allocation (8,000)"
+T_h19_S8000_F75_I,h19 S8000_F75 I,output/scenarios_2026_j2019/scenario_2030_draws.csv,99.2418856702591,90.3346679333856,99.9539328098352,2000,Table S9/S10
+T_h19_S8000_F75_M,h19 S8000_F75 M,output/scenarios_2026_j2019/scenario_2030_draws.csv,70.1635203277912,65.1572065753209,74.6177215773749,2000,Table S9/S10
+T_h19_S8000_F75_C,h19 S8000_F75 C,output/scenarios_2026_j2019/scenario_2030_draws.csv,24.4630805058692,18.620021592881,32.6732976401237,2000,Table S9/S10
+T_h19_S8000_F75_J,h19 S8000_F75 joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,97.75,,,,Table S9/S10
+T_h19_S8000_F75_sp_J,h19 S8000_F75 spill joint %,output/scenarios_2026_j2019/scenario_2030_draws.csv,100,,,,"MS: 98% every allocation (8,000)"
+T_h26_J_only_I,h26 J_only I,"",51.3917799584841,39.810442546389,58.0643014720825,2000,Table S9/S10
+T_h26_J_only_M,h26 J_only M,"",29.1094846271367,28.1041556014757,30.1427416371923,2000,Table S9/S10
+T_h26_J_only_C,h26 J_only C,"",40.1128860018271,27.101134200321,63.889359237456,2000,Table S9/S10
+T_h26_J_only_J,h26 J_only joint %,"",0,,,,Table S9/S10
+T_h26_SInf_I,h26 SInf I,"",97.6924864630223,82.0128817503628,99.8492386606374,2000,Table S9/S10
+T_h26_SInf_M,h26 SInf M,"",73.1818824863379,71.9404835527608,73.4242341032741,2000,Table S9/S10
+T_h26_SInf_C,h26 SInf C,"",84.7645668234281,56.8534528361336,135.554268416388,2000,Table S9/S10
+T_h26_SInf_J,h26 SInf joint %,"",98.3,,,,Table S9/S10
+T_h19_J_only_I,h19 J_only I,"",84.4425619783572,69.7654353535987,90.0434355040545,2000,Table S9/S10
+T_h19_J_only_M,h19 J_only M,"",50.7916084435265,49.520427450655,52.0074462167869,2000,Table S9/S10
+T_h19_J_only_C,h19 J_only C,"",5.87952110927311,3.6538638299162,10.18210538479,2000,Table S9/S10
+T_h19_J_only_J,h19 J_only joint %,"",0,,,,Table S9/S10
+T_h19_SInf_I,h19 SInf I,"",99.2418856702591,90.3346679333858,99.9539328098352,2000,Table S9/S10
+T_h19_SInf_M,h19 SInf M,"",79.0973318327835,78.1354577876471,79.3977876179183,2000,Table S9/S10
+T_h19_SInf_C,h19 SInf C,"",37.1544950913356,24.7490732242263,59.768291450877,2000,Table S9/S10
+T_h19_SInf_J,h19 SInf joint %,"",100,,,,Table S9/S10
+E14,2026 max joint passes over programmes <=2000 (count),output/scenarios_2026/scenario_2030_draws.csv,1,,,,"at most 1 of 2,000"
+E14b,2026 max joint passes incl _sp <=2000 (count),output/scenarios_2026/scenario_2030_draws.csv,1,,,,"at most 1 of 2,000"
+E15,draws whose seed differs between histories,both,0,,,,0 (paired)
+E15b,distinct seed values in 2026 file,output/scenarios_2026/scenario_2030_draws.csv,1,,,,?
+V_jcov_j000_dI,jcov_j000 S1000 dI,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,-42.1230162003896,-47.7347496938633,-30.8049804657921,2000,Table S12/S13
+V_jcov_j000_dM,jcov_j000 S1000 dM,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,-1.0341472784921,-2.47358932859655,1.87847460480691,2000,Table S12/S13
+V_jcov_j000_dC,jcov_j000 S1000 dC,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,-2.6681476450895,-7.02941508504377,0.877613958275564,2000,Table S12
+V_jcov_j000_SInfJ,jcov_j000 SInf joint %,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,85.1,,,,Table S12/S13
+V_jcov_j000_8k25J,jcov_j000 S8000_F25 joint %,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,52.3,,,,Table S13
+V_jcov_j000_SInfM,jcov_j000 SInf M,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,66.032957922773,63.9391454487744,66.7425926650951,2000,psi088: 65.2 (63.8-65.5)
+V_jcov_j000_n,jcov_j000 n draws,output/scenarios_2026_jcov/j000/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_jcov_j050_dI,jcov_j050 S1000 dI,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,-31.7199059653247,-38.6149980543246,-24.4405006735124,2000,Table S12/S13
+V_jcov_j050_dM,jcov_j050 S1000 dM,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,3.5905888498084,1.32977673577137,6.84478460676349,2000,Table S12/S13
+V_jcov_j050_dC,jcov_j050 S1000 dC,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,4.77852634218035,2.52419862126287,6.68267833896388,2000,Table S12
+V_jcov_j050_SInfJ,jcov_j050 SInf joint %,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,96.9,,,,Table S12/S13
+V_jcov_j050_8k25J,jcov_j050 S8000_F25 joint %,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,96.65,,,,Table S13
+V_jcov_j050_SInfM,jcov_j050 SInf M,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,72.0211698122452,70.3962219902825,72.3407357485583,2000,psi088: 65.2 (63.8-65.5)
+V_jcov_j050_n,jcov_j050 n draws,output/scenarios_2026_jcov/j050/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_jcov_j090_dI,jcov_j090 S1000 dI,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,-23.2789279316682,-30.3834354874289,-17.495052112155,2000,Table S12/S13
+V_jcov_j090_dM,jcov_j090 S1000 dM,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,5.60720531205895,3.07178724222017,8.78930261417265,2000,Table S12/S13
+V_jcov_j090_dC,jcov_j090 S1000 dC,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,7.51331630976775,5.90818499681011,9.194493454466,2000,Table S12
+V_jcov_j090_SInfJ,jcov_j090 SInf joint %,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,97.8,,,,Table S12/S13
+V_jcov_j090_8k25J,jcov_j090 S8000_F25 joint %,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,97.65,,,,Table S13
+V_jcov_j090_SInfM,jcov_j090 SInf M,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,72.9916199623949,71.6208480207558,73.2601869382078,2000,psi088: 65.2 (63.8-65.5)
+V_jcov_j090_n,jcov_j090 n draws,output/scenarios_2026_jcov/j090/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_jcov19_j050_dI,jcov19_j050 S1000 dI,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,-17.9075993338981,-25.889822940244,-13.3871423089233,2000,Table S12/S13
+V_jcov19_j050_dM,jcov19_j050 S1000 dM,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,4.6025854545198,2.68726326266049,6.99626552364394,2000,Table S12/S13
+V_jcov19_j050_dC,jcov19_j050 S1000 dC,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,5.1786920374858,4.00810202898918,6.38716579102673,2000,Table S12
+V_jcov19_j050_SInfJ,jcov19_j050 SInf joint %,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,99.2,,,,Table S12/S13
+V_jcov19_j050_8k25J,jcov19_j050 S8000_F25 joint %,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,99.15,,,,Table S13
+V_jcov19_j050_SInfM,jcov19_j050 SInf M,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,76.4884579470399,75.0572733197518,76.8032628603649,2000,psi088: 65.2 (63.8-65.5)
+V_jcov19_j050_n,jcov19_j050 n draws,output/scenarios_2026_jcov/j2019_j050/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_jcov19_j090_dI,jcov19_j090 S1000 dI,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,-8.60607379674825,-15.40298049181,-5.8253165721159,2000,Table S12/S13
+V_jcov19_j090_dM,jcov19_j090 S1000 dM,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,5.23958387052294,3.4094901223489,7.33524389259036,2000,Table S12/S13
+V_jcov19_j090_dC,jcov19_j090 S1000 dC,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,5.74577026340315,4.68946190909457,7.03719526262545,2000,Table S12
+V_jcov19_j090_SInfJ,jcov19_j090 SInf joint %,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,99.95,,,,Table S12/S13
+V_jcov19_j090_8k25J,jcov19_j090 S8000_F25 joint %,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,99.95,,,,Table S13
+V_jcov19_j090_SInfM,jcov19_j090 SInf M,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,78.3265816282085,77.2237966034238,78.6295272982656,2000,psi088: 65.2 (63.8-65.5)
+V_jcov19_j090_n,jcov19_j090 n draws,output/scenarios_2026_jcov/j2019_j090/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_l060_dI,l060 S1000 dI,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,-18.5933170300076,-25.2266151495827,-13.0560432891218,2000,Table S12/S13
+V_l060_dM,l060 S1000 dM,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,3.5233873149126,2.04906794383534,5.51356538511401,2000,Table S12/S13
+V_l060_dC,l060 S1000 dC,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,4.87389815256995,3.85824310842445,6.00600679579627,2000,Table S12
+V_l060_SInfJ,l060 SInf joint %,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,96,,,,Table S12/S13
+V_l060_8k25J,l060 S8000_F25 joint %,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,84.05,,,,Table S13
+V_l060_SInfM,l060 SInf M,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,71.8130367366446,70.5866006683726,72.0611474423062,2000,psi088: 65.2 (63.8-65.5)
+V_l060_n,l060 n draws,output/scenarios_2026_linkage/l060/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_l080_dI,l080 S1000 dI,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,-19.4657640569257,-26.1081123650455,-14.4881790673541,2000,Table S12/S13
+V_l080_dM,l080 S1000 dM,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,4.94883884268555,2.90494333356967,7.56905755578672,2000,Table S12/S13
+V_l080_dC,l080 S1000 dC,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,6.7349014721564,5.39080217276349,8.19539441820398,2000,Table S12
+V_l080_SInfJ,l080 SInf joint %,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,97.55,,,,Table S12/S13
+V_l080_8k25J,l080 S8000_F25 joint %,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,97,,,,Table S13
+V_l080_SInfM,l080 SInf M,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,73.0556012455057,71.7991837750996,73.3002056886932,2000,psi088: 65.2 (63.8-65.5)
+V_l080_n,l080 n draws,output/scenarios_2026_linkage/l080/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_early_dI,early S1000 dI,output/scenarios_2026_stages/early/scenario_2030_draws.csv,-18.6169757516362,-25.2839891607462,-13.8845260087494,2000,Table S12/S13
+V_early_dM,early S1000 dM,output/scenarios_2026_stages/early/scenario_2030_draws.csv,3.71058345072275,1.93349885376442,6.14410248356784,2000,Table S12/S13
+V_early_dC,early S1000 dC,output/scenarios_2026_stages/early/scenario_2030_draws.csv,7.65164709257065,6.1909219748377,9.2977105463535,2000,Table S12
+V_early_SInfJ,early SInf joint %,output/scenarios_2026_stages/early/scenario_2030_draws.csv,97.5,,,,Table S12/S13
+V_early_8k25J,early S8000_F25 joint %,output/scenarios_2026_stages/early/scenario_2030_draws.csv,91.65,,,,Table S13
+V_early_SInfM,early SInf M,output/scenarios_2026_stages/early/scenario_2030_draws.csv,70.4268759084659,68.9611866932909,70.7855643947047,2000,psi088: 65.2 (63.8-65.5)
+V_early_n,early n draws,output/scenarios_2026_stages/early/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_early_SInfJ2,early SInf joint,output/scenarios_2026_stages/early/scenario_2030_draws.csv,97.5,,,,98%
+V_norbv_dI,norbv S1000 dI,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,-18.8154324755153,-25.8176526845543,-13.924236002911,2000,Table S12/S13
+V_norbv_dM,norbv S1000 dM,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,5.7464895305744,3.3384682275985,8.78474479439654,2000,Table S12/S13
+V_norbv_dC,norbv S1000 dC,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,8.4611419895012,6.85246928299686,10.2901584972012,2000,Table S12
+V_norbv_SInfJ,norbv SInf joint %,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,98.25,,,,Table S12/S13
+V_norbv_8k25J,norbv S8000_F25 joint %,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,98.05,,,,Table S13
+V_norbv_SInfM,norbv SInf M,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,74.2089629877861,72.9182967451398,74.4527617065467,2000,psi088: 65.2 (63.8-65.5)
+V_norbv_n,norbv n draws,output/scenarios_2026_regimen/norbv/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_rbv_dI,rbv S1000 dI,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,-18.7561629822469,-25.7724086031993,-13.895991793063,2000,Table S12/S13
+V_rbv_dM,rbv S1000 dM,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,6.660267678737,4.01946010541523,9.77692247574051,2000,Table S12/S13
+V_rbv_dC,rbv S1000 dC,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,8.5102977647378,6.89408304464069,10.3458770163811,2000,Table S12
+V_rbv_SInfJ,rbv SInf joint %,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,98.35,,,,Table S12/S13
+V_rbv_8k25J,rbv S8000_F25 joint %,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,98.3,,,,Table S13
+V_rbv_SInfM,rbv SInf M,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,72.9817734164361,71.7526263380339,73.2212588262823,2000,psi088: 65.2 (63.8-65.5)
+V_rbv_n,rbv n draws,output/scenarios_2026_regimen/rbv/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_inflow_dI,inflow S1000 dI,output/scenarios_2026_inflow/scenario_2030_draws.csv,-16.6036428078267,-23.4270890603688,-11.7452934457573,2000,Table S12/S13
+V_inflow_dM,inflow S1000 dM,output/scenarios_2026_inflow/scenario_2030_draws.csv,6.5248019987952,3.87626966765386,9.69802709630461,2000,Table S12/S13
+V_inflow_dC,inflow S1000 dC,output/scenarios_2026_inflow/scenario_2030_draws.csv,8.52394887000265,6.91223961824982,10.3654473454174,2000,Table S12
+V_inflow_SInfJ,inflow SInf joint %,output/scenarios_2026_inflow/scenario_2030_draws.csv,99.15,,,,Table S12/S13
+V_inflow_8k25J,inflow S8000_F25 joint %,output/scenarios_2026_inflow/scenario_2030_draws.csv,99.15,,,,Table S13
+V_inflow_SInfM,inflow SInf M,output/scenarios_2026_inflow/scenario_2030_draws.csv,73.2571774598976,72.1098486024664,73.4461249095006,2000,psi088: 65.2 (63.8-65.5)
+V_inflow_n,inflow n draws,output/scenarios_2026_inflow/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_rho010_dI,rho010 S1000 dI,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,-19.1766985575558,-26.2888892623935,-14.1704593768644,2000,Table S12/S13
+V_rho010_dM,rho010 S1000 dM,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,7.6282750914338,4.78751053375142,10.9125307715332,2000,Table S12/S13
+V_rho010_dC,rho010 S1000 dC,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,10.1934662603651,8.37713625988172,12.2044908742977,2000,Table S12
+V_rho010_SInfJ,rho010 SInf joint %,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,98,,,,Table S12/S13
+V_rho010_8k25J,rho010 S8000_F25 joint %,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,97.85,,,,Table S13
+V_rho010_SInfM,rho010 SInf M,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,72.570532307433,71.6277152565645,72.785107378885,2000,psi088: 65.2 (63.8-65.5)
+V_rho010_n,rho010 n draws,output/scenarios_2026_gt3/rho010/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_rho050_dI,rho050 S1000 dI,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,-18.9430060606664,-26.03428309383,-14.0168146302366,2000,Table S12/S13
+V_rho050_dM,rho050 S1000 dM,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,6.85337179486765,4.18187241555818,10.0159727074107,2000,Table S12/S13
+V_rho050_dC,rho050 S1000 dC,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,9.12542530622521,7.42174274866704,11.0255503228123,2000,Table S12
+V_rho050_SInfJ,rho050 SInf joint %,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,98.15,,,,Table S12/S13
+V_rho050_8k25J,rho050 S8000_F25 joint %,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,97.95,,,,Table S13
+V_rho050_SInfM,rho050 SInf M,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,72.9330496299512,71.8027585363919,73.1613687826722,2000,psi088: 65.2 (63.8-65.5)
+V_rho050_n,rho050 n draws,output/scenarios_2026_gt3/rho050/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_quaye3470_dI,quaye3470 S1000 dI,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,-14.5223462118751,-22.9385999311156,-8.34310909203026,500,Table S12/S13
+V_quaye3470_dM,quaye3470 S1000 dM,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,10.1682491661819,6.4461145188393,12.7250205767703,500,Table S12/S13
+V_quaye3470_dC,quaye3470 S1000 dC,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,8.14401744668405,6.57992960933812,10.0586492889985,500,Table S12
+V_quaye3470_SInfJ,quaye3470 SInf joint %,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,99.6,,,,Table S12/S13
+V_quaye3470_8k25J,quaye3470 S8000_F25 joint %,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,99.6,,,,Table S13
+V_quaye3470_SInfM,quaye3470 SInf M,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,73.2628835960861,72.4228174110619,73.4598520120194,500,psi088: 65.2 (63.8-65.5)
+V_quaye3470_n,quaye3470 n draws,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_quaye_5k25J,quaye S5000_F25 joint %,output/scenarios_2026_quaye3470/scenario_2030_draws.csv,99.6,,,,>99%
+V_share_cambodia_dI,share_cambodia S1000 dI,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,-20.2279101303356,-28.8233875056805,-14.7261378899549,500,Table S12/S13
+V_share_cambodia_dM,share_cambodia S1000 dM,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,6.34564461692175,4.02803389425532,9.56103657401431,500,Table S12/S13
+V_share_cambodia_dC,share_cambodia S1000 dC,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,9.57928711281335,7.64445648307091,11.7685094768255,500,Table S12
+V_share_cambodia_SInfJ,share_cambodia SInf joint %,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,97.4,,,,Table S12/S13
+V_share_cambodia_8k25J,share_cambodia S8000_F25 joint %,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,97.4,,,,Table S13
+V_share_cambodia_SInfM,share_cambodia SInf M,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,73.3124086495832,72.0174723869863,73.5435714845661,500,psi088: 65.2 (63.8-65.5)
+V_share_cambodia_n,share_cambodia n draws,output/scenarios_2026_share_cambodia/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_share_kajang_dI,share_kajang S1000 dI,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,-18.3745887279603,-25.7888734040689,-13.5674059111354,500,Table S12/S13
+V_share_kajang_dM,share_kajang S1000 dM,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,6.3912673071607,4.24713036158289,9.64934933538169,500,Table S12/S13
+V_share_kajang_dC,share_kajang S1000 dC,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,8.40229033787061,6.6776040140377,10.1203955894606,500,Table S12
+V_share_kajang_SInfJ,share_kajang SInf joint %,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,97.8,,,,Table S12/S13
+V_share_kajang_8k25J,share_kajang S8000_F25 joint %,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,97.8,,,,Table S13
+V_share_kajang_SInfM,share_kajang SInf M,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,73.1526536432975,71.8991385902455,73.4190775257911,500,psi088: 65.2 (63.8-65.5)
+V_share_kajang_n,share_kajang n draws,output/scenarios_2026_share_kajang/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_total_unfitted_dI,total_unfitted S1000 dI,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,-18.9047830390272,-26.2729862665575,-14.4426801934819,500,Table S12/S13
+V_total_unfitted_dM,total_unfitted S1000 dM,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,5.32283884736705,3.20116266646725,8.30432998796509,500,Table S12/S13
+V_total_unfitted_dC,total_unfitted S1000 dC,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,8.48329848579085,6.93945228212833,10.004634005037,500,Table S12
+V_total_unfitted_SInfJ,total_unfitted SInf joint %,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,98.2,,,,Table S12/S13
+V_total_unfitted_8k25J,total_unfitted S8000_F25 joint %,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,98.2,,,,Table S13
+V_total_unfitted_SInfM,total_unfitted SInf M,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,73.1468293848557,72.008417466226,73.4239055385903,500,psi088: 65.2 (63.8-65.5)
+V_total_unfitted_n,total_unfitted n draws,output/scenarios_2026_total_unfitted/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_burden_dI,burden S1000 dI,output/scenarios_2026_burden/scenario_2030_draws.csv,-19.1255571850691,-26.0688814327694,-14.6624807514395,500,Table S12/S13
+V_burden_dM,burden S1000 dM,output/scenarios_2026_burden/scenario_2030_draws.csv,5.5112881874925,3.54169401440968,8.27438609789667,500,Table S12/S13
+V_burden_dC,burden S1000 dC,output/scenarios_2026_burden/scenario_2030_draws.csv,8.60455397908761,6.8802669285489,10.4352087316461,500,Table S12
+V_burden_SInfJ,burden SInf joint %,output/scenarios_2026_burden/scenario_2030_draws.csv,98.8,,,,Table S12/S13
+V_burden_8k25J,burden S8000_F25 joint %,output/scenarios_2026_burden/scenario_2030_draws.csv,98.8,,,,Table S13
+V_burden_SInfM,burden SInf M,output/scenarios_2026_burden/scenario_2030_draws.csv,73.1444267638473,71.9717564507981,73.4038995612187,500,psi088: 65.2 (63.8-65.5)
+V_burden_n,burden n draws,output/scenarios_2026_burden/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_relapse032_dI,relapse032 S1000 dI,output/scenarios_2026_relapse032/scenario_2030_draws.csv,-15.3720523738965,-20.6988923095706,-10.1370377915945,500,Table S12/S13
+V_relapse032_dM,relapse032 S1000 dM,output/scenarios_2026_relapse032/scenario_2030_draws.csv,3.94008980848235,2.71133918340356,5.61698769800155,500,Table S12/S13
+V_relapse032_dC,relapse032 S1000 dC,output/scenarios_2026_relapse032/scenario_2030_draws.csv,7.6332810410456,6.27296770414259,9.10786869631329,500,Table S12
+V_relapse032_SInfJ,relapse032 SInf joint %,output/scenarios_2026_relapse032/scenario_2030_draws.csv,99.8,,,,Table S12/S13
+V_relapse032_8k25J,relapse032 S8000_F25 joint %,output/scenarios_2026_relapse032/scenario_2030_draws.csv,98,,,,Table S13
+V_relapse032_SInfM,relapse032 SInf M,output/scenarios_2026_relapse032/scenario_2030_draws.csv,73.3917123463362,72.1369163108838,73.6467065443766,500,psi088: 65.2 (63.8-65.5)
+V_relapse032_n,relapse032 n draws,output/scenarios_2026_relapse032/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_relapse032_8k_dI,relapse032 S8000 dI,output/scenarios_2026_relapse032/scenario_2030_draws.csv,-0.869254289765294,-5.98473658739976,0.322343083571493,500,-5.3 (-12.3 to -1.0)
+V_relapse032_8k_dM,relapse032 S8000 dM,output/scenarios_2026_relapse032/scenario_2030_draws.csv,6.00280492880089,2.35927988065423,8.82886482016929,500,0.3 (0.0-1.1)
+V_relapse10_dI,relapse10 S1000 dI,output/scenarios_2026_relapse10/scenario_2030_draws.csv,-9.21574215701205,-12.9717827130748,-6.52859431320776,500,Table S12/S13
+V_relapse10_dM,relapse10 S1000 dM,output/scenarios_2026_relapse10/scenario_2030_draws.csv,2.1984342367365,1.69814700252028,2.79200335069703,500,Table S12/S13
+V_relapse10_dC,relapse10 S1000 dC,output/scenarios_2026_relapse10/scenario_2030_draws.csv,5.440382096723,4.27524189396606,6.69417557276077,500,Table S12
+V_relapse10_SInfJ,relapse10 SInf joint %,output/scenarios_2026_relapse10/scenario_2030_draws.csv,100,,,,Table S12/S13
+V_relapse10_8k25J,relapse10 S8000_F25 joint %,output/scenarios_2026_relapse10/scenario_2030_draws.csv,98.4,,,,Table S13
+V_relapse10_SInfM,relapse10 SInf M,output/scenarios_2026_relapse10/scenario_2030_draws.csv,73.4328991915658,72.7104309307065,73.688816158999,500,psi088: 65.2 (63.8-65.5)
+V_relapse10_n,relapse10 n draws,output/scenarios_2026_relapse10/scenario_2030_draws.csv,500,,,,"2,000 or 500"
+V_relapse10_8k_dI,relapse10 S8000 dI,output/scenarios_2026_relapse10/scenario_2030_draws.csv,-5.2632739161376,-12.3063494589183,-0.981164581754793,500,-5.3 (-12.3 to -1.0)
+V_relapse10_8k_dM,relapse10 S8000 dM,output/scenarios_2026_relapse10/scenario_2030_draws.csv,0.2971528049329,-0.0333354460437189,1.13671614193564,500,0.3 (0.0-1.1)
+V_psi088_dI,psi088 S1000 dI,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,-18.7838045033509,-25.8010130883927,-13.9198256556302,2000,Table S12/S13
+V_psi088_dM,psi088 S1000 dM,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,3.89441434572295,2.12733902779375,6.24298933668546,2000,Table S12/S13
+V_psi088_dC,psi088 S1000 dC,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,8.4742951826371,6.85705923469125,10.2996218186316,2000,Table S12
+V_psi088_SInfJ,psi088 SInf joint %,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,68.35,,,,Table S12/S13
+V_psi088_8k25J,psi088 S8000_F25 joint %,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,10.4,,,,Table S13
+V_psi088_SInfM,psi088 SInf M,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,65.1536052971007,63.7973992837822,65.4554890445544,2000,psi088: 65.2 (63.8-65.5)
+V_psi088_n,psi088 n draws,output/scenarios_2026_postsvr/psi088/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_psi088_19_dI,psi088_19 S1000 dI,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,-5.48833794942366,-11.2173538008638,-3.43872871883492,2000,Table S12/S13
+V_psi088_19_dM,psi088_19 S1000 dM,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,3.74937642370625,2.45737246891372,5.27715357207198,2000,Table S12/S13
+V_psi088_19_dC,psi088_19 S1000 dC,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,5.639443305913,4.61973600704578,6.89652979776168,2000,Table S12
+V_psi088_19_SInfJ,psi088_19 SInf joint %,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,100,,,,Table S12/S13
+V_psi088_19_8k25J,psi088_19 S8000_F25 joint %,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,100,,,,Table S13
+V_psi088_19_SInfM,psi088_19 SInf M,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,75.2896783430149,74.2947371016659,75.6972387143473,2000,psi088: 65.2 (63.8-65.5)
+V_psi088_19_n,psi088_19 n draws,output/scenarios_2026_postsvr/psi088_j2019/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_psi100_dI,psi100 S1000 dI,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,-18.7838248858423,-25.7983711402462,-13.9201455568692,2000,Table S12/S13
+V_psi100_dM,psi100 S1000 dM,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,3.5557182316126,1.87855188467876,5.83218742574416,2000,Table S12/S13
+V_psi100_dC,psi100 S1000 dC,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,8.47506383808,6.85754682848381,10.3006561949856,2000,Table S12
+V_psi100_SInfJ,psi100 SInf joint %,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,76.25,,,,Table S12/S13
+V_psi100_8k25J,psi100 S8000_F25 joint %,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,11.65,,,,Table S13
+V_psi100_SInfM,psi100 SInf M,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,65.2490781040061,63.8503382761163,65.5558130096611,2000,psi088: 65.2 (63.8-65.5)
+V_psi100_n,psi100 n draws,output/scenarios_2026_postsvr/psi100/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_psi100_19_dI,psi100_19 S1000 dI,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,-5.4893919693992,-11.2197130436295,-3.43901714213678,2000,Table S12/S13
+V_psi100_19_dM,psi100_19 S1000 dM,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,3.57887383233595,2.32754636098807,5.06988778220624,2000,Table S12/S13
+V_psi100_19_dC,psi100_19 S1000 dC,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,5.64019464559965,4.62031797357896,6.89765603108046,2000,Table S12
+V_psi100_19_SInfJ,psi100_19 SInf joint %,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,100,,,,Table S12/S13
+V_psi100_19_8k25J,psi100_19 S8000_F25 joint %,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,100,,,,Table S13
+V_psi100_19_SInfM,psi100_19 SInf M,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,75.5072610260935,74.4984224584997,75.9136512964412,2000,psi088: 65.2 (63.8-65.5)
+V_psi100_19_n,psi100_19 n draws,output/scenarios_2026_postsvr/psi100_j2019/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_phi050_dI,phi050 S1000 dI,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,-18.7781256060834,-25.8018902086291,-13.915467038813,2000,Table S12/S13
+V_phi050_dM,phi050 S1000 dM,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,5.91728825864566,3.55527848186219,8.73307036416522,2000,Table S12/S13
+V_phi050_dC,phi050 S1000 dC,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,8.46954091847231,6.85421378635363,10.2934931348483,2000,Table S12
+V_phi050_SInfJ,phi050 SInf joint %,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,97.85,,,,Table S12/S13
+V_phi050_8k25J,phi050 S8000_F25 joint %,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,84.95,,,,Table S13
+V_phi050_SInfM,phi050 SInf M,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,66.267084326207,65.0844792612142,66.512883381762,2000,psi088: 65.2 (63.8-65.5)
+V_phi050_n,phi050 n draws,output/scenarios_2026_postsvr/phi050/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+V_phi050_19_dI,phi050_19 S1000 dI,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,-5.46942014475714,-11.1780577554493,-3.42968582306532,2000,Table S12/S13
+V_phi050_19_dM,phi050_19 S1000 dM,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,4.8495380717998,3.24839514541261,6.63120463073508,2000,Table S12/S13
+V_phi050_19_dC,phi050_19 S1000 dC,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,5.63448858427318,4.61620607901614,6.88891819822863,2000,Table S12
+V_phi050_19_SInfJ,phi050_19 SInf joint %,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,100,,,,Table S12/S13
+V_phi050_19_8k25J,phi050_19 S8000_F25 joint %,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,100,,,,Table S13
+V_phi050_19_SInfM,phi050_19 SInf M,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,72.9125458086023,71.8584532698481,73.2404487732443,2000,psi088: 65.2 (63.8-65.5)
+V_phi050_19_n,phi050_19 n draws,output/scenarios_2026_postsvr/phi050_j2019/scenario_2030_draws.csv,2000,,,,"2,000 or 500"
+G90,Gamma acquisitions at 90% coverage,jcov j2019_j090 - j090,14.6291555506431,10.2343024553889,16.4852278008974,2000,14.6 (10.2-16.5)
+G50,Gamma acquisitions at 50% coverage,jcov j2019_j050 - j050,13.7384376430766,8.95141168557229,15.5543046471616,2000,13.7 (9.0-15.6)
+G_psi088,Gamma acquisitions psi088,postsvr,13.2874431439529,9.24897275853946,15.4662494649747,2000,Table S13 (empty)
+G_psi100,Gamma acquisitions psi100,postsvr,13.2860238671346,9.24826583269306,15.4643377451865,2000,Table S13 (empty)
+G_phi050,Gamma acquisitions phi050,postsvr,13.3003389489301,9.25853097573753,15.4872873939444,2000,Table S13 (empty)
+C00,paired-outcomes rows / strategies,docs/result/paired-outcomes.csv.gz,34000,,,,17 strategies
+C01,S1000 extra acquisitions 2026-30,docs/result/paired-outcomes.csv.gz,135.151459761147,95.135736545263,182.984398924809,2000,135 (95-183)
+C02,S1000 liver deaths averted 2026-30,docs/result/paired-outcomes.csv.gz,5.555499433208,4.09711966306924,7.24356718753588,2000,6 (4-7)
+C03,S1000 extra cost S$m 2026-30,docs/result/paired-outcomes.csv.gz,8.46948915030955,6.85413944473631,10.2934158029799,2000,8.5 (6.9-10.3)
+C04,S8000 extra acquisitions 2026-30,docs/result/paired-outcomes.csv.gz,2.1600499167107e-11,-1.95210958509051e-11,6.30329566320141e-11,2000,none
+C05,S8000 liver deaths averted 2026-30,docs/result/paired-outcomes.csv.gz,31.9760392271849,18.2076497925452,49.8093371426991,2000,32 (18-50)
+C06,S8000 extra cost S$m 2026-30,docs/result/paired-outcomes.csv.gz,14.6514379369502,7.19975955776256,27.5032426739551,2000,14.7 (7.2-27.5)
+C07,S1000 extra acquisitions 2026-50,docs/result/paired-outcomes.csv.gz,211.237058820196,128.381715372485,361.637952414949,2000,211 (128-362)
+C08,S1000 liver deaths averted 2026-50,docs/result/paired-outcomes.csv.gz,65.615025323361,48.3032941239799,87.5145951787095,2000,66 (48-88)
+C09,S1000 extra cost 2026-50,docs/result/paired-outcomes.csv.gz,15.5433791634485,10.9021163486875,21.9102262924436,2000,15.5 (10.9-21.9)
+C10,S8000 liver deaths averted 2026-50,docs/result/paired-outcomes.csv.gz,49.081820650908,22.4602713777804,105.438477730528,2000,49 (22-105)
+C11,S8000 extra cost 2026-50,docs/result/paired-outcomes.csv.gz,13.3400612642488,9.14476822774788,21.4365021741826,2000,13.3 (9.1-21.4)
+C12,max |paired-outcomes cost - 2030 draws cost| (S$),both,1.01327896118164e-06,,,,0
+S8_scenarios_2026FS8000_F75_elig,scenarios_2026 S8000_F75 F eligible 2026,scenarios_2026,1233.43052467244,839.16090933289,1899.74528457859,,Table S8
+S8_scenarios_2026FS8000_F75_chr,scenarios_2026 S8000_F75 F chronic 2026,scenarios_2026,388.410383449568,264.976292057905,615.728942396858,,Table S8
+S8_scenarios_2026FS8000_F75_starts,scenarios_2026 S8000_F75 F starts 2026,scenarios_2026,388.410383449568,264.976292057905,615.728942396857,,Table S8
+S8_scenarios_2026FS8000_F75_scr,scenarios_2026 S8000_F75 F screened 2026,scenarios_2026,1233.43052467244,839.16090933289,1899.74528457859,,"S8 note: 1,233 used"
+S8_scenarios_2026FS8000_F75_quota,scenarios_2026 S8000_F75 F quota 2026,scenarios_2026,6000,6000,6000,,""
+S8_scenarios_2026FS8000_F25_elig,scenarios_2026 S8000_F25 F eligible 2026,scenarios_2026,1233.43052467244,839.16090933289,1899.74528457859,,Table S8
+S8_scenarios_2026FS8000_F25_chr,scenarios_2026 S8000_F25 F chronic 2026,scenarios_2026,388.410383449568,264.976292057905,615.728942396858,,Table S8
+S8_scenarios_2026FS8000_F25_starts,scenarios_2026 S8000_F25 F starts 2026,scenarios_2026,388.410383449568,264.976292057905,609.199571078903,,Table S8
+S8_scenarios_2026FS8000_F25_scr,scenarios_2026 S8000_F25 F screened 2026,scenarios_2026,1233.43052467244,839.16090933289,1899.74528457859,,"S8 note: 1,233 used"
+S8_scenarios_2026FS8000_F25_quota,scenarios_2026 S8000_F25 F quota 2026,scenarios_2026,2000,2000,2000,,""
+S8_scenarios_2026XS8000_F75_elig,scenarios_2026 S8000_F75 X eligible 2026,scenarios_2026,8494.31791764975,5699.08439738446,13214.7866718027,,Table S8
+S8_scenarios_2026XS8000_F75_chr,scenarios_2026 S8000_F75 X chronic 2026,scenarios_2026,970.052791512542,648.972477335802,1569.43518652252,,Table S8
+S8_scenarios_2026XS8000_F75_starts,scenarios_2026 S8000_F75 X starts 2026,scenarios_2026,229.517357375381,190.976383273953,274.529233646158,,Table S8
+S8_scenarios_2026XS8000_F75_scr,scenarios_2026 S8000_F75 X screened 2026,scenarios_2026,2000,2000,2000,,"S8 note: 1,233 used"
+S8_scenarios_2026XS8000_F75_quota,scenarios_2026 S8000_F75 X quota 2026,scenarios_2026,2000,2000,2000,,""
+S8_scenarios_2026XS8000_F25_elig,scenarios_2026 S8000_F25 X eligible 2026,scenarios_2026,8494.31791764975,5699.08439738446,13214.7866718027,,Table S8
+S8_scenarios_2026XS8000_F25_chr,scenarios_2026 S8000_F25 X chronic 2026,scenarios_2026,970.052791512542,648.972477335802,1569.43518652252,,Table S8
+S8_scenarios_2026XS8000_F25_starts,scenarios_2026 S8000_F25 X starts 2026,scenarios_2026,686.503421797089,566.909666111616,821.887936581674,,Table S8
+S8_scenarios_2026XS8000_F25_scr,scenarios_2026 S8000_F25 X screened 2026,scenarios_2026,6000,5699.08439738446,6000,,"S8 note: 1,233 used"
+S8_scenarios_2026XS8000_F25_quota,scenarios_2026 S8000_F25 X quota 2026,scenarios_2026,6000,6000,6000,,""
+S8_scenarios_2026_j2019FS8000_F75_elig,scenarios_2026_j2019 S8000_F75 F eligible 2026,scenarios_2026_j2019,1258.32512688359,857.823061991473,1939.51144156072,,Table S8
+S8_scenarios_2026_j2019FS8000_F75_chr,scenarios_2026_j2019 S8000_F75 F chronic 2026,scenarios_2026_j2019,73.1792016289692,48.5644924127617,118.579226230272,,Table S8
+S8_scenarios_2026_j2019FS8000_F75_starts,scenarios_2026_j2019 S8000_F75 F starts 2026,scenarios_2026_j2019,73.1792016289692,48.5644924127617,118.579226230272,,Table S8
+S8_scenarios_2026_j2019FS8000_F75_scr,scenarios_2026_j2019 S8000_F75 F screened 2026,scenarios_2026_j2019,1258.32512688359,857.823061991473,1939.51144156072,,"S8 note: 1,233 used"
+S8_scenarios_2026_j2019FS8000_F75_quota,scenarios_2026_j2019 S8000_F75 F quota 2026,scenarios_2026_j2019,6000,6000,6000,,""
+S8_scenarios_2026_j2019FS8000_F25_elig,scenarios_2026_j2019 S8000_F25 F eligible 2026,scenarios_2026_j2019,1258.32512688359,857.823061991473,1939.51144156072,,Table S8
+S8_scenarios_2026_j2019FS8000_F25_chr,scenarios_2026_j2019 S8000_F25 F chronic 2026,scenarios_2026_j2019,73.1792016289692,48.5644924127617,118.579226230272,,Table S8
+S8_scenarios_2026_j2019FS8000_F25_starts,scenarios_2026_j2019 S8000_F25 F starts 2026,scenarios_2026_j2019,73.1792016289692,48.5644924127617,115.492917714617,,Table S8
+S8_scenarios_2026_j2019FS8000_F25_scr,scenarios_2026_j2019 S8000_F25 F screened 2026,scenarios_2026_j2019,1258.32512688359,857.823061991473,1939.51144156072,,"S8 note: 1,233 used"
+S8_scenarios_2026_j2019FS8000_F25_quota,scenarios_2026_j2019 S8000_F25 F quota 2026,scenarios_2026_j2019,2000,2000,2000,,""
+S8_scenarios_2026_j2019XS8000_F75_elig,scenarios_2026_j2019 S8000_F75 X eligible 2026,scenarios_2026_j2019,8524.9763810075,5720.63488077797,13261.5508524327,,Table S8
+S8_scenarios_2026_j2019XS8000_F75_chr,scenarios_2026_j2019 S8000_F75 X chronic 2026,scenarios_2026_j2019,664.67003505881,442.847398403768,1076.30948135976,,Table S8
+S8_scenarios_2026_j2019XS8000_F75_starts,scenarios_2026_j2019 S8000_F75 X starts 2026,scenarios_2026_j2019,156.847997308181,129.515459149277,188.916924036313,,Table S8
+S8_scenarios_2026_j2019XS8000_F75_scr,scenarios_2026_j2019 S8000_F75 X screened 2026,scenarios_2026_j2019,2000,2000,2000,,"S8 note: 1,233 used"
+S8_scenarios_2026_j2019XS8000_F75_quota,scenarios_2026_j2019 S8000_F75 X quota 2026,scenarios_2026_j2019,2000,2000,2000,,""
+S8_scenarios_2026_j2019XS8000_F25_elig,scenarios_2026_j2019 S8000_F25 X eligible 2026,scenarios_2026_j2019,8524.9763810075,5720.63488077797,13261.5508524327,,Table S8
+S8_scenarios_2026_j2019XS8000_F25_chr,scenarios_2026_j2019 S8000_F25 X chronic 2026,scenarios_2026_j2019,664.67003505881,442.847398403768,1076.30948135976,,Table S8
+S8_scenarios_2026_j2019XS8000_F25_starts,scenarios_2026_j2019 S8000_F25 X starts 2026,scenarios_2026_j2019,469.256963383276,386.066031742207,566.390347948697,,Table S8
+S8_scenarios_2026_j2019XS8000_F25_scr,scenarios_2026_j2019 S8000_F25 X screened 2026,scenarios_2026_j2019,6000,5720.63488077797,6000,,"S8 note: 1,233 used"
+S8_scenarios_2026_j2019XS8000_F25_quota,scenarios_2026_j2019 S8000_F25 X quota 2026,scenarios_2026_j2019,6000,6000,6000,,""
